@@ -16,6 +16,9 @@ Site statique hébergé sur Vercel, sans base de données. Toutes les données s
 | Parkings relais | `parkings.html` | `data/parkings.json` |
 | Réseau de nuit | `nuit.html` | `data/reseau.json` |
 | Actualités | `actualites.html` | site d'actualités WordPress (`data/config.json`) |
+| Navettes montagne | `montagne.html` (`?saison=ete` pour forcer l'été) | `data/montagne.json` |
+| Rugby 2027 | `rugby.html` | `data/rugby.json`, `data/tarifs.json` |
+| Marque et presse | `marque.html` | charte « Lignes de force », `data/reseau.json` (familles) |
 | Archives | `archives.html` → `src/*.html` | pages d'événements passés, conservées telles quelles |
 
 Les anciennes adresses (`/src/reseau.html`, `/src/trafic.html`…) redirigent vers les nouvelles (`vercel.json` et petites pages de redirection dans `src/`).
@@ -26,6 +29,29 @@ Les anciennes adresses (`/src/reseau.html`, `/src/trafic.html`…) redirigent ve
 
 **Option 2 — feuille Google, sans redéployer.** Créer une feuille avec les colonnes `lignes, type, debut, fin, titre, detail` (lignes séparées par des virgules), puis *Fichier > Partager > Publier sur le Web > CSV*. Coller le lien dans `data/config.json`, clé `trafic_google_sheet_csv`. Le site lit la feuille à chaque visite et revient au fichier JSON si elle est injoignable.
 
+## État du réseau
+
+La barre du haut, l'accueil et la pastille du menu « Info trafic » montrent le message le plus grave **parmi les lignes en service**. Un message qui ne vise que des lignes pas encore ouvertes (tram B, tram-train ET avant leur ouverture) reste une information : il apparaît dans l'info trafic mais ne compte pas comme une perturbation (`TCM.etatReseau()` dans `assets/js/site.js`).
+
+## Navettes montagne : Skibus l'hiver, VTT l'été
+
+`montagne.html` change de saison toute seule selon `data/montagne.json` :
+
+- `saisons` : une entrée par saison (`type` `hiver` ou `ete`, `debut`, `fin`, `libelle`). Ajouter la saison suivante suffit ; `provisoire: true` affiche « dates provisoires ».
+- `modes` : textes, atouts, tarifs et conseils de chaque saison.
+- `lignes` : arrêts avec leur temps depuis le départ (`min`), horaires `aller` (départs du premier arrêt) et `retour` (départs du dernier). `seulement: "ete"` pour une ligne d'été (navette des cols).
+- Jours de service : tous les jours pendant les vacances scolaires (zone A, `data/calendrier.json`), le week-end et les jours fériés le reste de la saison.
+- La saison apparaît dans la barre du haut `annonce_jours` avant son ouverture, et en une de l'accueil. La bascule Skibus / VTT permet de consulter l'autre saison ; la photo, les couleurs et les pictos changent avec elle.
+
+## Rugby 2027
+
+`rugby.html` lit `data/rugby.json` : Tournoi des Six Nations (février-mars), Tournoi féminin (avril-mai), Coupe du monde en Australie (octobre-novembre).
+
+- `matchs` : `date` en heure de Paris (`2027-02-06T17:40`, ou le jour seul si l'horaire n'est pas connu), `a` et `b` (codes à trois lettres, liste `TCM.NATIONS` de `site.js`), `pays` du stade (`FRA` = match en France), `lieu`, `ville`.
+- Les stades des matchs à domicile des Bleues (24 avril et 8 mai) ne sont pas encore annoncés : il suffit de remplir `lieu` et `ville`. **Une `ville` « Clermont-Ferrand » active toute seule le dispositif « match au Michelin »** (navettes stade, ligne 102 renforcée).
+- Renforts affichés selon l'heure du coup d'envoi : avant midi (matins de Coupe du monde), après 20h (retour tardif), plus la fan zone place de Jaude pour chaque match (`dispositifs`, `fan_zone`).
+- « Rugby 2027 » apparaît dans la barre du haut à partir de `annonce` et jusqu'à `fin` ; le prochain match est aussi en une de l'accueil.
+
 ## Mettre à jour le réseau
 
 `data/reseau.json` (lignes, fréquences, parcours, correspondances, véhicules) et `img/lignes/` sont fabriqués à partir des fichiers de l'assistant d'exploitation :
@@ -35,6 +61,18 @@ python outils/generer_reseau.py "F:/Perso/Assistant exploitation"
 ```
 
 Le script lit le récap N6, les grilles d'affectation, la comparaison N5/N6, l'électrification, le planning d'ouverture et le calendrier scolaire. Il ne touche jamais aux fichiers modifiés à la main (`trafic.json`, `tarifs.json`, `agences.json`, `parkings.json`, `config.json`).
+
+## Direction artistique « Lignes de force »
+
+Identité du lancement du nouveau réseau, présentée sur `marque.html` :
+
+- **La tuile** : la forme du logo (deux coins arrondis en diagonale). Classes `tuile-s`, `tuile`, `tuile-m`, `tuile-l`, `tuile-xl` ; boutons, champs, cartes et pastilles l'utilisent déjà.
+- **Le Signal** : le dégradé du logo `#0096DE → #204BFE`. Classes `fond-signal`, `texte-signal` (`texte-signal-clair` sur fond sombre), `filet-signal`, `bouton-signal`.
+- **Les courbes** : courbes de niveau de la chaîne des Puys (`img/motifs/courbes.svg`), en masque CSS : classe `courbes` (ou `trame`, l'ancien nom des bandeaux sombres), couleur = couleur du texte, réglages `--courbes-opacite` et `--courbes-pos`.
+- **Le Volt** `#D7FF3B` : comptes à rebours et temps forts, toujours sur fond sombre (`bg-volt`, `text-volt`, `bouton-volt`).
+- Logo vectoriel : `img/TCM.svg` (couleur) et `img/TCM-blanc.svg` (blanc) ; icônes d'application dans `img/icones/`.
+- Images de partage (1200 × 630) : `img/partage/` (accueil et nouveau réseau, rugby, montagne, marque).
+- Référencement : `sitemap.xml`, `robots.txt`, `site.webmanifest` (application installable), données structurées sur l'accueil.
 
 ## Styles
 
@@ -58,6 +96,8 @@ assets/js/pages/*.js                   script de chaque page
 assets/fonts/                          Citroën Type (woff2)
 data/                                  données du site (JSON)
 img/lignes/                            pictogrammes des lignes
+img/motifs/, img/rugby/, img/partage/  motif des courbes, emblème rugby, images de partage
+img/TCM.svg, img/icones/               logo vectoriel et icônes d'application
 img/photos/                            photos (WebP, 960 et 1920 px) — © Daimler Truck AG / EvoBus
 outils/generer_reseau.py               génération de data/reseau.json
 src/                                   pages d'archives et leurs scripts

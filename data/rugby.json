@@ -1,0 +1,138 @@
+{
+  "_aide": "Zone rugby 2027. matchs : date = jour et heure de Paris (2027-02-06T17:40, ou le jour seul si l'horaire n'est pas connu), a et b = codes des équipes (liste TCM.NATIONS dans assets/js/site.js), pays = pays du stade (FRA = match en France), lieu et ville du stade. Un match dont la ville est Clermont-Ferrand déclenche tout seul le dispositif « match au Michelin » (navettes stade). conditionnel : texte affiché pour une date de phase finale qui dépend des résultats. annonce : date à partir de laquelle « Rugby 2027 » apparaît dans le menu et en une ; fin : fin de la zone. Calendrier officiel : World Rugby (Coupe du monde, publié le 2 février 2026) et Six Nations Rugby (Tournois 2027), heures de Paris.",
+  "annonce": "2027-01-11",
+  "fin": "2027-11-14",
+  "fan_zone": {
+    "nom": "Fan zone place de Jaude",
+    "arret": "Place de Jaude",
+    "ouverture_min": 90,
+    "texte": "Écran géant, buvette et animations : chaque match des Bleus et des Bleues se vit place de Jaude, au cœur de la ville."
+  },
+  "stade": {
+    "nom": "Stade Marcel-Michelin",
+    "arret": "Stade Marcel-Michelin",
+    "texte": "Les soirs de grand match au Michelin, des navettes partent des parkings relais et la ligne 102 passe en renfort jusqu'à la fin de la rencontre."
+  },
+  "dispositifs": {
+    "base": { "icone": "fa-tv", "court": "Fan zone", "texte": "Retransmission sur écran géant, fan zone place de Jaude ouverte 1 h 30 avant le coup d'envoi." },
+    "matin": {
+      "icone": "fa-mug-hot",
+      "court": "Renforts dès 7h",
+      "texte": "Réveil des Bleus : tram A et BHNS 5, 7, 8 et 10 renforcés dès 7h, petit-déjeuner servi en fan zone."
+    },
+    "soir": { "icone": "fa-moon", "court": "Retour jusqu'à 1h", "texte": "Retour assuré : tram A et BHNS prolongés jusqu'à 1h, lignes BEN renforcées." },
+    "clermont": {
+      "icone": "fa-van-shuttle",
+      "court": "Navettes stade",
+      "texte": "Match au Michelin : navettes depuis les parkings relais, gratuites sur présentation du billet, et ligne 102 renforcée."
+    }
+  },
+  "competitions": [
+    {
+      "id": "6n",
+      "nom": "Tournoi des Six Nations",
+      "court": "Six Nations",
+      "equipe": "XV de France",
+      "debut": "2027-02-05",
+      "fin": "2027-03-13",
+      "texte": "Cinq journées et deux réceptions au Stade de France : le pays de Galles en ouverture, l'Écosse à la troisième journée."
+    },
+    {
+      "id": "6nf",
+      "nom": "Tournoi des Six Nations féminin",
+      "court": "Six Nations féminin",
+      "equipe": "XV de France féminin",
+      "debut": "2027-04-10",
+      "fin": "2027-05-15",
+      "texte": "Cinq samedis. Les Bleues reçoivent l'Écosse puis le pays de Galles : les stades seront annoncés par la Fédération."
+    },
+    {
+      "id": "cdm",
+      "nom": "Coupe du monde de rugby",
+      "court": "Coupe du monde",
+      "equipe": "XV de France",
+      "debut": "2027-10-01",
+      "fin": "2027-11-13",
+      "texte": "En Australie : 24 équipes, 52 matchs, six semaines. Décalage horaire oblige, les Bleus se regardent au petit-déjeuner."
+    }
+  ],
+  "matchs": [
+    {
+      "competition": "6n",
+      "phase": "1re journée",
+      "date": "2027-02-06T17:40",
+      "a": "FRA",
+      "b": "WAL",
+      "pays": "FRA",
+      "lieu": "Stade de France",
+      "ville": "Saint-Denis"
+    },
+    { "competition": "6n", "phase": "2e journée", "date": "2027-02-14T16:10", "a": "ENG", "b": "FRA", "pays": "ENG", "lieu": "Twickenham", "ville": "Londres" },
+    {
+      "competition": "6n",
+      "phase": "3e journée",
+      "date": "2027-02-21T16:10",
+      "a": "FRA",
+      "b": "SCO",
+      "pays": "FRA",
+      "lieu": "Stade de France",
+      "ville": "Saint-Denis"
+    },
+    {
+      "competition": "6n",
+      "phase": "4e journée",
+      "date": "2027-03-06T15:10",
+      "a": "ITA",
+      "b": "FRA",
+      "pays": "ITA",
+      "lieu": "Stadio Olimpico",
+      "ville": "Rome"
+    },
+    {
+      "competition": "6n",
+      "phase": "5e journée",
+      "date": "2027-03-13T21:10",
+      "a": "IRL",
+      "b": "FRA",
+      "pays": "IRL",
+      "lieu": "Aviva Stadium",
+      "ville": "Dublin"
+    },
+    { "competition": "6nf", "phase": "1re journée", "date": "2027-04-10T13:30", "a": "ITA", "b": "FRA", "pays": "ITA", "lieu": "", "ville": "" },
+    { "competition": "6nf", "phase": "2e journée", "date": "2027-04-17T15:30", "a": "IRL", "b": "FRA", "pays": "IRL", "lieu": "", "ville": "" },
+    { "competition": "6nf", "phase": "3e journée", "date": "2027-04-24T15:45", "a": "FRA", "b": "SCO", "pays": "FRA", "lieu": "", "ville": "" },
+    { "competition": "6nf", "phase": "4e journée", "date": "2027-05-08T13:30", "a": "FRA", "b": "WAL", "pays": "FRA", "lieu": "", "ville": "" },
+    { "competition": "6nf", "phase": "5e journée", "date": "2027-05-15T17:45", "a": "ENG", "b": "FRA", "pays": "ENG", "lieu": "", "ville": "" },
+    { "competition": "cdm", "phase": "Poule E", "date": "2027-10-02T09:45", "a": "FRA", "b": "USA", "pays": "AUS", "lieu": "", "ville": "Melbourne" },
+    { "competition": "cdm", "phase": "Poule E", "date": "2027-10-09T10:45", "a": "FRA", "b": "JPN", "pays": "AUS", "lieu": "", "ville": "Brisbane" },
+    { "competition": "cdm", "phase": "Poule E", "date": "2027-10-17T10:45", "a": "FRA", "b": "SAM", "pays": "AUS", "lieu": "", "ville": "Sydney" },
+    {
+      "competition": "cdm",
+      "phase": "Phase finale",
+      "date": "2027-10-23",
+      "titre": "Huitièmes de finale",
+      "pays": "AUS",
+      "ville": "Brisbane, Melbourne, Perth et Sydney",
+      "conditionnel": "Si les Bleus sont qualifiés"
+    },
+    {
+      "competition": "cdm",
+      "phase": "Phase finale",
+      "date": "2027-10-30",
+      "titre": "Quarts de finale",
+      "pays": "AUS",
+      "ville": "Brisbane et Sydney",
+      "conditionnel": "Les 30 et 31 octobre"
+    },
+    {
+      "competition": "cdm",
+      "phase": "Phase finale",
+      "date": "2027-11-13",
+      "titre": "Finale",
+      "pays": "AUS",
+      "lieu": "Stadium Australia",
+      "ville": "Sydney",
+      "conditionnel": "Diffusée en fan zone, Bleus ou pas"
+    }
+  ]
+}

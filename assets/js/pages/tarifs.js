@@ -9,8 +9,8 @@
       (g, i) => `
     <section aria-labelledby="g${i}">
       <div class="flex items-end justify-between gap-4 border-b border-encre pb-4">
-        <div><p class="index-section">${String(i + 1).padStart(2, "0")}</p><h2 id="g${i}" class="mt-3 text-3xl uppercase">${TCM.esc(g.titre)}</h2></div>
-        <i class="fa-solid ${g.icone} text-3xl text-tcm-600 dark:text-tcm-300"></i>
+        <div class="min-w-0"><p class="index-section">${String(i + 1).padStart(2, "0")}</p><h2 id="g${i}" class="mt-3 text-2xl uppercase sm:text-3xl">${TCM.esc(g.titre)}</h2></div>
+        <i class="fa-solid ${g.icone} hidden shrink-0 text-3xl text-tcm-600 sm:block dark:text-tcm-300"></i>
       </div>
       <ul>${g.titres
         .map(

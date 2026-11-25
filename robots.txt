@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tcm-mobilite.vercel.app/sitemap.xml

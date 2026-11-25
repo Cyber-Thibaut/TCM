@@ -312,7 +312,7 @@
    }
   },
   {
-   "id": "VLC",
+   "id": "VIC",
    "nom": "Vic-le-Comte sur-Mer",
    "arret": "Vic-le-Comte sur-Mer",
    "lignes": [
@@ -332,15 +332,15 @@
    "premier_du_mois": "7:00-20:00",
    "poles": [
     [
-     "fa-bus",
-     "Terminus dela ligne 107, arrêt de la E1"
+     "fa-ship",
+     "Agence du port, lignes TRE"
     ]
    ],
    "espaces": {
     "information": true,
-    "conseils": true,
+    "conseils": false,
     "ventes": true,
-    "abonnements": true
+    "abonnements": false
    }
   }
  ]

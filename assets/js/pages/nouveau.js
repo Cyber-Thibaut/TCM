@@ -12,7 +12,7 @@
     const ms = debut - new Date();
     if (ms <= 0) {
       $("#compte").innerHTML =
-        '<span class="pastille bg-ciel/15 px-4 py-2 text-sm text-ciel"><i class="fa-solid fa-circle-check"></i>Le nouveau réseau est en service</span>';
+        '<span class="pastille bg-volt px-4 py-2 text-sm text-tcm-950"><i class="fa-solid fa-circle-check"></i>Le nouveau réseau est en service</span>';
       return;
     }
     const j = Math.floor(ms / 864e5),
@@ -25,7 +25,7 @@
     ]
       .map(
         ([v, t]) =>
-          `<div class="min-w-24 border border-white/20 px-5 py-4 text-center"><p class="chiffres text-5xl font-black">${v}</p><p class="text-xs uppercase tracking-wider text-white/60">${t}</p></div>`
+          `<div class="min-w-24 border border-white/20 bg-white/5 px-5 py-4 text-center backdrop-blur tuile"><p class="chiffres text-5xl font-black text-volt">${v}</p><p class="text-xs uppercase tracking-wider text-white/60">${t}</p></div>`
       )
       .join("");
   };
@@ -127,7 +127,7 @@
     ],
     [
       "Comment aller à l'aéroport avant l'ouverture du tram-train ?",
-      `La ligne 106 relie la gare routière de Clermont-Ferrand à l'aéroport. Le tram-train ET prendra le relais${et ? " le " + TCM.dateFr(et.statut.date) : ""}, depuis la gare SNCF, en 28 minutes.`,
+      `La ligne 106 relie la gare de Royat-Chamalières à l'aéroport. Le tram-train ET prendra le relais${et ? " le " + TCM.dateFr(et.statut.date) : ""}, depuis la gare de Clermont-Ferrand, en 28 minutes.`,
     ],
     [
       "Quand ouvre le tram B ?",

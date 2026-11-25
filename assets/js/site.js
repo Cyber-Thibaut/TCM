@@ -712,83 +712,248 @@
     appliquerTheme(t);
   };
 
+  /* ---------- état du réseau : le message le plus grave parmi les lignes en service ----------
+     Un message qui ne vise que des lignes pas encore ouvertes (tram B, tram-train ET avant leur ouverture) reste
+     une information : il ne compte ni dans les alertes ni dans le pastillage du menu. */
+  TCM.enService = (l, d = new Date()) =>
+    !!l && !(l.statut && l.statut.etat === "fermee") && !(l.statut && l.statut.etat === "ouverture" && TCM.date(l.statut.date) > d);
+  TCM.alertes = async () => {
+    const [R, ms] = await Promise.all([TCM.reseau(), TCM.messages()]);
+    return ms.filter(
+      (m) => m.type !== "information" && m.type !== "evenement" && (m.lignes.includes("TCM") || m.lignes.some((id) => TCM.enService(R.lignes[id])))
+    );
+  };
+  TCM.etatReseau = async () => {
+    const [R, al] = await Promise.all([TCM.reseau(), TCM.alertes()]);
+    const touchees = (types) => {
+      const ms = al.filter((m) => types.includes(m.type));
+      return {
+        ms,
+        tout: ms.some((m) => m.lignes.includes("TCM")),
+        lignes: [...new Set(ms.flatMap((m) => m.lignes).filter((id) => TCM.enService(R.lignes[id])))].sort(TCM.triLignes),
+      };
+    };
+    const g = touchees(["interruption", "perturbation"]);
+    if (g.ms.length) {
+      const n = g.lignes.length;
+      return {
+        classe: g.ms.some((m) => m.type === "interruption") ? "statut-interruption" : "statut-perturbation",
+        texte: g.tout ? "Trafic perturbé sur le réseau" : `${n} ligne${n > 1 ? "s" : ""} perturbée${n > 1 ? "s" : ""}`,
+        lignes: g.lignes,
+        nb: al.length,
+      };
+    }
+    const t = touchees(["travaux"]);
+    if (t.ms.length) {
+      const n = t.lignes.length;
+      return {
+        classe: "statut-travaux",
+        texte: "Trafic normal · travaux sur " + (t.tout ? "le réseau" : `${n} ligne${n > 1 ? "s" : ""}`),
+        lignes: t.lignes,
+        nb: al.length,
+      };
+    }
+    return { classe: "statut-ok", texte: "Trafic normal sur tout le réseau", lignes: [], nb: 0 };
+  };
+
+  /* ---------- temps forts : navettes montagne (Skibus l'hiver, VTT l'été) et rugby 2027 ---------- */
+  TCM.montagne = () => TCM.json("/data/montagne.json");
+  TCM.rugby = () => TCM.json("/data/rugby.json");
+  /* saison des navettes à une date : celle en cours, sinon la prochaine, sinon la dernière (« terminee ») */
+  TCM.saisonMontagne = (M, d = new Date()) => {
+    const j = TCM.iso(d);
+    const liste = [...(M.saisons || [])].sort((a, b) => (a.debut < b.debut ? -1 : 1));
+    const avec = (s, etat) => (s ? { ...s, etat, mode: (M.modes || {})[s.type] || {} } : null);
+    const encours = liste.find((s) => j >= s.debut && j <= s.fin);
+    if (encours) return avec(encours, "en-cours");
+    const p = liste.find((s) => s.debut > j);
+    return p ? avec(p, "a-venir") : avec(liste[liste.length - 1], "terminee");
+  };
+  /* prochain match (un match reste « en cours » 2 h après le coup d'envoi) */
+  TCM.prochainMatch = (G, d = new Date(), filtre = () => true) =>
+    (G.matchs || [])
+      .filter((m) => m.date && filtre(m) && TCM.date(m.date).getTime() + 2 * 36e5 > d.getTime())
+      .sort((a, b) => TCM.date(a.date) - TCM.date(b.date))[0] || null;
+  /* nations du rugby (codes à trois lettres de data/rugby.json) */
+  TCM.NATIONS = {
+    FRA: "France",
+    ENG: "Angleterre",
+    IRL: "Irlande",
+    SCO: "Écosse",
+    WAL: "Pays de Galles",
+    ITA: "Italie",
+    JPN: "Japon",
+    USA: "États-Unis",
+    SAM: "Samoa",
+    AUS: "Australie",
+    NZL: "Nouvelle-Zélande",
+    RSA: "Afrique du Sud",
+    ARG: "Argentine",
+    FIJ: "Fidji",
+    TGA: "Tonga",
+    GEO: "Géorgie",
+    POR: "Portugal",
+    URU: "Uruguay",
+    CHI: "Chili",
+    ESP: "Espagne",
+    ROU: "Roumanie",
+    CAN: "Canada",
+    ZIM: "Zimbabwe",
+    HKG: "Hong Kong Chine",
+  };
+  TCM.affiche = (m) => (m.a && m.b ? `${TCM.NATIONS[m.a] || m.a} – ${TCM.NATIONS[m.b] || m.b}` : m.titre || "");
+  /* pastilles des temps forts du moment, pour le menu, le pied de page et l'accueil */
+  TCM.tempsForts = () =>
+    (cache.__tf =
+      cache.__tf ||
+      (async () => {
+        const d = new Date(),
+          j = TCM.iso(d),
+          out = [];
+        try {
+          const M = await TCM.montagne();
+          const s = TCM.saisonMontagne(M, d);
+          const annonce = new Date(TCM.date(s.debut).getTime() - (M.annonce_jours || 21) * 864e5);
+          if (s.etat === "en-cours" || (s.etat === "a-venir" && d >= annonce))
+            out.push({
+              cle: "montagne",
+              href: "/montagne.html",
+              titre: s.nom,
+              icone: s.mode.icone || "fa-mountain",
+              teinte: s.type === "hiver" ? "#0E7FC0" : "#2F8F3A",
+            });
+        } catch (e) {}
+        try {
+          const G = await TCM.rugby();
+          if (j >= G.annonce && j <= G.fin) out.push({ cle: "rugby", href: "/rugby.html", titre: "Rugby 2027", icone: "fa-football", teinte: "#204BFE" });
+        } catch (e) {}
+        return out;
+      })());
+
   /* ---------- en-tête ---------- */
   const NAV = [
-    { titre: "Itinéraire", href: "/itineraire.html" },
+    { titre: "Itinéraire", href: "/itineraire.html", classe: "xl:hidden" },
     { titre: "Lignes", href: "/reseau.html" },
     { titre: "Carte", href: "/carte.html" },
     { titre: "Info trafic", href: "/trafic.html", badge: true },
     { titre: "Nouveau réseau", href: "/nouveau-reseau.html" },
     { titre: "Tarifs", href: "/tarifs.html" },
+  ];
+  const PLUS = [
     {
-      titre: "Plus",
-      sous: [
-        { href: "/agences.html", titre: "Agences", texte: "Horaires et ouverture en direct" },
-        { href: "/velos.html", titre: "Vélos en libre service", texte: "Six stations dès février 2027" },
-        { href: "/parkings.html", titre: "Parkings relais", texte: "Places disponibles en direct" },
-        { href: "/nuit.html", titre: "Réseau de nuit", texte: "BEN1 à BEN4" },
-        { href: "/fiche-horaire.html", titre: "Fiches horaires", texte: "À imprimer, ligne par ligne" },
-        { href: "/actualites.html", titre: "Actualités", texte: "La vie du réseau" },
-        { href: "/archives.html", titre: "Archives", texte: "Événements passés" },
+      titre: "Se déplacer",
+      liens: [
+        { href: "/nuit.html", titre: "Réseau de nuit", texte: "BEN1 à BEN4, toute la nuit", icone: "fa-moon" },
+        { href: "/velos.html", titre: "Vélos en libre service", texte: "Six stations dès février 2027", icone: "fa-bicycle" },
+        { href: "/parkings.html", titre: "Parkings relais", texte: "Places disponibles en direct", icone: "fa-square-parking" },
+        { href: "/montagne.html", titre: "Navettes montagne", texte: "Skibus l'hiver, VTT l'été", icone: "fa-mountain-sun" },
+        { href: "/fiche-horaire.html", titre: "Fiches horaires", texte: "À imprimer, ligne par ligne", icone: "fa-print" },
+      ],
+    },
+    {
+      titre: "TCM et vous",
+      liens: [
+        { href: "/agences.html", titre: "Agences", texte: "Horaires et ouverture en direct", icone: "fa-store" },
+        { href: "/rugby.html", titre: "Rugby 2027", texte: "Six Nations et Coupe du monde", icone: "fa-football" },
+        { href: "/actualites.html", titre: "Actualités", texte: "La vie du réseau", icone: "fa-newspaper" },
+        { href: "/archives.html", titre: "Archives", texte: "Événements passés", icone: "fa-box-archive" },
+        { href: "/marque.html", titre: "Marque et presse", texte: "Logos, couleurs, campagne", icone: "fa-swatchbook" },
       ],
     },
   ];
   const ici = location.pathname.replace(/\/$/, "/index").replace(/\.html$/, "");
   const actif = (h) => h && ici === h.replace(/\.html$/, "");
-  const badge = (cls) => `<span data-badge-trafic hidden class="${cls} grid place-items-center bg-[#E35B00] font-black text-white"></span>`;
+  const badge = (cls) => `<span data-badge-trafic hidden class="${cls} grid place-items-center bg-[#E35B00] font-black text-white tuile-s"></span>`;
+  const heure = (d = new Date()) => d.getHours() + "h" + String(d.getMinutes()).padStart(2, "0");
 
   function entete() {
     const hote = document.getElementById("entete-site");
     if (!hote) return;
-    const lien = "relative flex h-full items-center gap-2 px-3 text-[12.5px] font-bold uppercase tracking-[0.08em] transition-colors";
-    const desk = NAV.map((n) =>
-      n.sous
-        ? `<div class="group relative h-full">
-          <button class="${lien} text-encre/75 hover:text-encre" aria-haspopup="true">${n.titre}<i class="fa-solid fa-plus text-[9px]"></i></button>
-          <div class="invisible absolute right-0 top-full z-50 w-72 border border-encre bg-carte opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-            ${n.sous.map((s) => `<a href="${s.href}" class="flex items-center justify-between gap-3 border-b border-trait px-4 py-3 last:border-0 hover:bg-tcm-600 hover:text-white ${actif(s.href) ? "bg-carte-2" : ""}"><span><span class="block text-sm font-bold">${s.titre}</span><span class="block text-xs opacity-60">${s.texte}</span></span><i class="fa-solid fa-arrow-right text-xs"></i></a>`).join("")}
-          </div>
-        </div>`
-        : `<a href="${n.href}" class="${lien} ${actif(n.href) ? "text-encre after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:bg-tcm-600" : "text-encre/75 hover:text-encre"}">${n.titre}${n.badge ? badge("h-5 min-w-5 px-1 text-[11px]") : ""}</a>`
+    const lien = "relative flex h-full items-center gap-2 whitespace-nowrap px-3 text-[12.5px] font-bold uppercase tracking-[0.08em] transition-colors";
+    const souligne = "text-encre after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:bg-tcm-600 after:[border-radius:3px_0_3px_0]";
+    const desk = NAV.map(
+      (n) =>
+        `<a href="${n.href}" class="${lien} ${n.classe || ""} ${actif(n.href) ? souligne : "text-encre/70 hover:text-encre"}"${actif(n.href) ? ' aria-current="page"' : ""}>${n.titre}${n.badge ? badge("h-5 min-w-5 px-1 text-[11px]") : ""}</a>`
     ).join("");
-    const mob = NAV.flatMap((n) => (n.sous ? n.sous : [n]))
+    const colonne = (c) =>
+      `<div><p class="surtitre mb-3">${c.titre}</p><ul class="space-y-0.5">${c.liens
+        .map(
+          (s) =>
+            `<li><a href="${s.href}" class="group/l flex items-start gap-3 px-2 py-2 transition-colors hover:bg-carte-2 tuile ${actif(s.href) ? "bg-carte-2" : ""}"><i class="fa-solid ${s.icone} mt-0.5 w-5 text-center text-tcm-600 dark:text-tcm-300"></i><span><span class="block text-sm font-bold group-hover/l:text-tcm-600 dark:group-hover/l:text-tcm-300">${s.titre}</span><span class="block text-xs text-doux">${s.texte}</span></span></a></li>`
+        )
+        .join("")}</ul></div>`;
+    const mob = [...NAV.map((n) => ({ ...n, icone: null })), ...PLUS.flatMap((c) => c.liens)]
       .map(
         (s) =>
-          `<a href="${s.href}" class="flex items-center justify-between border-b border-trait px-1 py-4 text-lg font-black uppercase ${actif(s.href) ? "text-tcm-600 dark:text-tcm-300" : ""}">${s.titre}${s.badge ? badge("ml-auto mr-3 h-6 min-w-6 px-1.5 text-xs") : ""}<i class="fa-solid fa-arrow-right text-sm text-doux"></i></a>`
+          `<a href="${s.href}" class="flex items-center gap-3 border-b border-trait px-1 py-3.5 text-lg font-black uppercase ${actif(s.href) ? "text-tcm-600 dark:text-tcm-300" : ""}">${s.icone ? `<i class="fa-solid ${s.icone} w-5 text-center text-base text-doux"></i>` : '<span class="w-5"></span>'}${s.titre}${s.badge ? badge("ml-1 h-6 min-w-6 px-1.5 text-xs") : ""}<i class="fa-solid fa-arrow-right ml-auto text-sm text-doux"></i></a>`
       )
       .join("");
     hote.innerHTML = `
       <a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-tcm-600 focus:px-4 focus:py-2 focus:text-white">Aller au contenu</a>
       <div id="bandeau-site"></div>
-      <header class="sticky top-0 z-40 border-b border-trait bg-carte">
+      <div class="hidden bg-tcm-950 text-white lg:block">
+        <div class="conteneur flex h-9 items-center justify-between gap-6 text-[12px]">
+          <a href="/trafic.html" class="flex min-w-0 items-center gap-2.5 font-bold text-white/85 transition-colors hover:text-white" data-etat-reseau>
+            <span class="statut-futur point-statut point-direct"></span><span class="truncate">État du réseau…</span>
+          </a>
+          <div class="flex shrink-0 items-center gap-5 text-white/60">
+            <span data-temps-forts-mini class="flex items-center gap-4"></span>
+            <a href="/agences.html" class="transition-colors hover:text-white">Agences</a>
+            <a href="/fiche-horaire.html" class="transition-colors hover:text-white">Fiches horaires</a>
+            <a href="/mentions.html#accessibilite" class="transition-colors hover:text-white">Accessibilité</a>
+            <span class="h-3 w-px bg-white/20" aria-hidden="true"></span>
+            <span class="chiffres font-bold text-white/85" data-horloge>${heure()}</span>
+          </div>
+        </div>
+      </div>
+      <header class="sticky top-0 z-40 border-b border-trait bg-carte/90 backdrop-blur-md">
         <div class="conteneur flex h-16 items-stretch gap-4">
           <a href="/index.html" class="flex shrink-0 items-center gap-3" aria-label="TCM, accueil">
-            <img src="/img/TCM.png" alt="" class="h-9 w-auto" width="42" height="36">
+            <img src="/img/TCM.svg" alt="" class="h-9 w-9" width="36" height="36">
             <span class="hidden border-l border-trait pl-3 text-[11px] font-bold uppercase leading-[1.25] tracking-[0.14em] sm:block">Transport<br>Clermont Métropole</span>
           </a>
-          <nav class="ml-auto hidden items-stretch lg:flex" aria-label="Navigation principale">${desk}</nav>
-          <div class="ml-auto flex items-center border-l border-trait pl-2 lg:ml-0">
+          <nav class="ml-auto hidden items-stretch lg:flex" aria-label="Navigation principale">
+            ${desk}
+            <div class="groupe-menu relative flex h-full items-stretch">
+              <button type="button" class="${lien} text-encre/70 hover:text-encre" aria-haspopup="true" aria-expanded="false" data-action="plus">Plus<i class="fa-solid fa-plus text-[9px] transition-transform"></i></button>
+              <div class="menu-deroulant absolute right-0 top-full z-50 grid w-[46rem] grid-cols-[1fr_1fr_14rem] gap-6 border border-trait bg-carte p-6 shadow-flotte tuile-m">
+                ${PLUS.map(colonne).join("")}
+                <div data-menu-une class="flex flex-col gap-2"><p class="surtitre mb-1">À la une</p></div>
+              </div>
+            </div>
+          </nav>
+          <div class="ml-auto flex items-center gap-1 border-l border-trait pl-2 lg:ml-0">
             <a href="/reseau.html" class="grid h-10 w-10 place-items-center text-encre/80 hover:text-tcm-600 lg:hidden" aria-label="Trouver une ligne"><i class="fa-solid fa-magnifying-glass"></i></a>
-            <button type="button" data-action="theme" class="grid h-10 w-10 place-items-center text-encre/80 hover:text-tcm-600" aria-label="Changer de thème"><i data-icone-theme class="fa-solid fa-moon"></i></button>
+            <button type="button" data-action="theme" class="grid h-10 w-10 place-items-center text-encre/80 transition-colors hover:text-tcm-600" aria-label="Changer de thème"><i data-icone-theme class="fa-solid fa-moon"></i></button>
+            <a href="/itineraire.html" class="bouton-plein ml-2 hidden !h-10 !px-4 xl:inline-flex">Itinéraire<i class="fa-solid fa-arrow-right"></i></a>
             <button type="button" data-action="menu" class="grid h-10 w-10 place-items-center text-encre/80 hover:text-tcm-600 lg:hidden" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-mobile"><i class="fa-solid fa-bars text-lg"></i></button>
           </div>
         </div>
       </header>
       <div id="menu-mobile" class="fixed inset-0 z-50 hidden flex-col bg-carte lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-        <div class="conteneur flex h-16 items-center justify-between border-b border-trait">
-          <img src="/img/TCM.png" alt="TCM" class="h-9">
+        <div class="conteneur flex h-16 shrink-0 items-center justify-between border-b border-trait">
+          <img src="/img/TCM.svg" alt="TCM" class="h-9 w-9">
           <button type="button" data-action="fermer" class="grid h-10 w-10 place-items-center" aria-label="Fermer le menu"><i class="fa-solid fa-xmark text-xl"></i></button>
         </div>
-        <nav class="conteneur flex-1 overflow-y-auto py-4" aria-label="Navigation mobile">${mob}</nav>
-        <p class="conteneur pb-6 text-xs uppercase tracking-[0.14em] text-doux">Partenaire de vos déplacements depuis 1989</p>
+        <a href="/trafic.html" class="conteneur flex items-center gap-2.5 border-b border-trait py-3 text-sm font-bold" data-etat-reseau><span class="statut-futur point-statut"></span><span>État du réseau…</span></a>
+        <nav class="conteneur flex-1 overflow-y-auto py-2" aria-label="Navigation mobile">${mob}</nav>
+        <div class="conteneur grid shrink-0 grid-cols-2 gap-2 border-t border-trait py-4">
+          <a href="/itineraire.html" class="bouton-plein">Itinéraire</a><a href="/trafic.html" class="bouton-ligne">Info trafic</a>
+        </div>
+        <p class="conteneur pb-6 text-xs uppercase tracking-[0.14em] text-doux">Votre partenaire mobilité depuis 1989</p>
       </div>`;
     appliquerTheme(document.documentElement.getAttribute("data-theme"));
     const menu = hote.querySelector("#menu-mobile");
+    const plus = hote.querySelector(".groupe-menu");
     const ouvrir = (o) => {
       menu.classList.toggle("hidden", !o);
       menu.classList.toggle("flex", o);
       document.body.style.overflow = o ? "hidden" : "";
       hote.querySelector('[data-action="menu"]').setAttribute("aria-expanded", o);
+    };
+    const plusOuvert = (o) => {
+      plus.toggleAttribute("data-ouvert", o);
+      plus.querySelector("[data-action=plus]").setAttribute("aria-expanded", o);
     };
     hote.addEventListener("click", (e) => {
       const a = e.target.closest("[data-action]");
@@ -796,11 +961,21 @@
       if (a.dataset.action === "theme") TCM.basculerTheme();
       if (a.dataset.action === "menu") ouvrir(true);
       if (a.dataset.action === "fermer") ouvrir(false);
+      if (a.dataset.action === "plus") plusOuvert(!plus.hasAttribute("data-ouvert"));
     });
+    document.addEventListener("click", (e) => {
+      if (!plus.contains(e.target)) plusOuvert(false);
+    });
+    plus.addEventListener("mouseleave", () => plusOuvert(false));
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") ouvrir(false);
+      if (e.key === "Escape") {
+        ouvrir(false);
+        plusOuvert(false);
+      }
     });
-    // bandeau « nouveau réseau » (jusqu'à 45 jours après la mise en service) et nombre d'alertes
+    setInterval(() => document.querySelectorAll("[data-horloge]").forEach((h) => (h.textContent = heure())), 20000);
+
+    /* bandeau « nouveau réseau » : jusqu'à 45 jours après la mise en service */
     TCM.reseau()
       .then((R) => {
         const debut = TCM.date(R.mise_en_service);
@@ -809,24 +984,54 @@
           const avant = now < debut;
           const jours = Math.ceil((debut - now) / 864e5);
           document.getElementById("bandeau-site").innerHTML = `
-          <a href="/nouveau-reseau.html" class="block bg-tcm-600 text-white hover:bg-tcm-700">
-            <span class="conteneur flex h-9 items-center justify-between gap-4 text-[12px] font-bold uppercase tracking-[0.1em]">
-              <span><span class="sm:hidden">${avant ? "Nouveau réseau le " + TCM.dateFr(R.mise_en_service, { annee: false }) : "Nouveau réseau en service"}</span><span class="hidden sm:inline">${avant ? "Nouveau réseau le " + TCM.dateFr(R.mise_en_service, { jour: true }) : "Le nouveau réseau est en service"}</span>${avant ? `<span class="chiffres ml-3 hidden opacity-70 sm:inline">J-${jours}</span>` : ""}</span>
-              <span class="flex shrink-0 items-center gap-2"><span class="hidden sm:inline">Ce qui change</span><i class="fa-solid fa-arrow-right"></i></span>
+          <a href="/nouveau-reseau.html" class="group block text-white fond-signal">
+            <span class="conteneur flex h-10 items-center justify-between gap-4 text-[12px] font-bold uppercase tracking-[0.1em]">
+              <span class="flex min-w-0 items-center gap-3">${avant ? `<span class="chiffres bg-volt px-2 py-0.5 text-tcm-950 tuile-s">J-${jours}</span>` : '<i class="fa-solid fa-circle-check text-volt"></i>'}<span class="truncate"><span class="sm:hidden">${avant ? "Nouveau réseau le " + TCM.dateFr(R.mise_en_service, { annee: false }) : "Nouveau réseau en service"}</span><span class="hidden sm:inline">${avant ? "Le nouveau réseau arrive le " + TCM.dateFr(R.mise_en_service, { jour: true }) : "Le nouveau réseau est en service depuis le " + TCM.dateFr(R.mise_en_service, { annee: false })}</span></span></span>
+              <span class="appel flex shrink-0 items-center gap-2"><span class="hidden sm:inline">Ce qui change</span><i class="fa-solid fa-arrow-right"></i></span>
             </span>
           </a>`;
         }
       })
       .catch(() => {});
-    TCM.messages()
-      .then((ms) => {
-        const n = ms.filter((m) => m.type !== "information").length;
+    /* état du réseau (barre du haut, menu mobile) et pastille du menu Info trafic */
+    TCM.etatReseau()
+      .then((e) => {
+        document.querySelectorAll("[data-etat-reseau]").forEach((a) => {
+          a.querySelector(".point-statut").className = `${e.classe} point-statut${a.closest(".lg\\:block") ? " point-direct" : ""}`;
+          a.querySelector("span:last-child").textContent = e.texte;
+        });
         document.querySelectorAll("[data-badge-trafic]").forEach((b) => {
-          b.textContent = n;
-          b.hidden = !n;
+          b.textContent = e.nb;
+          b.hidden = !e.nb;
         });
       })
       .catch(() => {});
+    /* temps forts : pastilles dans le menu et carte « À la une » du menu Plus */
+    TCM.tempsForts().then(async (tf) => {
+      const pil = (t, grand) =>
+        `<a href="${t.href}" class="inline-flex items-center gap-1.5 ${grand ? "h-7 px-2.5 text-[11px]" : "text-[12px]"} font-bold uppercase tracking-[0.08em] transition-opacity hover:opacity-80 ${grand ? "tuile-s text-white" : ""}" ${grand ? `style="background:${t.teinte}"` : `style="color:${t.teinte === "#204BFE" ? "#8CA5FF" : t.teinte === "#0E7FC0" ? "#7FD3FF" : "#B6F25A"}"`}><i class="fa-solid ${t.icone}"></i>${t.titre}</a>`;
+      document.querySelectorAll("[data-temps-forts]").forEach((h) => (h.innerHTML = tf.map((t) => pil(t, true)).join("")));
+      document.querySelectorAll("[data-temps-forts-mini]").forEach((h) => (h.innerHTML = tf.map((t) => pil(t, false)).join("")));
+      const une = hote.querySelector("[data-menu-une]");
+      if (!une) return;
+      const cartes = [];
+      try {
+        const M = await TCM.montagne();
+        const s = TCM.saisonMontagne(M, new Date());
+        cartes.push(
+          `<a href="/montagne.html" class="group block p-4 text-white tuile" style="background:${s.type === "hiver" ? "linear-gradient(140deg,#0E7FC0,#072A45)" : "linear-gradient(140deg,#2F8F3A,#14301A)"}"><i class="fa-solid ${s.mode.icone || "fa-mountain"} text-lg"></i><p class="mt-6 text-sm font-black uppercase leading-tight">${TCM.esc(s.nom)}</p><p class="mt-1 text-xs text-white/70">${s.etat === "en-cours" ? "Jusqu'au " + TCM.dateFr(s.fin, { annee: false }) : s.etat === "a-venir" ? "Dès le " + TCM.dateFr(s.debut, { annee: false }) : "Saison terminée"}</p></a>`
+        );
+      } catch (e) {}
+      try {
+        const G = await TCM.rugby();
+        const m = TCM.prochainMatch(G);
+        if (m)
+          cartes.push(
+            `<a href="/rugby.html" class="group block bg-tcm-950 p-4 text-white tuile"><i class="fa-solid fa-football text-lg text-volt"></i><p class="mt-6 text-sm font-black uppercase leading-tight">Rugby 2027</p><p class="mt-1 text-xs text-white/70">${TCM.esc(TCM.affiche(m))} · ${TCM.dateFr(m.date, { annee: false })}</p></a>`
+          );
+      } catch (e) {}
+      une.insertAdjacentHTML("beforeend", cartes.join(""));
+    });
   }
 
   /* ---------- pied de page ---------- */
@@ -834,41 +1039,53 @@
     const hote = document.getElementById("pied-site");
     if (!hote) return;
     const col = (titre, liens) =>
-      `<div><h2 class="mb-5 text-[11px] font-bold uppercase tracking-[0.22em] text-white/40">${titre}</h2><ul class="space-y-3">${liens.map(([h, t]) => `<li><a href="${h}" class="text-white/80 hover:text-white hover:underline hover:underline-offset-4">${t}</a></li>`).join("")}</ul></div>`;
+      `<div><h2 class="mb-5 text-[11px] font-bold uppercase tracking-[0.22em] text-white/40">${titre}</h2><ul class="space-y-3">${liens.map(([h, t]) => `<li><a href="${h}" class="text-white/80 transition-colors hover:text-white hover:underline hover:underline-offset-4">${t}</a></li>`).join("")}</ul></div>`;
     hote.innerHTML = `
-      <footer class="mt-20 bg-tcm-950 text-white">
-        <div class="conteneur grid gap-12 border-b border-white/10 py-16 md:grid-cols-2 lg:grid-cols-12">
-          <div class="lg:col-span-5">
-            <img src="/img/TCM-Clair.png" alt="Transport Clermont Métropole" class="h-24 w-auto">
-            <p class="mt-6 max-w-sm text-white/60">Partenaire de vos déplacements dans la métropole clermontoise depuis 1989 : tram, tram-train, bus, cars, services scolaires et transport à la demande.</p>
-            <div id="pied-sociaux" class="mt-6 flex gap-2"></div>
+      <footer class="mt-24 bg-tcm-950 text-white">
+        <div class="filet-signal"></div>
+        <div class="trame" style="--courbes-opacite:.07;--courbes-pos:10% 30%">
+          <div class="conteneur grid gap-12 border-b border-white/10 py-16 lg:grid-cols-12">
+            <div class="lg:col-span-4">
+              <a href="/index.html" class="flex items-center gap-3" aria-label="TCM, accueil"><img src="/img/TCM.svg" alt="" class="h-12 w-12"><span class="border-l border-white/20 pl-3 text-[11px] font-bold uppercase leading-[1.3] tracking-[0.16em]">Transport<br>Clermont Métropole</span></a>
+              <p class="mt-8 max-w-sm text-2xl font-black uppercase leading-[1.05]">Votre partenaire mobilité <span class="text-volt">depuis 1989</span></p>
+              <p class="mt-4 max-w-sm text-sm text-white/55">Tram, tram-train, bus à haut niveau de service, bus, cars, services scolaires et transport à la demande dans toute la métropole clermontoise.</p>
+              <div class="mt-8 flex flex-wrap gap-2"><a href="/itineraire.html" class="bouton-volt !h-11">Itinéraire<i class="fa-solid fa-arrow-right"></i></a><a href="/trafic.html" class="bouton !h-11 border border-white/30 text-white hover:bg-white hover:text-tcm-950">Info trafic</a></div>
+              <div id="pied-sociaux" class="mt-6 flex gap-2"></div>
+            </div>
+            <div class="grid gap-10 sm:grid-cols-2 md:grid-cols-4 lg:col-span-8">
+              ${col("Réseau", [
+                ["/itineraire.html", "Calculer un itinéraire"],
+                ["/carte.html", "Carte en direct"],
+                ["/reseau.html", "Toutes les lignes"],
+                ["/nouveau-reseau.html", "Nouveau réseau"],
+                ["/nuit.html", "Réseau de nuit"],
+                ["/trafic.html", "Info trafic"],
+              ])}
+              ${col("Voyager", [
+                ["/tarifs.html", "Tarifs"],
+                ["/agences.html", "Agences"],
+                ["/velos.html", "Vélos en libre service"],
+                ["/parkings.html", "Parkings relais"],
+                ["/fiche-horaire.html", "Fiches horaires"],
+              ])}
+              ${col("Temps forts", [
+                ["/montagne.html", "Skibus et navettes VTT"],
+                ["/rugby.html", "Rugby 2027"],
+                ["/actualites.html", "Actualités"],
+                ["/archives.html", "Archives"],
+              ])}
+              ${col("TCM", [
+                ["/marque.html", "Marque et presse"],
+                ["/mentions.html", "Mentions et crédits"],
+                ["/mentions.html#accessibilite", "Accessibilité"],
+              ])}
+            </div>
           </div>
-          <div class="grid gap-10 sm:grid-cols-3 md:col-span-1 lg:col-span-7">
-            ${col("Réseau", [
-              ["/itineraire.html", "Calculer un itinéraire"],
-              ["/carte.html", "Carte en direct"],
-              ["/reseau.html", "Toutes les lignes"],
-              ["/nouveau-reseau.html", "Nouveau réseau"],
-              ["/nuit.html", "Réseau de nuit"],
-              ["/trafic.html", "Info trafic"],
-            ])}
-            ${col("Voyager", [
-              ["/tarifs.html", "Tarifs"],
-              ["/agences.html", "Agences"],
-              ["/velos.html", "Vélos en libre service"],
-              ["/parkings.html", "Parkings relais"],
-              ["/actualites.html", "Actualités"],
-            ])}
-            ${col("TCM", [
-              ["/archives.html", "Archives"],
-              ["/mentions.html", "Mentions et crédits"],
-              ["/mentions.html#accessibilite", "Accessibilité"],
-            ])}
+          <div class="conteneur flex flex-col gap-3 py-6 text-[11px] uppercase tracking-[0.12em] text-white/40 sm:flex-row sm:items-center sm:justify-between">
+            <p>© ${new Date().getFullYear()} TCM — Transport Clermont Métropole</p>
+            <p>Photos : © Daimler Truck AG / EvoBus</p>
+            <a href="#contenu" class="inline-flex items-center gap-2 text-white/60 hover:text-white">Haut de page<i class="fa-solid fa-arrow-up"></i></a>
           </div>
-        </div>
-        <div class="conteneur flex flex-col gap-2 py-6 text-[11px] uppercase tracking-[0.12em] text-white/40 sm:flex-row sm:items-center sm:justify-between">
-          <p>© ${new Date().getFullYear()} TCM — Transport Clermont Métropole</p>
-          <p>Photos : © Daimler Truck AG / EvoBus</p>
         </div>
       </footer>`;
     TCM.config().then((c) => {
@@ -878,7 +1095,7 @@
         .filter(([k]) => s[k])
         .map(
           ([k, i]) =>
-            `<a href="${TCM.esc(s[k])}" class="grid h-10 w-10 place-items-center border border-white/20 hover:bg-white hover:text-tcm-950" aria-label="${k}" rel="noopener" target="_blank"><i class="fa-brands ${i}"></i></a>`
+            `<a href="${TCM.esc(s[k])}" class="grid h-10 w-10 place-items-center border border-white/20 tuile-s hover:bg-white hover:text-tcm-950" aria-label="${k}" rel="noopener" target="_blank"><i class="fa-brands ${i}"></i></a>`
         )
         .join("");
     });

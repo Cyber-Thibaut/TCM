@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Navettes montagne : Skibus l'hiver, VTT l'été — TCM</title>
+    <meta
+      name="description"
+      content="Le Sancy en car depuis Clermont-Ferrand : le Skibus vers Le Mont-Dore et Super-Besse l'hiver, les navettes VTT avec remorque à vélos l'été. Horaires, arrêts et tarifs."
+    />
+    <meta name="theme-color" content="#204BFE" />
+    <link rel="icon" href="/img/TCM.svg" type="image/svg+xml" />
+    <link rel="icon" href="/img/icones/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/img/icones/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Transport Clermont Métropole" />
+    <meta property="og:title" content="Navettes montagne : Skibus l'hiver, VTT l'été — TCM" />
+    <meta property="og:description" content="Le Sancy en car depuis Clermont-Ferrand : Skibus l'hiver, navettes VTT l'été. Horaires, arrêts et tarifs." />
+    <meta property="og:image" content="https://tcm-mobilite.vercel.app/img/partage/montagne.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/assets/fonts/CitroenType-Black.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/CitroenType-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/dist/output.css" />
+    <script>
+      try {
+        var t = localStorage.getItem("tcm-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "light");
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    </script>
+    <script src="https://kit.fontawesome.com/d8bf012a3e.js" crossorigin="anonymous" defer></script>
+    <script src="/assets/js/site.js" defer></script>
+    <script src="/assets/js/pages/montagne.js" defer></script>
+  </head>
+  <body>
+    <div id="entete-site"></div>
+    <main id="contenu" data-saison="hiver">
+      <!-- ============ HÉROS : la photo change de saison ============ -->
+      <section class="relative isolate overflow-hidden bg-[var(--saison-fonce)] text-white">
+        <picture>
+          <source srcset="/img/photos/montagne-960.webp 960w, /img/photos/montagne-1920.webp 1920w" sizes="100vw" type="image/webp" />
+          <img
+            src="/img/photos/montagne-1920.webp"
+            alt="Un autocar sur une route de montagne"
+            class="photo-saison absolute inset-0 -z-20 h-full w-full object-cover object-[60%_55%]"
+            fetchpriority="high"
+          />
+        </picture>
+        <div class="voile-saison voile-hiver absolute inset-0 -z-10 bg-gradient-to-r from-[#072A45] via-[#072A45]/85 to-[#0E7FC0]/20" aria-hidden="true"></div>
+        <div class="voile-saison voile-ete absolute inset-0 -z-10 bg-gradient-to-r from-[#14301A] via-[#14301A]/85 to-[#2F8F3A]/10" aria-hidden="true"></div>
+        <div class="voile-saison voile-hiver neige pointer-events-none absolute inset-0 -z-10 opacity-70" aria-hidden="true"></div>
+        <div class="conteneur relative grid gap-10 py-14 sm:py-20 lg:grid-cols-12 lg:py-24">
+          <div class="lg:col-span-7">
+            <nav class="text-[11px] font-bold uppercase tracking-[0.18em] text-white/55" aria-label="Fil d'Ariane">
+              <a href="/index.html" class="hover:text-white">Accueil</a> <span class="mx-2">/</span> <span class="text-white">Navettes montagne</span>
+            </nav>
+            <p class="index-section mt-10 !text-[var(--saison-vif)]" id="m-libelle">Navettes montagne</p>
+            <h1 class="mt-5 text-6xl uppercase leading-[0.86] tracking-[-0.035em] sm:text-8xl xl:text-[7.25rem]">
+              <span id="m-titre">Skibus</span><span class="sr-only"> : navettes montagne TCM</span>
+            </h1>
+            <p id="m-accroche" class="mt-6 max-w-xl text-lg text-white/80"></p>
+            <div class="mt-10 max-w-md">
+              <p class="surtitre !text-white/60">Choisir la saison</p>
+              <div class="bascule mt-3 bg-white/10 p-1 ring-1 ring-white/20 backdrop-blur tuile" role="radiogroup" aria-label="Saison">
+                <span class="bascule-curseur bg-white tuile-s" aria-hidden="true"></span>
+                <button
+                  type="button"
+                  role="radio"
+                  data-saison-choix="hiver"
+                  class="relative z-10 flex h-14 items-center justify-center gap-2.5 text-sm font-black uppercase tracking-[0.08em] text-white transition-colors aria-checked:text-[var(--saison-fonce)]"
+                >
+                  <i class="fa-solid fa-snowflake"></i>Skibus
+                </button>
+                <button
+                  type="button"
+                  role="radio"
+                  data-saison-choix="ete"
+                  class="relative z-10 flex h-14 items-center justify-center gap-2.5 text-sm font-black uppercase tracking-[0.08em] text-white transition-colors aria-checked:text-[var(--saison-fonce)]"
+                >
+                  <i class="fa-solid fa-person-biking"></i>VTT
+                </button>
+              </div>
+              <p id="m-bascule-note" class="mt-3 text-xs text-white/60"></p>
+            </div>
+          </div>
+          <div class="self-end lg:col-span-5">
+            <div id="m-etat" class="bg-white/95 p-6 text-tcm-950 shadow-flotte backdrop-blur tuile-l sm:p-8" aria-live="polite">
+              <div class="squelette h-48 tuile-m"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ JOURS DE SERVICE ============ -->
+      <section class="border-b border-trait bg-carte">
+        <div class="conteneur py-8">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <p class="surtitre">Les prochains jours</p>
+            <p class="text-xs text-doux">Tous les jours pendant les vacances scolaires, le week-end et les jours fériés le reste de la saison.</p>
+          </div>
+          <ol id="m-jours" class="rail -mx-4 mt-4 flex gap-1.5 overflow-x-auto px-4 sm:mx-0 sm:px-0"></ol>
+        </div>
+      </section>
+
+      <!-- ============ LIGNES ============ -->
+      <section class="conteneur py-16 sm:py-24" aria-labelledby="t-lignes">
+        <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div class="lg:col-span-7">
+            <p class="index-section">01 — Les lignes</p>
+            <h2 id="t-lignes" class="titre-section mt-4">De la gare<br />au pied des pistes</h2>
+          </div>
+          <p id="m-condition" class="text-doux lg:col-span-5"></p>
+        </div>
+        <div id="m-lignes" class="mt-12 grid gap-4 lg:grid-cols-2"></div>
+      </section>
+
+      <!-- ============ ATOUTS ============ -->
+      <section class="bg-[var(--saison-clair)] transition-colors">
+        <div class="conteneur py-16 sm:py-20">
+          <p class="index-section !text-[var(--saison)]">02 — À bord</p>
+          <h2 class="titre-section mt-4" id="m-atouts-titre">Pensé pour la glisse</h2>
+          <div id="m-atouts" class="mt-12 grid gap-4 md:grid-cols-3"></div>
+        </div>
+      </section>
+
+      <!-- ============ TARIFS ET CONSEILS ============ -->
+      <section class="conteneur py-16 sm:py-24" aria-labelledby="t-tarifs">
+        <div class="grid gap-12 lg:grid-cols-12">
+          <div class="lg:col-span-7">
+            <p class="index-section">03 — Tarifs</p>
+            <h2 id="t-tarifs" class="titre-section mt-4">Combien ça coûte</h2>
+            <div id="m-tarifs" class="mt-10 grid gap-px overflow-hidden border border-trait bg-trait tuile-m sm:grid-cols-3"></div>
+            <p class="mt-4 text-xs text-doux">
+              <i class="fa-solid fa-circle-info mr-1"></i>Titres en vente en agence TCM et à bord, paiement par carte bancaire.
+            </p>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="index-section">04 — Bon à savoir</p>
+            <h2 class="titre-section mt-4">Avant de partir</h2>
+            <ol id="m-conseils" class="mt-10 border-t border-encre"></ol>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div id="pied-site"></div>
+  </body>
+</html>

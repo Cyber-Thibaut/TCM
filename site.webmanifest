@@ -1,0 +1,22 @@
+{
+  "name": "Transport Clermont Métropole",
+  "short_name": "TCM",
+  "description": "Lignes, horaires, info trafic, tarifs et agences du réseau TCM.",
+  "lang": "fr",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#070B1A",
+  "theme_color": "#204BFE",
+  "icons": [
+    { "src": "/img/icones/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/img/icones/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/img/icones/icone-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/img/TCM.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "shortcuts": [
+    { "name": "Itinéraire", "url": "/itineraire.html" },
+    { "name": "Info trafic", "url": "/trafic.html" },
+    { "name": "Lignes", "url": "/reseau.html" }
+  ]
+}

@@ -6,13 +6,15 @@
     <title>Transport Clermont Métropole — le réseau de la métropole clermontoise</title>
     <meta name="description" content="Tram, tram-train, BHNS, bus et cars : lignes, horaires, info trafic, tarifs et agences du réseau TCM." />
     <meta name="theme-color" content="#204BFE" />
-    <link rel="icon" href="/img/TCM.png" />
-    <link rel="apple-touch-icon" href="/img/TCM.png" />
+    <link rel="icon" href="/img/TCM.svg" type="image/svg+xml" />
+    <link rel="icon" href="/img/icones/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/img/icones/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Transport Clermont Métropole" />
     <meta property="og:title" content="Transport Clermont Métropole — le réseau de la métropole clermontoise" />
     <meta property="og:description" content="Tram, tram-train, BHNS, bus et cars : lignes, horaires, info trafic, tarifs et agences du réseau TCM." />
-    <meta property="og:image" content="https://tcm-mobilite.vercel.app/img/photos/ecitaro-1920.webp" />
+    <meta property="og:image" content="https://tcm-mobilite.vercel.app/img/partage/accueil.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href="/assets/fonts/CitroenType-Black.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/CitroenType-Regular.woff2" as="font" type="font/woff2" crossorigin />
@@ -31,67 +33,66 @@
     <div id="entete-site"></div>
     <main id="contenu">
       <!-- ============ HÉROS ============ -->
-      <section class="relative border-b border-trait bg-carte">
-        <div class="conteneur grid lg:grid-cols-12">
-          <div class="flex flex-col justify-center py-14 lg:col-span-7 lg:py-24 lg:pr-14">
+      <section class="relative overflow-hidden border-b border-trait bg-carte">
+        <div class="courbes pointer-events-none absolute inset-0 text-encre" style="--courbes-opacite: 0.05; --courbes-pos: 0% 45%" aria-hidden="true"></div>
+        <div class="conteneur relative grid gap-10 py-10 sm:py-14 lg:grid-cols-12 lg:gap-12 lg:py-16">
+          <div class="flex flex-col justify-center lg:col-span-7">
             <p class="index-section">TCM <span class="text-doux">/</span> <span id="heros-etiquette">Nouveau réseau · 05.12.2026</span></p>
-            <h1 class="mt-6 text-[2.6rem] uppercase leading-[0.9] tracking-[-0.03em] sm:text-7xl xl:text-[5.25rem]">
-              <span class="whitespace-nowrap">La métropole</span><br /><span class="whitespace-nowrap text-tcm-600 dark:text-tcm-400">en mouvement</span>
+            <h1 class="mt-6 text-[2.6rem] uppercase leading-[0.88] tracking-[-0.035em] sm:text-[4rem] md:text-[5rem] lg:text-[3.8rem] xl:text-[4.6rem]">
+              <span class="whitespace-nowrap">La métropole</span><br /><span class="texte-signal whitespace-nowrap">en mouvement</span>
             </h1>
             <p class="mt-7 max-w-xl text-lg text-doux">
               Tramway, tram-train, bus à haut niveau de service, bus et cars : un seul réseau pour Clermont-Ferrand et toute sa métropole.
             </p>
-            <div class="mt-10 max-w-xl">
-              <div class="flex gap-6 border-b border-trait" role="tablist" id="heros-onglets">
+            <div class="relative mt-9 max-w-xl border border-trait bg-carte p-2 shadow-flotte tuile-m">
+              <div class="flex gap-1 px-1 pt-1" role="tablist" id="heros-onglets">
                 <button type="button" class="onglet" role="tab" aria-selected="true" aria-controls="heros-iti" data-t="heros-iti">
                   <i class="fa-solid fa-route mr-2"></i>Itinéraire
                 </button>
                 <button type="button" class="onglet" role="tab" aria-selected="false" aria-controls="heros-ligne" data-t="heros-ligne">
-                  <i class="fa-solid fa-magnifying-glass mr-2"></i>Ligne
+                  <i class="fa-solid fa-magnifying-glass mr-2"></i>Ligne ou arrêt
                 </button>
               </div>
-              <form id="heros-iti" action="/itineraire.html" class="mt-4 grid border border-encre sm:grid-cols-[1fr_1fr_auto]" autocomplete="off">
-                <div class="relative border-b border-trait sm:border-b-0 sm:border-r">
+              <form id="heros-iti" action="/itineraire.html" class="mt-2 grid gap-1.5 sm:grid-cols-[1fr_1fr_auto]" autocomplete="off">
+                <div class="relative">
                   <label for="heros-de" class="sr-only">Départ</label>
-                  <input id="heros-de" type="text" placeholder="Départ" class="h-14 w-full bg-carte px-4 text-lg outline-none focus:bg-carte-2" />
-                  <div
-                    id="heros-de-liste"
-                    hidden
-                    class="carte absolute inset-x-0 top-full z-30 max-h-[60vh] overflow-y-auto border-encre p-1 shadow-haute"
-                  ></div>
+                  <i class="fa-solid fa-circle-dot pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-tcm-600 dark:text-tcm-300"></i>
+                  <input
+                    id="heros-de"
+                    type="text"
+                    placeholder="Départ"
+                    class="h-14 w-full border border-transparent bg-carte-2 pl-11 pr-4 text-lg outline-none transition-colors tuile-s focus:border-tcm-600 focus:bg-carte"
+                  />
+                  <div id="heros-de-liste" hidden class="carte absolute inset-x-0 top-full z-30 mt-1 max-h-[60vh] overflow-y-auto p-1 shadow-flotte"></div>
                 </div>
                 <div class="relative">
                   <label for="heros-a" class="sr-only">Arrivée</label>
-                  <input id="heros-a" type="text" placeholder="Arrivée" class="h-14 w-full bg-carte px-4 text-lg outline-none focus:bg-carte-2" />
-                  <div
-                    id="heros-a-liste"
-                    hidden
-                    class="carte absolute inset-x-0 top-full z-30 max-h-[60vh] overflow-y-auto border-encre p-1 shadow-haute"
-                  ></div>
+                  <i class="fa-solid fa-location-dot pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-tcm-600 dark:text-tcm-300"></i>
+                  <input
+                    id="heros-a"
+                    type="text"
+                    placeholder="Arrivée"
+                    class="h-14 w-full border border-transparent bg-carte-2 pl-11 pr-4 text-lg outline-none transition-colors tuile-s focus:border-tcm-600 focus:bg-carte"
+                  />
+                  <div id="heros-a-liste" hidden class="carte absolute inset-x-0 top-full z-30 mt-1 max-h-[60vh] overflow-y-auto p-1 shadow-flotte"></div>
                 </div>
-                <button
-                  type="submit"
-                  class="flex h-14 items-center justify-center gap-3 bg-tcm-600 px-6 font-bold text-white transition hover:bg-tcm-700 sm:w-14 sm:px-0"
-                  aria-label="Calculer l'itinéraire"
-                >
+                <button type="submit" class="bouton-plein !h-14 sm:w-14 sm:!px-0" aria-label="Calculer l'itinéraire">
                   <span class="sm:sr-only">Calculer</span><i class="fa-solid fa-arrow-right"></i>
                 </button>
               </form>
-              <form id="heros-ligne" hidden class="relative mt-4 flex" role="search" onsubmit="return false">
+              <form id="heros-ligne" hidden class="relative mt-2 flex gap-1.5" role="search" onsubmit="return false;">
                 <label for="recherche" class="sr-only">Rechercher une ligne ou un arrêt</label>
                 <input
                   id="recherche"
                   type="search"
                   autocomplete="off"
                   placeholder="Numéro de ligne, terminus, commune"
-                  class="champ h-14 border-encre text-lg"
+                  class="h-14 w-full border border-transparent bg-carte-2 px-4 text-lg outline-none transition-colors tuile-s focus:border-tcm-600 focus:bg-carte"
                 />
-                <span class="grid h-14 w-14 shrink-0 place-items-center bg-tcm-600 text-white" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
-                <div
-                  id="recherche-resultats"
-                  hidden
-                  class="carte absolute inset-x-0 top-full z-30 max-h-[60vh] overflow-y-auto border-encre p-1 shadow-haute"
-                ></div>
+                <span class="grid h-14 w-14 shrink-0 place-items-center bg-tcm-600 text-white tuile" aria-hidden="true"
+                  ><i class="fa-solid fa-arrow-right"></i
+                ></span>
+                <div id="recherche-resultats" hidden class="carte absolute inset-x-0 top-full z-30 mt-1 max-h-[60vh] overflow-y-auto p-1 shadow-flotte"></div>
               </form>
             </div>
             <div class="mt-6 flex flex-wrap items-center gap-3">
@@ -99,27 +100,44 @@
               <div id="heros-raccourcis" class="flex flex-wrap gap-1.5"></div>
             </div>
           </div>
-          <div class="relative -mx-4 min-h-[22rem] sm:-mx-6 lg:absolute lg:inset-y-0 lg:right-0 lg:mx-0 lg:w-[41%]">
-            <picture>
-              <source
-                srcset="/img/photos/ecitaro-960.webp 960w, /img/photos/ecitaro-1920.webp 1920w"
-                sizes="(min-width:1024px) 45vw, 100vw"
-                type="image/webp"
-              />
-              <img
-                src="/img/photos/ecitaro-1920.webp"
-                alt="Bus électrique Mercedes-Benz eCitaro en circulation"
-                class="absolute inset-0 h-full w-full object-cover object-[78%_60%]"
-                fetchpriority="high"
-              />
-            </picture>
-            <div class="absolute bottom-0 left-0 w-full bg-tcm-950 p-5 text-white sm:w-auto sm:min-w-80">
-              <div class="flex items-center justify-between gap-6">
-                <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-white/50">État du réseau</p>
-                <p id="heros-heure" class="chiffres text-sm font-bold text-white/70"></p>
-              </div>
-              <p id="heros-etat" class="mt-2 text-lg font-black">…</p>
+          <div class="relative min-h-[22rem] lg:col-span-5">
+            <div class="absolute inset-0 overflow-hidden bg-tcm-950 tuile-xl">
+              <picture>
+                <source
+                  srcset="/img/photos/ecitaro-960.webp 960w, /img/photos/ecitaro-1920.webp 1920w"
+                  sizes="(min-width:1024px) 50vw, 100vw"
+                  type="image/webp"
+                />
+                <img
+                  src="/img/photos/ecitaro-1920.webp"
+                  alt="Bus électrique Mercedes-Benz eCitaro en circulation"
+                  class="absolute inset-0 h-full w-full object-cover object-[72%_60%]"
+                  fetchpriority="high"
+                />
+              </picture>
+              <div class="absolute inset-0 bg-gradient-to-t from-tcm-950/75 via-tcm-950/0 to-tcm-950/0"></div>
             </div>
+            <a
+              id="heros-campagne"
+              href="/nouveau-reseau.html"
+              hidden
+              class="group absolute right-4 top-4 flex items-center gap-3 bg-volt py-2 pl-2 pr-4 text-tcm-950 shadow-flotte tuile sm:right-6 sm:top-6"
+            >
+              <span id="heros-campagne-j" class="chiffres grid h-12 min-w-12 place-items-center bg-tcm-950 px-2 text-lg font-black text-volt tuile-s"></span>
+              <span class="text-[12px] font-black uppercase leading-tight tracking-[0.08em]">Nouveau<br />réseau</span>
+              <i class="fa-solid fa-arrow-right text-sm transition-transform group-hover:translate-x-1"></i>
+            </a>
+            <a
+              href="/trafic.html"
+              class="absolute inset-x-4 bottom-4 block bg-tcm-950/85 p-5 text-white backdrop-blur-md transition-colors hover:bg-tcm-950 tuile-m sm:inset-x-auto sm:bottom-6 sm:left-6 sm:min-w-80"
+            >
+              <span class="flex items-center justify-between gap-6">
+                <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-white/55">État du réseau</span>
+                <span id="heros-heure" class="chiffres text-sm font-bold text-white/70"></span>
+              </span>
+              <span id="heros-etat" class="mt-2 block text-lg font-black">…</span>
+              <span id="heros-etat-lignes" class="mt-3 flex flex-wrap gap-1 empty:hidden"></span>
+            </a>
           </div>
         </div>
       </section>
@@ -133,7 +151,7 @@
             <p id="trafic-resume" class="mt-2 text-sm text-doux">Chargement de l'état du réseau…</p>
             <a href="/trafic.html" class="lien mt-4 inline-block text-sm">Tout l'info trafic</a>
           </div>
-          <ul id="trafic-liste" class="grid gap-px border border-trait bg-trait lg:col-span-9 lg:grid-cols-3"></ul>
+          <ul id="trafic-liste" class="grid gap-px overflow-hidden border border-trait bg-trait tuile-m lg:col-span-9 lg:grid-cols-3"></ul>
         </div>
       </section>
 
@@ -196,23 +214,43 @@
         </div>
       </section>
 
+      <!-- ============ À LA UNE ============ -->
+      <section class="conteneur py-16 sm:py-24" aria-labelledby="titre-une">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="index-section">02 — À la une</p>
+            <h2 id="titre-une" class="titre-section mt-4">Les temps forts</h2>
+          </div>
+          <p class="max-w-sm text-sm text-doux">Ouvertures, saisons et grands rendez-vous : ce qui se prépare sur le réseau.</p>
+        </div>
+        <div id="une" class="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <div class="squelette h-96 tuile-m"></div>
+          <div class="squelette h-96 tuile-m"></div>
+          <div class="squelette h-96 tuile-m"></div>
+          <div class="squelette h-96 tuile-m"></div>
+        </div>
+      </section>
+
       <!-- ============ NOUVEAU RÉSEAU ============ -->
       <section class="trame bg-tcm-950 text-white" aria-labelledby="titre-nouveau">
         <div class="conteneur py-20 sm:py-28">
           <div class="grid gap-8 lg:grid-cols-12">
             <div class="apparait lg:col-span-5">
-              <p class="index-section !text-ciel">02 — Nouveau réseau</p>
+              <p class="index-section !text-ciel">03 — Nouveau réseau</p>
               <h2 id="titre-nouveau" class="mt-4 text-4xl uppercase leading-[0.92] sm:text-6xl">Le réseau change de dimension</h2>
             </div>
-            <p class="apparait self-end text-lg text-white/70 lg:col-span-6 lg:col-start-7">
-              Depuis le 5 décembre 2026, le réseau TCM s'organise autour de lignes plus directes et plus fréquentes : un tram A redessiné, des BHNS électriques,
-              de nouvelles lignes de bus et un réseau de nuit complet. Le tram-train vers l'aéroport et le tram B suivent.
-            </p>
+            <div class="apparait self-end lg:col-span-6 lg:col-start-7">
+              <p class="text-lg text-white/70">
+                Depuis le 5 décembre 2026, le réseau TCM s'organise autour de lignes plus directes et plus fréquentes : un tram A redessiné, des BHNS
+                électriques, de nouvelles lignes de bus et un réseau de nuit complet. Le tram-train vers l'aéroport et le tram B suivent.
+              </p>
+              <p id="nouveau-compte" hidden class="mt-6 inline-flex items-center gap-3 text-sm font-bold uppercase tracking-[0.12em] text-white/70"></p>
+            </div>
           </div>
-          <div id="nouveau-cartes" class="mt-14 grid border-l border-t border-white/15 sm:grid-cols-2 lg:grid-cols-4"></div>
+          <div id="nouveau-cartes" class="mt-14 grid overflow-hidden border-l border-t border-white/15 tuile-m sm:grid-cols-2 lg:grid-cols-4"></div>
           <ol id="nouveau-etapes" class="mt-14 grid gap-8 md:grid-cols-3"></ol>
           <div class="mt-14 flex flex-wrap gap-3">
-            <a href="/nouveau-reseau.html" class="bouton-clair">Tout ce qui change <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="/nouveau-reseau.html" class="bouton-volt">Tout ce qui change <i class="fa-solid fa-arrow-right"></i></a>
             <a href="/reseau.html" class="bouton border border-white/40 text-white hover:bg-white hover:text-tcm-950">Toutes les lignes</a>
           </div>
         </div>
@@ -222,7 +260,7 @@
       <section class="conteneur py-20 sm:py-28" aria-labelledby="titre-familles">
         <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div class="apparait lg:col-span-7">
-            <p class="index-section">03 — Le réseau</p>
+            <p class="index-section">04 — Le réseau</p>
             <h2 id="titre-familles" class="titre-section mt-4"><span id="nb-lignes">Toutes les</span> lignes,<br />neuf familles</h2>
           </div>
           <a href="/reseau.html" class="lien apparait lg:col-span-5 lg:justify-self-end">Parcourir toutes les lignes</a>
@@ -244,7 +282,7 @@
             />
           </div>
           <div class="flex flex-col justify-center px-4 py-14 sm:px-10 lg:px-16">
-            <p class="index-section">04 — Transition énergétique</p>
+            <p class="index-section">05 — Transition énergétique</p>
             <h2 id="titre-electrique" class="titre-section mt-4">Une flotte qui passe à l'électrique</h2>
             <p class="mt-6 max-w-lg text-doux">
               Les BHNS de la ligne 10, les midibus des lignes urbaines et les bus articulés passent à l'électrique dès décembre 2026, les bus standards en avril
@@ -270,14 +308,14 @@
 
       <!-- ============ PARKINGS + AGENCES ============ -->
       <section class="conteneur py-20">
-        <div class="grid gap-px border border-trait bg-trait lg:grid-cols-2">
+        <div class="grid gap-px overflow-hidden border border-trait bg-trait tuile-l lg:grid-cols-2">
           <div class="apparait bg-fond p-6 sm:p-10" aria-labelledby="titre-pr">
             <div class="flex items-start justify-between gap-4">
               <div>
-                <p class="index-section">05 — Parkings relais</p>
+                <p class="index-section">06 — Parkings relais</p>
                 <h2 id="titre-pr" class="mt-3 text-2xl uppercase">Garez-vous, montez à bord</h2>
               </div>
-              <span class="pastille fond-statut statut-ok"><span class="point-statut"></span>Direct</span>
+              <span class="pastille fond-statut statut-ok"><span class="point-statut point-direct"></span>Direct</span>
             </div>
             <ul id="pr-liste" class="mt-8 border-t border-encre"></ul>
             <a href="/parkings.html" class="lien mt-6 inline-block text-sm">Tous les parkings relais</a>
@@ -285,7 +323,7 @@
           <div class="apparait bg-fond p-6 sm:p-10" aria-labelledby="titre-ag">
             <div class="flex items-start justify-between gap-4">
               <div>
-                <p class="index-section">06 — Agences</p>
+                <p class="index-section">07 — Agences</p>
                 <h2 id="titre-ag" class="mt-3 text-2xl uppercase">Nos conseillers vous accueillent</h2>
               </div>
               <span id="ag-ouvertes" class="pastille shrink-0 whitespace-nowrap bg-carte-2 text-doux">—</span>
@@ -300,7 +338,7 @@
       <section id="bloc-actus" class="conteneur pb-8" aria-labelledby="titre-actus" hidden>
         <div class="flex items-end justify-between gap-4 border-b border-encre pb-6">
           <div>
-            <p class="index-section">07 — Actualités</p>
+            <p class="index-section">08 — Actualités</p>
             <h2 id="titre-actus" class="titre-section mt-4">La vie du réseau</h2>
           </div>
           <a href="/actualites.html" class="lien">Toutes les actualités</a>
@@ -309,5 +347,18 @@
       </section>
     </main>
     <div id="pied-site"></div>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Transport Clermont Métropole",
+        "alternateName": "TCM",
+        "url": "https://tcm-mobilite.vercel.app/",
+        "logo": "https://tcm-mobilite.vercel.app/img/icones/icone-512.png",
+        "slogan": "Votre partenaire mobilité depuis 1989",
+        "foundingDate": "1989",
+        "areaServed": "Clermont-Ferrand"
+      }
+    </script>
   </body>
 </html>

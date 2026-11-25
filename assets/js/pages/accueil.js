@@ -43,17 +43,20 @@
     .join("");
   $("#heros-heure").textContent = now.getHours() + "h" + String(now.getMinutes()).padStart(2, "0");
 
-  /* ---- info trafic ---- */
+  /* ---- état du réseau et info trafic ---- */
   const ms = await TCM.messages().catch(() => []);
-  const graves = ms.filter((m) => m.type !== "information");
-  const touchees = new Set(graves.flatMap((m) => m.lignes).filter((x) => x !== "TCM"));
   const nb = Object.keys(L).length;
-  $("#heros-etat").innerHTML = graves.length
-    ? `<span class="statut-perturbation point-statut mr-2 align-middle"></span>${touchees.size} ligne${touchees.size > 1 ? "s" : ""} en travaux ou perturbée${touchees.size > 1 ? "s" : ""}`
-    : '<span class="statut-ok point-statut mr-2 align-middle"></span>Trafic normal sur tout le réseau';
-  $("#trafic-resume").textContent = graves.length
-    ? `${touchees.size} ligne${touchees.size > 1 ? "s" : ""} concernée${touchees.size > 1 ? "s" : ""} par des travaux ou perturbations. Trafic normal sur les autres lignes.`
-    : `Trafic normal sur les ${nb} lignes du réseau.`;
+  const etat = await TCM.etatReseau().catch(() => ({ classe: "statut-ok", texte: "Trafic normal sur tout le réseau", lignes: [] }));
+  $("#heros-etat").innerHTML = `<span class="${etat.classe} point-statut point-direct mr-2.5 align-middle"></span>${TCM.esc(etat.texte)}`;
+  $("#heros-etat-lignes").innerHTML = etat.lignes
+    .filter((id) => L[id])
+    .slice(0, 8)
+    .map((id) => TCM.picto(L[id], 26))
+    .join("");
+  $("#trafic-resume").textContent =
+    etat.classe === "statut-ok"
+      ? `Trafic normal sur les ${nb} lignes du réseau.`
+      : `${etat.texte}. ${etat.lignes.length ? "Trafic normal sur les autres lignes." : ""}`.trim();
   $("#trafic-liste").innerHTML =
     ms
       .slice(0, 3)
@@ -72,6 +75,17 @@
       })
       .join("") || '<li class="bg-carte p-5 text-sm text-doux lg:col-span-3">Aucun message en cours.</li>';
 
+  /* ---- campagne du nouveau réseau : compte à rebours ---- */
+  const jours = Math.ceil((d - now) / 864e5);
+  if (avant || now < new Date(d.getTime() + 45 * 864e5)) {
+    $("#heros-campagne").hidden = false;
+    $("#heros-campagne-j").innerHTML = avant ? "J-" + jours : '<i class="fa-solid fa-check"></i>';
+    $("#nouveau-compte").hidden = false;
+    $("#nouveau-compte").innerHTML = avant
+      ? `<span class="chiffres bg-volt px-2.5 py-1 text-tcm-950 tuile-s">J-${jours}</span>Mise en service le ${TCM.dateFr(R.mise_en_service, { jour: true })}`
+      : `<span class="bg-volt px-2.5 py-1 text-tcm-950 tuile-s"><i class="fa-solid fa-check"></i></span>En service depuis le ${TCM.dateFr(R.mise_en_service, { annee: false })}`;
+  }
+
   /* ---- nouveau réseau ---- */
   const cartes = [
     { id: "A", titre: "Tram A", texte: "De L'Attaque à la clinique Saint-Paul, sur un parcours redessiné." },
@@ -87,14 +101,14 @@
       <div class="flex items-start justify-between"><span class="chiffres text-xs font-bold text-white/40">0${i + 1}</span>${TCM.picto(l, 48)}</div>
       <h3 class="mt-auto pt-10 text-2xl uppercase">${c.titre}</h3>
       <p class="mt-2 text-sm text-white/65 group-hover:text-white/90">${c.texte}</p>
-      <p class="mt-4 text-[11px] font-bold uppercase tracking-[0.16em] ${futur ? "text-ciel" : "text-white/50"} group-hover:text-white">${futur ? "Ouverture " + TCM.dateFr(l.statut.date) : "En service"} <i class="fa-solid fa-arrow-right ml-1"></i></p></a>`;
+      <p class="mt-4 text-[11px] font-bold uppercase tracking-[0.16em] ${futur ? "text-volt" : "text-white/50"} group-hover:text-white">${futur ? "Ouverture " + TCM.dateFr(l.statut.date) : "En service"} <i class="fa-solid fa-arrow-right ml-1"></i></p></a>`;
     })
     .join("");
   $("#nouveau-etapes").innerHTML = R.etapes
     .map((e) => {
       const passe = TCM.date(e.date) <= now;
-      return `<li class="apparait border-t-2 ${passe ? "border-ciel" : "border-white/25"} pt-5">
-      <p class="chiffres text-sm font-bold ${passe ? "text-ciel" : "text-white/60"}">${TCM.dateFr(e.date)}</p>
+      return `<li class="apparait border-t-2 ${passe ? "border-volt" : "border-white/25"} pt-5">
+      <p class="chiffres text-sm font-bold ${passe ? "text-volt" : "text-white/60"}">${TCM.dateFr(e.date)}</p>
       <p class="mt-2 text-lg font-black uppercase">${TCM.esc(e.titre)}</p><p class="mt-2 text-sm text-white/60">${TCM.esc(e.texte)}</p></li>`;
     })
     .join("");
@@ -186,6 +200,72 @@
       $("#bloc-actus").hidden = false;
     })
     .catch(() => {});
+
+  /* ---- à la une : ouvertures, saison montagne, rugby, vélos (classes possibles : xl:grid-cols-2 xl:grid-cols-3 xl:grid-cols-4) ---- */
+  const BALLON = `<svg class="pointer-events-none absolute -right-16 -top-10 h-72 w-72 text-white/10" viewBox="0 0 400 400" fill="none" stroke="currentColor" aria-hidden="true"><g transform="translate(200 200) rotate(-32)"><ellipse rx="172" ry="106" stroke-width="4"/><ellipse rx="136" ry="81" stroke-width="3"/><ellipse rx="100" ry="56" stroke-width="2.5"/><ellipse rx="64" ry="32" stroke-width="2"/><path d="M-46 0H46M-33-12v24M-11-12v24M11-12v24M33-12v24" stroke-width="4" stroke-linecap="round"/></g></svg>`;
+  const jusqua = (iso) => Math.ceil((TCM.date(iso) - now) / 864e5);
+  const appel = (t) =>
+    `<span class="appel relative mt-6 inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.12em]">${t}<i class="fa-solid fa-arrow-right"></i></span>`;
+  const cartesUne = await Promise.all([
+    (async () => {
+      const l = Object.values(L)
+        .filter((x) => x.statut && x.statut.etat === "ouverture" && TCM.date(x.statut.date) > now)
+        .sort((a, b) => TCM.date(a.statut.date) - TCM.date(b.statut.date))[0];
+      if (!l) return "";
+      const e = (R.etapes || []).find((x) => x.date === l.statut.date);
+      return `<a href="${TCM.lienLigne(l.id)}" class="apparait group relative flex min-h-[25rem] flex-col overflow-hidden p-6 text-white fond-signal tuile-m sm:p-7">
+        <div class="courbes absolute inset-0 text-white" style="--courbes-opacite:.18;--courbes-pos:75% 25%"></div>
+        <div class="relative flex items-start justify-between gap-3">${TCM.picto(l, 56)}<span class="chiffres bg-volt px-2.5 py-1 text-sm font-black text-tcm-950 tuile-s">J-${jusqua(l.statut.date)}</span></div>
+        <p class="relative mt-auto text-[11px] font-bold uppercase tracking-[0.2em] text-white/75">Ouverture le ${TCM.dateFr(l.statut.date)}</p>
+        <h3 class="relative mt-2 text-3xl uppercase leading-none">${TCM.esc(l.nom)}</h3>
+        <p class="relative mt-3 text-sm text-white/85">${TCM.esc(e ? e.texte : l.depart + " – " + l.terminus)}</p>${appel("Découvrir la ligne")}</a>`;
+    })(),
+    (async () => {
+      const M = await TCM.montagne();
+      const sm = TCM.saisonMontagne(M, now);
+      const quand =
+        sm.etat === "en-cours"
+          ? "Jusqu'au " + TCM.dateFr(sm.fin, { annee: false })
+          : sm.etat === "a-venir"
+            ? "Dès le " + TCM.dateFr(sm.debut, { jour: true, annee: false })
+            : "Saison terminée";
+      return `<a href="/montagne.html" data-saison="${sm.type}" class="apparait group relative isolate flex min-h-[25rem] flex-col overflow-hidden p-6 text-white tuile-m sm:p-7">
+        <img src="/img/photos/montagne-960.webp" alt="" class="photo-saison absolute inset-0 -z-20 h-full w-full object-cover object-[60%_50%] transition-transform duration-700 group-hover:scale-105" loading="lazy">
+        <div class="absolute inset-0 -z-10" style="background:linear-gradient(to top, var(--saison-fonce) 30%, transparent 85%)"></div>
+        ${sm.type === "hiver" ? '<div class="neige pointer-events-none absolute inset-0 -z-10 opacity-60"></div>' : ""}
+        <span class="pastille self-start text-white" style="background:var(--saison)"><i class="fa-solid ${sm.mode.icone || "fa-mountain"}"></i>${TCM.esc(sm.libelle)}</span>
+        <p class="mt-auto text-[11px] font-bold uppercase tracking-[0.2em] text-white/75">${quand}</p>
+        <h3 class="mt-2 text-3xl uppercase leading-none">${TCM.esc(sm.nom)}</h3>
+        <p class="mt-3 text-sm text-white/85">${TCM.esc(sm.mode.accroche || "")}</p>${appel(sm.type === "hiver" ? "Horaires du Skibus" : "Horaires des navettes")}</a>`;
+    })().catch(() => ""),
+    (async () => {
+      const G = await TCM.rugby();
+      const m = TCM.prochainMatch(G, now, (x) => x.a && x.b);
+      if (!m) return "";
+      const c = G.competitions.find((x) => x.id === m.competition) || {};
+      const dm = TCM.date(m.date);
+      return `<a href="/rugby.html" class="apparait group relative flex min-h-[25rem] flex-col overflow-hidden bg-tcm-950 p-6 text-white tuile-m sm:p-7">${BALLON}
+        <div class="relative flex items-start justify-between gap-3"><span class="pastille bg-white/10 text-white"><i class="fa-solid fa-football"></i>Rugby 2027</span><span class="chiffres bg-volt px-2.5 py-1 text-sm font-black text-tcm-950 tuile-s">J-${jusqua(TCM.iso(dm))}</span></div>
+        <p class="relative mt-auto text-[11px] font-bold uppercase tracking-[0.2em] text-white/60">${TCM.esc(c.court || "")} · ${TCM.dateFr(m.date, { jour: true, annee: false })} · ${dm.getHours()}h${String(dm.getMinutes()).padStart(2, "0")}</p>
+        <h3 class="relative mt-2 text-3xl uppercase leading-none">${TCM.esc(TCM.affiche(m))}</h3>
+        <p class="relative mt-3 text-sm text-white/70">Six Nations, Tournoi féminin, Coupe du monde : tous les matchs des Bleus en fan zone place de Jaude.</p>${appel("Le calendrier des Bleus")}</a>`;
+    })().catch(() => ""),
+    (async () => {
+      const V = await TCM.velos();
+      const ouvertes = V.filter((v) => v.statut === "ouverte").length;
+      const prochaine = V.filter((v) => v.statut === "a venir" && v.ouverture)
+        .map((v) => v.ouverture)
+        .sort()[0];
+      return `<a href="/velos.html" class="apparait group relative flex min-h-[25rem] flex-col overflow-hidden border border-trait bg-carte p-6 tuile-m sm:p-7">
+        <div class="flex items-start justify-between gap-3"><span class="grid h-14 w-14 place-items-center bg-tcm-600 text-2xl text-white tuile"><i class="fa-solid fa-bicycle"></i></span>${prochaine && !ouvertes ? `<span class="chiffres bg-tcm-950 px-2.5 py-1 text-sm font-black text-volt tuile-s">J-${jusqua(prochaine)}</span>` : ""}</div>
+        <p class="chiffres mt-auto text-7xl font-black leading-none">${V.length}</p>
+        <p class="mt-1 text-[11px] font-bold uppercase tracking-[0.2em] text-doux">${ouvertes ? ouvertes + " station" + (ouvertes > 1 ? "s ouvertes" : " ouverte") : prochaine ? "Stations dès le " + TCM.dateFr(prochaine, { annee: false }) : "Stations"}</p>
+        <h3 class="mt-3 text-3xl uppercase leading-none">Vélos en libre service</h3>
+        <p class="mt-3 text-sm text-doux">Mécaniques et électriques, aux grands pôles du réseau.</p>${appel("Les stations").replace("relative ", "relative text-tcm-600 dark:text-tcm-300 ")}</a>`;
+    })().catch(() => ""),
+  ]);
+  $("#une").innerHTML = cartesUne.filter(Boolean).join("");
+  $("#une").className = $("#une").className.replace("xl:grid-cols-4", "xl:grid-cols-" + Math.max(2, Math.min(4, cartesUne.filter(Boolean).length)));
 
   TCM.observer();
 })();

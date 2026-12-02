@@ -190,6 +190,7 @@
         prixPlein: c.prix || {},
         materiel: M.nom || c.materiel || "",
         serie: M.cle || null,
+        image: M.image ? "/" + String(M.image).replace(/^\//, "") : null,
         theorique: !!c.theorique,
         arrets: A.slice(e.de, e.a + 1).map((x) => ({ gare: nom(x.gare), heure: (x.heureDepart || x.heureArrivee || hd).toISOString(), estime: !!x.estime, supprime: !!x.supprime })),
       };

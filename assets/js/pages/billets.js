@@ -830,7 +830,7 @@
         <ul class="mt-3 space-y-1 text-sm text-doux">${t.legs
           .map((l, k) => {
             const pl = ((s.places || [])[k] || [])[ip];
-            return `<li><strong class="text-encre">${esc(l.libelle)}</strong> · ${esc(l.de)} ${hm(l.depart)}${l.voieDe ? ` (voie ${esc(l.voieDe)})` : ""} → ${esc(l.a)} ${hm(l.arrivee)}${pl ? ` · <strong class="text-encre">voiture ${pl.voiture}, place ${pl.place}</strong>` : R.TYPES[p.type].place ? "" : " · sans place"}</li>`;
+            return `<li><strong class="text-encre">${esc(l.libelle)}</strong> · ${esc(l.de)} ${hm(l.depart)}${l.voieDe ? ` (voie ${esc(l.voieDe)})` : ""} → ${esc(l.a)} ${hm(l.arrivee)}${pl ? ` · <strong class="text-encre">voiture ${pl.voiture}, place ${pl.place}</strong>` : R.TYPES[p.type].place ? "" : " · sans place"}${l.image ? `<img src="${esc(l.image)}" alt="Rame prévue : ${esc(l.materiel || "")}" title="Rame prévue : ${esc(l.materiel || "")}" class="mt-1.5 h-auto max-h-8 w-auto max-w-full" loading="lazy" onerror="this.remove()" />` : ""}</li>`;
           })
           .join("")}</ul>
       </div>

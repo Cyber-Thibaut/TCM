@@ -76,6 +76,32 @@
         img.src = "/img/arverne.svg";
       }));
 
+  /* image de la rame prévue (livrée Arverne) : PNG transparent → { data, w, h } ou null si absente */
+  const ramesImg = {};
+  const rame = (url) =>
+    !url
+      ? Promise.resolve(null)
+      : (ramesImg[url] =
+          ramesImg[url] ||
+          new Promise((ok) => {
+            const img = new Image();
+            img.onload = () => {
+              try {
+                const c = document.createElement("canvas");
+                c.width = img.naturalWidth;
+                c.height = img.naturalHeight;
+                c.getContext("2d").drawImage(img, 0, 0);
+                ok({ data: c.toDataURL("image/png"), w: img.naturalWidth, h: img.naturalHeight });
+              } catch (e) {
+                ok(null);
+              }
+            };
+            img.onerror = () => ok(null);
+            img.src = url;
+          }));
+  B.rame = rame;
+  const ramesPrets = {};
+
   /* ---------- texte : jsPDF (Helvetica, WinAnsi) ne connaît pas certains signes ---------- */
   const txt = (s) =>
     String(s ?? "")
@@ -318,7 +344,11 @@
         t("Correspondance à " + l.de + " · " + duree(attente), 22, y + 4.5);
         y += 8;
       }
-      const h = 30;
+      const ri = ramesPrets[l.image] || null;
+      /* image de la rame : largeur max 112 mm, hauteur max 12 mm, sous les horaires */
+      const rw = ri ? Math.min(112, (12 * ri.w) / ri.h) : 0;
+      const rh = ri ? (rw * ri.h) / ri.w : 0;
+      const h = 30 + (ri ? rh + 7 : 0);
       fill(C.calcaire);
       O.tuile(14, y, 182, h, 4, "F");
       const g = GAMME[l.gamme] || GAMME.autre;
@@ -347,10 +377,16 @@
       color(C.doux);
       t(l.voieDe ? "voie " + l.voieDe : "", 108, y + 19);
       t(l.voieA ? "voie " + l.voieA : "", 108, y + 26);
+      if (ri) {
+        doc.addImage(ri.data, "PNG", 21, y + 29.5, rw, rh);
+        font(6.5);
+        color(C.doux);
+        t("Rame prévue : " + (l.materiel || "matériel Arverne"), 21, y + 29.5 + rh + 3.6);
+      }
       /* place */
       const pl = ((s.places || [])[k] || [])[ip];
       draw(C.calcaire2);
-      doc.line(128, y + 5, 128, y + h - 5);
+      doc.line(128, y + 5, 128, y + 26);
       if (pl) {
         sur("Voiture", 134, y + 10, C.doux);
         sur("Place", 156, y + 10, C.doux);
@@ -397,6 +433,10 @@
   B.telecharger = async (cmd, { nomFichier } = {}) => {
     await Promise.all([qrLib(), pdfLib()]);
     const img = await logo();
+    /* images des rames de toutes les circulations de la commande (repli : pas d'image) */
+    const urls = new Set();
+    cmd.voyages.forEach((v) => ["aller", "retour"].forEach((s) => v[s] && v[s].trajet.legs.forEach((l) => l.image && urls.add(l.image))));
+    await Promise.all([...urls].map(async (u) => (ramesPrets[u] = await rame(u))));
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF({ unit: "mm", format: "a4", compress: true });
     doc.setProperties({ title: "Billets Arverne " + cmd.reference, subject: "Billets de train Arverne (fictifs)", author: "Arverne, par TCM", creator: "tcm-mobilite" });

@@ -19,12 +19,20 @@ possède quoi. **Une modification de ce contrat se décide dans le fil « socle 
 
 | Champ Train Empire | Contenu | Exemple |
 |---|---|---|
-| `service` | gamme : `Express`, `Régio` ou `Navette` | `Express` |
+| `service` | gamme : `Express`, `Régio`, `Navette` ou `Nuit` | `Express` |
 | `name` | numéro à 4 chiffres, identique sur **tous les tronçons** d'un même train | `1101` |
 
-Numéro `GADD` : **G** gamme (1 Express, 2 Régio, 3 Navette) · **A** axe (1 Paris, 2 Lyon, 3 Le Puy,
+Numéro `GADD` : **G** gamme (1 Express, 2 Régio, 3 Navette, 4 Nuit) · **A** axe (1 Paris, 2 Lyon, 3 Le Puy,
 4 Aurillac, 5 Vichy-Moulins, 6 Thiers, 7 Volvic-Montluçon, 8 Issoire) · **DD** course, **impaire au
 départ de Clermont, paire vers Clermont**.
+
+**Trains qui traversent Clermont** (Paris → Aurillac, Lyon → Bordeaux…) : l'axe est celui de la branche
+qui n'est ni Paris ni Lyon, la parité se lit depuis Clermont (impair quand le train quitte Clermont
+vers cette branche), et les courses **90 à 99** leur sont réservées. Exemples : Paris → Aurillac `1491`,
+Aurillac → Paris `1492`, Lyon → Bordeaux via Montluçon `1791`.
+
+La gamme **Nuit** (classification `Nuit` dans le jeu) existe pour que les services de nuit
+(équipements nocturnes) ne soient facturés que sur ces trains.
 
 ## 3. Ce que l'API Train Empire donne (constaté le 2 décembre 2026)
 
@@ -65,7 +73,7 @@ départ de Clermont, paire vers Clermont**.
       "id": "1101-0",                   // numero-jour, unique
       "numero": "1101",
       "nom": "1101",                    // champ name brut
-      "gamme": "express",               // express | regio | navette | autre
+      "gamme": "express",               // express | regio | navette | nuit | autre
       "axe": 1,                         // 2e chiffre, null si numéro hors convention
       "sens": "depuis_clermont",        // depuis_clermont | vers_clermont | null
       "jour": 0,
@@ -106,3 +114,7 @@ ARV.materiel(c)                     // série de la rame (data/arverne/materiel.
 
 Chaque arrêt converti porte `heureArrivee` et `heureDepart` (`Date` ou `null`), plus
 `heureArriveeReelle`/`heureDepartReelle` une fois le retard appliqué.
+
+## 7. Navigation
+
+Les pages Arverne **n'affichent pas le menu TCM** : elles placent `<div id="entete-arverne"></div>` et `<div id="pied-arverne"></div>` (et non `#entete-site` / `#pied-site`), injectés par `assets/js/arverne.js`. L'en-tête porte un lien de retour vers le réseau TCM. Les entrées du menu sont dans `ARV.MENU`.

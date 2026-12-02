@@ -80,6 +80,7 @@
     }
     return { trains, theorique };
   }
+  TCM.trainsAutour = trainsAutour; /* utilisé aussi par la réservation de billets (arverne-reservation.js) */
 
   /* ---------- environnement complet ---------- */
   let envP = null;

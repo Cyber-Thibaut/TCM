@@ -718,7 +718,7 @@
   ];
   /* combinaisons prêtes à l'emploi */
   const JOURNEES = {
-    hiver: { nom: "Journée d'hiver", resume: "Neige sur le Velay et le Cantal, une panne de matériel, un changement de voie à Clermont." },
+    hiver: { nom: "Journée d'hiver", resume: "Neige sur les Cévennes et l'Aubrac, une panne de matériel, un changement de voie à Clermont." },
     noire: { nom: "Journée noire", resume: "Grève, bagage abandonné à Clermont, heurt d'animal et panne lourde. Pour éprouver les panneaux." },
     hasard: { nom: "Au hasard", resume: "Un à trois incidents tirés selon leur fréquence réelle sur un réseau régional." },
   };

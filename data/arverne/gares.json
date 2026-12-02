@@ -96,140 +96,250 @@
     },
     "Gannat": {
       "nom": "Gannat",
+      "code": "GAN",
+      "ville": "Gannat",
       "voies": {
         "*": "1"
       }
     },
     "St-Germain des Fossés": {
       "nom": "St-Germain des Fossés",
+      "code": "SGF",
+      "ville": "Saint-Germain-des-Fossés",
       "voies": {
         "*": "1"
       }
     },
     "Laqueuille": {
       "nom": "Laqueuille",
+      "code": "LQL",
+      "ville": "Saint-Julien-Puy-Lavèze",
       "voies": {
         "*": "1"
       }
     },
     "Eygurande-Merlines": {
       "nom": "Eygurande-Merlines",
+      "code": "EYG",
+      "ville": "Merlines",
       "voies": {
         "*": "1"
       }
     },
     "Ussel": {
       "nom": "Ussel",
+      "code": "USS",
+      "ville": "Ussel",
       "voies": {
         "*": "1"
       }
     },
     "Meymac": {
       "nom": "Meymac",
+      "code": "MEY",
+      "ville": "Meymac",
       "voies": {
         "*": "1"
       }
     },
     "Limoges-Bénédictins": {
       "nom": "Limoges-Bénédictins",
+      "code": "LIM",
+      "ville": "Limoges",
       "voies": {
-        "*": "1"
+        "*": "3"
       }
     },
     "Brive-la-Gaillarde": {
       "nom": "Brive-la-Gaillarde",
+      "code": "BRV",
+      "ville": "Brive-la-Gaillarde",
       "voies": {
-        "*": "1"
+        "*": "2"
       }
     },
     "Vic-le-Comte": {
       "nom": "Vic-le-Comte",
+      "code": "VLC",
+      "ville": "Vic-le-Comte",
       "voies": {
         "*": "1"
       }
     },
     "St-Georges-d'Aurac": {
       "nom": "St-Georges-d'Aurac",
+      "code": "SGA",
+      "ville": "Saint-Georges-d'Aurac",
       "voies": {
         "*": "1"
       }
     },
     "Langogne": {
       "nom": "Langogne",
+      "code": "LGN",
+      "ville": "Langogne",
       "voies": {
         "*": "1"
       }
     },
     "La Bastide-St-Laurent-les-Bains": {
       "nom": "La Bastide-St-Laurent-les-Bains",
+      "code": "LBS",
+      "ville": "La Bastide-Puylaurent",
       "voies": {
         "*": "1"
       }
     },
     "Génolhac": {
       "nom": "Génolhac",
+      "code": "GNL",
+      "ville": "Génolhac",
       "voies": {
         "*": "1"
       }
     },
     "Alès": {
       "nom": "Alès",
+      "code": "ALS",
+      "ville": "Alès",
       "voies": {
         "*": "1"
       }
     },
     "Nîmes": {
       "nom": "Nîmes",
+      "code": "NIM",
+      "ville": "Nîmes",
       "voies": {
-        "*": "1"
+        "*": "A"
       }
     },
     "Massiac": {
       "nom": "Massiac",
+      "code": "MSC",
+      "ville": "Massiac",
       "voies": {
         "*": "1"
       }
     },
     "Neussargues": {
       "nom": "Neussargues",
+      "code": "NSG",
+      "ville": "Neussargues en Pinatelle",
       "voies": {
         "*": "1"
       }
     },
     "St Flour-Chaudes-Aigues": {
       "nom": "St Flour-Chaudes-Aigues",
+      "code": "SFL",
+      "ville": "Saint-Flour",
       "voies": {
         "*": "1"
       }
     },
     "St-Chély-d'Apcher": {
       "nom": "St-Chély-d'Apcher",
+      "code": "SCA",
+      "ville": "Saint-Chély-d'Apcher",
       "voies": {
         "*": "1"
       }
     },
     "Millau": {
       "nom": "Millau",
+      "code": "MLA",
+      "ville": "Millau",
       "voies": {
         "*": "1"
       }
     },
     "Béziers": {
       "nom": "Béziers",
+      "code": "BEZ",
+      "ville": "Béziers",
       "voies": {
-        "*": "1"
+        "*": "2"
       }
     },
     "St-Étienne-Châteaucreux": {
       "nom": "St-Étienne-Châteaucreux",
+      "code": "SEC",
+      "ville": "Saint-Étienne",
       "voies": {
-        "*": "1"
+        "*": "2"
       }
     },
     "Lyon Perrache": {
       "nom": "Lyon Perrache",
+      "code": "LPR",
+      "ville": "Lyon",
+      "voies": {
+        "*": "B"
+      }
+    },
+    "Lyon Part-Dieu": {
+      "nom": "Lyon Part-Dieu",
+      "code": "LPD",
+      "ville": "Lyon",
+      "voies": {
+        "*": "H"
+      }
+    },
+    "Ambérieu": {
+      "nom": "Ambérieu",
+      "code": "AMB",
+      "ville": "Ambérieu-en-Bugey",
       "voies": {
         "*": "1"
+      }
+    },
+    "Culoz": {
+      "nom": "Culoz",
+      "code": "CUL",
+      "ville": "Culoz",
+      "voies": {
+        "*": "1"
+      }
+    },
+    "Bellegarde": {
+      "nom": "Bellegarde",
+      "code": "BGD",
+      "ville": "Valserhône",
+      "voies": {
+        "*": "1"
+      }
+    },
+    "Genève-Cornavin": {
+      "nom": "Genève-Cornavin",
+      "code": "GVA",
+      "ville": "Genève",
+      "voies": {
+        "*": "7"
+      }
+    },
+    "Ste-Cécile-d'Andorge": {
+      "nom": "Ste-Cécile-d'Andorge",
+      "code": "SCD",
+      "ville": "Sainte-Cécile-d'Andorge",
+      "voies": {
+        "*": "1"
+      }
+    },
+    "Périgueux": {
+      "nom": "Périgueux",
+      "code": "PGX",
+      "ville": "Périgueux",
+      "voies": {
+        "*": "1"
+      }
+    },
+    "Bordeaux St-Jean": {
+      "nom": "Bordeaux St-Jean",
+      "code": "BDX",
+      "ville": "Bordeaux",
+      "voies": {
+        "*": "2"
       }
     }
   }

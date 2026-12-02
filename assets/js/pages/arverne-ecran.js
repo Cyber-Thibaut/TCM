@@ -91,7 +91,7 @@
     const n = Math.max(3, Math.floor(corps.clientHeight / h));
     corps.style.setProperty("--h", Math.floor(corps.clientHeight / n) + "px");
     $("#ecran-sens").textContent = sens === "depart" ? "Départs" : "Arrivées";
-    let L = await (sens === "depart" ? ARV.departs : ARV.arrivees)(etat.gare, { depuis: now, n: 0 });
+    let L = await (sens === "depart" ? ARV.departs : P.arrivees)(etat.gare, { depuis: now, n: 0 });
     L = L.filter((x) => (sens === "depart" ? x.index < x.circulation.arrets.length - 1 && x.heureReelle >= new Date(now - 30000) : x.index > 0 && x.heureReelle >= new Date(now - 3 * 60000))).slice(0, n);
     corps.innerHTML = L.length
       ? L.map((x, i) => ligneHall(x, sens, now, i)).join("")

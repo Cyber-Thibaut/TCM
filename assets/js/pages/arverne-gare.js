@@ -123,7 +123,7 @@
   const rendre = async () => {
     const now = new Date();
     $("#gare-maj").textContent = P.hmh(now);
-    const fn = etat.sens === "depart" ? ARV.departs : ARV.arrivees;
+    const fn = etat.sens === "depart" ? ARV.departs : P.arrivees;
     let L = await fn(etat.gare, { depuis: now, n: 0 });
     /* un départ s'affiche jusqu'à son départ réel, une arrivée 5 min après */
     L = L.filter((x) => (etat.sens === "depart" ? x.heureReelle >= new Date(now - 60000) : x.heureReelle >= new Date(now - 5 * 60000)));

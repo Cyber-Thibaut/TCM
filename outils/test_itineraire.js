@@ -66,6 +66,7 @@ if (require.main === module)
     );
     await cas("Bus puis train", "Aéroport Clermont-Ferrand Auvergne", "Lyon Part-Dieu", 11, (r) => r[0] && r[0].etapes.some((e) => e.mode === "bus") && r[0].trains.length >= 1);
     await cas("Train puis bus", "Paris Bercy", "Aéroport Clermont-Ferrand Auvergne", 6.5, (r) => r[0] && r[0].trains.length && r[0].etapes[r[0].etapes.length - 1].mode === "bus");
+    await cas("Arrêt TCM d'Issoire puis train", "Issoire - Gare routière", "Le Puy-en-Velay", 11.5, (r) => r[0] && r[0].etapes[0].mode === "marche" && r[0].trains.length >= 1);
     await cas("Bus seul (inchangé)", "L'Attaque", "Pôle Tertiaire", 8, (r) => r[0] && !r[0].trains.length);
     console.log(echecs ? `\n${echecs} cas en échec` : "\nTous les cas passent");
     process.exit(echecs ? 1 : 0);

@@ -188,7 +188,7 @@
         <div class="flex flex-wrap items-center gap-3 bg-basalte px-4 py-3 text-white dark:border-b dark:border-calcaire/10 dark:bg-black/45">
           <span class="hidden sm:inline-flex">${pictoTrain(c, 34)}</span>
           <div class="min-w-0 flex-1">
-            <p class="arv-titre text-base leading-tight">${TCM.esc(g.nom)} ${TCM.esc(c.numero)} <span class="font-sans text-xs font-normal normal-case tracking-normal text-white/60">direction</span> ${TCM.esc(ARV.gare(c.terminus).nom || c.terminus)}</p>
+            <p class="arv-titre text-base leading-tight">${/^\d+$/.test(c.numero) ? TCM.esc(g.nom) + " " : ""}${TCM.esc(c.numero)} <span class="font-sans text-xs font-normal normal-case tracking-normal text-white/60">direction</span> ${TCM.esc(ARV.gare(c.terminus).nom || c.terminus)}</p>
             <p class="mt-0.5 text-xs text-white/60">Arverne${c.materiel ? " · " + TCM.esc(c.materiel) : ""}</p>
           </div>
           ${v ? `<span class="text-center"><span class="block text-[9px] font-bold uppercase tracking-[0.18em] text-white/50">Voie</span><span class="arv-titre block text-2xl text-white">${TCM.esc(v)}</span></span>` : ""}
@@ -314,6 +314,20 @@
     }
     const ancien = garder && choix[actuel] ? M.signature(choix[actuel]) : null;
     choix = M.alternatives(dep, arr, d, { moinsCorr: moinsCorr.checked, sansTrain });
+    /* les fréquences en direct peuvent marquer des lignes non exploitées sur un créneau : si plus
+       aucun trajet n'existe, on refait le calcul sur les fréquences théoriques et on le signale */
+    let theoriques = false;
+    if (!choix.length && env.direct && env.directUtile(d)) {
+      const M2 = await env.moteur(d, { sansDirect: true });
+      choix = M2.alternatives(dep, arr, d, { moinsCorr: moinsCorr.checked, sansTrain });
+      theoriques = choix.length > 0;
+      if (!theoriques) await env.moteur(d);
+    }
+    if (theoriques)
+      $("#iti-alerte").insertAdjacentHTML(
+        "beforeend",
+        `<p class="tuile mb-8 border border-trait bg-carte p-4 text-sm"><i class="fa-solid fa-circle-info mr-2 text-tcm-600"></i>Les fréquences en direct ne donnent aucun bus ou tram pour ce trajet à cette heure : calcul fait sur les fréquences théoriques du réseau.</p>`
+      );
     actuel = Math.max(0, ancien ? choix.findIndex((r) => M.signature(r) === ancien) : 0);
     if (!choix.length) {
       $("#iti-options").innerHTML = "";
@@ -323,7 +337,8 @@
           train && sansTrain
             ? "Cochez « Trains Arverne » pour rejoindre une gare."
             : train
-              ? "Aucun train ne permet ce trajet dans les prochaines heures. Essayez un autre horaire ou consultez les <a class=\"lien\" href=\"/arverne-gare.html?g=" + encodeURIComponent(nomArret(estGare(dep) ? dep : arr)) + "\">départs de la gare</a>."
+              ? diagnostic(M, dep, arr, d) +
+                " Essayez un autre horaire ou consultez les <a class=\"lien\" href=\"/arverne-gare.html?g=" + encodeURIComponent(nomArret(estGare(dep) ? dep : arr)) + "\">départs de la gare</a>."
               : ctx.moment === "nuit"
                 ? "La nuit, seules quelques lignes circulent. Essayez un autre horaire."
                 : "Aucune ligne en service ne relie ces deux arrêts à ce moment. Essayez un autre horaire."
@@ -334,6 +349,21 @@
     const plusTot = choix.reduce((m, r) => (r.arrivee < m.arrivee ? r : m), choix[0]);
     marques = choix.map((r) => [r === plusRapide ? "Le plus rapide" : "", r === plusTot && r !== plusRapide ? "Arrivée au plus tôt" : ""].filter(Boolean));
     afficher();
+  }
+  /* pourquoi aucun trajet : jusqu'où le train mène-t-il, et le réseau TCM prend-il le relais ? */
+  function diagnostic(M, dep, arr, d) {
+    const relais = Object.keys(env.gares).filter((g) => env.gares[g].tcm);
+    if (estGare(dep) && !estGare(arr)) {
+      for (const g of relais) {
+        const r = g === dep ? null : M.chercher(dep, g, d, {});
+        if (r)
+          return `Le train vous amène à ${TCM.esc(nomArret(g))} à ${heure(r.arrivee)}, mais aucun bus ni tram ne rejoint ${TCM.esc(nomArret(arr))} ensuite à cette heure-là.`;
+      }
+      return relais.length
+        ? `Aucun train au départ de ${TCM.esc(nomArret(dep))} ne rejoint une gare en correspondance avec le réseau TCM (${relais.map((g) => TCM.esc(nomArret(g))).join(", ")}) dans les prochaines heures.`
+        : "Aucune gare Arverne n'est reliée au réseau TCM.";
+    }
+    return `Aucun train ne permet ce trajet dans les prochaines heures.`;
   }
   function afficher() {
     $("#iti-titre").textContent = choix.length > 1 ? choix.length + " trajets proposés" : "Trajet proposé";

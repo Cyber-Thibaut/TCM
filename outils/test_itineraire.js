@@ -8,8 +8,13 @@ const vm = require("vm");
 const racine = path.join(__dirname, "..");
 
 const noop = () => {};
-const el = () => ({ addEventListener: noop, setAttribute: noop, querySelectorAll: () => [], querySelector: () => null, style: {}, dataset: {}, classList: { add: noop, remove: noop, toggle: noop } });
-const doc = Object.assign(el(), { documentElement: el(), body: el(), getElementById: () => null, readyState: "complete", createElement: el });
+/* élément factice : toute méthode inconnue est une fonction qui ne fait rien */
+const el = () => {
+  const base = { querySelectorAll: () => [], querySelector: () => null, hasAttribute: () => false, getAttribute: () => null, style: {}, dataset: {}, classList: { add: noop, remove: noop, toggle: noop, contains: () => false }, children: [] };
+  return new Proxy(base, { get: (o, k) => (k in o ? o[k] : typeof k === "string" ? noop : undefined), set: (o, k, v) => ((o[k] = v), true) });
+};
+const doc = el();
+Object.assign(doc, { documentElement: el(), body: el(), head: el(), getElementById: () => null, readyState: "complete", createElement: el });
 const store = {};
 const ctx = {
   console, setTimeout, clearTimeout, setInterval: () => 0, URL, URLSearchParams, Intl, Date, Math, JSON, Promise,
@@ -19,6 +24,9 @@ const ctx = {
   matchMedia: () => ({ matches: false, addEventListener: noop }),
   navigator: {},
   addEventListener: noop,
+  dispatchEvent: noop,
+  CustomEvent: function () {},
+  BroadcastChannel: undefined,
   fetch: async (url) => {
     const u = String(url).split("?")[0];
     const f = path.join(racine, u);

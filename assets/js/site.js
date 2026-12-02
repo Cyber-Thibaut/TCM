@@ -756,6 +756,32 @@
     return { classe: "statut-ok", texte: "Trafic normal sur tout le réseau", lignes: [], nb: 0 };
   };
 
+  /* ---------- état des trains Arverne (data/arverne/incidents.json + simulateur de ce navigateur) ----------
+     Version légère, sans charger les horaires : la page arverne-trafic.html détaille train par train. */
+  TCM.etatArverne = async (d = new Date()) => {
+    const pub = (await TCM.json("/data/arverne/incidents.json").catch(() => ({ incidents: [] }))).incidents || [];
+    let sim = [];
+    try {
+      sim = (JSON.parse(localStorage.getItem("arv-simulation") || "null") || {}).incidents || [];
+    } catch (e) {
+      sim = [];
+    }
+    const date = (v, fin) => (!v ? (fin ? new Date(8.64e15) : new Date(0)) : /^\d{4}-\d{2}-\d{2}$/.test(v) ? new Date(v + (fin ? "T23:59:59" : "T00:00:00")) : new Date(v));
+    const rang = { interruption: 4, perturbation: 3, travaux: 2, information: 1 };
+    const en = [...pub, ...sim]
+      .filter((i) => rang[i.gravite] > 1 && date(i.debut) <= d && date(i.fin, true) >= d)
+      .sort((a, b) => rang[b.gravite] - rang[a.gravite]);
+    const simulation = sim.length > 0;
+    if (!en.length) return { classe: "statut-ok", texte: "Trains Arverne : trafic normal", nb: 0, simulation };
+    const g = en[0].gravite;
+    return {
+      classe: TCM.TYPES[g].classe,
+      texte: "Trains Arverne : " + (g === "interruption" ? "trafic interrompu" : g === "perturbation" ? "trafic perturbé" : "travaux"),
+      nb: en.length,
+      simulation,
+    };
+  };
+
   /* ---------- temps forts : navettes montagne (Skibus l'hiver, VTT l'été) et rugby 2027 ---------- */
   TCM.montagne = () => TCM.json("/data/montagne.json");
   TCM.rugby = () => TCM.json("/data/rugby.json");
@@ -892,11 +918,14 @@
       <a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-tcm-600 focus:px-4 focus:py-2 focus:text-white">Aller au contenu</a>
       <div id="bandeau-site"></div>
       <div class="hidden bg-tcm-950 text-white lg:block">
-        <div class="conteneur flex h-9 items-center justify-between gap-6 text-[12px]">
+        <div class="conteneur flex h-9 items-center gap-4 text-[12px]">
           <a href="/trafic.html" class="flex min-w-0 items-center gap-2.5 font-bold text-white/85 transition-colors hover:text-white" data-etat-reseau>
             <span class="statut-futur point-statut point-direct"></span><span class="truncate">État du réseau…</span>
           </a>
-          <div class="flex shrink-0 items-center gap-5 text-white/60">
+          <a href="/arverne-trafic.html" class="hidden min-w-0 items-center gap-2.5 border-l border-white/20 pl-4 font-bold text-white/70 transition-colors hover:text-white xl:flex" data-etat-arverne>
+            <span class="statut-futur point-statut"></span><span class="truncate">Trains Arverne…</span>
+          </a>
+          <div class="ml-auto flex shrink-0 items-center gap-5 text-white/60">
             <span data-temps-forts-mini class="flex items-center gap-4"></span>
             <a href="/agences.html" class="transition-colors hover:text-white">Agences</a>
             <a href="/fiche-horaire.html" class="transition-colors hover:text-white">Fiches horaires</a>
@@ -936,6 +965,7 @@
           <button type="button" data-action="fermer" class="grid h-10 w-10 place-items-center" aria-label="Fermer le menu"><i class="fa-solid fa-xmark text-xl"></i></button>
         </div>
         <a href="/trafic.html" class="conteneur flex items-center gap-2.5 border-b border-trait py-3 text-sm font-bold" data-etat-reseau><span class="statut-futur point-statut"></span><span>État du réseau…</span></a>
+        <a href="/arverne-trafic.html" class="conteneur flex items-center gap-2.5 border-b border-trait py-3 text-sm font-bold" data-etat-arverne><span class="statut-futur point-statut"></span><span>Trains Arverne…</span></a>
         <nav class="conteneur flex-1 overflow-y-auto py-2" aria-label="Navigation mobile">${mob}</nav>
         <div class="conteneur grid shrink-0 grid-cols-2 gap-2 border-t border-trait py-4">
           <a href="/itineraire.html" class="bouton-plein">Itinéraire</a><a href="/trafic.html" class="bouton-ligne">Info trafic</a>
@@ -1003,6 +1033,15 @@
         document.querySelectorAll("[data-badge-trafic]").forEach((b) => {
           b.textContent = e.nb;
           b.hidden = !e.nb;
+        });
+      })
+      .catch(() => {});
+    /* état des trains Arverne, à côté de celui du réseau urbain */
+    TCM.etatArverne()
+      .then((e) => {
+        document.querySelectorAll("[data-etat-arverne]").forEach((a) => {
+          a.querySelector(".point-statut").className = `${e.classe} point-statut`;
+          a.querySelector("span:last-child").textContent = e.texte + (e.simulation ? " (simulation)" : "");
         });
       })
       .catch(() => {});

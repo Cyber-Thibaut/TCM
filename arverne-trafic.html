@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Info trafic Arverne — TCM</title>
+    <meta name="description" content="État du trafic des trains Arverne : retards, suppressions, travaux et changements de voie, axe par axe et train par train." />
+    <meta name="theme-color" content="#1E2229" />
+    <link rel="icon" href="/img/TCM.svg" type="image/svg+xml" />
+    <link rel="icon" href="/img/icones/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/img/icones/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Transport Clermont Métropole" />
+    <meta property="og:title" content="Info trafic Arverne — TCM" />
+    <meta property="og:description" content="Retards, suppressions, travaux et changements de voie des trains Arverne." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/assets/fonts/CitroenType-Black.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/CitroenType-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,600..900&display=swap" />
+    <link rel="stylesheet" href="/dist/output.css" />
+    <script>
+      try {
+        var t = localStorage.getItem("tcm-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "light");
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    </script>
+    <script src="https://kit.fontawesome.com/d8bf012a3e.js" crossorigin="anonymous" defer></script>
+    <script src="/assets/js/site.js" defer></script>
+    <script src="/assets/js/arverne.js" defer></script>
+    <script src="/assets/js/arverne-incidents.js" defer></script>
+    <script src="/assets/js/pages/arverne-trafic.js" defer></script>
+  </head>
+  <body>
+    <div id="entete-site"></div>
+    <main id="contenu">
+      <!-- en-tête Basalte -->
+      <section class="courbes bg-basalte text-calcaire" style="--courbes-opacite: 0.06">
+        <div class="conteneur pb-10 pt-10 sm:pb-14 sm:pt-14">
+          <nav class="text-[11px] font-bold uppercase tracking-[0.18em] text-pierre" aria-label="Fil d'Ariane">
+            <a href="/index.html" class="hover:text-calcaire">Accueil</a> <span class="mx-2">/</span>
+            <a href="/arverne.html" class="hover:text-calcaire">Arverne</a> <span class="mx-2">/</span>
+            <span class="text-calcaire">Info trafic</span>
+          </nav>
+          <div class="mt-8 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+            <div class="max-w-3xl">
+              <p class="arv-surtitre">Arverne · trains régionaux et grandes lignes</p>
+              <h1 class="arv-titre mt-3 text-5xl sm:text-7xl">Info trafic</h1>
+              <div class="mt-6 flex items-start gap-3">
+                <span id="at-point" class="statut-futur point-statut point-direct mt-2 shrink-0 !h-3 !w-3"></span>
+                <p id="at-resume" class="text-lg text-calcaire/85 sm:text-xl">Chargement de l'état du trafic…</p>
+              </div>
+            </div>
+            <div class="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col lg:items-end">
+              <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-pierre">
+                <span id="at-source">—</span> · mis à jour à <span id="at-heure" class="arv-chiffres text-calcaire">--:--</span>
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <a href="#simulateur" class="bouton !h-11 bg-lave text-white hover:bg-lave-vif"><i class="fa-solid fa-sliders"></i>Simulateur</a>
+                <a href="/arverne-gare.html" class="bouton !h-11 border border-calcaire/30 text-calcaire hover:bg-calcaire hover:text-basalte">Départs en gare<i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+          <!-- chiffres du jour -->
+          <dl id="at-kpi" class="mt-10 grid grid-cols-2 gap-px overflow-hidden bg-calcaire/10 tuile sm:grid-cols-5" aria-label="Trains du jour">
+            <div class="bg-basalte-2 p-4"><dt class="text-[11px] font-bold uppercase tracking-[0.14em] text-pierre">Trains du jour</dt><dd class="arv-titre arv-chiffres mt-1 text-3xl">—</dd></div>
+          </dl>
+        </div>
+        <div class="arv-diagonale h-1.5 opacity-80" aria-hidden="true"></div>
+      </section>
+
+      <div class="conteneur mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <div class="min-w-0 space-y-14">
+          <!-- messages -->
+          <section aria-labelledby="t-messages">
+            <div class="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <p class="arv-surtitre">Messages</p>
+                <h2 id="t-messages" class="arv-titre mt-1 text-3xl">En cours et à venir</h2>
+              </div>
+              <div id="at-filtres" class="flex flex-wrap gap-1 border-b border-trait" role="tablist" aria-label="Filtrer les messages"></div>
+            </div>
+            <div id="at-messages" class="mt-6 space-y-4" aria-live="polite">
+              <div class="squelette h-40 tuile"></div>
+            </div>
+          </section>
+
+          <!-- trains touchés -->
+          <section aria-labelledby="t-trains">
+            <div class="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <p class="arv-surtitre">Circulations</p>
+                <h2 id="t-trains" class="arv-titre mt-1 text-3xl">Trains touchés</h2>
+              </div>
+              <label class="flex items-center gap-2 text-sm text-doux">Axe
+                <select id="at-axe" class="champ !h-10 !w-auto !py-0 !text-sm"><option value="">Tous les axes</option></select>
+              </label>
+            </div>
+            <div class="carte mt-6 overflow-x-auto">
+              <table class="w-full min-w-[40rem] text-left text-sm">
+                <thead class="border-b border-trait text-[11px] font-bold uppercase tracking-[0.12em] text-doux">
+                  <tr><th class="px-4 py-3">Départ</th><th class="px-4 py-3">Train</th><th class="px-4 py-3">Relation</th><th class="px-4 py-3">Situation</th></tr>
+                </thead>
+                <tbody id="at-trains" class="divide-y divide-trait"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- état des axes -->
+        <aside aria-labelledby="t-axes">
+          <div class="carte sticky top-28 p-6">
+            <p class="arv-surtitre">Réseau</p>
+            <h2 id="t-axes" class="arv-titre mt-1 text-2xl">État des axes</h2>
+            <p class="mt-1 text-sm text-doux">Au départ et à destination de Clermont-Ferrand.</p>
+            <ul id="at-axes" class="mt-5 divide-y divide-trait"></ul>
+            <div class="mt-5 flex flex-wrap gap-x-4 gap-y-2 border-t border-trait pt-4 text-xs text-doux">
+              <span class="flex items-center gap-1.5"><span class="statut-ok point-statut !h-2 !w-2"></span>Normal</span>
+              <span class="flex items-center gap-1.5"><span class="statut-travaux point-statut !h-2 !w-2"></span>Travaux</span>
+              <span class="flex items-center gap-1.5"><span class="statut-perturbation point-statut !h-2 !w-2"></span>Perturbé</span>
+              <span class="flex items-center gap-1.5"><span class="statut-interruption point-statut !h-2 !w-2"></span>Interrompu</span>
+            </div>
+            <a href="/trafic.html" class="mt-5 flex items-center gap-3 border-t border-trait pt-4 text-sm font-bold">
+              <img src="/img/TCM.svg" alt="" class="h-7 w-7" /><span>Bus et tram TCM<span data-etat-tcm class="block text-xs font-normal text-doux">Info trafic du réseau urbain</span></span><i class="fa-solid fa-arrow-right ml-auto text-doux"></i>
+            </a>
+          </div>
+        </aside>
+      </div>
+
+      <!-- simulateur -->
+      <section id="simulateur" class="mt-20 scroll-mt-16 bg-basalte text-calcaire" aria-labelledby="t-sim">
+        <div class="arv-diagonale h-1.5 opacity-80" aria-hidden="true"></div>
+        <div class="conteneur py-14">
+          <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div class="max-w-2xl">
+              <p class="arv-surtitre">Poste de régulation</p>
+              <h2 id="t-sim" class="arv-titre mt-2 text-4xl sm:text-5xl">Simulateur d'incidents</h2>
+              <p class="mt-4 text-calcaire/75">
+                Déclenchez un incident réaliste : il s'applique aussitôt aux panneaux de départs, aux écrans de quai, aux fiches train et au calculateur d'itinéraire
+                <strong class="text-calcaire">de cet appareil</strong>. Pour l'annoncer à tous, copiez son JSON dans <code class="text-lave-vif">data/arverne/incidents.json</code>.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2" id="sim-journees"></div>
+          </div>
+
+          <div class="mt-10 grid grid-cols-1 gap-8 xl:grid-cols-[minmax(0,1fr)_28rem]">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-pierre">1 · Choisir un scénario</p>
+              <div id="sim-scenarios" class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3" role="radiogroup" aria-label="Scénario"></div>
+            </div>
+            <div class="flex flex-col gap-6">
+              <form id="sim-form" class="bg-basalte-2 p-5 tuile-m" autocomplete="off">
+                <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-pierre">2 · Régler</p>
+                <h3 id="sim-titre" class="arv-titre mt-2 text-xl">—</h3>
+                <div id="sim-champs" class="mt-4 grid gap-3"></div>
+                <div class="mt-5 border-t border-calcaire/10 pt-4">
+                  <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-pierre">3 · Vérifier l'impact</p>
+                  <div id="sim-apercu" class="mt-3 text-sm text-calcaire/80" aria-live="polite">—</div>
+                </div>
+                <div class="mt-5 flex flex-wrap gap-2">
+                  <button type="submit" class="bouton !h-11 bg-lave text-white hover:bg-lave-vif"><i class="fa-solid fa-bolt"></i>Déclencher</button>
+                  <button type="button" data-sim="tirer" class="bouton !h-11 border border-calcaire/30 text-calcaire hover:bg-calcaire hover:text-basalte"><i class="fa-solid fa-dice"></i>Autre tirage</button>
+                </div>
+              </form>
+              <div>
+                <div class="flex items-center justify-between gap-3">
+                  <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-pierre">Simulations actives</p>
+                  <div class="flex gap-3 text-xs font-bold uppercase tracking-[0.08em]">
+                    <button type="button" data-sim="exporter-tout" class="text-pierre underline underline-offset-4 hover:text-calcaire">Copier tout</button>
+                    <button type="button" data-sim="vider" class="text-lave-vif underline underline-offset-4 hover:text-calcaire">Tout arrêter</button>
+                  </div>
+                </div>
+                <ul id="sim-actives" class="mt-3 space-y-2"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div id="pied-site"></div>
+    <div id="at-toast" class="pointer-events-none fixed bottom-4 right-4 z-[70] translate-y-4 bg-calcaire px-4 py-3 text-sm font-bold text-basalte opacity-0 shadow-lg transition tuile" role="status"></div>
+  </body>
+</html>

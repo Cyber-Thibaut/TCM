@@ -1,1 +1,4 @@
-{ "_doc": "Incidents Arverne, voir docs/arverne/CONTRAT.md. Format détaillé fixé par le fil incidents.", "incidents": [] }
+{
+  "_doc": "Incidents Arverne publiés (format complet : docs/arverne/INCIDENTS.md). Un incident s'affiche entre debut et fin, sur la page Info trafic Arverne, les panneaux, les fiches train et dans le calculateur. gravite : interruption, perturbation, travaux ou information. cause : materiel, meteo, travaux, social, securite, infrastructure, accident, voyageur, exploitation, information. effets : retard, suppression, terminus, origine, arret_supprime, voie, axe. Le simulateur (arverne-trafic.html#simulateur) peut exporter un incident à coller ici.",
+  "incidents": []
+}

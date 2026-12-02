@@ -109,6 +109,8 @@
   };
   /* heure d'un arrêt de train : réelle, avec la prévue barrée si retard */
   const heureTrain = (a, sens) => {
+    const autre = sens === "dep" ? "arr" : "dep";
+    if (!(sens === "dep" ? a.heureDepart : a.heureArrivee) && (sens === "dep" ? a.heureArrivee : a.heureDepart)) sens = autre;
     const p = sens === "dep" ? a.heureDepart : a.heureArrivee;
     const r = (sens === "dep" ? a.heureDepartReelle : a.heureArriveeReelle) || p;
     if (!p) return "";

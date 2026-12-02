@@ -22,14 +22,13 @@ possède quoi. **Une modification de ce contrat se décide dans le fil « socle 
 | `service` | gamme : `Express`, `Régio`, `Navette` ou `Nuit` | `Express` |
 | `name` | numéro à 4 chiffres, identique sur **tous les tronçons** d'un même train | `1101` |
 
-Numéro `GADD` : **G** gamme (1 Express, 2 Régio, 3 Navette, 4 Nuit) · **A** axe (1 Paris, 2 Lyon, 3 Le Puy,
-4 Aurillac, 5 Vichy-Moulins, 6 Thiers, 7 Volvic-Montluçon, 8 Issoire) · **DD** course, **impaire au
+Numéro `GADD` : **G** gamme (1 Express, 2 Régio, 3 Navette, 4 Nuit) · **A** axe (1 Paris par Nevers, 2 Lyon / St-Étienne, 3 Brioude–Cévennes, 4 Cantal–Aubrac, 5 Riom–St-Germain des Fossés, 6 Ussel–Limousin, 7 Volvic–Laqueuille–Brive, 8 Issoire) · **DD** course, **impaire au
 départ de Clermont, paire vers Clermont**.
 
 **Trains qui traversent Clermont** (Paris → Aurillac, Lyon → Bordeaux…) : l'axe est celui de la branche
 qui n'est ni Paris ni Lyon, la parité se lit depuis Clermont (impair quand le train quitte Clermont
 vers cette branche), et les courses **90 à 99** leur sont réservées. Exemples : Paris → Aurillac `1491`,
-Aurillac → Paris `1492`, Lyon → Bordeaux via Montluçon `1791`.
+Aurillac → Paris `1492`, Lyon → Bordeaux par Ussel et Limoges `1691`.
 
 La gamme **Nuit** (classification `Nuit` dans le jeu) existe pour que les services de nuit
 (équipements nocturnes) ne soient facturés que sur ces trains.

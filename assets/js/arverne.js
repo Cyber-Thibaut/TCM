@@ -14,7 +14,7 @@
     nuit: { nom: "Nuit", couleur: "#2B2F5C", texte: "#FFFFFF", icone: "fa-moon", accroche: "Trains de nuit, couchettes et sièges inclinables" },
     autre: { nom: "Train", couleur: "#5E6168", texte: "#FFFFFF", icone: "fa-train", accroche: "" },
   };
-  ARV.AXES = { 1: "Paris", 2: "Lyon", 3: "Le Puy", 4: "Aurillac", 5: "Vichy – Moulins", 6: "Thiers", 7: "Volvic – Montluçon", 8: "Issoire" };
+  ARV.AXES = { 1: "Paris", 2: "Lyon – St-Étienne", 3: "Brioude – Cévennes", 4: "Cantal – Aubrac", 5: "Riom – St-Germain des Fossés", 6: "Ussel – Limousin", 7: "Volvic – Laqueuille – Brive", 8: "Issoire" };
   ARV.SIEGE = "Clermont-Ferrand";
 
   const json = (url, opts) =>

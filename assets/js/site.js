@@ -320,7 +320,7 @@
       else if (noms.some((n) => n.startsWith(q))) score = 80;
       else if (noms.some((n) => n.split(/[\s\-'’(]+/).some((m) => m.startsWith(q)))) score = 60;
       else if (noms.some((n) => n.includes(q))) score = 40;
-      if (score) res.push({ arret: a, score: score + Math.min(9, a.lignes.length) });
+      if (score) res.push({ arret: a, score: score + (a.arverne ? 6 : Math.min(9, a.lignes.length)) });
     }
     return res.sort((x, y) => y.score - x.score || x.arret.nom.localeCompare(y.arret.nom, "fr"));
   };
@@ -346,13 +346,17 @@
                 r,
                 i
               ) => `<button type="button" data-i="${i}" class="flex w-full items-center gap-3 px-3 py-2.5 text-left transition hover:bg-carte-2 aria-selected:bg-carte-2">
- <i class="fa-solid fa-location-dot w-4 text-center text-doux"></i>
+ <i class="fa-solid ${r.arret.arverne ? "fa-train text-lave" : "fa-location-dot text-doux"} w-4 text-center"></i>
  <span class="min-w-0 flex-1"><span class="block truncate text-sm font-bold text-encre">${TCM.esc(r.arret.nom)}</span>
- <span class="mt-1 flex flex-wrap gap-1">${r.arret.lignes
-   .filter((id) => R && R.lignes[id])
-   .slice(0, 8)
-   .map((id) => TCM.picto(R.lignes[id], 20))
-   .join("")}</span></span></button>`
+ <span class="mt-1 flex flex-wrap items-center gap-1">${
+   r.arret.arverne
+     ? `<span class="tuile-s bg-basalte px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] text-white">Gare Arverne</span><span class="text-xs text-doux">${TCM.esc(r.arret.arverne.ville || "")}${r.arret.arverne.tcm ? " · correspondance " + TCM.esc(r.arret.arverne.tcm) : ""}</span>`
+     : r.arret.lignes
+         .filter((id) => R && R.lignes[id])
+         .slice(0, 8)
+         .map((id) => TCM.picto(R.lignes[id], 20))
+         .join("") + (r.arret.gareArverne ? '<i class="fa-solid fa-train ml-1 text-xs text-lave" title="Gare Arverne à proximité"></i>' : "")
+ }</span></span></button>`
             )
             .join("")
         : `<p class="px-4 py-3 text-sm text-doux">Aucun arrêt ne correspond à « ${TCM.esc(champ.value)} ».</p>`;

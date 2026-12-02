@@ -11,6 +11,7 @@
     express: { nom: "Express", couleur: "#C8461C", texte: "#FFFFFF", icone: "fa-bolt", accroche: "Grandes lignes, peu d'arrêts" },
     regio: { nom: "Régio", couleur: "#1E2229", texte: "#FFFFFF", icone: "fa-train", accroche: "Toutes les gares principales de la région" },
     navette: { nom: "Navette", couleur: "#8A8F98", texte: "#FFFFFF", icone: "fa-train-subway", accroche: "Trains de proximité autour de Clermont" },
+    nuit: { nom: "Nuit", couleur: "#2B2F5C", texte: "#FFFFFF", icone: "fa-moon", accroche: "Trains de nuit, couchettes et sièges inclinables" },
     autre: { nom: "Train", couleur: "#5E6168", texte: "#FFFFFF", icone: "fa-train", accroche: "" },
   };
   ARV.AXES = { 1: "Paris", 2: "Lyon", 3: "Le Puy", 4: "Aurillac", 5: "Vichy – Moulins", 6: "Thiers", 7: "Volvic – Montluçon", 8: "Issoire" };
@@ -121,13 +122,26 @@
           return f;
         })
         .catch(() => json("/data/arverne/demo.json").then((f) => Object.assign(f, { source: "demo" }))));
+  /* ---------- matériel : nom de rame Train Empire → série et livrée ---------- */
+  let M = { series: {}, rames: {} };
+  ARV.chargerMateriel = () =>
+    (cache.materiel =
+      cache.materiel ||
+      json("/data/arverne/materiel.json")
+        .then((m) => (M = m))
+        .catch(() => M));
+  ARV.materiel = (c) => {
+    const nom = c && c.materiel;
+    const cle = (M.rames || {})[nom] || (M.series[nom] ? nom : null);
+    return cle ? Object.assign({ cle }, M.series[cle]) : { cle: null, nom: nom || "Matériel non communiqué", image: null };
+  };
   ARV.incidentsBruts = () => (cache.inc = cache.inc || json("/data/arverne/incidents.json").catch(() => ({ incidents: [] })));
 
   ARV.donnees = (opts = {}) => {
     if (opts.recharger) delete cache.flux, delete cache.donnees, delete cache.inc;
     return (cache.donnees =
       cache.donnees ||
-      Promise.all([ARV.flux(), ARV.chargerGares(), ARV.incidentsBruts()]).then(async ([f, , inc]) => {
+      Promise.all([ARV.flux(), ARV.chargerGares(), ARV.incidentsBruts(), ARV.chargerMateriel()]).then(async ([f, , inc]) => {
         const base = jourZero(f);
         let C = f.circulations.map((c) => convertir(c, base));
         if (typeof ARV.appliquerIncidents === "function") C = (await ARV.appliquerIncidents(C, inc.incidents || [])) || C;
@@ -177,4 +191,55 @@
     for (const c of D.circulations) for (const a of c.arrets) if (!vu.has(cle(a.gare))) vu.set(cle(a.gare), ARV.gare(a.gare).nom || a.gare);
     return [...vu.values()].sort((a, b) => (a === ARV.SIEGE ? -1 : b === ARV.SIEGE ? 1 : a.localeCompare(b, "fr")));
   };
+})();
+
+/* ---------- en-tête et pied de page Arverne : les pages Arverne n'utilisent pas le menu TCM ----------
+   Une page Arverne place <div id="entete-arverne"></div> et <div id="pied-arverne"></div> (pas #entete-site ni #pied-site). */
+(function () {
+  "use strict";
+  const ARV = window.ARV;
+  ARV.MENU = [
+    { titre: "Accueil", href: "/arverne.html" },
+    { titre: "Départs et arrivées", href: "/arverne-gare.html?g=Clermont-Ferrand", actif: "/arverne-gare.html" },
+    { titre: "Info trafic", href: "/arverne-trafic.html" },
+    { titre: "Trajet train + bus", href: "/itineraire.html" },
+  ];
+  function entete() {
+    const hote = document.getElementById("entete-arverne");
+    if (!hote) return;
+    const ici = location.pathname;
+    const lien = (m, cl) =>
+      `<a href="${m.href}" class="${cl} ${ici === (m.actif || m.href.split("?")[0]) ? "text-calcaire" : "text-calcaire/65 hover:text-calcaire"}"${ici === (m.actif || m.href.split("?")[0]) ? ' aria-current="page"' : ""}>${m.titre}</a>`;
+    hote.innerHTML = `
+      <a href="#contenu" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-lave focus:p-3 focus:text-white">Aller au contenu</a>
+      <div class="bg-black text-calcaire/70"><div class="conteneur flex items-center justify-between gap-4 py-2 text-xs">
+        <a href="/index.html" class="inline-flex items-center gap-2 font-bold hover:text-calcaire"><i class="fa-solid fa-arrow-left"></i>Réseau TCM, bus et tram</a>
+        <span id="arv-horloge" class="arv-chiffres font-bold text-calcaire"></span></div></div>
+      <header class="sticky top-0 z-40 border-b border-calcaire/10 bg-basalte text-calcaire">
+        <div class="conteneur flex items-center gap-6 py-3">
+          <a href="/arverne.html" class="flex shrink-0 items-center gap-3" aria-label="Arverne, accueil">
+            <img src="/img/arverne.svg" alt="" width="40" height="40" class="h-10 w-10" />
+            <span class="arv-titre text-xl">Arverne</span></a>
+          <nav class="ml-auto hidden items-center gap-6 text-sm font-bold md:flex" aria-label="Arverne">${ARV.MENU.map((m) => lien(m, "")).join("")}</nav>
+          <details class="relative ml-auto md:hidden"><summary class="tuile cursor-pointer list-none border border-calcaire/25 px-3 py-2 text-sm font-bold">Menu</summary>
+            <nav class="tuile-m absolute right-0 mt-2 flex w-60 flex-col gap-1 border border-calcaire/15 bg-basalte-2 p-3 text-sm font-bold shadow-xl" aria-label="Arverne">${ARV.MENU.map((m) => lien(m, "px-2 py-2")).join("")}</nav></details>
+        </div>
+      </header>`;
+    const h = () => {
+      const e = document.getElementById("arv-horloge");
+      if (e) e.textContent = ARV.hm(new Date());
+    };
+    h();
+    setInterval(h, 15000);
+  }
+  function pied() {
+    const hote = document.getElementById("pied-arverne");
+    if (!hote) return;
+    hote.innerHTML = `<footer class="mt-24 border-t-4 border-lave bg-basalte text-calcaire/70"><div class="conteneur flex flex-wrap items-center justify-between gap-6 py-10 text-sm">
+      <span class="flex items-center gap-3"><img src="/img/arverne.svg" alt="" width="32" height="32" class="h-8 w-8" /><span><strong class="text-calcaire">Arverne</strong>, la compagnie ferroviaire de TCM · siège à Clermont-Ferrand</span></span>
+      <nav class="flex flex-wrap gap-5" aria-label="Liens du pied de page">${ARV.MENU.map((m) => `<a class="hover:text-calcaire" href="${m.href}">${m.titre}</a>`).join("")}<a class="hover:text-calcaire" href="/index.html">Réseau TCM</a><a class="hover:text-calcaire" href="/mentions.html">Mentions</a></nav>
+    </div></footer>`;
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => (entete(), pied()));
+  else entete(), pied();
 })();

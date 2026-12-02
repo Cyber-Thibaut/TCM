@@ -7,7 +7,7 @@
     "Riom-Châtel-Guyon": { "nom": "Riom-Châtel-Guyon", "code": "RIO", "ville": "Riom", "voies": { "*": "A" } },
     "Volvic": { "nom": "Volvic", "code": "VOL", "ville": "Volvic", "voies": { "*": "1" } },
     "Vertaizon": { "nom": "Vertaizon", "code": "VTZ", "ville": "Vertaizon", "tcm": "Vertaizon - Gare", "voies": { "*": "1" } },
-    "Issoire": { "nom": "Issoire", "code": "ISS", "ville": "Issoire", "voies": { "*": "B" } },
+    "Issoire": { "nom": "Issoire", "code": "ISS", "ville": "Issoire", "tcm": "Issoire - Gare routière", "voies": { "*": "B" } },
     "Brioude": { "nom": "Brioude", "code": "BRI", "ville": "Brioude", "voies": { "*": "1" } },
     "Le Puy-en-Velay": { "nom": "Le Puy-en-Velay", "code": "LPY", "ville": "Le Puy-en-Velay", "voies": { "*": "2" } },
     "Arvant": { "nom": "Arvant", "code": "ARV", "ville": "Bournoncle-Saint-Pierre", "voies": { "*": "1" } },

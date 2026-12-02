@@ -19,6 +19,7 @@ Site statique hébergé sur Vercel, sans base de données. Toutes les données s
 | Navettes montagne | `montagne.html` (`?saison=ete` pour forcer l'été) | `data/montagne.json` |
 | Rugby 2027 | `rugby.html` | `data/rugby.json`, `data/tarifs.json` |
 | Marque et presse | `marque.html` | charte « Lignes de force », `data/reseau.json` (familles) |
+| Trains Arverne | `arverne.html` | `/api/arverne` ou `data/arverne/*.json` |
 | Archives | `archives.html` → `src/*.html` | pages d'événements passés, conservées telles quelles |
 
 Les anciennes adresses (`/src/reseau.html`, `/src/trafic.html`…) redirigent vers les nouvelles (`vercel.json` et petites pages de redirection dans `src/`).
@@ -61,6 +62,19 @@ python outils/generer_reseau.py "F:/Perso/Assistant exploitation"
 ```
 
 Le script lit le récap N6, les grilles d'affectation, la comparaison N5/N6, l'électrification, le planning d'ouverture et le calendrier scolaire. Il ne touche jamais aux fichiers modifiés à la main (`trafic.json`, `tarifs.json`, `agences.json`, `parkings.json`, `config.json`).
+
+## Transport Manager (API v2)
+
+`api/tm.js` relaie l'API v2 de Transport Manager sans exposer la clé : `/api/tm?p=lignes` (aussi `affectations`, `vehicules`, `parkings_relais`, `velos`, `stations_velo`, `depots`). Variables Vercel : `TM_API_KEY`, et `TM_API_BASE` seulement pour viser la préproduction (`https://project.transport-manager.net/api/v2`). Cache partagé de 1 à 10 minutes selon le point d'entrée (limite de l'API : 60 requêtes par minute). Sans clé, le relais répond 503 et les pages gardent leurs fichiers JSON.
+
+## Arverne, la compagnie ferroviaire
+
+Les trains Arverne viennent du jeu Train Empire. Tout est décrit dans `docs/arverne/CONTRAT.md` (format des données, convention de numérotation, rôle de chaque fichier).
+
+- **Brancher les vrais horaires** : dans Vercel, *Settings > Environment Variables*, ajouter `TE_API_KEY` avec la clé API personnelle (page du compte dans Train Empire), puis redéployer. Le relais `api/arverne.js` appelle l'API, regroupe les tronçons en trains et met le résultat en cache 2 minutes. Sans clé, le site affiche les horaires de démonstration de `data/arverne/demo.json` (la page le signale).
+- **Saisie dans le jeu** : champ *Classification* = gamme (`Express`, `Régio`, `Navette`), nom du train = numéro à 4 chiffres, le même sur tous les tronçons.
+- **Gares** : `data/arverne/gares.json` (nom, voies, arrêt TCM de correspondance). Vérifier les noms exacts avec `/api/arverne?gares=1` une fois la clé en place.
+- **Matériel et livrées** : `data/arverne/materiel.json` (nom de rame → série), images dans `img/arverne/livrees/`.
 
 ## Direction artistique « Lignes de force »
 

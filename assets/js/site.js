@@ -869,6 +869,7 @@
     {
       titre: "Se déplacer",
       liens: [
+        { href: "/arverne.html", titre: "Trains Arverne", texte: "Le train, au départ de Clermont", icone: "fa-train" },
         { href: "/nuit.html", titre: "Réseau de nuit", texte: "BEN1 à BEN4, toute la nuit", icone: "fa-moon" },
         { href: "/velos.html", titre: "Vélos en libre service", texte: "Six stations dès février 2027", icone: "fa-bicycle" },
         { href: "/parkings.html", titre: "Parkings relais", texte: "Places disponibles en direct", icone: "fa-square-parking" },
@@ -1101,6 +1102,7 @@
                 ["/trafic.html", "Info trafic"],
               ])}
               ${col("Voyager", [
+                ["/arverne.html", "Trains Arverne"],
                 ["/tarifs.html", "Tarifs"],
                 ["/agences.html", "Agences"],
                 ["/velos.html", "Vélos en libre service"],

@@ -1,0 +1,47 @@
+/* Arverne — réservation de billets (DA « Basalte »). Complète Tailwind : plan des places, étapes, billet à l'écran.
+   Les jetons (--color-basalte, --color-lave…) viennent de assets/css/site.css. */
+
+.bil-etape { display: inline-flex; align-items: center; gap: .5rem; padding: .35rem .7rem; border-radius: .375rem 0 .375rem 0; color: rgb(233 230 225 / .45); }
+.bil-etape b { display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; font-size: .7rem; border-radius: .3rem 0 .3rem 0; background: rgb(233 230 225 / .15); }
+.bil-etape[data-etat=fait] { color: var(--color-calcaire); }
+.bil-etape[data-etat=fait] b { background: var(--color-pierre); color: var(--color-basalte); }
+.bil-etape[data-etat=en-cours] { color: #fff; background: var(--color-lave); }
+.bil-etape[data-etat=en-cours] b { background: #fff; color: var(--color-lave); }
+.bil-lien[aria-current=page] { background: var(--color-calcaire); color: var(--color-basalte); border-color: var(--color-calcaire); }
+
+.bil-champ { position: relative; background: var(--carte); border: 1px solid var(--trait); }
+.bil-champ:focus-within { border-color: var(--color-lave); box-shadow: 0 0 0 2px rgb(200 70 28 / .25); }
+.bil-champ > label { position: absolute; left: 1rem; top: .5rem; font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--doux); pointer-events: none; }
+.bil-champ > input, .bil-champ > select { width: 100%; height: 4rem; padding: 1.35rem 1rem 0; background: transparent; font-size: 1.05rem; font-weight: 700; color: var(--encre); outline: none; }
+
+.bil-trajet { border: 1px solid var(--trait); background: var(--carte); }
+.bil-trajet[data-choisi] { border-color: var(--color-lave); box-shadow: 0 0 0 2px rgb(200 70 28 / .3); }
+.bil-heure { font-family: var(--font-arverne); font-variant-numeric: tabular-nums; font-weight: 800; letter-spacing: -.01em; }
+.bil-prix { display: flex; flex-direction: column; align-items: flex-start; gap: .1rem; min-width: 9rem; padding: .7rem 1rem; text-align: left; border: 1px solid var(--trait); border-radius: .5rem 0 .5rem 0; background: var(--carte); transition: background-color .15s, border-color .15s, transform .15s; }
+.bil-prix:hover { border-color: var(--color-lave); transform: translateY(-1px); }
+.bil-prix[data-premiere] { background: var(--color-basalte); border-color: var(--color-basalte); color: var(--color-calcaire); }
+.bil-prix[data-premiere]:hover { background: var(--color-basalte-2); border-color: var(--color-lave); }
+.bil-prix:focus-visible, .bil-place:focus-visible { outline: 3px solid var(--color-lave); outline-offset: 2px; }
+
+/* plan des places */
+.bil-rame { display: flex; flex-direction: column; gap: 5px; padding: 12px 10px; background: var(--carte-2); border: 1px solid var(--trait); border-radius: 1.1rem 0 1.1rem 0; width: max-content; max-width: 100%; }
+.bil-rang { display: flex; align-items: center; gap: 4px; }
+.bil-rang-n { width: 1.6rem; font-size: 10px; font-weight: 800; text-align: right; padding-right: 4px; color: var(--doux); }
+.bil-allee { width: 1.4rem; }
+.bil-place { width: 2.1rem; height: 2.1rem; display: inline-grid; place-items: center; font-size: 11px; font-weight: 800; border-radius: .4rem 0 .4rem 0; border: 1px solid var(--color-pierre); background: var(--carte); color: var(--encre); cursor: pointer; }
+.bil-place:hover:not(:disabled) { border-color: var(--color-lave); }
+.bil-place:disabled { cursor: not-allowed; background: repeating-linear-gradient(135deg, var(--carte-2) 0 4px, var(--trait) 4px 6px); border-color: var(--trait); color: transparent; }
+.bil-place[aria-pressed=true] { background: var(--color-lave); border-color: var(--color-lave); color: #fff; }
+.bil-place[data-autre] { background: var(--color-pierre); color: #fff; border-color: var(--color-pierre); }
+.bil-sc { overflow-x: auto; padding-bottom: .5rem; }
+
+/* billet à l'écran */
+.bil-billet { position: relative; border: 1px solid var(--trait); background: var(--carte); overflow: hidden; }
+.bil-billet::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 6px; background: var(--color-lave); }
+.bil-billet-talon { border-left: 2px dashed var(--trait); }
+@media (max-width: 767px) { .bil-billet-talon { border-left: 0; border-top: 2px dashed var(--trait); } }
+.bil-qr svg { display: block; border: 1px solid var(--trait); border-radius: .4rem 0 .4rem 0; }
+@media print {
+  #entete-arverne, #pied-arverne, .no-print, #b-etapes { display: none !important; }
+  .bil-billet { break-inside: avoid; }
+}

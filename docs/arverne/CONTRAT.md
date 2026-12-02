@@ -58,6 +58,7 @@ La gamme **Nuit** (classification `Nuit` dans le jeu) existe pour que les servic
 | `assets/js/arverne-incidents.js` | `ARV.appliquerIncidents()` et simulateur | fil incidents |
 | `arverne.html` | accueil de la compagnie | socle |
 | `arverne-gare.html`, `arverne-train.html`, `arverne-ecran.html` | panneaux départs/arrivées, fiche train, affichage quai plein écran | fil panneaux |
+| `billets.html`, `assets/js/arverne-reservation.js`, `assets/js/arverne-billet-pdf.js` | réservation fictive et e-billet PDF (voir `BILLETS.md`) | fil billets |
 | `itineraire.html`, `assets/js/pages/itineraire.js`, graphe dans `site.js` | calcul trains + bus/tram | fil itinéraire |
 
 ## 5. Format `GET /api/arverne` (et `data/arverne/demo.json`)

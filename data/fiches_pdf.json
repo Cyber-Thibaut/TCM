@@ -1,0 +1,333 @@
+{
+  "_doc": "Fiches horaires PDF générées par outils/fiches_pdf.js (npm run fiches). Ne pas modifier à la main.",
+  "tcm": {
+    "3": {
+      "fichier": "/pdf/tcm/3.pdf",
+      "octets": 335667,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "4": {
+      "fichier": "/pdf/tcm/4.pdf",
+      "octets": 363092,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "5": {
+      "fichier": "/pdf/tcm/5.pdf",
+      "octets": 972005,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "6": {
+      "fichier": "/pdf/tcm/6.pdf",
+      "octets": 454993,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "7": {
+      "fichier": "/pdf/tcm/7.pdf",
+      "octets": 910932,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "8": {
+      "fichier": "/pdf/tcm/8.pdf",
+      "octets": 554279,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "9": {
+      "fichier": "/pdf/tcm/9.pdf",
+      "octets": 566515,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "10": {
+      "fichier": "/pdf/tcm/10.pdf",
+      "octets": 610357,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "11": {
+      "fichier": "/pdf/tcm/11.pdf",
+      "octets": 489709,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "12": {
+      "fichier": "/pdf/tcm/12.pdf",
+      "octets": 575440,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "13": {
+      "fichier": "/pdf/tcm/13.pdf",
+      "octets": 374689,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "14": {
+      "fichier": "/pdf/tcm/14.pdf",
+      "octets": 415362,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "15": {
+      "fichier": "/pdf/tcm/15.pdf",
+      "octets": 762918,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "16": {
+      "fichier": "/pdf/tcm/16.pdf",
+      "octets": 715514,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "17": {
+      "fichier": "/pdf/tcm/17.pdf",
+      "octets": 711280,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "18": {
+      "fichier": "/pdf/tcm/18.pdf",
+      "octets": 540009,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "60": {
+      "fichier": "/pdf/tcm/60.pdf",
+      "octets": 385271,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "61": {
+      "fichier": "/pdf/tcm/61.pdf",
+      "octets": 944979,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "62": {
+      "fichier": "/pdf/tcm/62.pdf",
+      "octets": 464476,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "63": {
+      "fichier": "/pdf/tcm/63.pdf",
+      "octets": 635604,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "64": {
+      "fichier": "/pdf/tcm/64.pdf",
+      "octets": 569279,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "65": {
+      "fichier": "/pdf/tcm/65.pdf",
+      "octets": 545338,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "101": {
+      "fichier": "/pdf/tcm/101.pdf",
+      "octets": 555758,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "102": {
+      "fichier": "/pdf/tcm/102.pdf",
+      "octets": 340547,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "103": {
+      "fichier": "/pdf/tcm/103.pdf",
+      "octets": 528744,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "104": {
+      "fichier": "/pdf/tcm/104.pdf",
+      "octets": 245969,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "105": {
+      "fichier": "/pdf/tcm/105.pdf",
+      "octets": 558017,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "106": {
+      "fichier": "/pdf/tcm/106.pdf",
+      "octets": 667811,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "107": {
+      "fichier": "/pdf/tcm/107.pdf",
+      "octets": 208884,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "151": {
+      "fichier": "/pdf/tcm/151.pdf",
+      "octets": 291319,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "201": {
+      "fichier": "/pdf/tcm/201.pdf",
+      "octets": 648217,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "202": {
+      "fichier": "/pdf/tcm/202.pdf",
+      "octets": 638226,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "203": {
+      "fichier": "/pdf/tcm/203.pdf",
+      "octets": 593515,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "204": {
+      "fichier": "/pdf/tcm/204.pdf",
+      "octets": 594245,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "205": {
+      "fichier": "/pdf/tcm/205.pdf",
+      "octets": 591218,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "206": {
+      "fichier": "/pdf/tcm/206.pdf",
+      "octets": 592543,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "251": {
+      "fichier": "/pdf/tcm/251.pdf",
+      "octets": 212295,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "601": {
+      "fichier": "/pdf/tcm/601.pdf",
+      "octets": 315195,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "602": {
+      "fichier": "/pdf/tcm/602.pdf",
+      "octets": 375371,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "603": {
+      "fichier": "/pdf/tcm/603.pdf",
+      "octets": 447391,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "604": {
+      "fichier": "/pdf/tcm/604.pdf",
+      "octets": 471944,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "651": {
+      "fichier": "/pdf/tcm/651.pdf",
+      "octets": 100624,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "652": {
+      "fichier": "/pdf/tcm/652.pdf",
+      "octets": 92085,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "653": {
+      "fichier": "/pdf/tcm/653.pdf",
+      "octets": 98127,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "901": {
+      "fichier": "/pdf/tcm/901.pdf",
+      "octets": 94028,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "902": {
+      "fichier": "/pdf/tcm/902.pdf",
+      "octets": 93318,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "903": {
+      "fichier": "/pdf/tcm/903.pdf",
+      "octets": 95442,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "941": {
+      "fichier": "/pdf/tcm/941.pdf",
+      "octets": 99430,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "A": {
+      "fichier": "/pdf/tcm/A.pdf",
+      "octets": 887618,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "B": {
+      "fichier": "/pdf/tcm/B.pdf",
+      "octets": 812613,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "ET": {
+      "fichier": "/pdf/tcm/ET.pdf",
+      "octets": 810156,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "E1": {
+      "fichier": "/pdf/tcm/E1.pdf",
+      "octets": 479595,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "BEN1": {
+      "fichier": "/pdf/tcm/BEN1.pdf",
+      "octets": 1147224,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "BEN2": {
+      "fichier": "/pdf/tcm/BEN2.pdf",
+      "octets": 1026772,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "BEN3": {
+      "fichier": "/pdf/tcm/BEN3.pdf",
+      "octets": 917874,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "BEN4": {
+      "fichier": "/pdf/tcm/BEN4.pdf",
+      "octets": 632683,
+      "genere": "2026-12-02T16:23:23.764Z"
+    }
+  },
+  "arverne": {
+    "1": {
+      "fichier": "/pdf/arverne/axe-1.pdf",
+      "octets": 392559,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "2": {
+      "fichier": "/pdf/arverne/axe-2.pdf",
+      "octets": 436619,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "3": {
+      "fichier": "/pdf/arverne/axe-3.pdf",
+      "octets": 497519,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "4": {
+      "fichier": "/pdf/arverne/axe-4.pdf",
+      "octets": 506605,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "5": {
+      "fichier": "/pdf/arverne/axe-5.pdf",
+      "octets": 407107,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "6": {
+      "fichier": "/pdf/arverne/axe-6.pdf",
+      "octets": 397016,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "7": {
+      "fichier": "/pdf/arverne/axe-7.pdf",
+      "octets": 399798,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "8": {
+      "fichier": "/pdf/arverne/axe-8.pdf",
+      "octets": 490632,
+      "genere": "2026-12-02T16:23:23.764Z"
+    },
+    "tout": {
+      "fichier": "/pdf/arverne/arverne-toutes-les-fiches.pdf",
+      "octets": 3394202,
+      "genere": "2026-12-02T16:23:23.764Z"
+    }
+  },
+  "genere": "2026-12-02T16:23:23.764Z"
+}

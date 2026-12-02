@@ -76,6 +76,21 @@ Les trains Arverne viennent du jeu Train Empire. Tout est décrit dans `docs/arv
 - **Gares** : `data/arverne/gares.json` (nom, voies, arrêt TCM de correspondance). Vérifier les noms exacts avec `/api/arverne?gares=1` une fois la clé en place.
 - **Matériel et livrées** : `data/arverne/materiel.json` (nom de rame → série), images dans `img/arverne/livrees/`.
 
+## Fiches horaires PDF (TCM et Arverne)
+
+Les fiches sont de vrais PDF A4 vectoriels (texte, filets, QR codes, polices embarquées), générés par `outils/fiches_pdf.js` : il ouvre les pages du site en mode `?impression=1` dans Chromium, sans serveur ni réseau, et enregistre le PDF. Les PDF ne dépendent donc que des fichiers du dépôt.
+
+```
+npm install && npx playwright install chromium   # une seule fois
+npm run fiches                 # tout : pdf/tcm/<ligne>.pdf, pdf/arverne/axe-<n>.pdf, recueil Arverne
+npm run fiches -- tcm A 10     # seulement certaines lignes TCM
+npm run fiches -- arverne 2    # seulement l'axe 2
+```
+
+- **TCM** (portrait) : `fiche-horaire.html` (`assets/js/pages/fiche.js`), à partir de `data/reseau.json` et `data/plans_n6.json`. Le bouton « Télécharger le PDF » de la page pointe vers `pdf/tcm/<ligne>.pdf`.
+- **Arverne** (paysage) : `arverne-fiches.html`, à partir de `data/arverne/grille.json`, `gares.json` et `materiel.json`. Une page par sens et par relation d'un axe, trains en colonnes, gares en lignes, correspondances TCM aux gares reliées.
+- **À relancer** après toute modification de la grille, du réseau ou des plans, puis commiter `pdf/` et `data/fiches_pdf.json` (liste lue par les pages pour afficher les liens). Le script échoue si une fiche déborde de sa page.
+
 ## Direction artistique « Lignes de force »
 
 Identité du lancement du nouveau réseau, présentée sur `marque.html` :

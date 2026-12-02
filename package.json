@@ -6,11 +6,14 @@
     "css": "tailwindcss -i assets/css/site.css -o dist/output.css --minify",
     "css:watch": "tailwindcss -i assets/css/site.css -o dist/output.css --watch",
     "reseau": "python outils/generer_reseau.py",
-    "plans": "python outils/maj_plans.py"
+    "plans": "python outils/maj_plans.py",
+    "fiches": "node outils/fiches_pdf.js"
   },
   "devDependencies": {
     "@tailwindcss/cli": "4.1.11",
     "daisyui": "5.0.43",
+    "pdf-lib": "1.17.1",
+    "playwright": "1.65.2",
     "tailwindcss": "4.1.11"
   }
 }

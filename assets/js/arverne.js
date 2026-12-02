@@ -201,6 +201,7 @@
   ARV.MENU = [
     { titre: "Accueil", href: "/arverne.html" },
     { titre: "Départs et arrivées", href: "/arverne-gare.html?g=Clermont-Ferrand", actif: "/arverne-gare.html" },
+    { titre: "Fiches horaires", href: "/arverne-fiches.html" },
     { titre: "Info trafic", href: "/arverne-trafic.html" },
     { titre: "Trajet train + bus", href: "/itineraire.html" },
   ];

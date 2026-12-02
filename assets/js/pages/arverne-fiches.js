@@ -174,6 +174,14 @@
       const v = ARV.gare(g).voies || {};
       return v[String(f.axe)] || v["*"] || "";
     };
+    const rames = [];
+    for (const k of cols) {
+      const m = ARV.materiel(k.c);
+      if (!m.cle) continue;
+      let r = rames.find((x) => x.cle === m.cle);
+      if (!r) rames.push((r = { cle: m.cle, nom: m.nom, image: m.image, trains: [] }));
+      r.trains.push(k.c.numero);
+    }
     const lignes = f.gares
       .map((g) => {
         const gr = ARV.gare(g);
@@ -208,7 +216,7 @@
         <div class="fa-validite"><span class="fa-chip">Tous les jours</span><p>Édition du ${dateFr(edition)}</p></div>
       </header>
       <div class="fa-corps">
-        <table class="fa-table${cols.length > 14 ? " fa-dense" : ""}" style="--col:${largeur.toFixed(2)}mm;--rh:${Math.min(18, Math.max(8.2, 90 / f.gares.length)).toFixed(2)}mm">
+        <table class="fa-table${cols.length > 14 ? " fa-dense" : ""}" style="--col:${largeur.toFixed(2)}mm;--rh:${Math.min(18, Math.max(7.6, 86 / f.gares.length)).toFixed(2)}mm">
           <colgroup><col class="fa-c-gare"><col class="fa-c-voie">${cols.map(() => "<col>").join("")}</colgroup>
           <thead>${entete}</thead>
           <tbody>${lignes}</tbody>
@@ -229,6 +237,18 @@
             <li><span class="fa-voie-ex">Voie</span><span>Voie prévue, susceptible d'être modifiée. Les panneaux en gare font foi.</span></li>
             ${notes.map((n, i) => `<li><span class="fa-voie-ex"><sup class="fa-note">${"ABCDEF"[i]}</sup></span><span>${esc(NOTES[n])}</span></li>`).join("")}
           </ul>
+        </section>
+        <section class="fa-rames-bloc" aria-label="Matériel prévu">
+          ${
+            rames.length
+              ? `<h3>Matériel prévu</h3><ul class="fa-rames">${rames
+                  .map(
+                    (r) =>
+                      `<li>${r.image ? `<img src="/${esc(r.image.replace(/^\//, ""))}" alt="" class="fa-rame" loading="eager" decoding="sync">` : ""}<span><b>${esc(r.nom)}</b> · ${r.trains.map(esc).join(", ")}</span></li>`
+                  )
+                  .join("")}</ul>`
+              : ""
+          }
         </section>
         <section class="fa-corr" aria-label="Correspondances avec le réseau TCM">
           <h3>Correspondances TCM</h3>

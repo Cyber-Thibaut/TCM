@@ -105,7 +105,7 @@
 .fa-vide { color: #c3c0ba; font-size: 9pt; }
 
 /* pied : légende, correspondances, QR */
-.fa-pied { display: grid; grid-template-columns: 1.25fr 1.15fr 33mm; gap: 8mm; padding: 4.5mm 10mm 3mm; }
+.fa-pied { display: grid; grid-template-columns: 1.15fr 0.75fr 1fr 28mm; gap: 8mm; padding: 4.5mm 10mm 3mm; }
 .fa-pied h3 { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 6.6pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lave); padding-bottom: 1.4mm; margin-bottom: 1.6mm; border-bottom: 0.3mm solid var(--basalte); }
 .fa-legende li { display: flex; align-items: baseline; gap: 2.2mm; font-size: 6.6pt; color: #4a4f58; margin-top: 1mm; }
 .fa-legende li > :first-child { flex: none; }
@@ -151,3 +151,8 @@
 .fa-dense .fa-pastille { font-size: 4.7pt; padding: 0.5mm 0.6mm; letter-spacing: 0; }
 .fa-dense .fa-h { font-size: 8pt; }
 .fa-legende li > .fa-ex { min-width: 13mm; }
+
+.fa-rames li { display: block; margin-top: 1.2mm; }
+.fa-rames .fa-rame { display: block; width: 100%; height: auto;  }
+.fa-rames span { display: block; margin-top: 0.4mm; font-size: 6pt; color: #4a4f58; }
+.fa-rames b { color: var(--basalte); }

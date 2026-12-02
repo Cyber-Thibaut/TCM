@@ -81,6 +81,16 @@ async function imprimer(navigateur, chemin, fichier) {
   if (manquantes.length) console.warn(`  ! polices non chargées : ${manquantes.join(", ")}`);
   const debord = await page.evaluate(() => [...document.querySelectorAll("[data-feuille]")].map((f, i) => [i + 1, f.scrollHeight - f.clientHeight, f.scrollWidth - f.clientWidth]).filter(([, h, w]) => h > 1 || w > 1));
   if (debord.length) throw new Error(`${chemin} : la feuille ${debord.map((d) => d[0]).join(", ")} déborde de la page A4 (${debord.map((d) => `${d[1]} px en hauteur, ${d[2]} px en largeur`).join(" ; ")})`);
+  const chevauche = await page.evaluate(() =>
+    [...document.querySelectorAll("[data-feuille]")]
+      .map((f, i) => {
+        const t = f.querySelector("table, .fh-thermo, .fh-pied");
+        const p = f.querySelector(".fa-pied");
+        return t && p && t.getBoundingClientRect().bottom > p.getBoundingClientRect().top + 1 ? i + 1 : 0;
+      })
+      .filter(Boolean)
+  );
+  if (chevauche.length) throw new Error(`${chemin} : le tableau chevauche le pied de page (feuille ${chevauche.join(", ")})`);
   const titre = await page.title();
   fs.mkdirSync(path.dirname(fichier), { recursive: true });
   await page.pdf({ path: fichier, preferCSSPageSize: true, printBackground: true, displayHeaderFooter: false, tagged: true, outline: false });

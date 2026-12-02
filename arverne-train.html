@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Train : horaires et arrêts — Arverne</title>
+    <meta name="description" content="Fiche d'un train Arverne : arrêts, heures prévues et réelles, position en direct, matériel, livrée et tarifs." />
+    <meta name="theme-color" content="#1E2229" />
+    <link rel="icon" href="/img/arverne.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/img/icones/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Transport Clermont Métropole" />
+    <meta property="og:title" content="Train : horaires et arrêts — Arverne" />
+    <meta property="og:description" content="Fiche d'un train Arverne : arrêts, heures prévues et réelles, position en direct, matériel, livrée et tarifs." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&display=swap" />
+    <link rel="preload" href="/assets/fonts/CitroenType-Black.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/CitroenType-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/dist/output.css" />
+    <link rel="stylesheet" href="/assets/css/arverne-panneaux.css" />
+    <script>
+      try {
+        var t = localStorage.getItem("tcm-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "light");
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    </script>
+    <script src="https://kit.fontawesome.com/d8bf012a3e.js" crossorigin="anonymous" defer></script>
+    <script src="/assets/js/site.js" defer></script>
+    <script src="/assets/js/arverne.js" defer></script>
+    <script src="/assets/js/arverne-panneaux.js" defer></script>
+    <script src="/assets/js/pages/arverne-train.js" defer></script>
+  </head>
+  <body>
+    <div id="entete-site"></div>
+    <main id="contenu">
+      <section class="relative overflow-hidden border-b border-black/30 bg-basalte text-calcaire">
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+          <div class="absolute -right-24 top-0 h-full w-[34rem] max-w-[90vw] arv-diagonale opacity-70"></div>
+        </div>
+        <div class="conteneur relative py-12 lg:py-16">
+          <nav class="text-[11px] font-bold uppercase tracking-[0.18em] text-calcaire/50" aria-label="Fil d'Ariane">
+            <a href="/index.html" class="hover:text-calcaire">Accueil</a> <span class="mx-2">/</span> <a href="/arverne.html" class="hover:text-calcaire">Trains Arverne</a>
+            <span class="mx-2">/</span> <span class="text-calcaire">Train</span>
+          </nav>
+          <div id="train-etiquette" class="mt-8 flex flex-wrap items-center gap-3"></div>
+          <h1 id="train-titre" class="arv-titre mt-5 text-4xl sm:text-6xl">…</h1>
+          <p id="train-resume" class="arv-num mt-4 text-calcaire/75"></p>
+          <div id="train-jours" class="mt-6 flex flex-wrap gap-2"></div>
+        </div>
+        <div class="arv-filet-lave"></div>
+      </section>
+      <div id="train-etat"></div>
+
+      <div class="conteneur grid gap-10 py-10 lg:grid-cols-[minmax(0,1fr)_24rem]">
+        <section class="min-w-0" aria-labelledby="titre-arrets">
+          <div class="flex flex-wrap items-end justify-between gap-4 border-b border-encre pb-4">
+            <div>
+              <p class="arv-surtitre">Parcours</p>
+              <h2 id="titre-arrets" class="arv-titre-p mt-1 text-2xl">Arrêts et horaires</h2>
+            </div>
+            <p class="text-sm text-doux"><span id="train-point" class="statut-ok point-statut point-direct mr-2"></span>Mis à jour <span id="train-maj" class="chiffres font-bold"></span></p>
+          </div>
+          <div class="mt-3 grid grid-cols-[4.5rem_1.75rem_1fr] gap-x-3 text-[10px] font-bold uppercase tracking-[0.16em] text-doux">
+            <span>Heure</span><span></span><span>Gare</span>
+          </div>
+          <ol id="train-frise" class="arv-frise mt-2"></ol>
+          <p class="mt-6 text-xs text-doux">
+            <i class="fa-solid fa-circle-info mr-1"></i>Les heures précédées de ≈ sont estimées entre deux gares chronométrées. Heures réelles en
+            <b class="text-lave">lave</b>, d'après la position du train.
+          </p>
+        </section>
+
+        <aside class="space-y-6">
+          <section class="carte overflow-hidden" aria-labelledby="titre-compo">
+            <div class="flex items-center justify-between bg-basalte px-5 py-3 text-calcaire">
+              <p id="titre-compo" class="arv-surtitre !text-calcaire">Composition</p>
+              <span id="compo-gamme" class="text-xs text-calcaire/60"></span>
+            </div>
+            <div id="compo-livree" class="arv-livree overflow-x-auto bg-[linear-gradient(transparent_calc(100%-6px),#8A8F98_calc(100%-6px)_calc(100%-4px),transparent_calc(100%-4px))] px-4 pb-3 pt-5"></div>
+            <dl id="compo-fiche" class="grid grid-cols-2 gap-x-4 gap-y-3 border-t border-trait p-5 text-sm"></dl>
+          </section>
+
+          <section class="carte p-5" aria-labelledby="titre-prix">
+            <p id="titre-prix" class="surtitre">Tarifs du trajet complet</p>
+            <div id="train-prix" class="mt-4 grid grid-cols-2 gap-3"></div>
+            <p class="mt-3 text-xs text-doux">Billets en vente en gare et à bord. Correspondance TCM incluse le jour du voyage sur présentation du billet.</p>
+          </section>
+
+          <section class="carte p-5" aria-labelledby="titre-corresp">
+            <p id="titre-corresp" class="surtitre">Correspondances au terminus</p>
+            <div id="train-corresp" class="mt-3 text-sm text-doux">Chargement…</div>
+          </section>
+
+          <section class="carte p-5">
+            <p class="surtitre">Un autre train</p>
+            <form id="train-form" class="mt-3 flex gap-2">
+              <label for="train-num" class="sr-only">Numéro du train</label>
+              <input id="train-num" inputmode="numeric" placeholder="ex. 2301" class="champ arv-num flex-1 font-bold" />
+              <button class="tuile bg-basalte px-4 font-bold text-white hover:bg-lave dark:bg-calcaire dark:text-basalte" aria-label="Voir le train"><i class="fa-solid fa-arrow-right"></i></button>
+            </form>
+          </section>
+        </aside>
+      </div>
+      <p id="train-inconnu" hidden class="conteneur pb-24 text-center text-doux"></p>
+    </main>
+    <div id="pied-site"></div>
+  </body>
+</html>

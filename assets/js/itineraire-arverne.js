@@ -142,7 +142,8 @@
             )
           );
         let coupe = new Set();
-        const directUtile = (d) => direct && Math.abs(d - Date.now()) < 7 * 86400000;
+        let sansDirect = false;
+        const directUtile = (d) => !sansDirect && direct && Math.abs(d - Date.now()) < 7 * 86400000;
         const freq = (id, d) => {
           const l = R.lignes[id];
           if (!l || coupe.has(id)) return null;
@@ -153,7 +154,9 @@
           const moment = TCM.momentDu(d, per.jour);
           if (directUtile(d)) {
             const v = (direct[String(l.id).toUpperCase()] || direct[String(l.code || "").toUpperCase()] || {})[per.jour + "_" + MOMENT_TM[moment]];
-            if (v) return v.exploitee && v.intervalle ? v.intervalle : null;
+            /* intervalle en direct seulement s'il est exploitable ; ligne non exploitée = ne roule pas */
+            if (v && v.exploitee && v.intervalle > 0) return v.intervalle;
+            if (v && !v.exploitee) return null;
           }
           return l.frequences?.[per.vacances ? "vacances" : "scolaire"]?.[per.jour]?.[moment] || null;
         };
@@ -218,7 +221,9 @@
             if (window.ARV) env.D = await ARV.donnees({ recharger: true }).catch(() => env.D);
             return env;
           },
-          async moteur(d) {
+          /* opts.sansDirect : fréquences de reseau.json seulement (repli si le direct ne donne aucun trajet) */
+          async moteur(d, opts = {}) {
+            sansDirect = !!opts.sansDirect;
             await preparer(d);
             coupe = coupees(d);
             const { trains, theorique } = trainsAutour(env.D, d);

@@ -58,8 +58,9 @@
 
     /* trains : départs de chaque gare, triés par heure réelle */
     const departs = {};
-    const hDep = (a) => a.heureDepartReelle || a.heureDepart;
-    const hArr = (a) => a.heureArriveeReelle || a.heureArrivee;
+    /* une gare intermédiaire peut n'avoir qu'une des deux heures (tronçons du jeu) : on prend l'autre */
+    const hDep = (a) => a.heureDepartReelle || a.heureDepart || a.heureArriveeReelle || a.heureArrivee;
+    const hArr = (a) => a.heureArriveeReelle || a.heureArrivee || a.heureDepartReelle || a.heureDepart;
     for (const c of trains) {
       if (c.etat === "supprime") continue;
       c.arrets.forEach((a, i) => {

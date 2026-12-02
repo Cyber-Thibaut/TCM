@@ -2,6 +2,10 @@
 (async function () {
   "use strict";
   const $ = (s) => document.querySelector(s);
+  /* ?impression=1 : mode utilisé par outils/fiches_pdf.js (npm run fiches) pour produire les PDF A4 */
+  const IMPRESSION = TCM.param("impression") === "1";
+  const SITE = IMPRESSION ? "https://tcm-mobilite.vercel.app" : location.origin;
+  if (IMPRESSION) document.documentElement.classList.add("fh-impr");
   const [R, P, I, T, ms] = await Promise.all([
     TCM.reseau(),
     TCM.plans().catch(() => ({})),
@@ -9,6 +13,7 @@
     TCM.json("/data/tarifs.json").catch(() => null),
     TCM.messages().catch(() => []),
   ]);
+  const PDFS = ((await TCM.json("/data/fiches_pdf.json").catch(() => ({}))).tcm) || {};
   const L = R.lignes;
   const ids = Object.keys(L).sort(TCM.triLignes);
   let id = TCM.param("l");
@@ -169,7 +174,7 @@
     const alertes = (ms || []).filter((x) => x.lignes.includes(l.id) && x.type !== "information");
     const futur = l.statut && l.statut.etat === "ouverture" && TCM.date(l.statut.date) > new Date();
     const valable = futur ? l.statut.date : R.mise_en_service;
-    const url = location.origin + TCM.lienLigne(l.id);
+    const url = SITE + TCM.lienLigne(l.id);
     const parLigne = {};
     arrets.forEach((a) => a.nom && a.corr.forEach((x) => (parLigne[x] = parLigne[x] || []).includes(a.nom) || parLigne[x].push(a.nom)));
     const correspondances = Object.entries(parLigne).sort((a, b) => TCM.triLignes(a[0], b[0]));
@@ -213,7 +218,7 @@
           ${
             correspondances.length
               ? `<p class="mt-5 text-[7.5pt] font-bold uppercase tracking-[0.18em]">Correspondances</p>
-          <ul class="mt-2 grid grid-cols-2 gap-x-5 gap-y-1.5 border-t pt-2">${correspondances
+          <ul class="fh-corr mt-2 grid grid-cols-2 gap-x-5 gap-y-1.5 border-t pt-2">${correspondances
             .slice(0, 24)
             .map(
               ([x, noms]) =>
@@ -238,30 +243,25 @@
 
       <footer class="flex items-center justify-between border-t px-6 py-3 text-[6.5pt] text-[#5b6274]">
         <span class="font-bold uppercase tracking-[0.16em] text-[#070b1a]">Transport Clermont Métropole</span>
-        <span>${TCM.esc(location.host + TCM.lienLigne(l.id))}</span>
+        <span>${TCM.esc(SITE.replace(/^https?:\/\//, "") + TCM.lienLigne(l.id))}</span>
         <span class="chiffres">${numero} / ${nbFeuilles}</span>
       </footer>
     </article>`;
   }
 
-  /* ---------- QR code (bibliothèque chargée à la demande) ---------- */
-  let qrLib = null;
-  const chargerQr = () =>
-    (qrLib =
-      qrLib ||
-      new Promise((ok) => {
-        const s = document.createElement("script");
-        s.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
-        s.onload = () => ok(window.QRCode || null);
-        s.onerror = () => ok(null);
-        document.head.appendChild(s);
-      }));
-  async function qrs() {
-    const Q = await chargerQr();
+  /* ---------- QR code vectoriel (assets/js/vendor/qrcode.js, MIT) : net à l'impression et dans le PDF ---------- */
+  function qrs() {
     document.querySelectorAll(".fh-qr").forEach((el) => {
-      if (!Q) return el.parentNode.remove();
-      el.innerHTML = "";
-      new Q(el, { text: el.dataset.url, width: 92, height: 92, colorDark: "#070B1A", colorLight: "#FFFFFF", correctLevel: Q.CorrectLevel.M });
+      if (!window.qrcode) return el.parentNode.remove();
+      const q = window.qrcode(0, "M");
+      q.addData(el.dataset.url);
+      q.make();
+      el.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+      const svg = el.firstElementChild;
+      svg.setAttribute("width", "100%");
+      svg.setAttribute("height", "100%");
+      svg.setAttribute("aria-hidden", "true");
+      svg.querySelectorAll("rect,path").forEach((n) => n.getAttribute("fill") !== "white" && n.setAttribute("fill", "#070B1A"));
     });
   }
 
@@ -291,10 +291,22 @@
       b.disabled = pc.boucle && b.dataset.sens !== "0";
     });
     $("#fh-fiche").href = TCM.lienLigne(id);
+    const pdf = $("#fh-pdf");
+    if (pdf) {
+      pdf.hidden = !PDFS[id];
+      if (PDFS[id]) pdf.href = PDFS[id].fichier;
+    }
     document.title = `Fiche horaire ${l.nom} — TCM`;
-    history.replaceState(null, "", `?l=${encodeURIComponent(id)}${sens !== "2" ? "&sens=" + sens : ""}`);
+    if (!IMPRESSION) history.replaceState(null, "", `?l=${encodeURIComponent(id)}${sens !== "2" ? "&sens=" + sens : ""}`);
     requestAnimationFrame(echelle);
     qrs();
+    if (IMPRESSION) {
+      history.replaceState(null, "", location.search);
+      document.querySelectorAll("[data-feuille]").forEach((f) => {
+        for (let n = 1; n <= 5 && f.scrollHeight > f.clientHeight + 1; n++) f.classList.add("fh-d" + n);
+      });
+      document.fonts.ready.then(() => requestAnimationFrame(() => (document.documentElement.dataset.fichesPretes = "1")));
+    }
   }
   $("#fh-ligne").addEventListener("change", (e) => {
     id = e.target.value;

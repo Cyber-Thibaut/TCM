@@ -33,6 +33,7 @@
     </script>
     <script src="https://kit.fontawesome.com/d8bf012a3e.js" crossorigin="anonymous" defer></script>
     <script src="/assets/js/site.js" defer></script>
+    <script src="/assets/js/vendor/qrcode.js" defer></script>
     <script src="/assets/js/pages/fiche.js" defer></script>
   </head>
   <body>
@@ -87,6 +88,71 @@
         @page {
           size: A4 portrait;
           margin: 0;
+        }
+        /* mode PDF (outils/fiches_pdf.js) : seules les feuilles, à l'échelle 1 */
+        .fh-impr #entete-site,
+        .fh-impr #pied-site,
+        .fh-impr .fh-outils,
+        .fh-impr .fh-ecran {
+          display: none !important;
+        }
+        /* PDF et impression : une feuille = exactement une page A4, mise en page resserrée */
+        .fh-impr .feuille {
+          height: 297mm;
+          min-height: 0;
+          overflow: hidden;
+        }
+        .fh-impr .feuille tbody td,
+        .fh-impr .feuille tbody th {
+          padding-top: 1.3mm;
+          padding-bottom: 1.3mm;
+        }
+        .fh-impr .feuille section {
+          padding-top: 4mm;
+          padding-bottom: 4mm;
+        }
+        .fh-impr .feuille .fh-thermo li {
+          padding-top: 1.5px;
+          padding-bottom: 1.5px;
+        }
+        /* niveaux de resserrement ajoutés par fiche.js quand une fiche très chargée ne tient pas sur la page */
+        .fh-impr .feuille.fh-d1 .fh-thermo li {
+          padding-top: 0.5px;
+          padding-bottom: 0.5px;
+        }
+        .fh-impr .feuille.fh-d2 section {
+          padding-top: 2.5mm;
+          padding-bottom: 2.5mm;
+        }
+        .fh-impr .feuille.fh-d2 tbody td,
+        .fh-impr .feuille.fh-d2 tbody th {
+          padding-top: 0.8mm;
+          padding-bottom: 0.8mm;
+        }
+        .fh-impr .feuille.fh-d3 .fh-bande > div:not(:first-child) {
+          padding-top: 3mm;
+          padding-bottom: 3mm;
+        }
+        .fh-impr .feuille.fh-d4 .fh-corr {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          column-gap: 2mm;
+          row-gap: 0.8mm;
+        }
+        .fh-impr .feuille.fh-d4 .fh-corr li {
+          font-size: 6.2pt;
+        }
+        .fh-impr .feuille.fh-d5 .mt-auto ul {
+          font-size: 7pt;
+        }
+        .fh-impr .feuille.fh-d5 .mt-auto {
+          padding-top: 2mm;
+        }
+        .fh-impr .feuille .fh-corr {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          column-gap: 3mm;
+        }
+        .fh-impr .feuille .fh-corr li {
+          font-size: 6.8pt;
         }
         @media print {
           html,
@@ -163,7 +229,8 @@
             </button>
           </div>
           <a id="fh-fiche" href="#" class="lien ml-auto hidden text-sm sm:inline">Fiche de la ligne</a>
-          <button type="button" id="fh-imprimer" class="bouton bouton-plein"><i class="fa-solid fa-print"></i>Imprimer ou PDF</button>
+          <a id="fh-pdf" href="#" download hidden class="bouton bouton-plein"><i class="fa-solid fa-file-pdf"></i>Télécharger le PDF</a>
+          <button type="button" id="fh-imprimer" class="bouton"><i class="fa-solid fa-print"></i>Imprimer</button>
         </div>
       </div>
 

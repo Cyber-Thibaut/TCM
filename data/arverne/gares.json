@@ -1,26 +1,236 @@
 {
-  "_doc": "Gares Arverne. Clé = nom exact dans Train Empire. tcm = nom de l'arrêt TCM de correspondance (tel qu'affiché dans le calculateur d'itinéraire). voies = voie par axe (1 à 8) ou par défaut (*). Noms Train Empire autres que Clermont-Ferrand, Paris Gare de Lyon et Paris Nord : à vérifier avec getAllStations.",
+  "_doc": "Gares Arverne. Clé = nom exact dans Train Empire. tcm = nom de l'arrêt TCM de correspondance (tel qu'affiché dans le calculateur d'itinéraire). voies = voie par axe (1 à 8) ou par défaut (*). Noms = gares existant dans Train Empire (lines.csv du jeu, 2 décembre 2026).",
   "correspondance_min": 6,
   "gares": {
-    "Clermont-Ferrand": { "nom": "Clermont-Ferrand", "code": "CFD", "ville": "Clermont-Ferrand", "tcm": "Gare de Clermont-Ferrand", "siege": true, "voies": { "1": "2", "2": "1", "3": "4", "4": "5", "5": "3", "6": "1", "7": "6", "8": "4", "*": "3" }, "correspondance_min": 8 },
-    "Royat-Chamalières": { "nom": "Royat-Chamalières", "code": "RYC", "ville": "Chamalières", "tcm": "Gare de Royat-Chamalières", "voies": { "*": "1" } },
-    "Riom-Châtel-Guyon": { "nom": "Riom-Châtel-Guyon", "code": "RIO", "ville": "Riom", "voies": { "*": "A" } },
-    "Volvic": { "nom": "Volvic", "code": "VOL", "ville": "Volvic", "voies": { "*": "1" } },
-    "Vertaizon": { "nom": "Vertaizon", "code": "VTZ", "ville": "Vertaizon", "tcm": "Vertaizon - Gare", "voies": { "*": "1" } },
-    "Issoire": { "nom": "Issoire", "code": "ISS", "ville": "Issoire", "tcm": "Issoire - Gare routière", "voies": { "*": "B" } },
-    "Brioude": { "nom": "Brioude", "code": "BRI", "ville": "Brioude", "voies": { "*": "1" } },
-    "Le Puy-en-Velay": { "nom": "Le Puy-en-Velay", "code": "LPY", "ville": "Le Puy-en-Velay", "voies": { "*": "2" } },
-    "Arvant": { "nom": "Arvant", "code": "ARV", "ville": "Bournoncle-Saint-Pierre", "voies": { "*": "1" } },
-    "Aurillac": { "nom": "Aurillac", "code": "AUR", "ville": "Aurillac", "voies": { "*": "1" } },
-    "Thiers": { "nom": "Thiers", "code": "THI", "ville": "Thiers", "voies": { "*": "1" } },
-    "Vichy": { "nom": "Vichy", "code": "VCH", "ville": "Vichy", "voies": { "*": "2" } },
-    "Moulins-sur-Allier": { "nom": "Moulins-sur-Allier", "code": "MLN", "ville": "Moulins", "voies": { "*": "3" } },
-    "Nevers": { "nom": "Nevers", "code": "NEV", "ville": "Nevers", "voies": { "*": "2" } },
-    "Montluçon-Ville": { "nom": "Montluçon-Ville", "code": "MLV", "ville": "Montluçon", "voies": { "*": "1" } },
-    "Roanne": { "nom": "Roanne", "code": "ROA", "ville": "Roanne", "voies": { "*": "1" } },
-    "Lyon Part-Dieu": { "nom": "Lyon Part-Dieu", "code": "LPD", "ville": "Lyon", "voies": { "*": "H" } },
-    "Paris Gare de Lyon": { "nom": "Paris Gare de Lyon", "code": "PLY", "ville": "Paris", "voies": { "*": "M" } },
-    "Paris Bercy": { "nom": "Paris Bercy", "code": "PBY", "ville": "Paris", "voies": { "*": "4" } },
-    "Paris Nord": { "nom": "Paris Nord", "code": "PNO", "ville": "Paris", "voies": { "*": "11" } }
+    "Clermont-Ferrand": {
+      "nom": "Clermont-Ferrand",
+      "code": "CFD",
+      "ville": "Clermont-Ferrand",
+      "tcm": "Gare de Clermont-Ferrand",
+      "siege": true,
+      "voies": {
+        "1": "2",
+        "2": "1",
+        "3": "4",
+        "4": "5",
+        "5": "3",
+        "6": "1",
+        "7": "6",
+        "8": "4",
+        "*": "3"
+      },
+      "correspondance_min": 8
+    },
+    "Riom-Châtel-Guyon": {
+      "nom": "Riom-Châtel-Guyon",
+      "code": "RIO",
+      "ville": "Riom",
+      "voies": {
+        "*": "A"
+      }
+    },
+    "Volvic": {
+      "nom": "Volvic",
+      "code": "VOL",
+      "ville": "Volvic",
+      "voies": {
+        "*": "1"
+      }
+    },
+    "Issoire": {
+      "nom": "Issoire",
+      "code": "ISS",
+      "ville": "Issoire",
+      "tcm": "Issoire - Gare routière",
+      "voies": {
+        "*": "B"
+      }
+    },
+    "Brioude": {
+      "nom": "Brioude",
+      "code": "BRI",
+      "ville": "Brioude",
+      "voies": {
+        "*": "1"
+      }
+    },
+    "Arvant": {
+      "nom": "Arvant",
+      "code": "ARV",
+      "ville": "Bournoncle-Saint-Pierre",
+      "voies": {
+        "*": "1"
+      }
+    },
+    "Nevers": {
+      "nom": "Nevers",
+      "code": "NEV",
+      "ville": "Nevers",
+      "voies": {
+        "*": "2"
+      }
+    },
+    "Roanne": {
+      "nom": "Roanne",
+      "code": "ROA",
+      "ville": "Roanne",
+      "voies": {
+        "*": "1"
+      }
+    },
+    "Paris Gare de Lyon": {
+      "nom": "Paris Gare de Lyon",
+      "code": "PLY",
+      "ville": "Paris",
+      "voies": {
+        "*": "M"
+      }
+    },
+    "Paris Nord": {
+      "nom": "Paris Nord",
+      "code": "PNO",
+      "ville": "Paris",
+      "voies": {
+        "*": "11"
+      }
+    },
+    "Gannat": {
+      "nom": "Gannat",
+      "voies": {
+        "*": "1"
+      }
+    },
+    "St-Germain des Fossés": {
+      "nom": "St-Germain des Fossés",
+      "voies": {
+        "*": "1"
+      }
+    },
+    "Laqueuille": {
+      "nom": "Laqueuille",
+      "voies": {
+        "*": "1"
+      }
+    },
+    "Eygurande-Merlines": {
+      "nom": "Eygurande-Merlines",
+      "voies": {
+        "*": "1"
+      }
+    },
+    "Ussel": {
+      "nom": "Ussel",
+      "voies": {
+        "*": "1"
+      }
+    },
+    "Meymac": {
+      "nom": "Meymac",
+      "voies": {
+        "*": "1"
+      }
+    },
+    "Limoges-Bénédictins": {
+      "nom": "Limoges-Bénédictins",
+      "voies": {
+        "*": "1"
+      }
+    },
+    "Brive-la-Gaillarde": {
+      "nom": "Brive-la-Gaillarde",
+      "voies": {
+        "*": "1"
+      }
+    },
+    "Vic-le-Comte": {
+      "nom": "Vic-le-Comte",
+      "voies": {
+        "*": "1"
+      }
+    },
+    "St-Georges-d'Aurac": {
+      "nom": "St-Georges-d'Aurac",
+      "voies": {
+        "*": "1"
+      }
+    },
+    "Langogne": {
+      "nom": "Langogne",
+      "voies": {
+        "*": "1"
+      }
+    },
+    "La Bastide-St-Laurent-les-Bains": {
+      "nom": "La Bastide-St-Laurent-les-Bains",
+      "voies": {
+        "*": "1"
+      }
+    },
+    "Génolhac": {
+      "nom": "Génolhac",
+      "voies": {
+        "*": "1"
+      }
+    },
+    "Alès": {
+      "nom": "Alès",
+      "voies": {
+        "*": "1"
+      }
+    },
+    "Nîmes": {
+      "nom": "Nîmes",
+      "voies": {
+        "*": "1"
+      }
+    },
+    "Massiac": {
+      "nom": "Massiac",
+      "voies": {
+        "*": "1"
+      }
+    },
+    "Neussargues": {
+      "nom": "Neussargues",
+      "voies": {
+        "*": "1"
+      }
+    },
+    "St Flour-Chaudes-Aigues": {
+      "nom": "St Flour-Chaudes-Aigues",
+      "voies": {
+        "*": "1"
+      }
+    },
+    "St-Chély-d'Apcher": {
+      "nom": "St-Chély-d'Apcher",
+      "voies": {
+        "*": "1"
+      }
+    },
+    "Millau": {
+      "nom": "Millau",
+      "voies": {
+        "*": "1"
+      }
+    },
+    "Béziers": {
+      "nom": "Béziers",
+      "voies": {
+        "*": "1"
+      }
+    },
+    "St-Étienne-Châteaucreux": {
+      "nom": "St-Étienne-Châteaucreux",
+      "voies": {
+        "*": "1"
+      }
+    },
+    "Lyon Perrache": {
+      "nom": "Lyon Perrache",
+      "voies": {
+        "*": "1"
+      }
+    }
   }
 }

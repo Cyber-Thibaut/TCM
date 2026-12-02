@@ -60,13 +60,21 @@ if (require.main === module)
       if (!ok) echecs++;
       console.log(ok ? "  ✔" : "  ✘ ÉCHEC");
     };
-    await cas("Train direct", "Clermont-Ferrand", "Paris Bercy", 5.5, (r) => r[0] && r[0].trains[0].circulation.numero === "1101");
-    await cas("Train ↔ train à Clermont (8 min mini)", "Le Puy-en-Velay", "Montluçon-Ville", 6, (r) =>
-      r[0] && r[0].trains.length === 2 && r[0].trains[1].circulation.numero !== "3703"
-    );
-    await cas("Bus puis train", "Aéroport Clermont-Ferrand Auvergne", "Lyon Part-Dieu", 11, (r) => r[0] && r[0].etapes.some((e) => e.mode === "bus") && r[0].trains.length >= 1);
-    await cas("Train puis bus", "Paris Bercy", "Aéroport Clermont-Ferrand Auvergne", 6.5, (r) => r[0] && r[0].trains.length && r[0].etapes[r[0].etapes.length - 1].mode === "bus");
-    await cas("Arrêt TCM d'Issoire puis train", "Issoire - Gare routière", "Le Puy-en-Velay", 11.5, (r) => r[0] && r[0].etapes[0].mode === "marche" && r[0].trains.length >= 1);
+    /* cas tirés des horaires Arverne (aucun nom de gare en dur), heure relative au jour testé */
+    const X = env.exemplesTrain();
+    const h = (x) => x.heure.getHours() + x.heure.getMinutes() / 60;
+    const nomDe = (k) => env.I.arrets.find((x) => x.id === k).nom;
+    const trainCas = async (titre, x, verif) => (x ? cas(titre, nomDe(x.de), nomDe(x.a), h(x), verif) : console.log("\n## " + titre + " : pas de cas dans les données"));
+    await trainCas("Train direct depuis le siège", X.direct, (r) => r[0] && r[0].trains[0].circulation.numero === X.direct.circulation.numero);
+    await trainCas("Train ↔ train au siège (temps minimum respecté)", X.trainTrain, (r) => {
+      const t = r[0] && r[0].trains;
+      if (!t || t.length !== 2) return false;
+      const attente = (t[1].debut - t[0].fin) / 60000;
+      return attente >= env.gares[t[0].vers].correspondance;
+    });
+    await trainCas("Arrêt TCM puis train", X.busTrain, (r) => r[0] && r[0].etapes[0].mode === "marche" && r[0].trains.length >= 1);
+    await trainCas("Train puis bus", X.trainBus, (r) => r[0] && r[0].trains.length && r[0].etapes[r[0].etapes.length - 1].mode === "bus");
+    await trainCas("Autre gare reliée au TCM", X.relie, (r) => r[0] && r[0].etapes[0].mode === "marche" && r[0].trains.length >= 1);
     await cas("Bus seul (inchangé)", "L'Attaque", "Pôle Tertiaire", 8, (r) => r[0] && !r[0].trains.length);
     console.log(echecs ? `\n${echecs} cas en échec` : "\nTous les cas passent");
     process.exit(echecs ? 1 : 0);

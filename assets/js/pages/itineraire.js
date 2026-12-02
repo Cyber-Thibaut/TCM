@@ -63,12 +63,14 @@
     ["Gare de Clermont-Ferrand", "Aéroport Clermont-Ferrand Auvergne"],
     ["L'Attaque", "Pôle Tertiaire"],
     ["Campus Alan Turing", "Gare de Clermont-Ferrand"],
-    ["Place de Jaude", "Paris Bercy", true],
-    ["Le Puy-en-Velay", "Montluçon-Ville", true],
-    ["Lyon Part-Dieu", "Chamalières - Centre", true],
   ]
-    .map(([x, y, t]) => [parNom(x), parNom(y), t])
-    .filter(([x, y, t]) => x && y && (!t || avecArverne));
+    .map(([x, y]) => [parNom(x), parNom(y)])
+    .filter(([x, y]) => x && y);
+  /* exemples avec train : tirés des horaires Arverne, pour suivre les gares réellement desservies */
+  if (avecArverne) {
+    const X = env.exemplesTrain();
+    for (const k of ["busTrain", "trainTrain", "trainBus"]) if (X[k] && A[X[k].de] && A[X[k].a]) exemples.push([A[X[k].de], A[X[k].a], true]);
+  }
   $("#exemples").innerHTML = exemples
     .map(
       ([x, y, t]) => `<li><a href="?de=${x.id}&a=${y.id}" class="group flex items-center gap-4 border-b border-trait py-4 transition-colors hover:bg-carte md:px-3">

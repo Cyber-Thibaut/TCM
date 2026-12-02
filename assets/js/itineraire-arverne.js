@@ -102,7 +102,7 @@
             const id = PREFIXE + TCM.cleNom(g.nom || nom).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
             const tcm = g.tcm ? parNom[TCM.cleNom(g.tcm)] : null;
             const corr = ARV.correspondanceMin(nom);
-            gares[id] = { nom: g.nom || nom, cle: g.cle || nom, code: g.code || "", ville: g.ville || "", tcm: tcm ? tcm.id : null, correspondance: corr, marche: corr };
+            gares[id] = { nom: g.nom || nom, cle: g.cle || nom, siege: !!g.siege, code: g.code || "", ville: g.ville || "", tcm: tcm ? tcm.id : null, correspondance: corr, marche: corr };
             parCle[TCM.cleNom(g.cle || nom)] = id;
             I.arrets.push({
               id,
@@ -173,6 +173,45 @@
             await preparer(d);
             const per = periodes[TCM.iso(d)];
             return { per, moment: TCM.momentDu(d, per.jour) };
+          },
+          /* exemples tirés des données (aucun nom de gare écrit en dur) :
+             direct (siège → terminus), busTrain (arrêt TCM du siège → terminus), trainTrain (deux axes avec
+             correspondance au siège), trainBus (terminus → arrêt TCM le plus desservi), relie (autre gare reliée au TCM) */
+          exemplesTrain() {
+            const out = {};
+            if (!env.D || !env.D.circulations.length) return out;
+            const C = env.D.circulations.filter((c) => (c.jour || 0) === 0 && c.etat !== "supprime");
+            const siege = Object.keys(gares).find((k) => gares[k].siege) || Object.keys(gares)[0];
+            const hDep = (c, k) => c.arrets[k].heureDepart;
+            const idx = (c, g) => c.arrets.findIndex((a) => idGare(a.gare) === g);
+            const rang = { express: 0, regio: 1, navette: 2 };
+            const partants = C.filter((c) => idx(c, siege) === 0).sort((x, y) => (rang[x.gamme] ?? 3) - (rang[y.gamme] ?? 3) || x.heureDepart - y.heureDepart);
+            const c0 = partants[0];
+            if (c0) {
+              out.direct = { de: siege, a: idGare(c0.terminus), heure: plus(c0.heureDepart, -30), circulation: c0 };
+              if (gares[siege].tcm) out.busTrain = { de: gares[siege].tcm, a: idGare(c0.terminus), heure: plus(c0.heureDepart, -60), circulation: c0 };
+            }
+            let best = null;
+            for (const c1 of C) {
+              const i = idx(c1, siege);
+              if (i <= 0 || i !== c1.arrets.length - 1) continue;
+              const t1 = c1.arrets[i].heureArrivee;
+              for (const c2 of partants) {
+                if (c2.axe === c1.axe || idGare(c2.terminus) === idGare(c1.origine)) continue;
+                const w = (hDep(c2, 0) - t1) / 60000;
+                if (w >= gares[siege].correspondance && (!best || w < best.w)) best = { w, c1, c2 };
+              }
+            }
+            if (best) out.trainTrain = { de: idGare(best.c1.origine), a: idGare(best.c2.terminus), heure: plus(best.c1.heureDepart, -15), attendu: [best.c1, best.c2] };
+            const arrivant = C.find((c) => idx(c, siege) === c.arrets.length - 1 && c.arrets.length > 2);
+            const pivot = I.arrets.filter((x) => !x.arverne && !x.partage && x.id !== gares[siege].tcm).sort((x, y) => y.lignes.length - x.lignes.length)[0];
+            if (arrivant && pivot && gares[siege].tcm) out.trainBus = { de: idGare(arrivant.origine), a: pivot.id, heure: plus(arrivant.heureDepart, -15), circulation: arrivant };
+            const autre = Object.keys(gares).find((k) => k !== siege && gares[k].tcm);
+            if (autre) {
+              const c = C.find((x) => idx(x, autre) >= 0 && idx(x, autre) < x.arrets.length - 1);
+              if (c) out.relie = { de: gares[autre].tcm, a: idGare(c.terminus), heure: plus(c.arrets[idx(c, autre)].heureDepart, -40), circulation: c };
+            }
+            return out;
           },
           /* après un incident publié ou simulé : relire le flux, le graphe des gares ne change pas */
           async recharger() {

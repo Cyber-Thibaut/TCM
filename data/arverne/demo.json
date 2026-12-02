@@ -1,0 +1,2688 @@
+{
+ "_doc": "Données de démonstration Arverne (fictives), même format que /api/arverne. Les heures valent pour aujourd'hui (jour 0) et demain (jour 1), quelle que soit la date.",
+ "genere": null,
+ "source": "demo",
+ "date": null,
+ "circulations": [
+  {
+   "id": "3702-0",
+   "numero": "3702",
+   "nom": "3702",
+   "gamme": "navette",
+   "service": "Navette",
+   "axe": 7,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": "SNCF Z 27500 (ZGC)",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 15.36,
+    "seconde": 11.52
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Montluçon-Ville",
+     "arrivee": null,
+     "depart": "06:00"
+    },
+    {
+     "gare": "Volvic",
+     "arrivee": "07:12",
+     "depart": "07:14"
+    },
+    {
+     "gare": "Royat-Chamalières",
+     "arrivee": "07:29",
+     "depart": "07:31"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "07:36",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "1101-0",
+   "numero": "1101",
+   "nom": "1101",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 1,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": "SNCF Corail Intercités VTU A10 + BB 26000",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 31.68,
+    "seconde": 23.76
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": null,
+     "depart": "06:02"
+    },
+    {
+     "gare": "Riom-Châtel-Guyon",
+     "arrivee": "06:13",
+     "depart": "06:15"
+    },
+    {
+     "gare": "Vichy",
+     "arrivee": "06:35",
+     "depart": "06:37"
+    },
+    {
+     "gare": "Moulins-sur-Allier",
+     "arrivee": "07:04",
+     "depart": "07:06"
+    },
+    {
+     "gare": "Nevers",
+     "arrivee": "07:42",
+     "depart": "07:44"
+    },
+    {
+     "gare": "Paris Bercy",
+     "arrivee": "09:20",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "2302-0",
+   "numero": "2302",
+   "nom": "2302",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 3,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": "SNCF B 81500",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 20.48,
+    "seconde": 15.36
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Le Puy-en-Velay",
+     "arrivee": null,
+     "depart": "06:15"
+    },
+    {
+     "gare": "Brioude",
+     "arrivee": "07:25",
+     "depart": "07:27"
+    },
+    {
+     "gare": "Arvant",
+     "arrivee": "07:38",
+     "depart": "07:40"
+    },
+    {
+     "gare": "Issoire",
+     "arrivee": "07:56",
+     "depart": "07:58"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "08:23",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "3701-0",
+   "numero": "3701",
+   "nom": "3701",
+   "gamme": "navette",
+   "service": "Navette",
+   "axe": 7,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": "SNCF Z 27500 (ZGC)",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 15.36,
+    "seconde": 11.52
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": null,
+     "depart": "06:30"
+    },
+    {
+     "gare": "Royat-Chamalières",
+     "arrivee": "06:37",
+     "depart": "06:39"
+    },
+    {
+     "gare": "Volvic",
+     "arrivee": "06:54",
+     "depart": "06:56"
+    },
+    {
+     "gare": "Montluçon-Ville",
+     "arrivee": "08:06",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "2201-0",
+   "numero": "2201",
+   "nom": "2201",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 2,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": "SNCF X 73500",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 26.88,
+    "seconde": 20.16
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": null,
+     "depart": "06:40"
+    },
+    {
+     "gare": "Vertaizon",
+     "arrivee": "06:54",
+     "depart": "06:56"
+    },
+    {
+     "gare": "Thiers",
+     "arrivee": "07:18",
+     "depart": "07:20"
+    },
+    {
+     "gare": "Roanne",
+     "arrivee": "08:12",
+     "depart": "08:14"
+    },
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": "09:28",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "1102-0",
+   "numero": "1102",
+   "nom": "1102",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 1,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": "SNCF Corail Intercités VTU A10 + BB 26000",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 31.84,
+    "seconde": 23.88
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Paris Bercy",
+     "arrivee": null,
+     "depart": "07:00"
+    },
+    {
+     "gare": "Nevers",
+     "arrivee": "08:38",
+     "depart": "08:40"
+    },
+    {
+     "gare": "Moulins-sur-Allier",
+     "arrivee": "09:16",
+     "depart": "09:18"
+    },
+    {
+     "gare": "Vichy",
+     "arrivee": "09:45",
+     "depart": "09:47"
+    },
+    {
+     "gare": "Riom-Châtel-Guyon",
+     "arrivee": "10:07",
+     "depart": "10:09"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "10:19",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "2202-0",
+   "numero": "2202",
+   "nom": "2202",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 2,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": "SNCF X 73500",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 26.88,
+    "seconde": 20.16
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": null,
+     "depart": "07:15"
+    },
+    {
+     "gare": "Roanne",
+     "arrivee": "08:31",
+     "depart": "08:33"
+    },
+    {
+     "gare": "Thiers",
+     "arrivee": "09:25",
+     "depart": "09:27"
+    },
+    {
+     "gare": "Vertaizon",
+     "arrivee": "09:49",
+     "depart": "09:51"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "10:03",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "2301-0",
+   "numero": "2301",
+   "nom": "2301",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 3,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": "SNCF B 81500",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 20.48,
+    "seconde": 15.36
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": null,
+     "depart": "07:20"
+    },
+    {
+     "gare": "Issoire",
+     "arrivee": "07:47",
+     "depart": "07:49"
+    },
+    {
+     "gare": "Arvant",
+     "arrivee": "08:05",
+     "depart": "08:07"
+    },
+    {
+     "gare": "Brioude",
+     "arrivee": "08:18",
+     "depart": "08:20"
+    },
+    {
+     "gare": "Le Puy-en-Velay",
+     "arrivee": "09:28",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "3703-0",
+   "numero": "3703",
+   "nom": "3703",
+   "gamme": "navette",
+   "service": "Navette",
+   "axe": 7,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": "SNCF Z 27500 (ZGC)",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 15.36,
+    "seconde": 11.52
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": null,
+     "depart": "08:30"
+    },
+    {
+     "gare": "Royat-Chamalières",
+     "arrivee": "08:37",
+     "depart": "08:39"
+    },
+    {
+     "gare": "Volvic",
+     "arrivee": "08:54",
+     "depart": "08:56"
+    },
+    {
+     "gare": "Montluçon-Ville",
+     "arrivee": "10:06",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "3704-0",
+   "numero": "3704",
+   "nom": "3704",
+   "gamme": "navette",
+   "service": "Navette",
+   "axe": 7,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": "SNCF Z 27500 (ZGC)",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 15.36,
+    "seconde": 11.52
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Montluçon-Ville",
+     "arrivee": null,
+     "depart": "09:00"
+    },
+    {
+     "gare": "Volvic",
+     "arrivee": "10:12",
+     "depart": "10:14"
+    },
+    {
+     "gare": "Royat-Chamalières",
+     "arrivee": "10:29",
+     "depart": "10:31"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "10:36",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "1103-0",
+   "numero": "1103",
+   "nom": "1103",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 1,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": "SNCF Corail Intercités VTU A10 + BB 26000",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 31.68,
+    "seconde": 23.76
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": null,
+     "depart": "09:58"
+    },
+    {
+     "gare": "Riom-Châtel-Guyon",
+     "arrivee": "10:09",
+     "depart": "10:11"
+    },
+    {
+     "gare": "Vichy",
+     "arrivee": "10:31",
+     "depart": "10:33"
+    },
+    {
+     "gare": "Moulins-sur-Allier",
+     "arrivee": "11:00",
+     "depart": "11:02"
+    },
+    {
+     "gare": "Nevers",
+     "arrivee": "11:38",
+     "depart": "11:40"
+    },
+    {
+     "gare": "Paris Bercy",
+     "arrivee": "13:16",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "2304-0",
+   "numero": "2304",
+   "nom": "2304",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 3,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": "SNCF B 81500",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 20.48,
+    "seconde": 15.36
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Le Puy-en-Velay",
+     "arrivee": null,
+     "depart": "10:15"
+    },
+    {
+     "gare": "Brioude",
+     "arrivee": "11:25",
+     "depart": "11:27"
+    },
+    {
+     "gare": "Arvant",
+     "arrivee": "11:38",
+     "depart": "11:40"
+    },
+    {
+     "gare": "Issoire",
+     "arrivee": "11:56",
+     "depart": "11:58"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "12:23",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "1104-0",
+   "numero": "1104",
+   "nom": "1104",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 1,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": "SNCF Corail Intercités VTU A10 + BB 26000",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 31.84,
+    "seconde": 23.88
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Paris Bercy",
+     "arrivee": null,
+     "depart": "11:00"
+    },
+    {
+     "gare": "Nevers",
+     "arrivee": "12:38",
+     "depart": "12:40"
+    },
+    {
+     "gare": "Moulins-sur-Allier",
+     "arrivee": "13:16",
+     "depart": "13:18"
+    },
+    {
+     "gare": "Vichy",
+     "arrivee": "13:45",
+     "depart": "13:47"
+    },
+    {
+     "gare": "Riom-Châtel-Guyon",
+     "arrivee": "14:07",
+     "depart": "14:09"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "14:19",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "2303-0",
+   "numero": "2303",
+   "nom": "2303",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 3,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": "SNCF B 81500",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 20.48,
+    "seconde": 15.36
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": null,
+     "depart": "12:20"
+    },
+    {
+     "gare": "Issoire",
+     "arrivee": "12:47",
+     "depart": "12:49"
+    },
+    {
+     "gare": "Arvant",
+     "arrivee": "13:05",
+     "depart": "13:07"
+    },
+    {
+     "gare": "Brioude",
+     "arrivee": "13:18",
+     "depart": "13:20"
+    },
+    {
+     "gare": "Le Puy-en-Velay",
+     "arrivee": "14:28",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "3705-0",
+   "numero": "3705",
+   "nom": "3705",
+   "gamme": "navette",
+   "service": "Navette",
+   "axe": 7,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": "SNCF Z 27500 (ZGC)",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 15.36,
+    "seconde": 11.52
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": null,
+     "depart": "12:30"
+    },
+    {
+     "gare": "Royat-Chamalières",
+     "arrivee": "12:37",
+     "depart": "12:39"
+    },
+    {
+     "gare": "Volvic",
+     "arrivee": "12:54",
+     "depart": "12:56"
+    },
+    {
+     "gare": "Montluçon-Ville",
+     "arrivee": "14:06",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "2203-0",
+   "numero": "2203",
+   "nom": "2203",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 2,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": "SNCF X 73500",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 26.88,
+    "seconde": 20.16
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": null,
+     "depart": "12:40"
+    },
+    {
+     "gare": "Vertaizon",
+     "arrivee": "12:54",
+     "depart": "12:56"
+    },
+    {
+     "gare": "Thiers",
+     "arrivee": "13:18",
+     "depart": "13:20"
+    },
+    {
+     "gare": "Roanne",
+     "arrivee": "14:12",
+     "depart": "14:14"
+    },
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": "15:28",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "3706-0",
+   "numero": "3706",
+   "nom": "3706",
+   "gamme": "navette",
+   "service": "Navette",
+   "axe": 7,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": "SNCF Z 27500 (ZGC)",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 15.36,
+    "seconde": 11.52
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Montluçon-Ville",
+     "arrivee": null,
+     "depart": "13:00"
+    },
+    {
+     "gare": "Volvic",
+     "arrivee": "14:12",
+     "depart": "14:14"
+    },
+    {
+     "gare": "Royat-Chamalières",
+     "arrivee": "14:29",
+     "depart": "14:31"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "14:36",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "2204-0",
+   "numero": "2204",
+   "nom": "2204",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 2,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": "SNCF X 73500",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 26.88,
+    "seconde": 20.16
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": null,
+     "depart": "13:15"
+    },
+    {
+     "gare": "Roanne",
+     "arrivee": "14:31",
+     "depart": "14:33"
+    },
+    {
+     "gare": "Thiers",
+     "arrivee": "15:25",
+     "depart": "15:27"
+    },
+    {
+     "gare": "Vertaizon",
+     "arrivee": "15:49",
+     "depart": "15:51"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "16:03",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "1105-0",
+   "numero": "1105",
+   "nom": "1105",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 1,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": "SNCF Corail Intercités VTU A10 + BB 26000",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 31.68,
+    "seconde": 23.76
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": null,
+     "depart": "13:58"
+    },
+    {
+     "gare": "Riom-Châtel-Guyon",
+     "arrivee": "14:09",
+     "depart": "14:11"
+    },
+    {
+     "gare": "Vichy",
+     "arrivee": "14:31",
+     "depart": "14:33"
+    },
+    {
+     "gare": "Moulins-sur-Allier",
+     "arrivee": "15:00",
+     "depart": "15:02"
+    },
+    {
+     "gare": "Nevers",
+     "arrivee": "15:38",
+     "depart": "15:40"
+    },
+    {
+     "gare": "Paris Bercy",
+     "arrivee": "17:16",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "1106-0",
+   "numero": "1106",
+   "nom": "1106",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 1,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": "SNCF Corail Intercités VTU A10 + BB 26000",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 31.84,
+    "seconde": 23.88
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Paris Bercy",
+     "arrivee": null,
+     "depart": "15:00"
+    },
+    {
+     "gare": "Nevers",
+     "arrivee": "16:38",
+     "depart": "16:40"
+    },
+    {
+     "gare": "Moulins-sur-Allier",
+     "arrivee": "17:16",
+     "depart": "17:18"
+    },
+    {
+     "gare": "Vichy",
+     "arrivee": "17:45",
+     "depart": "17:47"
+    },
+    {
+     "gare": "Riom-Châtel-Guyon",
+     "arrivee": "18:07",
+     "depart": "18:09"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "18:19",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "2306-0",
+   "numero": "2306",
+   "nom": "2306",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 3,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": "SNCF B 81500",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 20.48,
+    "seconde": 15.36
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Le Puy-en-Velay",
+     "arrivee": null,
+     "depart": "16:15"
+    },
+    {
+     "gare": "Brioude",
+     "arrivee": "17:25",
+     "depart": "17:27"
+    },
+    {
+     "gare": "Arvant",
+     "arrivee": "17:38",
+     "depart": "17:40"
+    },
+    {
+     "gare": "Issoire",
+     "arrivee": "17:56",
+     "depart": "17:58"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "18:23",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "3707-0",
+   "numero": "3707",
+   "nom": "3707",
+   "gamme": "navette",
+   "service": "Navette",
+   "axe": 7,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": "SNCF Z 27500 (ZGC)",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 15.36,
+    "seconde": 11.52
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": null,
+     "depart": "16:30"
+    },
+    {
+     "gare": "Royat-Chamalières",
+     "arrivee": "16:37",
+     "depart": "16:39"
+    },
+    {
+     "gare": "Volvic",
+     "arrivee": "16:54",
+     "depart": "16:56"
+    },
+    {
+     "gare": "Montluçon-Ville",
+     "arrivee": "18:06",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "3708-0",
+   "numero": "3708",
+   "nom": "3708",
+   "gamme": "navette",
+   "service": "Navette",
+   "axe": 7,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": "SNCF Z 27500 (ZGC)",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 15.36,
+    "seconde": 11.52
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Montluçon-Ville",
+     "arrivee": null,
+     "depart": "17:00"
+    },
+    {
+     "gare": "Volvic",
+     "arrivee": "18:12",
+     "depart": "18:14"
+    },
+    {
+     "gare": "Royat-Chamalières",
+     "arrivee": "18:29",
+     "depart": "18:31"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "18:36",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "2205-0",
+   "numero": "2205",
+   "nom": "2205",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 2,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": "SNCF X 73500",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 26.88,
+    "seconde": 20.16
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": null,
+     "depart": "17:10"
+    },
+    {
+     "gare": "Vertaizon",
+     "arrivee": "17:24",
+     "depart": "17:26"
+    },
+    {
+     "gare": "Thiers",
+     "arrivee": "17:48",
+     "depart": "17:50"
+    },
+    {
+     "gare": "Roanne",
+     "arrivee": "18:42",
+     "depart": "18:44"
+    },
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": "19:58",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "1107-0",
+   "numero": "1107",
+   "nom": "1107",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 1,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": "SNCF Corail Intercités VTU A10 + BB 26000",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 31.68,
+    "seconde": 23.76
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": null,
+     "depart": "17:58"
+    },
+    {
+     "gare": "Riom-Châtel-Guyon",
+     "arrivee": "18:09",
+     "depart": "18:11"
+    },
+    {
+     "gare": "Vichy",
+     "arrivee": "18:31",
+     "depart": "18:33"
+    },
+    {
+     "gare": "Moulins-sur-Allier",
+     "arrivee": "19:00",
+     "depart": "19:02"
+    },
+    {
+     "gare": "Nevers",
+     "arrivee": "19:38",
+     "depart": "19:40"
+    },
+    {
+     "gare": "Paris Bercy",
+     "arrivee": "21:16",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "2206-0",
+   "numero": "2206",
+   "nom": "2206",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 2,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": "SNCF X 73500",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 26.88,
+    "seconde": 20.16
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": null,
+     "depart": "18:05"
+    },
+    {
+     "gare": "Roanne",
+     "arrivee": "19:21",
+     "depart": "19:23"
+    },
+    {
+     "gare": "Thiers",
+     "arrivee": "20:15",
+     "depart": "20:17"
+    },
+    {
+     "gare": "Vertaizon",
+     "arrivee": "20:39",
+     "depart": "20:41"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "20:53",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "2305-0",
+   "numero": "2305",
+   "nom": "2305",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 3,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": "SNCF B 81500",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 20.48,
+    "seconde": 15.36
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": null,
+     "depart": "18:20"
+    },
+    {
+     "gare": "Issoire",
+     "arrivee": "18:47",
+     "depart": "18:49"
+    },
+    {
+     "gare": "Arvant",
+     "arrivee": "19:05",
+     "depart": "19:07"
+    },
+    {
+     "gare": "Brioude",
+     "arrivee": "19:18",
+     "depart": "19:20"
+    },
+    {
+     "gare": "Le Puy-en-Velay",
+     "arrivee": "20:28",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "3709-0",
+   "numero": "3709",
+   "nom": "3709",
+   "gamme": "navette",
+   "service": "Navette",
+   "axe": 7,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": "SNCF Z 27500 (ZGC)",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 15.36,
+    "seconde": 11.52
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": null,
+     "depart": "18:30"
+    },
+    {
+     "gare": "Royat-Chamalières",
+     "arrivee": "18:37",
+     "depart": "18:39"
+    },
+    {
+     "gare": "Volvic",
+     "arrivee": "18:54",
+     "depart": "18:56"
+    },
+    {
+     "gare": "Montluçon-Ville",
+     "arrivee": "20:06",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "1108-0",
+   "numero": "1108",
+   "nom": "1108",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 1,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": "SNCF Corail Intercités VTU A10 + BB 26000",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 31.84,
+    "seconde": 23.88
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Paris Bercy",
+     "arrivee": null,
+     "depart": "19:00"
+    },
+    {
+     "gare": "Nevers",
+     "arrivee": "20:38",
+     "depart": "20:40"
+    },
+    {
+     "gare": "Moulins-sur-Allier",
+     "arrivee": "21:16",
+     "depart": "21:18"
+    },
+    {
+     "gare": "Vichy",
+     "arrivee": "21:45",
+     "depart": "21:47"
+    },
+    {
+     "gare": "Riom-Châtel-Guyon",
+     "arrivee": "22:07",
+     "depart": "22:09"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "22:19",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "3710-0",
+   "numero": "3710",
+   "nom": "3710",
+   "gamme": "navette",
+   "service": "Navette",
+   "axe": 7,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": "SNCF Z 27500 (ZGC)",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 15.36,
+    "seconde": 11.52
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Montluçon-Ville",
+     "arrivee": null,
+     "depart": "19:00"
+    },
+    {
+     "gare": "Volvic",
+     "arrivee": "20:12",
+     "depart": "20:14"
+    },
+    {
+     "gare": "Royat-Chamalières",
+     "arrivee": "20:29",
+     "depart": "20:31"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "20:36",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "3702-1",
+   "numero": "3702",
+   "nom": "3702",
+   "gamme": "navette",
+   "service": "Navette",
+   "axe": 7,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": "SNCF Z 27500 (ZGC)",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 15.36,
+    "seconde": 11.52
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Montluçon-Ville",
+     "arrivee": null,
+     "depart": "06:00"
+    },
+    {
+     "gare": "Volvic",
+     "arrivee": "07:12",
+     "depart": "07:14"
+    },
+    {
+     "gare": "Royat-Chamalières",
+     "arrivee": "07:29",
+     "depart": "07:31"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "07:36",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "1101-1",
+   "numero": "1101",
+   "nom": "1101",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 1,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": "SNCF Corail Intercités VTU A10 + BB 26000",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 31.68,
+    "seconde": 23.76
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": null,
+     "depart": "06:02"
+    },
+    {
+     "gare": "Riom-Châtel-Guyon",
+     "arrivee": "06:13",
+     "depart": "06:15"
+    },
+    {
+     "gare": "Vichy",
+     "arrivee": "06:35",
+     "depart": "06:37"
+    },
+    {
+     "gare": "Moulins-sur-Allier",
+     "arrivee": "07:04",
+     "depart": "07:06"
+    },
+    {
+     "gare": "Nevers",
+     "arrivee": "07:42",
+     "depart": "07:44"
+    },
+    {
+     "gare": "Paris Bercy",
+     "arrivee": "09:20",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "2302-1",
+   "numero": "2302",
+   "nom": "2302",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 3,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": "SNCF B 81500",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 20.48,
+    "seconde": 15.36
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Le Puy-en-Velay",
+     "arrivee": null,
+     "depart": "06:15"
+    },
+    {
+     "gare": "Brioude",
+     "arrivee": "07:25",
+     "depart": "07:27"
+    },
+    {
+     "gare": "Arvant",
+     "arrivee": "07:38",
+     "depart": "07:40"
+    },
+    {
+     "gare": "Issoire",
+     "arrivee": "07:56",
+     "depart": "07:58"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "08:23",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "3701-1",
+   "numero": "3701",
+   "nom": "3701",
+   "gamme": "navette",
+   "service": "Navette",
+   "axe": 7,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": "SNCF Z 27500 (ZGC)",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 15.36,
+    "seconde": 11.52
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": null,
+     "depart": "06:30"
+    },
+    {
+     "gare": "Royat-Chamalières",
+     "arrivee": "06:37",
+     "depart": "06:39"
+    },
+    {
+     "gare": "Volvic",
+     "arrivee": "06:54",
+     "depart": "06:56"
+    },
+    {
+     "gare": "Montluçon-Ville",
+     "arrivee": "08:06",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "2201-1",
+   "numero": "2201",
+   "nom": "2201",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 2,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": "SNCF X 73500",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 26.88,
+    "seconde": 20.16
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": null,
+     "depart": "06:40"
+    },
+    {
+     "gare": "Vertaizon",
+     "arrivee": "06:54",
+     "depart": "06:56"
+    },
+    {
+     "gare": "Thiers",
+     "arrivee": "07:18",
+     "depart": "07:20"
+    },
+    {
+     "gare": "Roanne",
+     "arrivee": "08:12",
+     "depart": "08:14"
+    },
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": "09:28",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "1102-1",
+   "numero": "1102",
+   "nom": "1102",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 1,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": "SNCF Corail Intercités VTU A10 + BB 26000",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 31.84,
+    "seconde": 23.88
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Paris Bercy",
+     "arrivee": null,
+     "depart": "07:00"
+    },
+    {
+     "gare": "Nevers",
+     "arrivee": "08:38",
+     "depart": "08:40"
+    },
+    {
+     "gare": "Moulins-sur-Allier",
+     "arrivee": "09:16",
+     "depart": "09:18"
+    },
+    {
+     "gare": "Vichy",
+     "arrivee": "09:45",
+     "depart": "09:47"
+    },
+    {
+     "gare": "Riom-Châtel-Guyon",
+     "arrivee": "10:07",
+     "depart": "10:09"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "10:19",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "2202-1",
+   "numero": "2202",
+   "nom": "2202",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 2,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": "SNCF X 73500",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 26.88,
+    "seconde": 20.16
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": null,
+     "depart": "07:15"
+    },
+    {
+     "gare": "Roanne",
+     "arrivee": "08:31",
+     "depart": "08:33"
+    },
+    {
+     "gare": "Thiers",
+     "arrivee": "09:25",
+     "depart": "09:27"
+    },
+    {
+     "gare": "Vertaizon",
+     "arrivee": "09:49",
+     "depart": "09:51"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "10:03",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "2301-1",
+   "numero": "2301",
+   "nom": "2301",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 3,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": "SNCF B 81500",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 20.48,
+    "seconde": 15.36
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": null,
+     "depart": "07:20"
+    },
+    {
+     "gare": "Issoire",
+     "arrivee": "07:47",
+     "depart": "07:49"
+    },
+    {
+     "gare": "Arvant",
+     "arrivee": "08:05",
+     "depart": "08:07"
+    },
+    {
+     "gare": "Brioude",
+     "arrivee": "08:18",
+     "depart": "08:20"
+    },
+    {
+     "gare": "Le Puy-en-Velay",
+     "arrivee": "09:28",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "3703-1",
+   "numero": "3703",
+   "nom": "3703",
+   "gamme": "navette",
+   "service": "Navette",
+   "axe": 7,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": "SNCF Z 27500 (ZGC)",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 15.36,
+    "seconde": 11.52
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": null,
+     "depart": "08:30"
+    },
+    {
+     "gare": "Royat-Chamalières",
+     "arrivee": "08:37",
+     "depart": "08:39"
+    },
+    {
+     "gare": "Volvic",
+     "arrivee": "08:54",
+     "depart": "08:56"
+    },
+    {
+     "gare": "Montluçon-Ville",
+     "arrivee": "10:06",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "3704-1",
+   "numero": "3704",
+   "nom": "3704",
+   "gamme": "navette",
+   "service": "Navette",
+   "axe": 7,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": "SNCF Z 27500 (ZGC)",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 15.36,
+    "seconde": 11.52
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Montluçon-Ville",
+     "arrivee": null,
+     "depart": "09:00"
+    },
+    {
+     "gare": "Volvic",
+     "arrivee": "10:12",
+     "depart": "10:14"
+    },
+    {
+     "gare": "Royat-Chamalières",
+     "arrivee": "10:29",
+     "depart": "10:31"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "10:36",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "1103-1",
+   "numero": "1103",
+   "nom": "1103",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 1,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": "SNCF Corail Intercités VTU A10 + BB 26000",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 31.68,
+    "seconde": 23.76
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": null,
+     "depart": "09:58"
+    },
+    {
+     "gare": "Riom-Châtel-Guyon",
+     "arrivee": "10:09",
+     "depart": "10:11"
+    },
+    {
+     "gare": "Vichy",
+     "arrivee": "10:31",
+     "depart": "10:33"
+    },
+    {
+     "gare": "Moulins-sur-Allier",
+     "arrivee": "11:00",
+     "depart": "11:02"
+    },
+    {
+     "gare": "Nevers",
+     "arrivee": "11:38",
+     "depart": "11:40"
+    },
+    {
+     "gare": "Paris Bercy",
+     "arrivee": "13:16",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "2304-1",
+   "numero": "2304",
+   "nom": "2304",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 3,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": "SNCF B 81500",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 20.48,
+    "seconde": 15.36
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Le Puy-en-Velay",
+     "arrivee": null,
+     "depart": "10:15"
+    },
+    {
+     "gare": "Brioude",
+     "arrivee": "11:25",
+     "depart": "11:27"
+    },
+    {
+     "gare": "Arvant",
+     "arrivee": "11:38",
+     "depart": "11:40"
+    },
+    {
+     "gare": "Issoire",
+     "arrivee": "11:56",
+     "depart": "11:58"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "12:23",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "1104-1",
+   "numero": "1104",
+   "nom": "1104",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 1,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": "SNCF Corail Intercités VTU A10 + BB 26000",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 31.84,
+    "seconde": 23.88
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Paris Bercy",
+     "arrivee": null,
+     "depart": "11:00"
+    },
+    {
+     "gare": "Nevers",
+     "arrivee": "12:38",
+     "depart": "12:40"
+    },
+    {
+     "gare": "Moulins-sur-Allier",
+     "arrivee": "13:16",
+     "depart": "13:18"
+    },
+    {
+     "gare": "Vichy",
+     "arrivee": "13:45",
+     "depart": "13:47"
+    },
+    {
+     "gare": "Riom-Châtel-Guyon",
+     "arrivee": "14:07",
+     "depart": "14:09"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "14:19",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "2303-1",
+   "numero": "2303",
+   "nom": "2303",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 3,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": "SNCF B 81500",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 20.48,
+    "seconde": 15.36
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": null,
+     "depart": "12:20"
+    },
+    {
+     "gare": "Issoire",
+     "arrivee": "12:47",
+     "depart": "12:49"
+    },
+    {
+     "gare": "Arvant",
+     "arrivee": "13:05",
+     "depart": "13:07"
+    },
+    {
+     "gare": "Brioude",
+     "arrivee": "13:18",
+     "depart": "13:20"
+    },
+    {
+     "gare": "Le Puy-en-Velay",
+     "arrivee": "14:28",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "3705-1",
+   "numero": "3705",
+   "nom": "3705",
+   "gamme": "navette",
+   "service": "Navette",
+   "axe": 7,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": "SNCF Z 27500 (ZGC)",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 15.36,
+    "seconde": 11.52
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": null,
+     "depart": "12:30"
+    },
+    {
+     "gare": "Royat-Chamalières",
+     "arrivee": "12:37",
+     "depart": "12:39"
+    },
+    {
+     "gare": "Volvic",
+     "arrivee": "12:54",
+     "depart": "12:56"
+    },
+    {
+     "gare": "Montluçon-Ville",
+     "arrivee": "14:06",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "2203-1",
+   "numero": "2203",
+   "nom": "2203",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 2,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": "SNCF X 73500",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 26.88,
+    "seconde": 20.16
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": null,
+     "depart": "12:40"
+    },
+    {
+     "gare": "Vertaizon",
+     "arrivee": "12:54",
+     "depart": "12:56"
+    },
+    {
+     "gare": "Thiers",
+     "arrivee": "13:18",
+     "depart": "13:20"
+    },
+    {
+     "gare": "Roanne",
+     "arrivee": "14:12",
+     "depart": "14:14"
+    },
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": "15:28",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "3706-1",
+   "numero": "3706",
+   "nom": "3706",
+   "gamme": "navette",
+   "service": "Navette",
+   "axe": 7,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": "SNCF Z 27500 (ZGC)",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 15.36,
+    "seconde": 11.52
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Montluçon-Ville",
+     "arrivee": null,
+     "depart": "13:00"
+    },
+    {
+     "gare": "Volvic",
+     "arrivee": "14:12",
+     "depart": "14:14"
+    },
+    {
+     "gare": "Royat-Chamalières",
+     "arrivee": "14:29",
+     "depart": "14:31"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "14:36",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "2204-1",
+   "numero": "2204",
+   "nom": "2204",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 2,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": "SNCF X 73500",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 26.88,
+    "seconde": 20.16
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": null,
+     "depart": "13:15"
+    },
+    {
+     "gare": "Roanne",
+     "arrivee": "14:31",
+     "depart": "14:33"
+    },
+    {
+     "gare": "Thiers",
+     "arrivee": "15:25",
+     "depart": "15:27"
+    },
+    {
+     "gare": "Vertaizon",
+     "arrivee": "15:49",
+     "depart": "15:51"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "16:03",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "1105-1",
+   "numero": "1105",
+   "nom": "1105",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 1,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": "SNCF Corail Intercités VTU A10 + BB 26000",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 31.68,
+    "seconde": 23.76
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": null,
+     "depart": "13:58"
+    },
+    {
+     "gare": "Riom-Châtel-Guyon",
+     "arrivee": "14:09",
+     "depart": "14:11"
+    },
+    {
+     "gare": "Vichy",
+     "arrivee": "14:31",
+     "depart": "14:33"
+    },
+    {
+     "gare": "Moulins-sur-Allier",
+     "arrivee": "15:00",
+     "depart": "15:02"
+    },
+    {
+     "gare": "Nevers",
+     "arrivee": "15:38",
+     "depart": "15:40"
+    },
+    {
+     "gare": "Paris Bercy",
+     "arrivee": "17:16",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "1106-1",
+   "numero": "1106",
+   "nom": "1106",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 1,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": "SNCF Corail Intercités VTU A10 + BB 26000",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 31.84,
+    "seconde": 23.88
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Paris Bercy",
+     "arrivee": null,
+     "depart": "15:00"
+    },
+    {
+     "gare": "Nevers",
+     "arrivee": "16:38",
+     "depart": "16:40"
+    },
+    {
+     "gare": "Moulins-sur-Allier",
+     "arrivee": "17:16",
+     "depart": "17:18"
+    },
+    {
+     "gare": "Vichy",
+     "arrivee": "17:45",
+     "depart": "17:47"
+    },
+    {
+     "gare": "Riom-Châtel-Guyon",
+     "arrivee": "18:07",
+     "depart": "18:09"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "18:19",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "2306-1",
+   "numero": "2306",
+   "nom": "2306",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 3,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": "SNCF B 81500",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 20.48,
+    "seconde": 15.36
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Le Puy-en-Velay",
+     "arrivee": null,
+     "depart": "16:15"
+    },
+    {
+     "gare": "Brioude",
+     "arrivee": "17:25",
+     "depart": "17:27"
+    },
+    {
+     "gare": "Arvant",
+     "arrivee": "17:38",
+     "depart": "17:40"
+    },
+    {
+     "gare": "Issoire",
+     "arrivee": "17:56",
+     "depart": "17:58"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "18:23",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "3707-1",
+   "numero": "3707",
+   "nom": "3707",
+   "gamme": "navette",
+   "service": "Navette",
+   "axe": 7,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": "SNCF Z 27500 (ZGC)",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 15.36,
+    "seconde": 11.52
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": null,
+     "depart": "16:30"
+    },
+    {
+     "gare": "Royat-Chamalières",
+     "arrivee": "16:37",
+     "depart": "16:39"
+    },
+    {
+     "gare": "Volvic",
+     "arrivee": "16:54",
+     "depart": "16:56"
+    },
+    {
+     "gare": "Montluçon-Ville",
+     "arrivee": "18:06",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "3708-1",
+   "numero": "3708",
+   "nom": "3708",
+   "gamme": "navette",
+   "service": "Navette",
+   "axe": 7,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": "SNCF Z 27500 (ZGC)",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 15.36,
+    "seconde": 11.52
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Montluçon-Ville",
+     "arrivee": null,
+     "depart": "17:00"
+    },
+    {
+     "gare": "Volvic",
+     "arrivee": "18:12",
+     "depart": "18:14"
+    },
+    {
+     "gare": "Royat-Chamalières",
+     "arrivee": "18:29",
+     "depart": "18:31"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "18:36",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "2205-1",
+   "numero": "2205",
+   "nom": "2205",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 2,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": "SNCF X 73500",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 26.88,
+    "seconde": 20.16
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": null,
+     "depart": "17:10"
+    },
+    {
+     "gare": "Vertaizon",
+     "arrivee": "17:24",
+     "depart": "17:26"
+    },
+    {
+     "gare": "Thiers",
+     "arrivee": "17:48",
+     "depart": "17:50"
+    },
+    {
+     "gare": "Roanne",
+     "arrivee": "18:42",
+     "depart": "18:44"
+    },
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": "19:58",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "1107-1",
+   "numero": "1107",
+   "nom": "1107",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 1,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": "SNCF Corail Intercités VTU A10 + BB 26000",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 31.68,
+    "seconde": 23.76
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": null,
+     "depart": "17:58"
+    },
+    {
+     "gare": "Riom-Châtel-Guyon",
+     "arrivee": "18:09",
+     "depart": "18:11"
+    },
+    {
+     "gare": "Vichy",
+     "arrivee": "18:31",
+     "depart": "18:33"
+    },
+    {
+     "gare": "Moulins-sur-Allier",
+     "arrivee": "19:00",
+     "depart": "19:02"
+    },
+    {
+     "gare": "Nevers",
+     "arrivee": "19:38",
+     "depart": "19:40"
+    },
+    {
+     "gare": "Paris Bercy",
+     "arrivee": "21:16",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "2206-1",
+   "numero": "2206",
+   "nom": "2206",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 2,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": "SNCF X 73500",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 26.88,
+    "seconde": 20.16
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": null,
+     "depart": "18:05"
+    },
+    {
+     "gare": "Roanne",
+     "arrivee": "19:21",
+     "depart": "19:23"
+    },
+    {
+     "gare": "Thiers",
+     "arrivee": "20:15",
+     "depart": "20:17"
+    },
+    {
+     "gare": "Vertaizon",
+     "arrivee": "20:39",
+     "depart": "20:41"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "20:53",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "2305-1",
+   "numero": "2305",
+   "nom": "2305",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 3,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": "SNCF B 81500",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 20.48,
+    "seconde": 15.36
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": null,
+     "depart": "18:20"
+    },
+    {
+     "gare": "Issoire",
+     "arrivee": "18:47",
+     "depart": "18:49"
+    },
+    {
+     "gare": "Arvant",
+     "arrivee": "19:05",
+     "depart": "19:07"
+    },
+    {
+     "gare": "Brioude",
+     "arrivee": "19:18",
+     "depart": "19:20"
+    },
+    {
+     "gare": "Le Puy-en-Velay",
+     "arrivee": "20:28",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "3709-1",
+   "numero": "3709",
+   "nom": "3709",
+   "gamme": "navette",
+   "service": "Navette",
+   "axe": 7,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": "SNCF Z 27500 (ZGC)",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 15.36,
+    "seconde": 11.52
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": null,
+     "depart": "18:30"
+    },
+    {
+     "gare": "Royat-Chamalières",
+     "arrivee": "18:37",
+     "depart": "18:39"
+    },
+    {
+     "gare": "Volvic",
+     "arrivee": "18:54",
+     "depart": "18:56"
+    },
+    {
+     "gare": "Montluçon-Ville",
+     "arrivee": "20:06",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "1108-1",
+   "numero": "1108",
+   "nom": "1108",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 1,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": "SNCF Corail Intercités VTU A10 + BB 26000",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 31.84,
+    "seconde": 23.88
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Paris Bercy",
+     "arrivee": null,
+     "depart": "19:00"
+    },
+    {
+     "gare": "Nevers",
+     "arrivee": "20:38",
+     "depart": "20:40"
+    },
+    {
+     "gare": "Moulins-sur-Allier",
+     "arrivee": "21:16",
+     "depart": "21:18"
+    },
+    {
+     "gare": "Vichy",
+     "arrivee": "21:45",
+     "depart": "21:47"
+    },
+    {
+     "gare": "Riom-Châtel-Guyon",
+     "arrivee": "22:07",
+     "depart": "22:09"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "22:19",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "3710-1",
+   "numero": "3710",
+   "nom": "3710",
+   "gamme": "navette",
+   "service": "Navette",
+   "axe": 7,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": "SNCF Z 27500 (ZGC)",
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": 15.36,
+    "seconde": 11.52
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Montluçon-Ville",
+     "arrivee": null,
+     "depart": "19:00"
+    },
+    {
+     "gare": "Volvic",
+     "arrivee": "20:12",
+     "depart": "20:14"
+    },
+    {
+     "gare": "Royat-Chamalières",
+     "arrivee": "20:29",
+     "depart": "20:31"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "20:36",
+     "depart": null
+    }
+   ]
+  }
+ ]
+}

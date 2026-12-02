@@ -89,7 +89,7 @@ function regrouper(troncons) {
 
     /* tronçon principal : celui qui part de l'origine et va le plus loin */
     const principal = ts.find((t) => String(t.from).trim() === ordre[0] && String(t.to).trim() === ordre[ordre.length - 1]) || ts[0];
-    const numero = (/\d{4}/.exec(g.nom) || [null])[0];
+    const numero = (/(?:^|\D)([1-3]\d{3})(?!\d)/.exec(g.nom) || [])[1] || null; /* numéro GADD (gamme 1 à 3) */
     const axe = numero && GAMMES[numero[0]] ? +numero[1] : null;
     const sens = numero && GAMMES[numero[0]] ? (+numero[3] % 2 ? "depuis_clermont" : "vers_clermont") : null;
     const term = ts.find((t) => String(t.to).trim() === ordre[ordre.length - 1] && t.arrivalR);

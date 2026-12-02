@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Arverne">
+  <title>Arverne — compagnie ferroviaire, par TCM</title>
+  <path d="M32 0H120V88A32 32 0 0 1 88 120H0V32A32 32 0 0 1 32 0Z" fill="#FFFFFF1A"/>
+  <clipPath id="arv-tuile"><path d="M32 0H120V88A32 32 0 0 1 88 120H0V32A32 32 0 0 1 32 0Z"/></clipPath>
+  <g clip-path="url(#arv-tuile)">
+    <path d="M-10 102L102 -10" stroke="#C8461C" stroke-width="13"/>
+    <path d="M26 132L132 26" stroke="#FFFFFF" stroke-width="4.5"/>
+    <path d="M46 132L132 46" stroke="#FFFFFF" stroke-width="4.5"/>
+  </g>
+</svg>

@@ -68,6 +68,15 @@
   /* DA « Lignes de force » */
   --color-signal: #0096DE; /* départ du dégradé du logo (bas gauche) */
   --color-volt: #D7FF3B; /* accent des temps forts, toujours sur fond sombre ou avec texte nuit */
+  /* Arverne, DA « Basalte » (compagnie ferroviaire, voir docs/arverne/CONTRAT.md) */
+  --color-basalte: #1E2229;
+  --color-basalte-2: #2A2F37;
+  --color-lave: #C8461C;
+  --color-lave-vif: #E8572A;
+  --color-pierre: #8A8F98;
+  --color-calcaire: #E9E6E1;
+  --color-calcaire-2: #DCD7CF;
+  --font-arverne: "Archivo", "Citroen Type", ui-sans-serif, system-ui, sans-serif;
   /* surfaces sémantiques : basculent avec le thème */
   --color-fond: var(--fond);
   --color-carte: var(--carte);
@@ -291,3 +300,9 @@
 .bascule { position: relative; display: grid; grid-template-columns: 1fr 1fr; }
 .bascule-curseur { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); transition: transform .45s var(--ease-ressort), background-color .6s ease; }
 [data-saison=ete] .bascule-curseur { transform: translateX(100%); }
+
+/* ---------- Arverne, DA « Basalte » ---------- */
+@utility arv-titre { font-family: var(--font-arverne); font-stretch: 118%; font-weight: 800; text-transform: uppercase; letter-spacing: 0.01em; line-height: 1.02; }
+@utility arv-surtitre { font-family: var(--font-arverne); font-weight: 800; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-lave); }
+@utility arv-chiffres { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+@utility arv-diagonale { background-image: linear-gradient(135deg, transparent 0 46%, var(--color-lave) 46% 54%, transparent 54% 100%); }

@@ -203,6 +203,7 @@
     { titre: "Départs et arrivées", href: "/arverne-gare.html?g=Clermont-Ferrand", actif: "/arverne-gare.html" },
     { titre: "Info trafic", href: "/arverne-trafic.html" },
     { titre: "Trajet train + bus", href: "/itineraire.html" },
+    { titre: "Billets", href: "/billets.html" },
   ];
   function entete() {
     const hote = document.getElementById("entete-arverne");

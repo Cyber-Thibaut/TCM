@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Billets de train — Arverne</title>
+    <meta name="description" content="Réservez vos billets Arverne : recherche d'un trajet avec correspondances, choix de la classe et des places, panier, paiement fictif et e-billet PDF avec QR code." />
+    <meta name="theme-color" content="#1E2229" />
+    <link rel="icon" href="/img/arverne.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/img/icones/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Transport Clermont Métropole" />
+    <meta property="og:title" content="Billets de train — Arverne" />
+    <meta property="og:description" content="Recherchez un train, choisissez votre classe et vos places, téléchargez votre e-billet PDF. Service fictif, sans paiement réel." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&display=swap" />
+    <link rel="preload" href="/assets/fonts/CitroenType-Black.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/CitroenType-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/dist/output.css" />
+    <link rel="stylesheet" href="/assets/css/arverne-panneaux.css" />
+    <link rel="stylesheet" href="/assets/css/arverne-billets.css" />
+    <script>
+      try {
+        var t = localStorage.getItem("tcm-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "light");
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    </script>
+    <script src="https://kit.fontawesome.com/d8bf012a3e.js" crossorigin="anonymous" defer></script>
+    <script src="/assets/js/site.js" defer></script>
+    <script src="/assets/js/arverne.js" defer></script>
+    <script src="/assets/js/arverne-incidents.js" defer></script>
+    <script src="/assets/js/itineraire-moteur.js" defer></script>
+    <script src="/assets/js/itineraire-arverne.js" defer></script>
+    <script src="/assets/js/arverne-panneaux.js" defer></script>
+    <script src="/assets/js/arverne-reservation.js" defer></script>
+    <script src="/assets/js/arverne-billet-pdf.js" defer></script>
+    <script src="/assets/js/pages/billets.js" defer></script>
+  </head>
+  <body>
+    <div id="entete-arverne"></div>
+    <main id="contenu">
+      <section class="relative overflow-hidden border-b border-black/30 bg-basalte text-calcaire">
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+          <div class="absolute -right-24 top-0 h-full w-[34rem] max-w-[90vw] arv-diagonale opacity-70"></div>
+        </div>
+        <div class="conteneur relative py-10 sm:py-14">
+          <nav class="text-[11px] font-bold uppercase tracking-[0.18em] text-calcaire/50" aria-label="Fil d'Ariane">
+            <a href="/arverne.html" class="hover:text-calcaire">Arverne</a> <span class="mx-2">/</span> <span class="text-calcaire">Billets</span>
+          </nav>
+          <div class="mt-6 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p class="arv-surtitre !text-lave-vif">Réserver un train</p>
+              <h1 class="arv-titre mt-3 text-5xl sm:text-7xl">Billets</h1>
+            </div>
+            <nav class="flex flex-wrap gap-2 text-sm font-bold" aria-label="Billets">
+              <a href="#/" class="bil-lien tuile-s border border-calcaire/25 px-3 py-2 hover:border-calcaire" data-vue="recherche">Nouvelle recherche</a>
+              <a href="#/panier" class="bil-lien tuile-s border border-calcaire/25 px-3 py-2 hover:border-calcaire" data-vue="panier"><i class="fa-solid fa-basket-shopping mr-1.5"></i>Panier <span id="b-nb-panier" class="ml-1 hidden bg-lave px-1.5 text-xs text-white"></span></a>
+              <a href="#/billets" class="bil-lien tuile-s border border-calcaire/25 px-3 py-2 hover:border-calcaire" data-vue="billets"><i class="fa-solid fa-ticket mr-1.5"></i>Mes billets</a>
+            </nav>
+          </div>
+          <ol id="b-etapes" class="mt-8 flex flex-wrap gap-x-1 gap-y-2 text-[11px] font-bold uppercase tracking-[0.12em]" aria-label="Étapes de la réservation"></ol>
+        </div>
+      </section>
+
+      <div class="conteneur py-8 sm:py-10">
+        <div id="b-alerte" class="mb-6" hidden></div>
+        <div id="app" aria-live="polite"><p class="py-16 text-center text-doux">Chargement des horaires…</p></div>
+        <p class="mt-12 border-t border-trait pt-5 text-xs text-doux">
+          <i class="fa-solid fa-circle-info mr-1"></i>Service fictif : aucun paiement réel n'est effectué, aucune carte bancaire n'est demandée et vos commandes restent dans ce navigateur. Les billets n'ont pas de valeur de transport.
+        </p>
+      </div>
+    </main>
+    <div id="pied-arverne"></div>
+  </body>
+</html>

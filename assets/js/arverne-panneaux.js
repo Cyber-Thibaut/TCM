@@ -60,9 +60,23 @@
   /* étiquette « EXPRESS 1101 » en forme de tuile ; sombre=true sur fond basalte (la Régio prend un filet) */
   P.etiquette = (c, { taille = "m", sombre = false, numero = true } = {}) => {
     const g = P.gamme(c);
+    /* numéro hors convention (ex. « Train test 0002 ») : on l'affiche seul, sans répéter la gamme */
+    const libre = c.numero && !/^\d+$/.test(c.numero);
     const filet = sombre && c.gamme === "regio" ? "box-shadow: inset 0 0 0 1.5px #8A8F98;" : "";
     const t = { s: "text-[10px] px-1.5 py-0.5 gap-1", m: "text-[11px] px-2 py-1 gap-1.5", l: "text-sm px-3 py-1.5 gap-2", xl: "text-[clamp(.85rem,1.45vw,1.7rem)] px-[.6em] py-[.25em] gap-[.45em]" }[taille];
-    return `<span class="arv-etiquette tuile-s inline-flex shrink-0 items-center whitespace-nowrap font-bold uppercase tracking-[0.06em] ${t}" style="background:${g.couleur};color:${g.texte};${filet}"><i class="fa-solid ${g.icone} opacity-80"></i>${esc(g.nom)}${numero ? `<span class="arv-chiffres font-black">${esc(c.numero)}</span>` : ""}</span>`;
+    return `<span class="arv-etiquette tuile-s inline-flex shrink-0 items-center whitespace-nowrap font-bold uppercase tracking-[0.06em] ${t}" style="background:${g.couleur};color:${g.texte};${filet}"><i class="fa-solid ${g.icone} opacity-80"></i>${libre && numero ? "" : esc(g.nom)}${numero ? `<span class="arv-chiffres font-black">${esc(c.numero)}</span>` : ""}</span>`;
+  };
+
+  /* ---------- arrivées : ARV.arrivees + gares intermédiaires connues seulement par leur départ ----------
+     (Train Empire ne donne parfois que l'heure de départ d'une gare intermédiaire : le train y arrive quand même) */
+  P.arrivees = async (gare, o = {}) => {
+    const A = await ARV.arrivees(gare, Object.assign({}, o, { n: 0 }));
+    const vus = new Set(A.map((x) => x.circulation.id));
+    const B = (await ARV.departs(gare, Object.assign({}, o, { n: 0 })))
+      .filter((x) => x.index > 0 && !x.arret.heureArrivee && !vus.has(x.circulation.id))
+      .map((x) => Object.assign({}, x, { via: x.circulation.arrets.slice(0, x.index), destination: x.circulation.origine }));
+    const L = A.concat(B).sort((x, y) => x.heure - y.heure);
+    return o.n ? L.slice(0, o.n) : L;
   };
 
   /* ---------- arrêts desservis réellement ---------- */

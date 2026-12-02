@@ -18,12 +18,13 @@ const prix = (s) => {
   return Number.isFinite(n) ? n : 0;
 };
 
-const GAMMES = { 1: "express", 2: "regio", 3: "navette" };
+const GAMMES = { 1: "express", 2: "regio", 3: "navette", 4: "nuit" };
 function gammeDe(service, numero) {
   const s = sansAccent(service).toLowerCase();
   if (s.startsWith("express")) return "express";
   if (s.startsWith("regio")) return "regio";
   if (s.startsWith("navette")) return "navette";
+  if (s.startsWith("nuit")) return "nuit";
   return (numero && GAMMES[numero[0]]) || "autre";
 }
 
@@ -89,7 +90,7 @@ function regrouper(troncons) {
 
     /* tronçon principal : celui qui part de l'origine et va le plus loin */
     const principal = ts.find((t) => String(t.from).trim() === ordre[0] && String(t.to).trim() === ordre[ordre.length - 1]) || ts[0];
-    const numero = (/(?:^|\D)([1-3]\d{3})(?!\d)/.exec(g.nom) || [])[1] || null; /* numéro GADD (gamme 1 à 3) */
+    const numero = (/(?:^|\D)([1-4]\d{3})(?!\d)/.exec(g.nom) || [])[1] || null; /* numéro GADD (gamme 1 à 4) */
     const axe = numero && GAMMES[numero[0]] ? +numero[1] : null;
     const sens = numero && GAMMES[numero[0]] ? (+numero[3] % 2 ? "depuis_clermont" : "vers_clermont") : null;
     const term = ts.find((t) => String(t.to).trim() === ordre[ordre.length - 1] && t.arrivalR);

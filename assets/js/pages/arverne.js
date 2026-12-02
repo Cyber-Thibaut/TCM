@@ -145,8 +145,8 @@
   /* numérotation */
   $("#a-numero").innerHTML = [
     ["1101", "Express (1), axe Paris (1), 1er départ de Clermont (01)"],
-    ["2302", "Régio (2), axe Le Puy (3), retour vers Clermont (02)"],
-    ["3705", "Navette (3), axe Volvic (7), 3e départ de Clermont (05)"],
+    ["2302", "Régio (2), axe Brioude–Cévennes (3), retour vers Clermont (02)"],
+    ["3805", "Navette (3), axe Issoire (8), 3e départ de Clermont (05)"],
   ]
     .map(([n, t]) => `<span class="arv-chiffres font-arverne text-lg font-extrabold text-lave-vif">${n}</span><span class="text-calcaire/70">${t}</span>`)
     .join("");

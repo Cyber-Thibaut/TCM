@@ -63,6 +63,10 @@ python outils/generer_reseau.py "F:/Perso/Assistant exploitation"
 
 Le script lit le récap N6, les grilles d'affectation, la comparaison N5/N6, l'électrification, le planning d'ouverture et le calendrier scolaire. Il ne touche jamais aux fichiers modifiés à la main (`trafic.json`, `tarifs.json`, `agences.json`, `parkings.json`, `config.json`).
 
+## Transport Manager (API v2)
+
+`api/tm.js` relaie l'API v2 de Transport Manager sans exposer la clé : `/api/tm?p=lignes` (aussi `affectations`, `vehicules`, `parkings_relais`, `velos`, `stations_velo`, `depots`). Variables Vercel : `TM_API_KEY`, et `TM_API_BASE` seulement pour viser la préproduction (`https://project.transport-manager.net/api/v2`). Cache partagé de 1 à 10 minutes selon le point d'entrée (limite de l'API : 60 requêtes par minute). Sans clé, le relais répond 503 et les pages gardent leurs fichiers JSON.
+
 ## Arverne, la compagnie ferroviaire
 
 Les trains Arverne viennent du jeu Train Empire. Tout est décrit dans `docs/arverne/CONTRAT.md` (format des données, convention de numérotation, rôle de chaque fichier).

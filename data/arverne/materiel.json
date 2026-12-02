@@ -1,0 +1,16 @@
+{
+  "_doc": "Matériel Arverne. series = une série de matériel (engin Train Empire, livrée Arverne). rames = nom de rame saisi dans Train Empire (champ trainset de l'API) → clé de série. Images : img/arverne/livrees/<cle>.png, vue de profil au format des sprites Train Empire (fond transparent).",
+  "series": {
+    "exemple": {
+      "nom": "Série d'exemple",
+      "engin_te": "SNCF B 85000 Coradia Liner",
+      "id_te": 468,
+      "vmax": 160,
+      "places": { "premiere": 0, "seconde": 0 },
+      "gammes": ["regio"],
+      "image": null,
+      "livree": "Basalte : caisse basalte, bandeau lave sous les baies, filets calcaire"
+    }
+  },
+  "rames": {}
+}

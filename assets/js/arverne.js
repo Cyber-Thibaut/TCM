@@ -121,13 +121,26 @@
           return f;
         })
         .catch(() => json("/data/arverne/demo.json").then((f) => Object.assign(f, { source: "demo" }))));
+  /* ---------- matériel : nom de rame Train Empire → série et livrée ---------- */
+  let M = { series: {}, rames: {} };
+  ARV.chargerMateriel = () =>
+    (cache.materiel =
+      cache.materiel ||
+      json("/data/arverne/materiel.json")
+        .then((m) => (M = m))
+        .catch(() => M));
+  ARV.materiel = (c) => {
+    const nom = c && c.materiel;
+    const cle = (M.rames || {})[nom] || (M.series[nom] ? nom : null);
+    return cle ? Object.assign({ cle }, M.series[cle]) : { cle: null, nom: nom || "Matériel non communiqué", image: null };
+  };
   ARV.incidentsBruts = () => (cache.inc = cache.inc || json("/data/arverne/incidents.json").catch(() => ({ incidents: [] })));
 
   ARV.donnees = (opts = {}) => {
     if (opts.recharger) delete cache.flux, delete cache.donnees, delete cache.inc;
     return (cache.donnees =
       cache.donnees ||
-      Promise.all([ARV.flux(), ARV.chargerGares(), ARV.incidentsBruts()]).then(async ([f, , inc]) => {
+      Promise.all([ARV.flux(), ARV.chargerGares(), ARV.incidentsBruts(), ARV.chargerMateriel()]).then(async ([f, , inc]) => {
         const base = jourZero(f);
         let C = f.circulations.map((c) => convertir(c, base));
         if (typeof ARV.appliquerIncidents === "function") C = (await ARV.appliquerIncidents(C, inc.incidents || [])) || C;

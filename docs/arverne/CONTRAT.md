@@ -44,6 +44,7 @@ départ de Clermont, paire vers Clermont**.
 | `api/arverne.js` | relais Vercel : appelle l'API avec la clé, regroupe les tronçons, met en cache 2 min | socle |
 | `data/arverne/demo.json` | mêmes données au même format, utilisées sans clé ou si l'API tombe | socle |
 | `data/arverne/gares.json` | gares : nom affiché, code, ville, arrêt TCM de correspondance, voies | socle (les autres fils peuvent ajouter des gares) |
+| `data/arverne/materiel.json` | séries de matériel (engin Train Empire, places, vitesse, livrée Arverne) et correspondance nom de rame → série ; images `img/arverne/livrees/<série>.png` | socle (le fil grilles propose les séries) |
 | `data/arverne/incidents.json` | incidents publiés ou simulés | fil incidents |
 | `data/arverne/grille.json` | grille horaire proposée, même format que `demo.json` | fil grilles |
 | `assets/js/arverne.js` | bibliothèque navigateur `ARV` (lecture, heures, départs, arrivées) | socle |
@@ -100,6 +101,7 @@ await ARV.circulation(id)           // une circulation
 ARV.gare(nom)                       // fiche de data/arverne/gares.json (ou { nom })
 ARV.GAMMES                          // libellés, couleurs, pictos des gammes
 ARV.libelle(c)                      // « Express 1101 »
+ARV.materiel(c)                     // série de la rame (data/arverne/materiel.json) ou { nom: c.materiel }
 ```
 
 Chaque arrêt converti porte `heureArrivee` et `heureDepart` (`Date` ou `null`), plus

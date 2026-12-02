@@ -11,6 +11,7 @@
     express: { nom: "Express", couleur: "#C8461C", texte: "#FFFFFF", icone: "fa-bolt", accroche: "Grandes lignes, peu d'arrêts" },
     regio: { nom: "Régio", couleur: "#1E2229", texte: "#FFFFFF", icone: "fa-train", accroche: "Toutes les gares principales de la région" },
     navette: { nom: "Navette", couleur: "#8A8F98", texte: "#FFFFFF", icone: "fa-train-subway", accroche: "Trains de proximité autour de Clermont" },
+    nuit: { nom: "Nuit", couleur: "#2B2F5C", texte: "#FFFFFF", icone: "fa-moon", accroche: "Trains de nuit, couchettes et sièges inclinables" },
     autre: { nom: "Train", couleur: "#5E6168", texte: "#FFFFFF", icone: "fa-train", accroche: "" },
   };
   ARV.AXES = { 1: "Paris", 2: "Lyon", 3: "Le Puy", 4: "Aurillac", 5: "Vichy – Moulins", 6: "Thiers", 7: "Volvic – Montluçon", 8: "Issoire" };

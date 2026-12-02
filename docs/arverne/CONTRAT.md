@@ -114,3 +114,7 @@ ARV.materiel(c)                     // série de la rame (data/arverne/materiel.
 
 Chaque arrêt converti porte `heureArrivee` et `heureDepart` (`Date` ou `null`), plus
 `heureArriveeReelle`/`heureDepartReelle` une fois le retard appliqué.
+
+## 7. Navigation
+
+Les pages Arverne **n'affichent pas le menu TCM** : elles placent `<div id="entete-arverne"></div>` et `<div id="pied-arverne"></div>` (et non `#entete-site` / `#pied-site`), injectés par `assets/js/arverne.js`. L'en-tête porte un lien de retour vers le réseau TCM. Les entrées du menu sont dans `ARV.MENU`.

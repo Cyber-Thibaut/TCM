@@ -1,33 +1,90 @@
 """Génère data/arverne/grille.json : la grille horaire Arverne proposée (fil « grilles »).
 
-Même format que data/arverne/demo.json (voir docs/arverne/CONTRAT.md, §5), sur deux jours.
-Chaque circulation porte dans `materiel` le nom de la rame qui l'assure (table `rames` de
-data/arverne/materiel.json), calculé par un roulement glouton : on enchaîne les trains d'une
-même série en respectant un temps de retournement minimum.
+Même format que data/arverne/demo.json (docs/arverne/CONTRAT.md, §5), sur deux jours.
 
-Les temps de parcours sont estimés (distances réelles, vitesse du matériel) : ils seront recalés
-sur les temps du jeu. Pour modifier la grille, éditer les tables ci-dessous puis lancer :
+- Les trains ne passent que par des gares et des lignes qui existent dans Train Empire :
+  data/arverne/lignes_te.csv (export des lignes du jeu : départ, arrivée, distance, tension).
+- Temps de marche : distance / (0,8 × min(vitesse du matériel, vitesse de la ligne)), arrondi
+  à la minute. C'est une estimation à recaler sur le planificateur du jeu : il suffit de changer
+  FACTEUR ou PLAFONDS puis de relancer.
+- `materiel` porte le nom de la rame (table `rames` de data/arverne/materiel.json), calculé par
+  un roulement glouton qui enchaîne les trains d'une même série.
 
     python outils/generer_grille_arverne.py
 """
+import csv
 import json
+import math
 from collections import defaultdict
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 SORTIE = RACINE / "data" / "arverne" / "grille.json"
+LIGNES = RACINE / "data" / "arverne" / "lignes_te.csv"
 
-# Tarif de la démo : 0,12 €/min en seconde, 0,16 €/min en première.
-PRIX_MIN = {"seconde": 0.12, "premiere": 0.16}
+FACTEUR = 0.8                 # vitesse moyenne réalisée / vitesse limite
+PRIX_MIN = {"premiere": 0.16, "seconde": 0.12}   # barème de la démo, en €/min
 SERVICE = {"express": "Express", "regio": "Régio", "navette": "Navette", "nuit": "Nuit"}
 RETOURNEMENT = {"express": 20, "nuit": 20, "regio": 12, "navette": 8}
 
-# Série → préfixe du nom de rame saisi dans Train Empire (voir materiel.json)
-PREFIXE = {
-    "intercites": "IC", "prestige": "ARVERNE", "liner": "LINER", "transversale": "TRANSV",
-    "regiolis": "RGL", "cevenol": "CEV", "lunea": "LUNEA", "regio2n": "2N",
-    "agc": "AGC", "x73500": "X", "bibi": "BIBI",
+# Séries : vitesse maximale et préfixe du nom de rame saisi dans le jeu
+SERIES = {
+    "intercites": (200, "IC"), "prestige": (200, "ARVERNE"), "bimode": (160, "BIMODE"),
+    "transversale": (160, "TRANSV"), "lunea": (160, "LUNEA"), "regiolis": (160, "RGL"),
+    "cevenol": (160, "CEV"), "bgc": (160, "BGC"), "x73500": (140, "X"),
 }
+
+# Vitesse limite par ligne (km/h). Par défaut : 200 électrifiée, 140 non électrifiée.
+MONTAGNE = 100
+PLAFONDS = {
+    ("Clermont-Ferrand", "Nevers"): 160,
+    ("Clermont-Ferrand", "St-Étienne-Châteaucreux"): 110,
+    ("St-Étienne-Châteaucreux", "Roanne"): 120,
+    ("Lyon Perrache", "St-Étienne-Châteaucreux"): 140,
+    ("Lyon Part-Dieu", "Lyon Perrache"): 60,
+    ("Ambérieu", "Lyon Part-Dieu"): 160, ("Ambérieu", "Culoz"): 140,
+    ("Culoz", "Bellegarde"): 120, ("Genève-Cornavin", "Bellegarde"): 140,
+}
+for a, b in [("Brioude", "St-Georges-d'Aurac"), ("St-Georges-d'Aurac", "Langogne"),
+             ("Langogne", "La Bastide-St-Laurent-les-Bains"), ("La Bastide-St-Laurent-les-Bains", "Génolhac"),
+             ("Génolhac", "Ste-Cécile-d'Andorge"), ("Ste-Cécile-d'Andorge", "Alès"),
+             ("Arvant", "Massiac"), ("Massiac", "Neussargues"), ("Arvant", "Neussargues"),
+             ("Neussargues", "St Flour-Chaudes-Aigues"), ("St Flour-Chaudes-Aigues", "St-Chély-d'Apcher"),
+             ("St-Chély-d'Apcher", "Millau"), ("Millau", "Béziers"),
+             ("Clermont-Ferrand", "Ussel"), ("Ussel", "Meymac"), ("Meymac", "Limoges-Bénédictins"),
+             ("Ussel", "Brive-la-Gaillarde"), ("Volvic", "Laqueuille"),
+             ("Laqueuille", "Eygurande-Merlines"), ("Eygurande-Merlines", "Ussel")]:
+    PLAFONDS[(a, b)] = MONTAGNE
+
+
+def charger_lignes():
+    d = {}
+    with open(LIGNES, encoding="utf-8") as f:
+        for r in csv.DictReader(f, delimiter=";"):
+            a, b = r["Depart"].replace("\\'", "'"), r["Arrivee"].replace("\\'", "'")
+            if "LGV" in (r["Commentaire"] or ""):
+                continue
+            km = int(r["Distance"].split()[0])
+            elec = not r["Tensions"].startswith("Non")
+            for cle in ((a, b), (b, a)):
+                if cle not in d or km < d[cle][0]:
+                    d[cle] = (km, elec)
+    return d
+
+
+TRONCONS = charger_lignes()
+
+
+def plafond(a, b, elec):
+    return PLAFONDS.get((a, b)) or PLAFONDS.get((b, a)) or (200 if elec else 140)
+
+
+def marche(a, b, vmax):
+    if (a, b) not in TRONCONS:
+        raise SystemExit(f"Pas de ligne {a} – {b} dans lignes_te.csv")
+    km, elec = TRONCONS[(a, b)]
+    v = FACTEUR * min(vmax, plafond(a, b, elec))
+    return max(3, math.ceil(km / v * 60))
 
 
 def hm(m):
@@ -40,143 +97,132 @@ def mn(s):
     return int(h) * 60 + int(m)
 
 
-def retour(trame, arret=2):
-    """Trame du sens inverse : mêmes temps de marche, arrêts décalés."""
-    total = trame[-1][1]
-    return [(g, total - o - (0 if o in (0, total) else arret)) for g, o in reversed(trame)]
-
-
 TRAINS = []
 
 
-def train(numero, gamme, serie, trame, depart, arret=2):
-    arrets = []
-    for i, (gare, o) in enumerate(trame):
-        a = None if i == 0 else depart + o
-        d = None if i == len(trame) - 1 else (depart if i == 0 else depart + o + arret)
-        arrets.append({"gare": gare, "_a": a, "_d": d})
-    TRAINS.append({"numero": str(numero), "gamme": gamme, "serie": serie, "arrets": arrets})
+def horaire(gares, serie, depart, arret=2, attentes=None):
+    """Heures d'arrivée/départ à chaque gare. attentes = {gare: minutes} d'arrêt prolongé."""
+    vmax = SERIES[serie][0]
+    t, arrets = depart, []
+    for i, g in enumerate(gares):
+        if i:
+            t += marche(gares[i - 1], g, vmax)
+        a = None if i == 0 else t
+        if i == len(gares) - 1:
+            d = None
+        else:
+            d = t if i == 0 else t + (attentes or {}).get(g, arret)
+            t = d
+        arrets.append({"gare": g, "_a": a, "_d": d})
+    return arrets
 
 
-def serie_de(trame, gamme, serie, departs, premier, arret=2):
+def duree(gares, serie, arret=2, attentes=None):
+    a = horaire(gares, serie, 0, arret, attentes)
+    return a[-1]["_a"]
+
+
+def train(numero, gamme, serie, gares, depart, arret=2, attentes=None):
+    dep = mn(depart) if isinstance(depart, str) else depart
+    TRAINS.append({"numero": str(numero), "gamme": gamme, "serie": serie,
+                   "arrets": horaire(gares, serie, dep, arret, attentes)})
+
+
+def aller(gares, gamme, serie, departs, premier, arret=2):
+    """Trains au départ de Clermont (numéros impairs)."""
     for i, h in enumerate(departs):
-        train(premier + 2 * i, gamme, serie, trame, mn(h) if isinstance(h, str) else h, arret)
+        train(premier + 2 * i, gamme, serie, gares, h, arret)
 
 
-# ---------------------------------------------------------------- Axe 1 — Paris
-PARIS = [("Clermont-Ferrand", 0), ("Riom-Châtel-Guyon", 11), ("Vichy", 31),
-         ("Moulins-sur-Allier", 58), ("Nevers", 98), ("Paris Bercy", 195)]
-serie_de(PARIS, "express", "intercites", [h * 60 for h in range(6, 21, 2)], 1101)
-serie_de(retour(PARIS), "express", "intercites", [h * 60 + 35 for h in range(6, 21, 2)], 1102)
+def retour(gares, gamme, serie, arrivees, premier, arret=2):
+    """Trains vers Clermont (numéros pairs), calés sur leur heure d'arrivée à Clermont."""
+    inv = list(reversed(gares))
+    d = duree(inv, serie, arret)
+    for i, h in enumerate(arrivees):
+        train(premier + 2 * i, gamme, serie, inv, (mn(h) - d) % 1440, arret)
 
-ARVERNE = [("Clermont-Ferrand", 0), ("Vichy", 28), ("Paris Gare de Lyon", 178)]
-train(1151, "express", "prestige", ARVERNE, mn("06:30"))
-train(1153, "express", "prestige", ARVERNE, mn("15:30"))
-train(1154, "express", "prestige", retour(ARVERNE), mn("11:00"))
-train(1152, "express", "prestige", retour(ARVERNE), mn("19:00"))
 
-# ---------------------------------------------------------------- Axe 2 — Lyon
-LYON = [("Clermont-Ferrand", 0), ("Vichy", 30), ("Roanne", 72), ("Lyon Part-Dieu", 125)]
-for i, h in enumerate(range(7, 20, 2)):
-    if h != 9:  # le 9 h 10 est le 1281 pour Genève
-        train(1201 + 2 * i, "express", "liner", LYON, h * 60 + 10)
-for i, h in enumerate(range(6, 19, 2)):
-    if h != 16:  # remplacé par le 1282 venant de Genève
-        train(1202 + 2 * i, "express", "liner", retour(LYON), h * 60 + 40)
+def heures(debut, fin, pas=60, minute=0):
+    return [hm(h * 60 + minute) for h in range(debut, fin + 1, pas // 60 or 1)] if pas >= 60 else []
 
-GENEVE = [("Clermont-Ferrand", 0), ("Vichy", 30), ("Roanne", 72), ("Lyon Part-Dieu", 125),
-          ("Ambérieu-en-Bugey", 160), ("Culoz", 205), ("Bellegarde", 222), ("Genève Cornavin", 250)]
-train(1281, "express", "liner", GENEVE, mn("09:10"), 3)
-train(1282, "express", "liner", retour(GENEVE, 3), mn("15:40"), 3)
 
-THIERS_LYON = [("Clermont-Ferrand", 0), ("Vertaizon", 14), ("Thiers", 38), ("Roanne", 92),
-               ("Lyon Part-Dieu", 168)]
-serie_de(THIERS_LYON, "regio", "regiolis", ["06:15", "12:15", "17:15"], 2201)
-serie_de(retour(THIERS_LYON), "regio", "regiolis", ["07:15", "13:15", "18:15"], 2202)
+def toutes(h0, h1, minute, pas=1):
+    return [f"{h:02d}:{minute:02d}" for h in range(h0, h1 + 1, pas)]
 
-# ---------------------------------------------------------------- Axe 3 — Le Puy, Cévenol
-LE_PUY = [("Clermont-Ferrand", 0), ("Issoire", 27), ("Arvant", 45), ("Brioude", 58),
-          ("Saint-Georges-d'Aurac", 80), ("Le Puy-en-Velay", 128)]
-serie_de(LE_PUY, "regio", "regiolis", ["06:05", "08:05", "12:05", "17:05", "19:05"], 2301)
-serie_de(retour(LE_PUY), "regio", "regiolis", ["05:42", "07:42", "11:42", "15:42", "17:42"], 2302)
 
-CEVENOL = [("Clermont-Ferrand", 0), ("Issoire", 25), ("Brioude", 53), ("Langeac", 80),
-           ("Langogne", 145), ("La Bastide-Saint-Laurent-les-Bains", 165), ("Villefort", 190),
-           ("Alès", 250), ("Nîmes", 285)]
-serie_de(CEVENOL, "express", "cevenol", ["08:10", "14:10"], 1381)
-serie_de(retour(CEVENOL), "express", "cevenol", ["07:05", "13:35"], 1382)
+CF = "Clermont-Ferrand"
 
-# ---------------------------------------------------------------- Axe 4 — Aurillac, Aubrac
-AURILLAC = [("Clermont-Ferrand", 0), ("Issoire", 27), ("Arvant", 45), ("Massiac-Blesle", 58),
-            ("Neussargues", 85), ("Murat", 97), ("Le Lioran", 113), ("Vic-sur-Cère", 128),
-            ("Aurillac", 145)]
-serie_de(AURILLAC, "regio", "agc", ["06:35", "09:35", "12:35", "16:35", "18:35"], 2401)
-serie_de(retour(AURILLAC), "regio", "agc", ["05:30", "08:30", "12:30", "15:30", "17:30"], 2402)
+# ---------------------------------------------------------------- Axe 1 — Paris (par Nevers)
+PARIS = [CF, "Nevers", "Paris Gare de Lyon"]
+aller(PARIS, "express", "intercites", toutes(6, 20, 0, 2), 1101)
+retour(PARIS, "express", "intercites", toutes(9, 23, 50, 2), 1102)
+ARVERNE = [CF, "Paris Gare de Lyon"]          # ligne directe de 400 km, sans arrêt
+aller(ARVERNE, "express", "prestige", ["06:30", "15:30"], 1151)
+retour(ARVERNE, "express", "prestige", ["13:40", "21:40"], 1152)
 
-AUBRAC = [("Clermont-Ferrand", 0), ("Issoire", 23), ("Arvant", 40), ("Massiac-Blesle", 52),
-          ("Neussargues", 78), ("Saint-Flour-Chaudes-Aigues", 100), ("Marvejols", 165),
-          ("Millau", 235), ("Béziers", 345)]
-train(1481, "express", "cevenol", AUBRAC, mn("07:10"))
-train(1482, "express", "cevenol", retour(AUBRAC), mn("14:05"))
+# ---------------------------------------------------------------- Axe 2 — Lyon (par St-Étienne), Genève
+LYON = [CF, "St-Étienne-Châteaucreux", "Lyon Perrache", "Lyon Part-Dieu"]
+aller(LYON, "express", "bimode", ["07:10", "11:10", "13:10", "15:10", "17:10", "19:10"], 1201)
+retour(LYON, "express", "bimode", ["08:45", "10:45", "12:45", "14:45", "16:45", "20:45"], 1202)
+GENEVE = LYON + ["Ambérieu", "Culoz", "Bellegarde", "Genève-Cornavin"]
+aller(GENEVE, "express", "bimode", ["09:10"], 1281, 3)
+retour(GENEVE, "express", "bimode", ["18:45"], 1282, 3)
+ROANNE = [CF, "St-Étienne-Châteaucreux", "Roanne"]
+aller(ROANNE, "regio", "regiolis", ["06:15", "12:15", "17:15"], 2201)
+retour(ROANNE, "regio", "regiolis", ["09:50", "15:50", "20:50"], 2202)
 
-NUIT_ALLER = [("Paris Bercy", 0), ("Nevers", 115), ("Moulins-sur-Allier", 155), ("Vichy", 190),
-              ("Clermont-Ferrand", 405), ("Neussargues", 490), ("Murat", 502), ("Le Lioran", 518),
-              ("Vic-sur-Cère", 533), ("Aurillac", 550)]
-NUIT_RETOUR = [("Aurillac", 0), ("Vic-sur-Cère", 17), ("Le Lioran", 32), ("Murat", 48),
-               ("Neussargues", 60), ("Clermont-Ferrand", 148), ("Vichy", 360),
-               ("Moulins-sur-Allier", 392), ("Nevers", 432), ("Paris Bercy", 530)]
-train(4491, "nuit", "lunea", NUIT_ALLER, mn("22:10"), 3)
-train(4492, "nuit", "lunea", NUIT_RETOUR, mn("21:30"), 3)
+# ---------------------------------------------------------------- Axe 3 — Brioude, Cévennes
+BRIOUDE = [CF, "Issoire", "Arvant", "Brioude", "St-Georges-d'Aurac"]
+aller(BRIOUDE, "regio", "regiolis", ["06:05", "08:05", "12:05", "17:05", "19:05"], 2301)
+retour(BRIOUDE, "regio", "regiolis", ["07:50", "09:50", "13:50", "17:50", "19:50"], 2302)
+CEVENOL = [CF, "Issoire", "Arvant", "Brioude", "St-Georges-d'Aurac", "Langogne",
+           "La Bastide-St-Laurent-les-Bains", "Génolhac", "Ste-Cécile-d'Andorge", "Alès", "Nîmes"]
+aller(CEVENOL, "express", "cevenol", ["08:10", "14:10"], 1381)
+retour(CEVENOL, "express", "cevenol", ["11:50", "18:50"], 1382)
 
-# ---------------------------------------------------------------- Axe 5 — Vichy, Moulins
-VICHY = [("Clermont-Ferrand", 0), ("Gerzat", 5), ("Riom-Châtel-Guyon", 10), ("Vichy", 32)]
-serie_de(VICHY, "navette", "regio2n", [h * 60 + 30 for h in range(6, 23)], 3501, 1)
-serie_de(retour(VICHY, 1), "navette", "regio2n", [h * 60 + 20 for h in range(5, 22)], 3502, 1)
+# ---------------------------------------------------------------- Axe 4 — Cantal, Aubrac
+CANTAL = [CF, "Issoire", "Arvant", "Massiac", "Neussargues", "St Flour-Chaudes-Aigues"]
+aller(CANTAL, "regio", "regiolis", ["06:35", "09:35", "12:35", "16:35", "18:35"], 2401)
+retour(CANTAL, "regio", "regiolis", ["07:55", "10:55", "14:55", "17:55", "19:55"], 2402)
+AUBRAC = [CF, "Issoire", "Arvant", "Neussargues", "St Flour-Chaudes-Aigues", "St-Chély-d'Apcher",
+          "Millau", "Béziers"]
+aller(AUBRAC, "express", "cevenol", ["07:10"], 1481)
+retour(AUBRAC, "express", "cevenol", ["20:50"], 1482)
+NUIT = ["Paris Gare de Lyon", "Nevers", CF, "Issoire", "Arvant", "Neussargues", "St Flour-Chaudes-Aigues",
+        "St-Chély-d'Apcher", "Millau", "Béziers"]
+train(4491, "nuit", "lunea", NUIT, "22:10", 3, {CF: 150})
+train(4492, "nuit", "lunea", list(reversed(NUIT)), "20:30", 3, {CF: 150})
 
-MOULINS = [("Clermont-Ferrand", 0), ("Riom-Châtel-Guyon", 10), ("Vichy", 31),
-           ("Saint-Germain-des-Fossés", 41), ("Varennes-sur-Allier", 54), ("Moulins-sur-Allier", 70)]
-serie_de(MOULINS, "regio", "regio2n", ["07:15", "12:15", "17:15", "18:45"], 2501)
-serie_de(retour(MOULINS), "regio", "regio2n", ["06:10", "08:40", "13:40", "18:40"], 2502)
+# ---------------------------------------------------------------- Axe 5 — Riom, St-Germain des Fossés
+GERMAIN = [CF, "Riom-Châtel-Guyon", "Gannat", "St-Germain des Fossés"]
+aller(GERMAIN, "navette", "bgc", toutes(6, 21, 30), 3501, 1)
+retour(GERMAIN, "navette", "bgc", toutes(6, 21, 52), 3502, 1)
 
-# ---------------------------------------------------------------- Axe 6 — Thiers
-THIERS = [("Clermont-Ferrand", 0), ("Pont-du-Château", 9), ("Vertaizon", 14), ("Lezoux", 24),
-          ("Pont-de-Dore", 33), ("Thiers", 40)]
-serie_de(THIERS, "navette", "x73500",
-         ["06:45", "07:45", "08:45", "11:45", "13:45", "16:45", "17:45", "18:45", "19:45"], 3601, 1)
-serie_de(retour(THIERS, 1), "navette", "x73500",
-         ["06:05", "07:05", "08:05", "12:35", "14:35", "17:05", "18:05", "19:05", "20:35"], 3602, 1)
+# ---------------------------------------------------------------- Axe 6 — Ussel, Limousin, Transversale
+LIMOGES = [CF, "Ussel", "Meymac", "Limoges-Bénédictins"]
+aller(LIMOGES, "regio", "regiolis", ["07:40", "12:40", "17:40"], 2601)
+retour(LIMOGES, "regio", "regiolis", ["10:50", "15:50", "20:50"], 2602)
+TRANSV = ["Lyon Part-Dieu", "Lyon Perrache", "St-Étienne-Châteaucreux", CF, "Ussel", "Meymac",
+          "Limoges-Bénédictins", "Périgueux", "Bordeaux St-Jean"]
+train(1691, "express", "transversale", TRANSV, "06:40", 3, {CF: 5})
+train(1692, "express", "transversale", list(reversed(TRANSV)), "11:10", 3, {CF: 5})
 
-# ---------------------------------------------------------------- Axe 7 — Volvic, Montluçon, Transversale
-MONTLUCON = [("Clermont-Ferrand", 0), ("Royat-Chamalières", 7), ("Volvic", 24), ("Lapeyrouse", 55),
-             ("Commentry", 72), ("Montluçon-Ville", 94)]
-serie_de(MONTLUCON, "regio", "regiolis", ["06:40", "09:40", "12:40", "16:40", "18:40"], 2701)
-serie_de(retour(MONTLUCON), "regio", "regiolis", ["06:14", "08:14", "12:14", "16:14", "18:14"], 2702)
-
-VOLVIC = [("Clermont-Ferrand", 0), ("Royat-Chamalières", 7), ("Durtol-Nohanent", 13), ("Volvic", 24)]
-serie_de(VOLVIC, "navette", "bibi", ["07:10", "08:10", "12:10", "16:10", "17:10", "18:10"], 3701, 1)
-serie_de(retour(VOLVIC, 1), "navette", "bibi", ["06:35", "07:40", "08:40", "12:40", "17:40", "18:40"], 3702, 1)
-
-TRANSV_ALLER = [("Lyon Part-Dieu", 0), ("Roanne", 53), ("Vichy", 95), ("Clermont-Ferrand", 125),
-                ("Volvic", 159), ("Montluçon-Ville", 222), ("Guéret", 287),
-                ("Limoges-Bénédictins", 342), ("Périgueux", 412), ("Bordeaux Saint-Jean", 490)]
-TRANSV_RETOUR = [("Bordeaux Saint-Jean", 0), ("Périgueux", 75), ("Limoges-Bénédictins", 145),
-                 ("Guéret", 200), ("Montluçon-Ville", 265), ("Volvic", 326), ("Clermont-Ferrand", 352),
-                 ("Vichy", 385), ("Roanne", 427), ("Lyon Part-Dieu", 480)]
-train(1791, "express", "transversale", TRANSV_ALLER, mn("07:40"), 3)
-train(1792, "express", "transversale", TRANSV_RETOUR, mn("12:10"), 3)
+# ---------------------------------------------------------------- Axe 7 — Volvic, Laqueuille, Brive
+VOLVIC = [CF, "Volvic"]
+aller(VOLVIC, "navette", "x73500", ["06:50", "07:50", "08:50", "12:50", "16:50", "17:50", "18:50"], 3701, 1)
+retour(VOLVIC, "navette", "x73500", ["07:40", "08:40", "09:40", "13:40", "17:40", "18:40", "19:40"], 3702, 1)
+BRIVE = [CF, "Volvic", "Laqueuille", "Eygurande-Merlines", "Ussel", "Brive-la-Gaillarde"]
+aller(BRIVE, "regio", "regiolis", ["06:40", "11:40", "16:40"], 2701)
+retour(BRIVE, "regio", "regiolis", ["12:48", "17:48", "21:48"], 2702)
 
 # ---------------------------------------------------------------- Axe 8 — Issoire
-ISSOIRE = [("Clermont-Ferrand", 0), ("Sarliève-Cournon", 6), ("Le Cendre-Orcet", 10),
-           ("Les Martres-de-Veyre", 16), ("Vic-le-Comte", 20), ("Issoire", 29)]
-serie_de(ISSOIRE, "navette", "agc",
-         sorted([f"{h:02d}:20" for h in range(6, 22)] + ["07:50", "17:50"]), 3801, 1)
-serie_de(retour(ISSOIRE, 1), "navette", "agc",
-         sorted([f"{h:02d}:15" for h in range(6, 22)] + ["06:45", "16:45"]), 3802, 1)
+ISSOIRE = [CF, "Vic-le-Comte", "Issoire"]
+aller(ISSOIRE, "navette", "bgc", sorted(toutes(6, 21, 20) + ["07:50", "17:50"]), 3801, 1)
+retour(ISSOIRE, "navette", "bgc", sorted(toutes(6, 21, 44) + ["08:14", "18:14"]), 3802, 1)
 
 
 # ---------------------------------------------------------------- Roulements
 def roulements():
-    """Affecte une rame à chaque train : enchaînement glouton par série."""
     par_serie = defaultdict(list)
     for t in TRAINS:
         par_serie[t["serie"]].append(t)
@@ -186,18 +232,17 @@ def roulements():
         chaines = []  # [gare, libre_a, [trains]]
         for t in trains:
             o, d = t["arrets"][0], t["arrets"][-1]
-            libres = [c for c in chaines
-                      if c[0] == o["gare"] and c[1] + RETOURNEMENT[t["gamme"]] <= o["_d"]]
+            libres = [c for c in chaines if c[0] == o["gare"] and c[1] + RETOURNEMENT[t["gamme"]] <= o["_d"]]
             c = max(libres, key=lambda c: c[1]) if libres else None
             if c is None:
                 c = [o["gare"], -10 ** 6, []]
                 chaines.append(c)
-            arrivee = d["_a"] if d["_a"] >= o["_d"] else d["_a"] + 1440
-            c[0], c[1] = d["gare"], arrivee
+            c[0], c[1] = d["gare"], d["_a"]
             c[2].append(t)
         chaines.sort(key=lambda c: c[2][0]["arrets"][0]["_d"])
+        prefixe = SERIES[serie][1]
         for n, c in enumerate(chaines, 1):
-            nom = PREFIXE[serie] if serie == "prestige" else f"{PREFIXE[serie]} {n:02d}"
+            nom = prefixe if prefixe == "ARVERNE" else f"{prefixe} {n:02d}"
             rames[nom] = {"serie": serie, "trains": [t["numero"] for t in c[2]]}
             for t in c[2]:
                 t["rame"] = nom
@@ -206,22 +251,14 @@ def roulements():
 
 def circulation(t, jour):
     num = t["numero"]
-    dep, arr = t["arrets"][0]["_d"], t["arrets"][-1]["_a"]
-    duree = arr - dep if arr >= dep else arr + 1440 - dep
+    minutes = t["arrets"][-1]["_a"] - t["arrets"][0]["_d"]
     return {
-        "id": f"{num}-{jour}",
-        "numero": num,
-        "nom": num,
-        "gamme": t["gamme"],
-        "service": SERVICE[t["gamme"]],
-        "axe": int(num[1]),
+        "id": f"{num}-{jour}", "numero": num, "nom": num, "gamme": t["gamme"],
+        "service": SERVICE[t["gamme"]], "axe": int(num[1]),
         "sens": "depuis_clermont" if int(num) % 2 else "vers_clermont",
-        "jour": jour,
-        "materiel": t["rame"],
-        "filiale": "Arverne",
-        "prix": {k: round(v * duree, 2) for k, v in (("premiere", PRIX_MIN["premiere"]), ("seconde", PRIX_MIN["seconde"]))},
-        "en_circulation": False,
-        "retard": None,
+        "jour": jour, "materiel": t["rame"], "filiale": "Arverne",
+        "prix": {k: round(v * minutes, 2) for k, v in PRIX_MIN.items()},
+        "en_circulation": False, "retard": None,
         "arrets": [{"gare": a["gare"],
                     "arrivee": None if a["_a"] is None else hm(a["_a"]),
                     "depart": None if a["_d"] is None else hm(a["_d"])} for a in t["arrets"]],
@@ -230,24 +267,22 @@ def circulation(t, jour):
 
 def main():
     rames = roulements()
-    TRAINS.sort(key=lambda t: (t["arrets"][0]["_d"], t["numero"]))
-    sortie = {
-        "_doc": "Grille horaire Arverne proposée (fil grilles), générée par outils/generer_grille_arverne.py. "
-                "Même format que demo.json ; les heures valent pour aujourd'hui (jour 0) et demain (jour 1). "
-                "materiel = nom de la rame (table rames de materiel.json). Temps de parcours estimés, à recaler sur le jeu.",
-        "genere": None,
-        "source": "grille",
-        "date": None,
-        "roulements": rames,
-        "circulations": [circulation(t, j) for j in (0, 1) for t in TRAINS],
+    TRAINS.sort(key=lambda t: (t["arrets"][0]["_d"] % 1440, t["numero"]))
+    entete = {
+        "_doc": "Grille horaire Arverne proposée (fil grilles), générée par outils/generer_grille_arverne.py "
+                "à partir des lignes du jeu (lignes_te.csv). Même format que demo.json ; heures valables pour "
+                "aujourd'hui (jour 0) et demain (jour 1). materiel = nom de la rame (materiel.json). "
+                "Temps de marche estimés, à recaler sur le planificateur Train Empire.",
+        "genere": None, "source": "grille", "date": None,
     }
-    # une circulation par ligne : fichier lisible et diffs courts
-    lignes = [f' "{k}": {json.dumps(v, ensure_ascii=False)},' for k, v in sortie.items() if k not in ("roulements", "circulations")]
+    lignes = [f' "{k}": {json.dumps(v, ensure_ascii=False)},' for k, v in entete.items()]
     lignes.append(' "roulements": {')
-    lignes.append(",\n".join(f"  {json.dumps(k, ensure_ascii=False)}: {json.dumps(v, ensure_ascii=False)}" for k, v in rames.items()))
+    lignes.append(",\n".join(f"  {json.dumps(k, ensure_ascii=False)}: {json.dumps(v, ensure_ascii=False)}"
+                             for k, v in rames.items()))
     lignes.append(" },")
     lignes.append(' "circulations": [')
-    lignes.append(",\n".join("  " + json.dumps(c, ensure_ascii=False) for c in sortie["circulations"]))
+    lignes.append(",\n".join("  " + json.dumps(circulation(t, j), ensure_ascii=False)
+                             for j in (0, 1) for t in TRAINS))
     lignes.append(" ]")
     SORTIE.write_text("{\n" + "\n".join(lignes) + "\n}\n", encoding="utf-8")
     print(f"{len(TRAINS)} trains par jour, {len(rames)} rames → {SORTIE.relative_to(RACINE)}")

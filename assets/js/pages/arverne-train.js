@@ -143,7 +143,7 @@
         <div class="min-w-0 pt-1">
           <a href="${P.lienGare(a.gare)}" class="arv-frise-gare ${prem || der ? "text-xl font-black uppercase" : "text-lg font-bold"} hover:underline">${esc(P.nomGare(a.gare))}</a>
           <div class="mt-1 flex flex-wrap items-center gap-2 text-xs text-doux">
-            ${a.supprime ? '<span class="statut-interruption fond-statut pastille">Arrêt supprimé</span>' : ""}
+            ${a.supprime ? (a.substitution === "car" ? '<span class="statut-travaux fond-statut pastille"><i class="fa-solid fa-bus-simple"></i>Car de substitution</span>' : '<span class="statut-interruption fond-statut pastille">Arrêt supprimé</span>') : ""}
             ${v.voie && !a.supprime ? `<span class="pastille ${v.change ? "bg-lave text-white" : "bg-carte-2 text-encre"}">Voie ${esc(v.voie)}${v.change ? " (au lieu de " + esc(v.prevue) + ")" : ""}</span>` : ""}
             ${!prem && !der && a.heureArrivee && a.heureDepart && !a.estime ? `<span>arrêt ${Math.max(1, P.minutes(a.heureDepart, a.heureArrivee))} min</span>` : ""}
             ${T && T.arret ? `<a href="/arret.html?a=${encodeURIComponent(T.arret.id)}" class="pastille bg-tcm-600 text-white hover:bg-tcm-800" title="Correspondance avec le réseau TCM"><i class="fa-solid fa-bus"></i>TCM ${T.lignes.slice(0, 6).map(esc).join(" ")}${T.lignes.length > 6 ? "…" : ""}</a>` : ""}
@@ -266,6 +266,15 @@
   await calculerCorresp();
   await tout();
   terminus().catch(() => ($("#train-corresp").textContent = "Correspondances indisponibles."));
+  P.surIncidents(async (d) => {
+    D = d;
+    c = D.circulations.find((x) => x.id === c.id) || c;
+    entete();
+    composition();
+    await calculerCorresp();
+    await tout();
+    terminus().catch(() => {});
+  });
   setInterval(tout, 15000);
   setInterval(async () => {
     try {

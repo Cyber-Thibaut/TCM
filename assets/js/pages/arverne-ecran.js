@@ -61,6 +61,7 @@
   const hauteurLigne = () => Math.max(56, Math.min(innerHeight * 0.095, 120));
   const statutEcran = (st) => {
     const cls = { heure: "ok", retard: "retard", partiel: "retard", supprime: "supprime", quai: "quai", approche: "ok", parti: "quai", arrive: "quai" }[st.cle] || "";
+    if (st.car) return `<span class="s retard">car de substitution</span>`;
     const txt = { partiel: st.retard ? "modifié · +" + st.retard + " min" : "parcours modifié", heure: "à l'heure", approche: "à l'approche", quai: "à quai", parti: "départ", arrive: "arrivé" }[st.cle] || st.texte;
     return `<span class="s ${cls}">${esc(txt)}</span>`;
   };
@@ -175,6 +176,10 @@
       await rendreListe(etat.phase);
     }
   };
+  P.surIncidents(() => {
+    rendre();
+    rendreFil();
+  });
   await rendre();
   rendreFil();
   setInterval(() => {

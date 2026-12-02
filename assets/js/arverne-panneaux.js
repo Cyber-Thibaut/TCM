@@ -38,6 +38,18 @@
         };
         document.head.appendChild(s);
       }));
+  /* rafraîchissement en direct quand le simulateur ou les incidents changent (même depuis un autre onglet) */
+  P.surIncidents = (fn) => {
+    let t;
+    addEventListener("arverne:incidents", () => {
+      clearTimeout(t);
+      t = setTimeout(async () => {
+        try {
+          fn(await P.donnees(true));
+        } catch (e) {}
+      }, 150);
+    });
+  };
   P.donnees = async (recharger = false) => {
     await P.chargerIncidents();
     return ARV.donnees(recharger ? { recharger: true } : {});
@@ -56,10 +68,12 @@
   /* ---------- arrêts desservis réellement ---------- */
   P.desservis = (c) => c.arrets.filter((a) => !a.supprime);
   P.terminusReel = (c) => {
+    if (c.terminusReel) return c.terminusReel;
     const d = P.desservis(c);
     return d.length ? d[d.length - 1].gare : c.terminus;
   };
   P.origineReelle = (c) => {
+    if (c.origineReelle) return c.origineReelle;
     const d = P.desservis(c);
     return d.length ? d[0].gare : c.origine;
   };
@@ -71,7 +85,8 @@
       a = x.arret;
     const r = Math.max(0, Math.round(P.minutes(x.heureReelle, x.heure)));
     if (c.etat === "supprime") return { cle: "supprime", texte: "Supprimé", court: "Supprimé", classe: "statut-interruption" };
-    if (a.supprime) return { cle: "supprime", texte: sens === "depart" ? "Arrêt supprimé" : "Arrêt supprimé", court: "Supprimé", classe: "statut-interruption" };
+    if (a.supprime && a.substitution === "car") return { cle: "supprime", texte: "Car de substitution", court: "Car", classe: "statut-travaux", car: true };
+    if (a.supprime) return { cle: "supprime", texte: "Arrêt supprimé", court: "Supprimé", classe: "statut-interruption" };
     const base = (() => {
       if (sens === "depart" && c.etat === "partiel" && P.terminusReel(c) !== c.terminus)
         return { cle: "partiel", texte: "Terminus " + P.nomGare(P.terminusReel(c)), court: "Modifié", classe: "statut-perturbation" };
@@ -93,9 +108,9 @@
   };
   /* voie affichée, en signalant un changement (incident « changement de voie » : arret.voie différente) */
   P.voie = (x) => {
-    const prevue = ARV.voie(x.circulation, x.arret.gare);
-    const v = x.voie || prevue;
-    return { voie: v, change: !!(x.arret.voie && prevue && x.arret.voie !== prevue), prevue };
+    const prevue = x.arret.voieInitiale || ARV.voie(x.circulation, x.arret.gare);
+    const v = x.arret.voie || x.voie || prevue;
+    return { voie: v, change: !!(prevue && v && v !== prevue), prevue };
   };
   /* heure prévue + heure réelle si décalée */
   P.heure = (x, { grand = false } = {}) => {
@@ -105,7 +120,9 @@
   };
   /* gares suivantes (départs) ou précédentes (arrivées), arrêts supprimés barrés */
   P.via = (x, max = 0) => {
-    let L = x.via.filter((a) => a.gare !== x.destination);
+    const c = x.circulation;
+    const bout = x.via[0] && x.via[0] === c.arrets[0] ? P.origineReelle(c) : P.terminusReel(c);
+    let L = x.via.filter((a) => a.gare !== x.destination && a.gare !== bout);
     if (max && L.length > max) L = L.slice(0, max);
     return L.map((a) => (a.supprime ? `<s class="opacity-60">${esc(P.nomGare(a.gare))}</s>` : esc(P.nomGare(a.gare))));
   };

@@ -189,6 +189,10 @@
     if (n) location.href = "/arverne-train.html?n=" + encodeURIComponent(n);
   });
 
+  P.surIncidents((d) => {
+    D = d;
+    rendre();
+  });
   await rendre();
   rendreTCM().catch(() => ($("#tcm-corps").textContent = "Correspondances indisponibles."));
   /* rafraîchissement : affichage toutes les 20 s, données toutes les 2 min (cache du relais) */

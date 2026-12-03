@@ -71,6 +71,10 @@
             <input id="sg-zoom" type="range" min="40" max="400" step="10" value="120" class="w-32" aria-label="Largeur d'une heure" />
           </label>
           <label class="flex items-center gap-2 text-doux"><input id="sg-prop" type="checkbox" />Distances proportionnelles au temps de parcours</label>
+          <label class="flex items-center gap-2 text-doux">Couleur
+            <select id="sg-couleur" class="champ !h-10 !w-auto !py-0 !text-sm"><option value="gamme">par gamme</option><option value="filiale">par filiale</option></select>
+          </label>
+          <label class="flex items-center gap-2 text-doux"><input id="sg-travaux" type="checkbox" checked />Trains de travaux</label>
           <fieldset id="sg-gammes" class="flex flex-wrap items-center gap-3"><legend class="sr-only">Gammes</legend></fieldset>
           <button id="sg-maintenant" type="button" class="bouton !h-10 ml-auto border border-trait"><i class="fa-regular fa-clock"></i>Maintenant</button>
         </div>

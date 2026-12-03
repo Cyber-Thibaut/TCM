@@ -18,6 +18,8 @@
     axe = TCM.param("axe") === null || TCM.param("axe") === "" ? -1 : +TCM.param("axe"),
     jour = TCM.param("jour") || "0",
     gammesOff = new Set(),
+    parFiliale = TCM.param("couleur") === "filiale",
+    avecTravaux = TCM.param("travaux") !== "0",
     ppH = 120, // pixels par heure
     prop = false,
     ordres = {}, // axe -> [gares]
@@ -33,8 +35,11 @@
   const sombre = () => document.documentElement.getAttribute("data-theme") === "night";
   const couleur = (c) => {
     const g = ARV.GAMMES[c.gamme] || ARV.GAMMES.autre;
-    return c.gamme === "regio" && sombre() ? "#E8E4DA" : g.couleur;
+    const k = c.gamme === "travaux" ? g.couleur : parFiliale ? ARV.filiale(c).couleur : g.couleur;
+    return k === "#1E2229" && sombre() ? "#E8E4DA" : k;
   };
+  /* voyageurs + trains de travaux (Forge), ces derniers selon la case à cocher */
+  const tousTrains = () => (avecTravaux ? [...D.circulations, ...(D.travaux || [])] : D.circulations);
   const el = (nom, attrs = {}, parent) => {
     const e = document.createElementNS(NS, nom);
     for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
@@ -104,7 +109,7 @@
 
   /* ---------- données affichées ---------- */
   const visibles = () =>
-    D.circulations
+    tousTrains()
       .filter((c) => axeDe(c) === axe)
       .filter((c) => jour === "tous" || c.jour === +jour)
       .filter((c) => !gammesOff.has(c.gamme))
@@ -190,7 +195,7 @@
     for (const c of T) {
       const P = points(c, false);
       if (P.length < 2) continue;
-      const g = el("g", { class: "sg-train" + (c.etat === "supprime" ? " sg-supprime" : ""), "data-id": c.id }, gT);
+      const g = el("g", { class: "sg-train" + (c.etat === "supprime" ? " sg-supprime" : "") + (c.gamme === "travaux" ? " sg-travaux" : ""), "data-id": c.id }, gT);
       const d = "M" + P.map(([h, i]) => `${X(h).toFixed(1)} ${ys[i].toFixed(1)}`).join(" L");
       el("path", { d, class: "sg-trait", stroke: couleur(c) }, g);
       if (c.retard > 0 && c.etat !== "supprime") {
@@ -233,9 +238,13 @@
 
   /* ---------- légende et liste ---------- */
   function rendreLegende(T) {
-    const gs = [...new Set(T.map((c) => c.gamme))];
+    const gs = [...new Set(T.map((c) => c.gamme))].filter((k) => k !== "travaux");
+    const fils = [...new Map(T.filter((c) => c.gamme !== "travaux").map((c) => [ARV.filiale(c).nom, ARV.filiale(c)])).values()];
     $("#sg-legende").innerHTML =
-      gs.map((k) => `<span><span class="sg-pastille" style="background:${couleur({ gamme: k })}"></span>${esc((ARV.GAMMES[k] || ARV.GAMMES.autre).nom)}</span>`).join("") +
+      (parFiliale
+        ? fils.map((f) => `<span><span class="sg-pastille" style="background:${couleur({ gamme: "x", filiale: f.nom })}"></span>${esc(f.nom)}</span>`).join("")
+        : gs.map((k) => `<span><span class="sg-pastille" style="background:${couleur({ gamme: k })}"></span>${esc((ARV.GAMMES[k] || ARV.GAMMES.autre).nom)}</span>`).join(""))
+      + (T.some((c) => c.gamme === "travaux") ? `<span><span class="sg-pastille" style="background:repeating-linear-gradient(90deg,${ARV.GAMMES.travaux.couleur} 0 10px,transparent 10px 14px)"></span>Train de travaux (Forge)</span>` : "") +
       `<span><span class="sg-pastille" style="background:repeating-linear-gradient(90deg,#ff8a4c 0 5px,transparent 5px 8px)"></span>Heure réelle (retard)</span>` +
       `<span><span class="sg-pastille" style="background:repeating-linear-gradient(90deg,#999 0 2px,transparent 2px 7px)"></span>Supprimé</span>` +
       `<span><span class="sg-pastille" style="background:#c8461c;height:0.5rem;width:2px"></span>Maintenant</span>`;
@@ -252,7 +261,7 @@
     $("#sg-liste").innerHTML = T.map((c) => {
       const g = ARV.GAMMES[c.gamme] || ARV.GAMMES.autre;
       return `<tr data-id="${esc(c.id)}"><td class="arv-chiffres px-4 py-3 font-black">${hm(c.heureDepart)}${c.jour ? '<span class="block text-[10px] font-bold uppercase text-doux">demain</span>' : ""}</td>
-        <td class="px-4 py-3"><a href="${lienTrain(c)}" class="arv-chiffres inline-flex h-7 min-w-[3.6rem] items-center justify-center gap-1.5 px-2 text-[13px] font-black tuile-s" style="background:${g.couleur};color:${g.texte}"><i class="fa-solid ${g.icone} text-[0.8em] opacity-80"></i>${esc(c.numero)}</a></td>
+        <td class="px-4 py-3"><${c.gamme === "travaux" ? "span" : `a href="${lienTrain(c)}"`} class="arv-chiffres inline-flex h-7 min-w-[3.6rem] items-center justify-center gap-1.5 px-2 text-[13px] font-black tuile-s" style="background:${g.couleur};color:${g.texte}"><i class="fa-solid ${g.icone} text-[0.8em] opacity-80"></i>${esc(c.numero)}</${c.gamme === "travaux" ? "span" : "a"}>${c.gamme === "travaux" ? ' <span class="text-xs text-doux">Forge</span>' : ""}</td>
         <td class="px-4 py-3 font-bold">${esc(ARV.gare(c.origine).nom)} → ${esc(ARV.gare(c.terminus).nom)}</td>
         <td class="arv-chiffres px-4 py-3">${hm(c.heureArrivee)}</td>
         <td class="px-4 py-3">${situation(c)}</td></tr>`;
@@ -278,7 +287,7 @@
     const defil = $("#sg-defil");
     const trouver = (e) => {
       const g = e.target.closest && e.target.closest(".sg-train");
-      return g ? D.circulations.find((c) => c.id === g.dataset.id) : null;
+      return g ? tousTrains().find((c) => c.id === g.dataset.id) : null;
     };
     const surligner = (id) => {
       if (actif === id) return;
@@ -299,7 +308,7 @@
     defil.addEventListener("pointerleave", () => (surligner(null), bulle(null)));
     defil.addEventListener("click", (e) => {
       const c = trouver(e);
-      if (!c) return;
+      if (!c || c.gamme === "travaux") return; // pas de fiche voyageur pour un train de travaux
       // au doigt : un premier toucher affiche la bulle, un second ouvre la fiche
       if (e.pointerType === "touch" || (matchMedia("(pointer: coarse)").matches && dernierTouche !== c.id)) {
         if (dernierTouche !== c.id) return void ((dernierTouche = c.id), surligner(c.id), bulle(c, e));
@@ -317,6 +326,8 @@
     const u = new URL(location.href);
     u.searchParams.set("axe", axe);
     jour === "0" ? u.searchParams.delete("jour") : u.searchParams.set("jour", jour);
+    parFiliale ? u.searchParams.set("couleur", "filiale") : u.searchParams.delete("couleur");
+    avecTravaux ? u.searchParams.delete("travaux") : u.searchParams.set("travaux", "0");
     history.replaceState(null, "", u);
   }
   function aMaintenant(doux = true) {
@@ -367,6 +378,10 @@
     e.target.checked ? gammesOff.delete(k) : gammesOff.add(k);
     dessiner();
   });
+  $("#sg-couleur").value = parFiliale ? "filiale" : "gamme";
+  $("#sg-travaux").checked = avecTravaux;
+  $("#sg-couleur").addEventListener("change", (e) => ((parFiliale = e.target.value === "filiale"), majUrl(), dessiner()));
+  $("#sg-travaux").addEventListener("change", (e) => ((avecTravaux = e.target.checked), majUrl(), dessiner()));
   $("#sg-maintenant").addEventListener("click", () => aMaintenant());
   new MutationObserver(dessiner).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   // la ligne « maintenant » avance, les horaires se rafraîchissent toutes les 2 minutes

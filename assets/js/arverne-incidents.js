@@ -269,7 +269,10 @@
   };
   ARV.incidents = async (maintenant = new Date()) => {
     const brut = await (ARV.incidentsBruts ? ARV.incidentsBruts() : Promise.resolve({ incidents: [] }));
-    return ARV.tousIncidents(brut.incidents || [])
+    try {
+      await ARV.donnees(); /* remplit ARV.avisTravaux (trains Forge) */
+    } catch (e) {}
+    return ARV.tousIncidents([...(brut.incidents || []), ...(ARV.avisTravaux || [])])
       .map((i) => ({ ...i, statut: ARV.statutIncident(i, maintenant) }))
       .filter((i) => i.statut !== "termine");
   };

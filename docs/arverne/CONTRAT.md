@@ -42,7 +42,7 @@ La gamme **Nuit** (classification `Nuit` dans le jeu) existe pour que les servic
 - `day` 0 = aujourd'hui, 1 = demain : un même `innerID` revient pour chaque jour.
 - `arrivalR` (arrivée estimée) vaut `null` quand le train ne roule pas.
 - Pas de voie, pas de quai : la voie est attribuée par nous (`data/arverne/gares.json`, clé `voies`).
-- `filiale` = « Arverne ». `type` `v` voyageurs, `f` fret, `i` infra : seuls les `v` sont publiés.
+- `filiale` : nom de la filiale (voir `data/arverne/filiales.json` : Arverne Dôme, Sancy, Limagne, Obsidienne, Forge). `type` `v` voyageurs, `f` fret, `i` infra : seuls les `v` vont dans `circulations` ; les `i` vont dans `travaux` (même format, gamme `travaux`, numéro 9AdD), jamais dans les panneaux ni la billetterie. Le fret est ignoré.
 
 ## 4. Sources et fichiers
 
@@ -52,6 +52,7 @@ La gamme **Nuit** (classification `Nuit` dans le jeu) existe pour que les servic
 | `data/arverne/demo.json` | mêmes données au même format, utilisées sans clé ou si l'API tombe | socle |
 | `data/arverne/gares.json` | gares : nom affiché, code, ville, arrêt TCM de correspondance, voies | socle (les autres fils peuvent ajouter des gares) |
 | `data/arverne/materiel.json` | séries de matériel (engin Train Empire, places, vitesse, livrée Arverne) et correspondance nom de rame → série ; images `img/arverne/livrees/<série>.png` | socle (le fil grilles propose les séries) |
+| `data/arverne/filiales.json` | filiales par standing : noms reconnus, couleurs, services, grille de prix | socle |
 | `data/arverne/incidents.json` | incidents publiés ou simulés | fil incidents |
 | `data/arverne/grille.json` | grille horaire proposée, même format que `demo.json` | fil grilles |
 | `assets/js/arverne.js` | bibliothèque navigateur `ARV` (lecture, heures, départs, arrivées) | socle |

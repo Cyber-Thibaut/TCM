@@ -1,0 +1,20 @@
+{
+  "name": "tcm-discord-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bot Discord des compagnies ferroviaires amies (panneaux de gare, itinéraires multi-compagnies, /spot)",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/index.js",
+    "deploy": "node src/deploy-commands.js",
+    "postinstall": "playwright install chromium || true",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.16.3",
+    "dotenv": "^16.4.5",
+    "playwright": "^1.48.0"
+  }
+}

@@ -231,7 +231,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import grille_euroduplex as tgv  # noqa: E402
 
 _nom, _route, _arrets = tgv.OPTIONS["bordeaux4"]
-for _n, _sens, _p in tgv.roulement(_route, _arrets, 3 * 60 + 50):
+for _n, _sens, _p in tgv.roulement(_route, _arrets, 4 * 60 + 30):
     TRAINS.append({"numero": str(_n), "gamme": "express", "serie": "euroduplex", "tgv": True,
                    "arrets": [{"gare": g, "_a": a, "_d": d} for g, a, d in _p]})
 

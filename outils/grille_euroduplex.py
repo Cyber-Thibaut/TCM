@@ -1,6 +1,6 @@
 """Roulement d'une rame TGV Euroduplex au départ de Paris Montparnasse (Train Empire, époque VI).
 
-Mêmes hypothèses que generer_grille_arverne.py : temps = distance / (0,8 × vitesse), vmax 320 km/h
+Temps : relevés du planificateur du jeu sur la LGV (MESURES), sinon distance / (0,8 × vitesse) ; vmax 320 km/h
 (SNCF TGV Euroduplex, id 505), 320 sur LGV, 200 sur ligne classique électrifiée. Les gares et les
 distances viennent de data/arverne/lignes_te.csv (arêtes LGV comprises) ; Poitiers et Angoulême sont
 déduites des arêtes LGV Bordeaux–Poitiers (223 km) et Bordeaux–Angoulême (114 km).
@@ -12,6 +12,9 @@ import sys
 
 FACTEUR, VMAX = 0.8, 320
 PRIX_MIN = {"seconde": 0.12, "premiere": 0.16}     # €/min, barème de la démo
+# Temps relevés dans le planificateur du jeu (3 décembre 2026), en minutes, entre deux gares LGV ;
+# les gares intermédiaires se partagent le temps au prorata des kilomètres.
+MESURES = {("Paris Montparnasse", "St Pierre des Corps"): 51, ("St Pierre des Corps", "Bordeaux St-Jean"): 75}
 RETOURNEMENT, ARRET = 20, 2                         # minutes : terminus ; gare intermédiaire
 
 # (gare, km depuis Paris Montparnasse, vitesse limite du tronçon qui y mène)
@@ -35,8 +38,23 @@ def hm(m):
 
 def minutes(route, a, b):
     """Temps de marche entre les points d'indice a < b (somme tronçon par tronçon)."""
-    return sum(math.ceil((route[i][1] - route[i - 1][1]) / (FACTEUR * min(VMAX, route[i][2])) * 60)
-               for i in range(a + 1, b + 1))
+    total = 0
+    for i in range(a + 1, b + 1):
+        total += _tronçon(route, i)
+    return total
+
+
+def _tronçon(route, i):
+    g0, g1 = route[i - 1][0], route[i][0]
+    # tronçon contenu dans une relation mesurée ?
+    for (d, f), mn in MESURES.items():
+        noms = [r[0] for r in route]
+        if d in noms and f in noms and noms.index(d) <= i - 1 and i <= noms.index(f):
+            i0, i1 = noms.index(d), noms.index(f)
+            k0, k1 = route[i0][1], route[i1][1]
+            cum = lambda j: round(mn * (route[j][1] - k0) / (k1 - k0))
+            return cum(i) - cum(i - 1)
+    return math.ceil((route[i][1] - route[i - 1][1]) / (FACTEUR * min(VMAX, route[i][2])) * 60)
 
 
 def parcours(route, arrets, depart, sens=1):

@@ -1,0 +1,80 @@
+# Bot Discord des compagnies
+
+Bot Discord (Node.js, discord.js v14, commandes slash) qui rassemble les compagnies ferroviaires d'amis jouant à Train Empire.
+
+| Commande | Rôle |
+|---|---|
+| `/gare gare:… [type] [compagnie] [nombre]` | Panneau de gare **départs / arrivées** (image générée, style afficheur original : basalte et lave), avec compagnie, voie et retard. |
+| `/itineraire depart:… arrivee:… [heure]` | Recherche de trajet **mêlant toutes les compagnies**, avec correspondances (temps mini par gare, liaisons à pied). Jusqu'à 3 propositions. |
+| `/train numero:1101` | Fiche d'un train : arrêts, matériel, prix. |
+| `/compagnies` | État des API (visible de vous seul). |
+| `/spot` | Équivalent du dépôt [SpoTE](https://github.com/Cyber-Thibaut/SpoTE) : capture `SPOT_URL` en 1200×484 et poste l'image. |
+
+## Installation
+
+```bash
+cd discord-bot
+npm install            # installe aussi le Chromium de Playwright (panneaux et /spot)
+cp .env.example .env   # puis remplir
+npm run deploy         # enregistre les commandes slash (une seule fois, ou à chaque changement)
+npm start
+```
+
+Prérequis : Node 20 ou plus. Sur un serveur Linux nu, installez les dépendances du navigateur : `npx playwright install --with-deps chromium`.
+
+### Créer le bot Discord
+1. <https://discord.com/developers/applications> → *New Application* → onglet **Bot** → *Reset Token* → `DISCORD_TOKEN`.
+2. L'*Application ID* (onglet General Information) → `DISCORD_CLIENT_ID`.
+3. Invitation : *OAuth2 → URL Generator*, cases `bot` et `applications.commands`, permissions *Send Messages*, *Embed Links*, *Attach Files*.
+4. Aucun intent privilégié n'est nécessaire.
+5. Pour tester, mettez l'id de votre serveur dans `DISCORD_GUILD_ID` : les commandes apparaissent tout de suite (les commandes globales peuvent prendre un moment).
+
+### Brancher les compagnies
+Dans `.env`, jusqu'à 8 blocs `COMPANY_n_NAME` / `COMPANY_n_KEY` / `COMPANY_n_COLOR`. Chaque clé est celle de la société concernée : le bot appelle `getTrajects` de l'[API Train Empire](https://train-empire.com/api/doc/) et regroupe les tronçons en trains, exactement comme `api/arverne.js` du site (numéro `name`, tronçons du même jour, etc.). Les clés ne sont lues que depuis `.env`, jamais écrites dans le code ni envoyées ailleurs qu'à Train Empire.
+
+Si une compagnie possède déjà un relais au format `docs/arverne/CONTRAT.md`, renseignez `COMPANY_n_URL` : le bot lira `circulations` à cette adresse (la clé, si fournie, est passée en paramètre `auth`).
+
+Une API qui tombe n'arrête pas le bot : ses dernières données sont conservées et le bas de l'embed signale l'indisponibilité. Sans aucune clé, `DEMO=1` utilise `data/demo.json`.
+
+### Gares, voies, correspondances (`data/gares.json`)
+Même format que `data/arverne/gares.json` du site : nom, ville, voie par axe, `correspondance_min`. Pour relier deux gares proches (ex. Paris), ajoutez à la racine :
+
+```json
+"a_pied": [["Paris Gare de Lyon", "Paris Nord", 25]]
+```
+
+Les gares sont rapprochées par nom (sans accents ni ponctuation) : deux compagnies qui écrivent la même gare de la même façon sont connectées automatiquement.
+
+## Limites connues
+- L'API ne donne ni voie ni quai : la voie vient de `gares.json` (les gares inconnues n'en affichent pas).
+- Le retard n'est connu qu'à l'arrivée terminus ; il est appliqué à tous les arrêts d'un train en circulation. L'itinéraire se base sur l'horaire prévu.
+- L'horizon est celui de l'API (aujourd'hui et demain).
+
+## Hébergement
+Le bot garde une connexion websocket ouverte en permanence : il lui faut un processus qui tourne 24 h/24. **L'hébergement mutualisé (o2switch) ne convient pas**, il coupe les processus de longue durée. Le Chromium des panneaux demande environ 512 Mo de RAM.
+
+| Option | Coût indicatif | Remarques |
+|---|---|---|
+| **Petit VPS** (Hetzner CX22, OVH, Scaleway) | 4 à 6 €/mois | Le plus simple et le plus stable. `npm i`, puis `pm2 start src/index.js --name tcm-bot` ou un service systemd (`Restart=always`). |
+| **Railway** | environ 5 $/mois d'usage | Déploiement depuis GitHub, dossier racine `discord-bot`, variables d'environnement dans l'interface. Playwright : image Docker conseillée. |
+| **Fly.io** | quelques euros/mois | `fly launch` avec le Dockerfile ci-dessous, une machine de 1 Go, `fly secrets set DISCORD_TOKEN=…`. |
+| Un PC ou un Raspberry Pi 4/5 à la maison | 0 € | Fonctionne très bien tant qu'il reste allumé. |
+
+Dockerfile prêt à l'emploi (base officielle avec Chromium) :
+
+```dockerfile
+FROM mcr.microsoft.com/playwright:v1.48.0-jammy
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --omit=dev
+COPY . .
+CMD ["node", "src/index.js"]
+```
+
+(Alignez le numéro de version de l'image sur celui de `playwright` dans `package-lock.json`.)
+
+## Idées de noms de filiales
+Pour les filiales d'Arverne dans Train Empire (champ `filiale` des sillons) : **Arverne Express** (grandes lignes Paris et Lyon), **Arverne Régio** (TER-like, Limagne et Allier), **Arverne Cévennes** (Brioude–Alès–Nîmes), **Arverne Volcans** (Cantal, Aubrac, Laqueuille), **Arverne Nuit** (services de nuit), **Arverne Fret** (marchandises, type `f`) et **Limagne Navette** (cadencé Clermont–Issoire–Riom). Variantes plus originales : *Dôme Rail*, *Puy Rail*, *Allagnon Mobilités*, *Sancy Lines*.
+
+## Tests
+`npm test` : tests du moteur d'itinéraires (correspondances inter-compagnies, temps mini, liaisons à pied).

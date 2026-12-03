@@ -45,7 +45,7 @@
   const entete = () => {
     const G = P.gamme(c);
     document.title = `${ARV.libelle(c)} ${P.nomGare(c.origine)} → ${P.nomGare(c.terminus)} — Arverne`;
-    $("#train-etiquette").innerHTML = `${P.etiquette(c, { taille: "l", sombre: true })}<span class="text-sm text-calcaire/60">${esc(G.accroche)}${c.axe && ARV.AXES[c.axe] ? " · axe " + esc(ARV.AXES[c.axe]) : ""}</span>`;
+    $("#train-etiquette").innerHTML = `${P.etiquette(c, { taille: "l", sombre: true })}<span class="text-sm text-calcaire/60"><span class="font-bold" style="color:${esc(ARV.filiale(c).couleur === "#1E2229" ? "#E9E6E1" : ARV.filiale(c).couleur)}"><i class="fa-solid ${esc(ARV.filiale(c).icone)} mr-1"></i>${esc(ARV.filiale(c).nom)}</span> · ${esc(G.accroche)}${c.axe && ARV.AXES[c.axe] ? " · axe " + esc(ARV.AXES[c.axe]) : ""}</span>`;
     $("#train-titre").innerHTML = `${esc(P.nomGare(c.origine))} <span class="text-lave">→</span> ${esc(P.nomGare(c.terminus))}`;
     const dur = P.minutes(c.heureArrivee, c.heureDepart);
     const nb = c.arrets.length - 2;

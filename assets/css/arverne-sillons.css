@@ -27,3 +27,4 @@
 .sg-bulle[hidden] { display: none; }
 .sg-pastille { display: inline-block; width: 1.4rem; height: 0.2rem; vertical-align: middle; margin-right: 0.35rem; }
 @media (max-width: 640px) { .sg-gares { width: 7.5rem; } .sg-gares text { font-size: 10.5px; } }
+.sg-train.sg-travaux .sg-trait { stroke-dasharray: 10 4; stroke-width: 2; }

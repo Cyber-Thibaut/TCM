@@ -61,6 +61,7 @@ La gamme **Nuit** (classification `Nuit` dans le jeu) existe pour que les servic
 | `arverne-fiches.html`, `assets/js/pages/arverne-fiches.js`, `assets/css/arverne-fiches.css` | fiches horaires par axe (A4 paysage), aperçu et téléchargement ; mode PDF `?impression=1` | fil fiches |
 | `outils/fiches_pdf.js`, `pdf/arverne/`, `pdf/tcm/`, `data/fiches_pdf.json` | build des PDF (`npm run fiches`) et index des fichiers générés | fil fiches |
 | `billets.html`, `assets/js/arverne-reservation.js`, `assets/js/arverne-billet-pdf.js` | réservation fictive et e-billet PDF (voir `BILLETS.md`) | fil billets |
+| `arverne-carte.html`, `assets/js/pages/arverne-carte.js`, `assets/css/arverne-carte.css` | carte des trains en circulation (position estimée par `ARV.position`, coordonnées `lat`/`lon` de `gares.json`) | fil carte |
 | `itineraire.html`, `assets/js/pages/itineraire.js`, graphe dans `site.js` | calcul trains + bus/tram | fil itinéraire |
 
 ## 5. Format `GET /api/arverne` (et `data/arverne/demo.json`)

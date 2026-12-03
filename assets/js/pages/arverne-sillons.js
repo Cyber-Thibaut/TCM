@@ -15,7 +15,7 @@
 
   let D = null,
     base = null, // minuit du jour 0
-    axe = +(TCM.param("axe") || 0),
+    axe = TCM.param("axe") === null || TCM.param("axe") === "" ? -1 : +TCM.param("axe"),
     jour = TCM.param("jour") || "0",
     gammesOff = new Set(),
     ppH = 120, // pixels par heure
@@ -26,6 +26,9 @@
     dernierTouche = null;
 
   const cle = (s) => ARV.gare(s).nom;
+  /* trains hors numérotation (ex. « test ») : axe null, regroupés sous l'axe 0 */
+  const axeDe = (c) => (Number.isInteger(c.axe) ? c.axe : 0);
+  const nomAxe = (k) => (+k ? `${k} · Clermont ⇄ ${ARV.AXES[k] || ""}` : "Hors numérotation (trains de test…)");
   const heures = (d) => (d - base) / 36e5;
   const sombre = () => document.documentElement.getAttribute("data-theme") === "night";
   const couleur = (c) => {
@@ -49,7 +52,7 @@
      à côté de leurs voisines déjà placées. */
   function calculerOrdre() {
     const parAxe = {};
-    for (const c of D.circulations) (parAxe[c.axe] = parAxe[c.axe] || []).push(c);
+    for (const c of D.circulations) (parAxe[axeDe(c)] = parAxe[axeDe(c)] || []).push(c);
     for (const [k, trains] of Object.entries(parAxe)) {
       const seqs = trains.map((c) => c.arrets.map((a) => cle(a.gare))).sort((a, b) => b.length - a.length);
       let ordre = seqs[0].slice();
@@ -102,7 +105,7 @@
   /* ---------- données affichées ---------- */
   const visibles = () =>
     D.circulations
-      .filter((c) => c.axe === axe)
+      .filter((c) => axeDe(c) === axe)
       .filter((c) => jour === "tous" || c.jour === +jour)
       .filter((c) => !gammesOff.has(c.gamme))
       .sort((a, b) => a.heureDepart - b.heureDepart);
@@ -162,7 +165,7 @@
     });
 
     // graphique
-    const svg = el("svg", { width: W, height: H, role: "img", "aria-label": `Graphique horaire, axe ${axe}, ${T.length} trains` });
+    const svg = el("svg", { width: W, height: H, role: "img", "aria-label": `Graphique horaire, ${nomAxe(axe)}, ${T.length} trains` });
     // nuit
     for (let h = Math.floor(t0 / 24) * 24; h < t1; h += 24) {
       const a = Math.max(h, t0),
@@ -324,10 +327,10 @@
   }
   function remplirAxes() {
     const nb = {};
-    D.circulations.forEach((c) => (nb[c.axe] = (nb[c.axe] || 0) + 1));
-    const ids = Object.keys(nb).filter((k) => ordres[k]).map(Number).sort((a, b) => a - b);
-    if (!ids.includes(axe)) axe = ids.includes(3) ? ids[0] : ids[0] || 0;
-    $("#sg-axe").innerHTML = ids.map((k) => `<option value="${k}" ${k === axe ? "selected" : ""}>${k} · Clermont ⇄ ${esc(ARV.AXES[k] || "")} (${nb[k]})</option>`).join("");
+    D.circulations.forEach((c) => (nb[axeDe(c)] = (nb[axeDe(c)] || 0) + 1));
+    const ids = Object.keys(nb).filter((k) => ordres[k]).map(Number).sort((a, b) => (a || 99) - (b || 99));
+    if (!ids.includes(axe)) axe = ids.find((k) => k > 0) ?? ids[0] ?? 0;
+    $("#sg-axe").innerHTML = ids.map((k) => `<option value="${k}" ${k === axe ? "selected" : ""}>${esc(nomAxe(k))} (${nb[k]})</option>`).join("");
     const gs = [...new Set(D.circulations.map((c) => c.gamme))];
     $("#sg-gammes").innerHTML =
       '<legend class="sr-only">Gammes</legend>' +

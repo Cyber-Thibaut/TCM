@@ -2916,8 +2916,8 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 31.2,
-    "seconde": 23.4
+    "premiere": 17.92,
+    "seconde": 13.44
    },
    "en_circulation": false,
    "retard": null,
@@ -2925,11 +2925,11 @@
     {
      "gare": "Paris Gare de Lyon",
      "arrivee": null,
-     "depart": "03:20"
+     "depart": "04:00"
     },
     {
-     "gare": "Marseille St Charles",
-     "arrivee": "06:35",
+     "gare": "Lyon Part-Dieu",
+     "arrivee": "05:52",
      "depart": null
     }
    ]
@@ -2946,20 +2946,20 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 31.2,
-    "seconde": 23.4
+    "premiere": 17.92,
+    "seconde": 13.44
    },
    "en_circulation": false,
    "retard": null,
    "arrets": [
     {
-     "gare": "Marseille St Charles",
+     "gare": "Lyon Part-Dieu",
      "arrivee": null,
-     "depart": "06:55"
+     "depart": "06:12"
     },
     {
      "gare": "Paris Gare de Lyon",
-     "arrivee": "10:10",
+     "arrivee": "08:04",
      "depart": null
     }
    ]
@@ -2976,8 +2976,8 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 31.2,
-    "seconde": 23.4
+    "premiere": 17.92,
+    "seconde": 13.44
    },
    "en_circulation": false,
    "retard": null,
@@ -2985,11 +2985,11 @@
     {
      "gare": "Paris Gare de Lyon",
      "arrivee": null,
-     "depart": "10:30"
+     "depart": "09:28"
     },
     {
-     "gare": "Marseille St Charles",
-     "arrivee": "13:45",
+     "gare": "Lyon Part-Dieu",
+     "arrivee": "11:20",
      "depart": null
     }
    ]
@@ -3006,20 +3006,20 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 31.2,
-    "seconde": 23.4
+    "premiere": 17.92,
+    "seconde": 13.44
    },
    "en_circulation": false,
    "retard": null,
    "arrets": [
     {
-     "gare": "Marseille St Charles",
+     "gare": "Lyon Part-Dieu",
      "arrivee": null,
-     "depart": "14:05"
+     "depart": "11:48"
     },
     {
      "gare": "Paris Gare de Lyon",
-     "arrivee": "17:20",
+     "arrivee": "13:40",
      "depart": null
     }
    ]
@@ -3036,8 +3036,8 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 31.2,
-    "seconde": 23.4
+    "premiere": 17.92,
+    "seconde": 13.44
    },
    "en_circulation": false,
    "retard": null,
@@ -3045,11 +3045,11 @@
     {
      "gare": "Paris Gare de Lyon",
      "arrivee": null,
-     "depart": "17:40"
+     "depart": "14:00"
     },
     {
-     "gare": "Marseille St Charles",
-     "arrivee": "20:55",
+     "gare": "Lyon Part-Dieu",
+     "arrivee": "15:52",
      "depart": null
     }
    ]
@@ -3066,20 +3066,80 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 31.2,
-    "seconde": 23.4
+    "premiere": 17.92,
+    "seconde": 13.44
    },
    "en_circulation": false,
    "retard": null,
    "arrets": [
     {
-     "gare": "Marseille St Charles",
+     "gare": "Lyon Part-Dieu",
      "arrivee": null,
-     "depart": "21:15"
+     "depart": "16:16"
     },
     {
      "gare": "Paris Gare de Lyon",
-     "arrivee": "00:30",
+     "arrivee": "18:08",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "8507-0",
+   "numero": "8507",
+   "nom": "8507",
+   "gamme": "express",
+   "service": "Express",
+   "axe": null,
+   "sens": null,
+   "jour": 0,
+   "materiel": "TGV 01",
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": 17.92,
+    "seconde": 13.44
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Paris Gare de Lyon",
+     "arrivee": null,
+     "depart": "18:28"
+    },
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": "20:20",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "8508-0",
+   "numero": "8508",
+   "nom": "8508",
+   "gamme": "express",
+   "service": "Express",
+   "axe": null,
+   "sens": null,
+   "jour": 0,
+   "materiel": "TGV 01",
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": 17.92,
+    "seconde": 13.44
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": null,
+     "depart": "21:46"
+    },
+    {
+     "gare": "Paris Gare de Lyon",
+     "arrivee": "23:38",
      "depart": null
     }
    ]
@@ -3096,8 +3156,8 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 31.2,
-    "seconde": 23.4
+    "premiere": 17.92,
+    "seconde": 13.44
    },
    "en_circulation": false,
    "retard": null,
@@ -3105,11 +3165,11 @@
     {
      "gare": "Paris Gare de Lyon",
      "arrivee": null,
-     "depart": "03:20"
+     "depart": "04:00"
     },
     {
-     "gare": "Marseille St Charles",
-     "arrivee": "06:35",
+     "gare": "Lyon Part-Dieu",
+     "arrivee": "05:52",
      "depart": null
     }
    ]
@@ -3126,20 +3186,20 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 31.2,
-    "seconde": 23.4
+    "premiere": 17.92,
+    "seconde": 13.44
    },
    "en_circulation": false,
    "retard": null,
    "arrets": [
     {
-     "gare": "Marseille St Charles",
+     "gare": "Lyon Part-Dieu",
      "arrivee": null,
-     "depart": "06:55"
+     "depart": "06:12"
     },
     {
      "gare": "Paris Gare de Lyon",
-     "arrivee": "10:10",
+     "arrivee": "08:04",
      "depart": null
     }
    ]
@@ -3156,8 +3216,8 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 31.2,
-    "seconde": 23.4
+    "premiere": 17.92,
+    "seconde": 13.44
    },
    "en_circulation": false,
    "retard": null,
@@ -3165,11 +3225,11 @@
     {
      "gare": "Paris Gare de Lyon",
      "arrivee": null,
-     "depart": "10:30"
+     "depart": "09:28"
     },
     {
-     "gare": "Marseille St Charles",
-     "arrivee": "13:45",
+     "gare": "Lyon Part-Dieu",
+     "arrivee": "11:20",
      "depart": null
     }
    ]
@@ -3186,20 +3246,20 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 31.2,
-    "seconde": 23.4
+    "premiere": 17.92,
+    "seconde": 13.44
    },
    "en_circulation": false,
    "retard": null,
    "arrets": [
     {
-     "gare": "Marseille St Charles",
+     "gare": "Lyon Part-Dieu",
      "arrivee": null,
-     "depart": "14:05"
+     "depart": "11:48"
     },
     {
      "gare": "Paris Gare de Lyon",
-     "arrivee": "17:20",
+     "arrivee": "13:40",
      "depart": null
     }
    ]
@@ -3216,8 +3276,8 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 31.2,
-    "seconde": 23.4
+    "premiere": 17.92,
+    "seconde": 13.44
    },
    "en_circulation": false,
    "retard": null,
@@ -3225,11 +3285,11 @@
     {
      "gare": "Paris Gare de Lyon",
      "arrivee": null,
-     "depart": "17:40"
+     "depart": "14:00"
     },
     {
-     "gare": "Marseille St Charles",
-     "arrivee": "20:55",
+     "gare": "Lyon Part-Dieu",
+     "arrivee": "15:52",
      "depart": null
     }
    ]
@@ -3246,20 +3306,80 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 31.2,
-    "seconde": 23.4
+    "premiere": 17.92,
+    "seconde": 13.44
    },
    "en_circulation": false,
    "retard": null,
    "arrets": [
     {
-     "gare": "Marseille St Charles",
+     "gare": "Lyon Part-Dieu",
      "arrivee": null,
-     "depart": "21:15"
+     "depart": "16:16"
     },
     {
      "gare": "Paris Gare de Lyon",
-     "arrivee": "00:30",
+     "arrivee": "18:08",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "8507-1",
+   "numero": "8507",
+   "nom": "8507",
+   "gamme": "express",
+   "service": "Express",
+   "axe": null,
+   "sens": null,
+   "jour": 1,
+   "materiel": "TGV 01",
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": 17.92,
+    "seconde": 13.44
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Paris Gare de Lyon",
+     "arrivee": null,
+     "depart": "18:28"
+    },
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": "20:20",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "8508-1",
+   "numero": "8508",
+   "nom": "8508",
+   "gamme": "express",
+   "service": "Express",
+   "axe": null,
+   "sens": null,
+   "jour": 1,
+   "materiel": "TGV 01",
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": 17.92,
+    "seconde": 13.44
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": null,
+     "depart": "21:46"
+    },
+    {
+     "gare": "Paris Gare de Lyon",
+     "arrivee": "23:38",
      "depart": null
     }
    ]

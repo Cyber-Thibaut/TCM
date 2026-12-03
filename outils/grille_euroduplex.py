@@ -93,6 +93,20 @@ def roulement(route, arrets, premier, fin=24 * 60 + 30, numero=8501):
     return trains
 
 
+def roulement_cale(route, arrets, departs, numero=8501):
+    """Trains aux heures de départ données (minutes), alternant Paris→terminus et terminus→Paris."""
+    trains = []
+    for k, t in enumerate(departs):
+        p = parcours(route, arrets, t, 1 if k % 2 == 0 else -1)
+        trains.append([numero + k, 1 if k % 2 == 0 else -1, p])
+    return trains
+
+
+# Horaires publiés : Paris Gare de Lyon – Lyon Part-Dieu, calés sur les trains Arverne de l'axe 2
+# (correspondance de 6 à 25 min à Lyon Part-Dieu). Retournements de 20 min ou plus.
+LYON_CALE = [4 * 60, 6 * 60 + 12, 9 * 60 + 28, 11 * 60 + 48, 14 * 60, 16 * 60 + 16, 18 * 60 + 28, 21 * 60 + 46]
+
+
 def bilan(trains, route):
     minu = sum(p[-1][1] - p[0][2] for _, _, p in trains)
     return {"trains": len(trains), "km": len(trains) * route[-1][1], "minutes": minu,

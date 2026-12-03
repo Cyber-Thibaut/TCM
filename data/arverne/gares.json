@@ -423,16 +423,6 @@
       },
       "lat": 44.8256,
       "lon": -0.556
-    },
-    "Marseille St Charles": {
-      "nom": "Marseille St Charles",
-      "code": "MSC",
-      "ville": "Marseille",
-      "voies": {
-        "*": "A"
-      },
-      "lat": 43.3028,
-      "lon": 5.3806
     }
   }
 }

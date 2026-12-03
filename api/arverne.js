@@ -28,6 +28,13 @@ function gammeDe(service, numero) {
   return (numero && GAMMES[numero[0]]) || "autre";
 }
 
+/* L'API renvoie des noms avec des apostrophes échappées plusieurs fois (« St-Georges-d\\\\\\'Aurac »)
+   et un tiret en tête des noms de rame (« –RGL 01 »). On nettoie tout à l'entrée. */
+const propre = (s) => String(s == null ? "" : s).replace(/\\+(['"])/g, "$1").replace(/\\+/g, "").trim();
+const nomRame = (s) => propre(s).replace(/^[\s\-–—]+/, "");
+/* gares intermédiaires : séparées par « ; » (ou « - » dans l'ancien format) */
+const decoupe = (s) => propre(s).split(/\s*;\s*|\s+-\s+/).filter(Boolean);
+
 /* Date de Paris (AAAA-MM-JJ) à l'instant t */
 function dateParis(t = new Date()) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(t);
@@ -48,8 +55,9 @@ function isoParis(t = new Date()) {
    d'un tronçon sans tronçon propre restent sans heure. */
 function regrouper(troncons) {
   const groupes = new Map();
-  for (const t of troncons) {
-    if (!t || (t.type && t.type !== "v")) continue;
+  for (const brut of troncons) {
+    if (!brut || (brut.type && brut.type !== "v")) continue;
+    const t = Object.assign({}, brut, { from: propre(brut.from), to: propre(brut.to), name: propre(brut.name), trainset: nomRame(brut.trainset), intermediate: propre(brut.intermediate) });
     const nom = String(t.name || "").trim() || "sans-nom-" + t.innerID;
     const jour = +t.day || 0;
     const cle = nom + "|" + jour;
@@ -62,7 +70,7 @@ function regrouper(troncons) {
     const ts = g.troncons;
     /* ordre des gares : on part du tronçon le plus long (le plus de gares), puis on insère
        les gares des autres tronçons à leur place */
-    const gares = (t) => [t.from, ...(t.intermediate && t.intermediate !== "direct" ? String(t.intermediate).split(" - ") : []), t.to].map((x) => String(x).trim());
+    const gares = (t) => [t.from, ...(t.intermediate && t.intermediate !== "direct" ? decoupe(t.intermediate) : []), t.to].map((x) => String(x).trim());
     let ordre = [];
     for (const t of [...ts].sort((a, b) => gares(b).length - gares(a).length)) {
       const gs = gares(t);

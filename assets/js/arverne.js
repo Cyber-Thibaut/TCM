@@ -62,8 +62,14 @@
   };
   ARV.correspondanceMin = (gare) => ARV.gare(gare).correspondance_min || G.correspondance_min || 6;
 
+  /* ---------- nettoyage des noms venus de l'API (apostrophes échappées, tiret en tête des noms de rame) ---------- */
+  const propre = (x) => String(x == null ? "" : x).replace(/\\+(['"])/g, "$1").replace(/\\+/g, "").trim();
+  ARV.propre = propre;
+  ARV.nomRame = (x) => propre(x).replace(/^[\s\-–—]+/, "");
+
   /* ---------- conversion d'une circulation ---------- */
   function convertir(c, base) {
+    c = Object.assign({}, c, { materiel: c.materiel ? ARV.nomRame(c.materiel) : c.materiel, arrets: c.arrets.map((a) => Object.assign({}, a, { gare: propre(a.gare) })) });
     const debut = plus(base, (c.jour || 0) * 1440);
     let prec = null;
     const A = c.arrets.map((a) => {
@@ -131,7 +137,7 @@
         .then((m) => (M = m))
         .catch(() => M));
   ARV.materiel = (c) => {
-    const nom = c && c.materiel;
+    const nom = c && c.materiel ? ARV.nomRame(c.materiel) : c && c.materiel;
     const cle = (M.rames || {})[nom] || (M.series[nom] ? nom : null);
     return cle ? Object.assign({ cle }, M.series[cle]) : { cle: null, nom: nom || "Matériel non communiqué", image: null };
   };
@@ -149,6 +155,38 @@
         return { genere: f.genere, source: f.source, date: f.date, circulations: C, incidents: inc.incidents || [] };
       }));
   };
+  /* ---------- position d'un train à l'instant t (estimée d'après les horaires, retard compris) ----------
+     Retourne { etat, lat, lon, de, vers, progression } ou null.
+       etat : "avant" (pas encore parti), "arret" (en gare), "roule" (entre deux gares), "termine".
+     Les arrêts supprimés sont ignorés ; les gares sans coordonnées sont sautées (le train les « traverse »). */
+  ARV.position = (c, t = new Date()) => {
+    if (!c || c.etat === "supprime") return null;
+    const pts = [];
+    for (const a of c.arrets) {
+      if (a.supprime) continue;
+      const g = ARV.gare(a.gare);
+      if (typeof g.lat !== "number" || typeof g.lon !== "number") continue;
+      const ar = a.heureArriveeReelle || a.heureDepartReelle,
+        de = a.heureDepartReelle || a.heureArriveeReelle;
+      if (!ar || !de) continue;
+      pts.push({ gare: g.nom || a.gare, lat: g.lat, lon: g.lon, ar, de, arret: a });
+    }
+    if (pts.length < 2) return null;
+    if (t < pts[0].de) return Object.assign({ etat: "avant", de: pts[0], vers: pts[1], progression: 0 }, { lat: pts[0].lat, lon: pts[0].lon });
+    const dernier = pts[pts.length - 1];
+    if (t >= dernier.ar) return { etat: "termine", lat: dernier.lat, lon: dernier.lon, de: dernier, vers: dernier, progression: 1 };
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      if (t >= p.ar && t < p.de) return { etat: "arret", lat: p.lat, lon: p.lon, de: p, vers: pts[i + 1] || p, progression: 0 };
+      const q = pts[i + 1];
+      if (q && t >= p.de && t < q.ar) {
+        const f = (t - p.de) / Math.max(1, q.ar - p.de);
+        return { etat: "roule", lat: p.lat + (q.lat - p.lat) * f, lon: p.lon + (q.lon - p.lon) * f, de: p, vers: q, progression: f };
+      }
+    }
+    return null;
+  };
+
   ARV.circulation = async (id) => (await ARV.donnees()).circulations.find((c) => c.id === id || c.numero === id) || null;
 
   /* ---------- départs et arrivées d'une gare ---------- */
@@ -202,6 +240,7 @@
     { titre: "Accueil", href: "/arverne.html" },
     { titre: "Départs et arrivées", href: "/arverne-gare.html?g=Clermont-Ferrand", actif: "/arverne-gare.html" },
     { titre: "Fiches horaires", href: "/arverne-fiches.html" },
+    { titre: "Carte des trains", href: "/arverne-carte.html" },
     { titre: "Info trafic", href: "/arverne-trafic.html" },
     { titre: "Trajet train + bus", href: "/itineraire.html" },
     { titre: "Billets", href: "/billets.html" },

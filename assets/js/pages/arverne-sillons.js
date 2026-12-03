@@ -1,0 +1,377 @@
+/* Graphique des sillons Arverne (arverne-sillons.html) :
+   gares en ordonnée, heures en abscisse, une ligne par train. Les données viennent de ARV.donnees()
+   (relais Train Empire ou démo) : arrêts, heures prévues et heures réelles (retard, suppression, incidents). */
+(async function () {
+  "use strict";
+  const $ = (s) => document.querySelector(s);
+  const esc = TCM.esc;
+  const hm = ARV.hm;
+  const NS = "http://www.w3.org/2000/svg";
+  const HAUT_ENTETE = 34,
+    MARGE_BAS = 16,
+    PAS_EGAL = 58,
+    MARGE_G = 14,
+    MARGE_D = 28;
+
+  let D = null,
+    base = null, // minuit du jour 0
+    axe = +(TCM.param("axe") || 0),
+    jour = TCM.param("jour") || "0",
+    gammesOff = new Set(),
+    ppH = 120, // pixels par heure
+    prop = false,
+    ordres = {}, // axe -> [gares]
+    ecarts = {}, // axe -> {"A|B": minutes}
+    actif = null,
+    dernierTouche = null;
+
+  const cle = (s) => ARV.gare(s).nom;
+  const heures = (d) => (d - base) / 36e5;
+  const sombre = () => document.documentElement.getAttribute("data-theme") === "night";
+  const couleur = (c) => {
+    const g = ARV.GAMMES[c.gamme] || ARV.GAMMES.autre;
+    return c.gamme === "regio" && sombre() ? "#E8E4DA" : g.couleur;
+  };
+  const el = (nom, attrs = {}, parent) => {
+    const e = document.createElementNS(NS, nom);
+    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+    if (parent) parent.appendChild(e);
+    return e;
+  };
+  const lienTrain = (c) => `/arverne-train.html?n=${encodeURIComponent(c.id)}`;
+  const hhmm = (h) => {
+    const m = Math.round(h * 60);
+    return String(Math.floor(m / 60) % 24).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+  };
+
+  /* ---------- ordre des gares d'un axe ----------
+     On part du train le plus long, puis on insère les gares des autres trains (retournés au besoin)
+     à côté de leurs voisines déjà placées. */
+  function calculerOrdre() {
+    const parAxe = {};
+    for (const c of D.circulations) (parAxe[c.axe] = parAxe[c.axe] || []).push(c);
+    for (const [k, trains] of Object.entries(parAxe)) {
+      const seqs = trains.map((c) => c.arrets.map((a) => cle(a.gare))).sort((a, b) => b.length - a.length);
+      let ordre = seqs[0].slice();
+      for (const s0 of seqs.slice(1)) {
+        let s = s0.slice();
+        const commun = s.filter((g) => ordre.includes(g));
+        if (commun.length >= 2 && ordre.indexOf(commun[0]) > ordre.indexOf(commun[commun.length - 1])) s.reverse();
+        let dernier = -1;
+        for (let i = 0; i < s.length; i++) {
+          const g = s[i];
+          if (ordre.includes(g)) {
+            dernier = ordre.indexOf(g);
+            continue;
+          }
+          // insérer juste après la dernière gare connue, ou avant la première si aucune
+          if (dernier >= 0) {
+            ordre.splice(dernier + 1, 0, g);
+            dernier++;
+          } else {
+            const suivant = s.slice(i + 1).find((x) => ordre.includes(x));
+            ordre.splice(suivant ? ordre.indexOf(suivant) : 0, 0, g);
+            dernier = ordre.indexOf(g);
+          }
+        }
+      }
+      // siège en tête quand il est dans la première moitié
+      const i = ordre.indexOf(ARV.SIEGE);
+      if (i > ordre.length / 2) ordre.reverse();
+      ordres[k] = ordre;
+      // durée médiane entre gares voisines (pour l'espacement proportionnel)
+      const mesures = {};
+      for (const c of trains)
+        for (let j = 0; j < c.arrets.length - 1; j++) {
+          const a = c.arrets[j],
+            b = c.arrets[j + 1];
+          const t0 = a.heureDepart || a.heureArrivee,
+            t1 = b.heureArrivee || b.heureDepart;
+          if (!t0 || !t1 || a.estime || b.estime) continue;
+          const ia = ordre.indexOf(cle(a.gare)),
+            ib = ordre.indexOf(cle(b.gare));
+          if (Math.abs(ia - ib) !== 1) continue;
+          const kk = Math.min(ia, ib);
+          (mesures[kk] = mesures[kk] || []).push((t1 - t0) / 6e4);
+        }
+      const med = (l) => (l.sort((x, y) => x - y), l[Math.floor(l.length / 2)]);
+      ecarts[k] = ordre.slice(0, -1).map((_, j) => (mesures[j] ? Math.max(3, med(mesures[j])) : 12));
+    }
+  }
+
+  /* ---------- données affichées ---------- */
+  const visibles = () =>
+    D.circulations
+      .filter((c) => c.axe === axe)
+      .filter((c) => jour === "tous" || c.jour === +jour)
+      .filter((c) => !gammesOff.has(c.gamme))
+      .sort((a, b) => a.heureDepart - b.heureDepart);
+
+  /* points (heure, indice de gare) d'un train ; reel = heures réelles */
+  function points(c, reel) {
+    const ordre = ordres[axe];
+    const P = [];
+    for (const a of c.arrets) {
+      const i = ordre.indexOf(cle(a.gare));
+      if (i < 0 || a.supprime) continue;
+      const arr = reel ? a.heureArriveeReelle : a.heureArrivee,
+        dep = reel ? a.heureDepartReelle : a.heureDepart;
+      if (arr) P.push([heures(arr), i]);
+      if (dep && (!arr || +dep !== +arr)) P.push([heures(dep), i]);
+    }
+    return P;
+  }
+
+  /* ---------- tracé ---------- */
+  function dessiner() {
+    const ordre = ordres[axe] || [];
+    const T = visibles();
+    $("#sg-vide").classList.toggle("hidden", T.length > 0);
+    $("#sg-cadre").classList.toggle("hidden", !T.length);
+    $("#sg-legende").classList.toggle("hidden", !T.length);
+    if (!T.length) return rendreListe(T);
+
+    // bornes horaires
+    let t0 = Infinity,
+      t1 = -Infinity;
+    for (const c of T)
+      for (const reel of [false, true])
+        for (const [h] of points(c, reel)) {
+          t0 = Math.min(t0, h);
+          t1 = Math.max(t1, h);
+        }
+    t0 = Math.floor(t0 - 0.25);
+    t1 = Math.ceil(t1 + 0.25);
+    if (jour === "0") (t0 = Math.min(t0, 0)), (t1 = Math.max(t1, 24));
+    const W = MARGE_G + (t1 - t0) * ppH + MARGE_D;
+
+    // ordonnées
+    const ys = [HAUT_ENTETE + 20];
+    const k = prop ? 2.2 : 0;
+    ordre.slice(0, -1).forEach((_, j) => ys.push(ys[j] + (prop ? Math.max(30, ecarts[axe][j] * k) : PAS_EGAL)));
+    const H = ys[ys.length - 1] + MARGE_BAS + 20;
+    const X = (h) => MARGE_G + (h - t0) * ppH;
+
+    // colonne des gares
+    const gares = $("#sg-gares");
+    gares.innerHTML = "";
+    const sg = el("svg", { width: "100%", height: H, role: "presentation" }, gares);
+    ordre.forEach((g, i) => {
+      const t = el("text", { x: 10, y: ys[i] + 4, class: g === ARV.SIEGE ? "sg-siege" : "" }, sg);
+      t.textContent = g;
+    });
+
+    // graphique
+    const svg = el("svg", { width: W, height: H, role: "img", "aria-label": `Graphique horaire, axe ${axe}, ${T.length} trains` });
+    // nuit
+    for (let h = Math.floor(t0 / 24) * 24; h < t1; h += 24) {
+      const a = Math.max(h, t0),
+        b = Math.min(h + 5, t1);
+      if (b > a) el("rect", { x: X(a), y: HAUT_ENTETE, width: X(b) - X(a), height: H - HAUT_ENTETE, class: "sg-nuit" }, svg);
+    }
+    // grille verticale (heures, et demi-heures si l'échelle le permet)
+    for (let h = t0; h <= t1; h++) {
+      el("line", { x1: X(h), x2: X(h), y1: HAUT_ENTETE - 6, y2: H, class: "sg-grille-v sg-heure" }, svg);
+      const t = el("text", { x: X(h), y: 14, "text-anchor": "middle", "font-size": 12, "font-weight": 700 }, svg);
+      t.textContent = String(((h % 24) + 24) % 24).padStart(2, "0") + " h";
+      if (h >= 24 || h < 0) {
+        const j = el("text", { x: X(h), y: 27, "text-anchor": "middle", "font-size": 9, opacity: 0.6 }, svg);
+        j.textContent = h >= 24 ? "demain" : "hier";
+      }
+      if (ppH >= 90 && h < t1) el("line", { x1: X(h + 0.5), x2: X(h + 0.5), y1: HAUT_ENTETE, y2: H, class: "sg-grille-v" }, svg);
+    }
+    ys.forEach((y) => el("line", { x1: 0, x2: W, y1: y, y2: y, class: "sg-grille-h" }, svg));
+
+    // trains
+    const gT = el("g", {}, svg);
+    for (const c of T) {
+      const P = points(c, false);
+      if (P.length < 2) continue;
+      const g = el("g", { class: "sg-train" + (c.etat === "supprime" ? " sg-supprime" : ""), "data-id": c.id }, gT);
+      const d = "M" + P.map(([h, i]) => `${X(h).toFixed(1)} ${ys[i].toFixed(1)}`).join(" L");
+      el("path", { d, class: "sg-trait", stroke: couleur(c) }, g);
+      if (c.retard > 0 && c.etat !== "supprime") {
+        const R = points(c, true);
+        el("path", { d: "M" + R.map(([h, i]) => `${X(h).toFixed(1)} ${ys[i].toFixed(1)}`).join(" L"), class: "sg-reel" }, g);
+      }
+      el("path", { d, class: "sg-touche" }, g);
+      // numéro, posé sur le plus long segment incliné
+      let best = null;
+      for (let j = 0; j < P.length - 1; j++) {
+        const dx = X(P[j + 1][0]) - X(P[j][0]),
+          dy = ys[P[j + 1][1]] - ys[P[j][1]];
+        if (dy !== 0 && (!best || dx > best.dx)) best = { j, dx, dy };
+      }
+      if (best && best.dx > 26) {
+        const [xa, ya] = [X(P[best.j][0]), ys[P[best.j][1]]];
+        const [xb, yb] = [X(P[best.j + 1][0]), ys[P[best.j + 1][1]]];
+        const ang = (Math.atan2(yb - ya, xb - xa) * 180) / Math.PI;
+        const t = el("text", { x: 0, y: 0, "text-anchor": "middle", class: "sg-num", transform: `translate(${(xa + xb) / 2} ${(ya + yb) / 2 - 5}) rotate(${ang})`, fill: couleur(c) }, g);
+        t.textContent = c.numero;
+      }
+    }
+    // maintenant
+    const nh = heures(new Date());
+    if (nh >= t0 && nh <= t1) {
+      el("line", { x1: X(nh), x2: X(nh), y1: HAUT_ENTETE - 6, y2: H, class: "sg-maintenant" }, svg);
+      const t = el("text", { x: X(nh), y: HAUT_ENTETE - 10, "text-anchor": "middle", "font-size": 10, class: "sg-maintenant-t" }, svg);
+      t.textContent = hhmm(nh);
+    }
+    const defil = $("#sg-defil");
+    const gauche = defil.scrollLeft;
+    defil.innerHTML = "";
+    defil.appendChild(svg);
+    defil.scrollLeft = gauche;
+    dessiner.t0 = t0;
+    dessiner.X = X;
+    rendreLegende(T);
+    rendreListe(T);
+  }
+
+  /* ---------- légende et liste ---------- */
+  function rendreLegende(T) {
+    const gs = [...new Set(T.map((c) => c.gamme))];
+    $("#sg-legende").innerHTML =
+      gs.map((k) => `<span><span class="sg-pastille" style="background:${couleur({ gamme: k })}"></span>${esc((ARV.GAMMES[k] || ARV.GAMMES.autre).nom)}</span>`).join("") +
+      `<span><span class="sg-pastille" style="background:repeating-linear-gradient(90deg,#ff8a4c 0 5px,transparent 5px 8px)"></span>Heure réelle (retard)</span>` +
+      `<span><span class="sg-pastille" style="background:repeating-linear-gradient(90deg,#999 0 2px,transparent 2px 7px)"></span>Supprimé</span>` +
+      `<span><span class="sg-pastille" style="background:#c8461c;height:0.5rem;width:2px"></span>Maintenant</span>`;
+  }
+  function situation(c) {
+    const e = ARV.ETATS && ARV.ETATS[c.etat];
+    if (c.etat === "supprime") return `<span class="${e ? e.classe : "statut-interruption"} pastille fond-statut"><i class="fa-solid fa-ban"></i>Supprimé</span>`;
+    const o = [];
+    if (c.etat === "partiel") o.push(`<span class="statut-perturbation pastille fond-statut"><i class="fa-solid fa-code-branch"></i>Parcours modifié</span>`);
+    if (c.retard > 0) o.push(`<span class="statut-perturbation pastille fond-statut arv-chiffres"><i class="fa-regular fa-clock"></i>+${c.retard} min</span>`);
+    return o.join(" ") || `<span class="statut-ok pastille fond-statut">À l'heure</span>`;
+  }
+  function rendreListe(T) {
+    $("#sg-liste").innerHTML = T.map((c) => {
+      const g = ARV.GAMMES[c.gamme] || ARV.GAMMES.autre;
+      return `<tr data-id="${esc(c.id)}"><td class="arv-chiffres px-4 py-3 font-black">${hm(c.heureDepart)}${c.jour ? '<span class="block text-[10px] font-bold uppercase text-doux">demain</span>' : ""}</td>
+        <td class="px-4 py-3"><a href="${lienTrain(c)}" class="arv-chiffres inline-flex h-7 min-w-[3.6rem] items-center justify-center gap-1.5 px-2 text-[13px] font-black tuile-s" style="background:${g.couleur};color:${g.texte}"><i class="fa-solid ${g.icone} text-[0.8em] opacity-80"></i>${esc(c.numero)}</a></td>
+        <td class="px-4 py-3 font-bold">${esc(ARV.gare(c.origine).nom)} → ${esc(ARV.gare(c.terminus).nom)}</td>
+        <td class="arv-chiffres px-4 py-3">${hm(c.heureArrivee)}</td>
+        <td class="px-4 py-3">${situation(c)}</td></tr>`;
+    }).join("");
+  }
+
+  /* ---------- bulle d'information ---------- */
+  function bulle(c, ev) {
+    const b = $("#sg-bulle");
+    if (!c) return void (b.hidden = true);
+    const lignes = c.arrets
+      .map((a) => `<tr><td>${esc(ARV.gare(a.gare).nom)}</td><td>${a.heureArrivee ? hm(a.heureArrivee) : ""}</td><td>${a.heureDepart ? hm(a.heureDepart) : ""}</td></tr>`)
+      .join("");
+    b.innerHTML = `<strong>${esc(ARV.libelle(c))}</strong>${esc(ARV.gare(c.origine).nom)} → ${esc(ARV.gare(c.terminus).nom)}${c.retard > 0 ? `<br>+${c.retard} min` : ""}${
+      c.etat === "supprime" ? "<br>Supprimé" : ""
+    }<table>${lignes}</table><em style="opacity:.6">Cliquer pour la fiche du train</em>`;
+    b.hidden = false;
+    const r = b.getBoundingClientRect();
+    b.style.left = Math.min(ev.clientX + 14, innerWidth - r.width - 8) + "px";
+    b.style.top = Math.min(ev.clientY + 14, innerHeight - r.height - 8) + "px";
+  }
+  function brancher() {
+    const defil = $("#sg-defil");
+    const trouver = (e) => {
+      const g = e.target.closest && e.target.closest(".sg-train");
+      return g ? D.circulations.find((c) => c.id === g.dataset.id) : null;
+    };
+    const surligner = (id) => {
+      if (actif === id) return;
+      defil.querySelectorAll(".sg-actif").forEach((n) => n.classList.remove("sg-actif"));
+      document.querySelectorAll("#sg-liste tr").forEach((n) => n.classList.remove("bg-carte-2"));
+      actif = id;
+      if (!id) return;
+      const g = defil.querySelector(`.sg-train[data-id="${CSS.escape(id)}"]`);
+      if (g) (g.classList.add("sg-actif"), g.parentNode.appendChild(g));
+      const tr = document.querySelector(`#sg-liste tr[data-id="${CSS.escape(id)}"]`);
+      if (tr) tr.classList.add("bg-carte-2");
+    };
+    defil.addEventListener("pointermove", (e) => {
+      const c = trouver(e);
+      surligner(c ? c.id : null);
+      bulle(c, e);
+    });
+    defil.addEventListener("pointerleave", () => (surligner(null), bulle(null)));
+    defil.addEventListener("click", (e) => {
+      const c = trouver(e);
+      if (!c) return;
+      // au doigt : un premier toucher affiche la bulle, un second ouvre la fiche
+      if (e.pointerType === "touch" || (matchMedia("(pointer: coarse)").matches && dernierTouche !== c.id)) {
+        if (dernierTouche !== c.id) return void ((dernierTouche = c.id), surligner(c.id), bulle(c, e));
+      }
+      location.href = lienTrain(c);
+    });
+    document.querySelector("#sg-liste").addEventListener("pointerover", (e) => {
+      const tr = e.target.closest("tr");
+      surligner(tr ? tr.dataset.id : null);
+    });
+  }
+
+  /* ---------- commandes ---------- */
+  function majUrl() {
+    const u = new URL(location.href);
+    u.searchParams.set("axe", axe);
+    jour === "0" ? u.searchParams.delete("jour") : u.searchParams.set("jour", jour);
+    history.replaceState(null, "", u);
+  }
+  function aMaintenant(doux = true) {
+    const defil = $("#sg-defil");
+    if (!dessiner.X) return;
+    const x = dessiner.X(heures(new Date()));
+    defil.scrollTo({ left: Math.max(0, x - 80), behavior: doux ? "smooth" : "auto" });
+  }
+  function remplirAxes() {
+    const nb = {};
+    D.circulations.forEach((c) => (nb[c.axe] = (nb[c.axe] || 0) + 1));
+    const ids = Object.keys(nb).filter((k) => ordres[k]).map(Number).sort((a, b) => a - b);
+    if (!ids.includes(axe)) axe = ids.includes(3) ? ids[0] : ids[0] || 0;
+    $("#sg-axe").innerHTML = ids.map((k) => `<option value="${k}" ${k === axe ? "selected" : ""}>${k} · Clermont ⇄ ${esc(ARV.AXES[k] || "")} (${nb[k]})</option>`).join("");
+    const gs = [...new Set(D.circulations.map((c) => c.gamme))];
+    $("#sg-gammes").innerHTML =
+      '<legend class="sr-only">Gammes</legend>' +
+      gs.map((k) => `<label class="flex items-center gap-1.5"><input type="checkbox" data-gamme="${k}" ${gammesOff.has(k) ? "" : "checked"} />${esc((ARV.GAMMES[k] || ARV.GAMMES.autre).nom)}</label>`).join("");
+  }
+  function entete() {
+    $("#sg-source").textContent = D.source === "demo" ? "Données de démonstration" : "En direct de Train Empire";
+    $("#sg-heure").textContent = hm(new Date());
+  }
+
+  /* ---------- démarrage ---------- */
+  async function charger(recharger) {
+    D = await ARV.donnees({ recharger });
+    base = new Date((D.date || new Date().toISOString().slice(0, 10)) + "T00:00:00");
+    ordres = {};
+    ecarts = {};
+    calculerOrdre();
+    entete();
+  }
+  await charger(false);
+  remplirAxes();
+  $("#sg-jour").value = jour;
+  $("#sg-zoom").value = ppH;
+  brancher();
+  dessiner();
+  aMaintenant(false);
+
+  $("#sg-axe").addEventListener("change", (e) => ((axe = +e.target.value), majUrl(), dessiner(), aMaintenant(false)));
+  $("#sg-jour").addEventListener("change", (e) => ((jour = e.target.value), majUrl(), dessiner(), aMaintenant(false)));
+  $("#sg-zoom").addEventListener("input", (e) => ((ppH = +e.target.value), dessiner()));
+  $("#sg-prop").addEventListener("change", (e) => ((prop = e.target.checked), dessiner()));
+  $("#sg-gammes").addEventListener("change", (e) => {
+    const k = e.target.dataset.gamme;
+    e.target.checked ? gammesOff.delete(k) : gammesOff.add(k);
+    dessiner();
+  });
+  $("#sg-maintenant").addEventListener("click", () => aMaintenant());
+  new MutationObserver(dessiner).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  // la ligne « maintenant » avance, les horaires se rafraîchissent toutes les 2 minutes
+  setInterval(dessiner, 30000);
+  setInterval(async () => {
+    try {
+      await charger(true);
+      dessiner();
+    } catch (e) {}
+  }, 120000);
+})();

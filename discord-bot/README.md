@@ -73,8 +73,5 @@ CMD ["node", "src/index.js"]
 
 (Alignez le numéro de version de l'image sur celui de `playwright` dans `package-lock.json`.)
 
-## Idées de noms de filiales
-Pour les filiales d'Arverne dans Train Empire (champ `filiale` des sillons) : **Arverne Express** (grandes lignes Paris et Lyon), **Arverne Régio** (TER-like, Limagne et Allier), **Arverne Cévennes** (Brioude–Alès–Nîmes), **Arverne Volcans** (Cantal, Aubrac, Laqueuille), **Arverne Nuit** (services de nuit), **Arverne Fret** (marchandises, type `f`) et **Limagne Navette** (cadencé Clermont–Issoire–Riom). Variantes plus originales : *Dôme Rail*, *Puy Rail*, *Allagnon Mobilités*, *Sancy Lines*.
-
 ## Tests
 `npm test` : tests du moteur d'itinéraires (correspondances inter-compagnies, temps mini, liaisons à pied).

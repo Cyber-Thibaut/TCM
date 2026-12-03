@@ -113,13 +113,23 @@
   };
 
   /* ---------- flux ---------- */
+  /* même nettoyage que api/arverne.js, au cas où le relais renvoie encore des antislashs */
+  const net = (s) => String(s == null ? "" : s).replace(/\\+/g, "").trim();
+  const nettoyerFlux = (f) => {
+    for (const c of f.circulations) {
+      if (c.nom) c.nom = net(c.nom);
+      if (c.materiel) c.materiel = nomRame(c.materiel);
+      for (const a of c.arrets || []) a.gare = net(a.gare);
+    }
+    return f;
+  };
   ARV.flux = () =>
     (cache.flux =
       cache.flux ||
       json("/api/arverne")
         .then((f) => {
           if (!f || !Array.isArray(f.circulations)) throw new Error("flux vide");
-          return f;
+          return nettoyerFlux(f);
         })
         .catch(() => json("/data/arverne/demo.json").then((f) => Object.assign(f, { source: "demo" }))));
   /* ---------- matériel : nom de rame Train Empire → série et livrée ---------- */
@@ -130,9 +140,13 @@
       json("/data/arverne/materiel.json")
         .then((m) => (M = m))
         .catch(() => M));
+  /* « –RGL 01 » (tiret cadratin devant le nom) → « RGL 01 », casse et espaces ignorés */
+  const nomRame = (s) => String(s || "").replace(/^[\s\-\u2010-\u2015\u2212]+/, "").replace(/\s+/g, " ").trim();
   ARV.materiel = (c) => {
     const nom = c && c.materiel;
-    const cle = (M.rames || {})[nom] || (M.series[nom] ? nom : null);
+    const n = nomRame(nom).toLowerCase();
+    const trouve = (o) => Object.keys(o || {}).find((k) => k === nom || k.toLowerCase() === n);
+    const cle = (M.rames || {})[trouve(M.rames)] || (trouve(M.series) ? trouve(M.series) : null);
     return cle ? Object.assign({ cle }, M.series[cle]) : { cle: null, nom: nom || "Matériel non communiqué", image: null };
   };
   ARV.incidentsBruts = () => (cache.inc = cache.inc || json("/data/arverne/incidents.json").catch(() => ({ incidents: [] })));

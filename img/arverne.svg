@@ -1,10 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Arverne">
-  <title>Arverne — compagnie ferroviaire, par TCM</title>
-  <path d="M32 0H120V88A32 32 0 0 1 88 120H0V32A32 32 0 0 1 32 0Z" fill="#1E2229"/>
-  <clipPath id="arv-tuile"><path d="M32 0H120V88A32 32 0 0 1 88 120H0V32A32 32 0 0 1 32 0Z"/></clipPath>
-  <g clip-path="url(#arv-tuile)">
-    <path d="M-10 102L102 -10" stroke="#C8461C" stroke-width="13"/>
-    <path d="M26 132L132 26" stroke="#E9E6E1" stroke-width="4.5"/>
-    <path d="M46 132L132 46" stroke="#E9E6E1" stroke-width="4.5"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="Arverne" role="img" viewBox="0 0 120 120"><title>Arverne — compagnie ferroviaire, par TCM</title><path fill="#1E2229" d="M32 0H120V88A32 32 0 0 1 88 120H0V32A32 32 0 0 1 32 0Z"/><clipPath id="arv-tuile"><path d="M32 0H120V88A32 32 0 0 1 88 120H0V32A32 32 0 0 1 32 0Z"/></clipPath><g clip-path="url(#arv-tuile)"><path stroke="#C8461C" stroke-width="13" d="M-10 102L102 -10"/><path stroke="#E9E6E1" stroke-width="4.5" d="M26 132L132 26"/><path stroke="#E9E6E1" stroke-width="4.5" d="M46 132L132 46"/></g></svg>

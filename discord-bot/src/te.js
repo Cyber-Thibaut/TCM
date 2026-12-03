@@ -22,7 +22,29 @@ function gammeDe(service, numero) {
   return (numero && GAMMES[numero[0]]) || "autre";
 }
 
+/* Certaines API renvoient des apostrophes échappées (« St-Georges-d\\\'Aurac ») */
+const propre = (x) => (x == null ? x : String(x).replace(/\\+(['"])/g, "$1"));
+
+/* Les arrêts intermédiaires n'ont pas d'heure dans l'API : on l'estime au prorata entre
+   les deux arrêts horodatés qui les encadrent (marqués estime: true). */
+function estimer(arrets) {
+  const t = arrets.map((a) => min(a.depart) ?? min(a.arrivee));
+  for (let i = 1; i < arrets.length - 1; i++) {
+    if (t[i] != null) continue;
+    let p = i - 1; while (p >= 0 && t[p] == null) p--;
+    let n = i + 1; while (n < arrets.length && t[n] == null) n++;
+    if (p < 0 || n >= arrets.length) continue;
+    let tp = t[p], tn = min(arrets[n].arrivee) ?? t[n];
+    if (tn < tp) tn += 1440;
+    const m = Math.round(tp + ((tn - tp) * (i - p)) / (n - p)) % 1440;
+    const h = String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+    arrets[i].arrivee = arrets[i].depart = h;
+    arrets[i].estime = true;
+  }
+}
+
 function regrouper(troncons) {
+  troncons = (troncons || []).map((t) => t && { ...t, name: propre(t.name), from: propre(t.from), to: propre(t.to), intermediate: propre(t.intermediate) });
   const groupes = new Map();
   for (const t of troncons) {
     if (!t || (t.type && t.type !== "v")) continue;
@@ -59,6 +81,7 @@ function regrouper(troncons) {
     }
     arrets[0].arrivee = null;
     arrets[arrets.length - 1].depart = null;
+    estimer(arrets);
     const principal = ts.find((t) => String(t.from).trim() === ordre[0] && String(t.to).trim() === ordre[ordre.length - 1]) || ts[0];
     const numero = (/(?:^|\D)([1-4]\d{3})(?!\d)/.exec(g.nom) || [])[1] || null;
     const axe = numero && GAMMES[numero[0]] ? +numero[1] : null;

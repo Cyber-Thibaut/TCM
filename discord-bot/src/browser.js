@@ -23,7 +23,7 @@ function planifierFermeture() {
 }
 
 /* Rend un HTML (ou une URL) en PNG */
-async function capture({ html, url, width, height, fullPage = false, attente = 0 }) {
+async function capture({ html, url, width, height, fullPage = false, attente = 0, rogner = false }) {
   enCours++;
   clearTimeout(minuterie);
   try {
@@ -34,6 +34,18 @@ async function capture({ html, url, width, height, fullPage = false, attente = 0
       if (url) await page.goto(url, { waitUntil: "networkidle", timeout: 30000 });
       else await page.setContent(html, { waitUntil: "load" });
       if (attente) await page.waitForTimeout(attente);
+      if (rogner) {
+        /* Ne garde que la hauteur réellement occupée par le contenu (plus une petite marge) */
+        const bas = await page.evaluate(() => {
+          let b = 0;
+          for (const el of document.body.querySelectorAll("*")) {
+            const r = el.getBoundingClientRect();
+            if (r.width && r.height && getComputedStyle(el).visibility !== "hidden") b = Math.max(b, r.bottom + window.scrollY);
+          }
+          return Math.ceil(b);
+        });
+        if (bas > 0) return await page.screenshot({ type: "png", fullPage: true, clip: { x: 0, y: 0, width, height: Math.max(bas + 12, 60) } });
+      }
       return await page.screenshot({ type: "png", fullPage });
     } finally {
       await ctx.close();

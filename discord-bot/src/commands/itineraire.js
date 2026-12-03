@@ -23,7 +23,7 @@ function decrire(j) {
     }
     if (prec && prec.type === "train") lignes.push(`⏱ Correspondance à **${l.de.gare}** : ${l.de.d - prec.vers.a} min`);
     lignes.push(
-      `**${hhmm(l.de.d)}** ${l.de.gare}\n┃ ${GAMMES[l.c.gamme] || "Train"} ${l.c.numero} · *${l.c.compagnie.nom}*\n**${hhmm(l.vers.a)}** ${l.vers.gare}`
+      `**${l.de.estime ? "≈" : ""}${hhmm(l.de.d)}** ${l.de.gare}\n┃ ${GAMMES[l.c.gamme] || "Train"} ${l.c.numero} · *${l.c.compagnie.nom}*\n**${l.vers.estime ? "≈" : ""}${hhmm(l.vers.a)}** ${l.vers.gare}`
     );
     prec = l;
   }
@@ -62,6 +62,8 @@ module.exports = {
     const res = plan.chercher(de, vers, depuis, 3);
     if (!res.length) return i.editReply(`Aucun trajet trouvé de **${de}** à **${vers}** dans les prochaines 48 heures.`);
     const e = new EmbedBuilder().setColor(0xc8461c).setTitle(`${de} → ${vers}`);
+    if (res.some((j) => j.legs.some((l) => l.type === "train" && (l.de.estime || l.vers.estime))))
+      e.setDescription("≈ heure estimée : l'API ne donne pas l'horaire de cet arrêt intermédiaire.");
     res.forEach((j, n) => {
       const cies = [...new Set(j.legs.filter((l) => l.type === "train").map((l) => l.c.compagnie.nom))];
       e.addFields({

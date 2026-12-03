@@ -40,7 +40,7 @@ function html(gare, mode, rows, now) {
           const via = r.via.length > 4 ? [...r.via.slice(0, 3), "…"] : r.via;
           const etat = r.retard > 0 ? `<span class="retard">Retard ${r.retard} min</span>` : r.circ.en_circulation ? `<span class="ok">En route</span>` : "";
           return `<div class="ligne">
-  <div class="heure">${hhmm(r.heure)}${r.retard > 0 ? `<small>${hhmm(r.reelle)}</small>` : ""}</div>
+  <div class="heure">${r.arret.estime ? "≈" : ""}${hhmm(r.heure)}${r.retard > 0 ? `<small>${hhmm(r.reelle)}</small>` : ""}</div>
   <div class="dest"><b>${esc(r.contre)}</b><span>${esc(via.join(" · ")) || (mode === "departs" ? "Direct" : "")}</span></div>
   <div class="train"><i style="background:${esc(r.circ.compagnie.couleur)}"></i><div><b>${esc(GAMMES[r.circ.gamme] || "Train")} ${esc(r.n)}</b><span>${esc(r.circ.compagnie.nom)}</span></div></div>
   <div class="etat">${etat}</div>

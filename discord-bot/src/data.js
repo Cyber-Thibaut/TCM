@@ -25,7 +25,7 @@ function normaliser(c, compagnie) {
     };
     arr = mettre(arr);
     dep = mettre(dep);
-    arrets.push({ gare: a.gare, cle: cleGare(a.gare), arr, dep });
+    arrets.push({ gare: a.gare, cle: cleGare(a.gare), arr, dep, estime: !!a.estime });
   }
   return { ...c, compagnie, arrets };
 }

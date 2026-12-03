@@ -51,6 +51,8 @@ Les gares sont rapprochées par nom (sans accents ni ponctuation) : deux compagn
 - L'horizon est celui de l'API (aujourd'hui et demain).
 
 ## Hébergement
+Pas à pas pour un Raspberry Pi : [INSTALL-RASPBERRY.md](INSTALL-RASPBERRY.md).
+
 Le bot garde une connexion websocket ouverte en permanence : il lui faut un processus qui tourne 24 h/24. **L'hébergement mutualisé (o2switch) ne convient pas**, il coupe les processus de longue durée. Le Chromium des panneaux demande environ 512 Mo de RAM.
 
 | Option | Coût indicatif | Remarques |

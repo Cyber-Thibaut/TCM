@@ -49,7 +49,7 @@
           const k = [prec.nom, g.nom].sort().join("|");
           if (!aretes.has(k)) {
             aretes.add(k);
-            Lf.polyline([[prec.lat, prec.lon], [g.lat, g.lon]], { color: "#8A8F98", weight: 3, opacity: 0.55 }).addTo(coucheReseau);
+            Lf.polyline(ARV.trace(prec.nom, g.nom).pts, { color: "#8A8F98", weight: 3, opacity: 0.55 }).addTo(coucheReseau);
           }
         }
         prec = g;
@@ -193,7 +193,9 @@
     if (traceChoisie) (coucheReseau.removeLayer(traceChoisie), (traceChoisie = null));
     const c = tous().find((x) => x.id === choisi);
     if (c) {
-      const pts = c.arrets.filter((a) => !a.supprime && typeof ARV.gare(a.gare).lat === "number").map((a) => [ARV.gare(a.gare).lat, ARV.gare(a.gare).lon]);
+      const ar = c.arrets.filter((a) => !a.supprime && typeof ARV.gare(a.gare).lat === "number");
+      const pts = [];
+      for (let i = 1; i < ar.length; i++) pts.push(...ARV.trace(ar[i - 1].gare, ar[i].gare).pts);
       traceChoisie = Lf.polyline(pts, { color: gamme(c).couleur, weight: 5, opacity: 0.9, dashArray: "8 6" }).addTo(coucheReseau);
       const m = marqueurs.get(c.id);
       if (m && centrer) {
@@ -209,7 +211,7 @@
   dessinerReseau();
   $("#ac-note").textContent =
     (D.source === "demo" ? "Données de démonstration. " : "") +
-    "Positions estimées d'après les horaires et les retards connus, en ligne droite entre les gares. Mise à jour toutes les 5 secondes.";
+    "Positions estimées d'après les horaires et les retards connus, le long de la voie ferrée quand son tracé est connu, en ligne droite sinon. Mise à jour toutes les 5 secondes.";
   maj();
   setInterval(maj, 5000);
   /* rechargement des horaires, des retards et des incidents toutes les 2 minutes */

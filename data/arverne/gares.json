@@ -443,26 +443,6 @@
       },
       "lat": 47.3856,
       "lon": 0.7242
-    },
-    "Poitiers": {
-      "nom": "Poitiers",
-      "code": "POI",
-      "ville": "Poitiers",
-      "voies": {
-        "*": "1"
-      },
-      "lat": 46.5827,
-      "lon": 0.3326
-    },
-    "Angoulême": {
-      "nom": "Angoulême",
-      "code": "ANG",
-      "ville": "Angoulême",
-      "voies": {
-        "*": "1"
-      },
-      "lat": 45.6513,
-      "lon": 0.162
     }
   }
 }

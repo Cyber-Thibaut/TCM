@@ -2916,8 +2916,8 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 21.12,
-    "seconde": 15.84
+    "premiere": 20.48,
+    "seconde": 15.36
    },
    "en_circulation": false,
    "retard": null,
@@ -2925,26 +2925,16 @@
     {
      "gare": "Paris Montparnasse",
      "arrivee": null,
-     "depart": "04:30"
+     "depart": "05:00"
     },
     {
      "gare": "St Pierre des Corps",
-     "arrivee": "05:21",
-     "depart": "05:23"
-    },
-    {
-     "gare": "Poitiers",
-     "arrivee": "05:49",
-     "depart": "05:51"
-    },
-    {
-     "gare": "Angoulême",
-     "arrivee": "06:15",
-     "depart": "06:17"
+     "arrivee": "05:51",
+     "depart": "05:53"
     },
     {
      "gare": "Bordeaux St-Jean",
-     "arrivee": "06:42",
+     "arrivee": "07:08",
      "depart": null
     }
    ]
@@ -2961,8 +2951,8 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 21.12,
-    "seconde": 15.84
+    "premiere": 20.48,
+    "seconde": 15.36
    },
    "en_circulation": false,
    "retard": null,
@@ -2970,26 +2960,16 @@
     {
      "gare": "Bordeaux St-Jean",
      "arrivee": null,
-     "depart": "07:02"
-    },
-    {
-     "gare": "Angoulême",
-     "arrivee": "07:27",
-     "depart": "07:29"
-    },
-    {
-     "gare": "Poitiers",
-     "arrivee": "07:53",
-     "depart": "07:55"
+     "depart": "07:28"
     },
     {
      "gare": "St Pierre des Corps",
-     "arrivee": "08:21",
-     "depart": "08:23"
+     "arrivee": "08:43",
+     "depart": "08:45"
     },
     {
      "gare": "Paris Montparnasse",
-     "arrivee": "09:14",
+     "arrivee": "09:36",
      "depart": null
     }
    ]
@@ -3006,8 +2986,8 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 21.12,
-    "seconde": 15.84
+    "premiere": 20.48,
+    "seconde": 15.36
    },
    "en_circulation": false,
    "retard": null,
@@ -3015,26 +2995,16 @@
     {
      "gare": "Paris Montparnasse",
      "arrivee": null,
-     "depart": "09:34"
+     "depart": "09:56"
     },
     {
      "gare": "St Pierre des Corps",
-     "arrivee": "10:25",
-     "depart": "10:27"
-    },
-    {
-     "gare": "Poitiers",
-     "arrivee": "10:53",
-     "depart": "10:55"
-    },
-    {
-     "gare": "Angoulême",
-     "arrivee": "11:19",
-     "depart": "11:21"
+     "arrivee": "10:47",
+     "depart": "10:49"
     },
     {
      "gare": "Bordeaux St-Jean",
-     "arrivee": "11:46",
+     "arrivee": "12:04",
      "depart": null
     }
    ]
@@ -3051,8 +3021,8 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 21.12,
-    "seconde": 15.84
+    "premiere": 20.48,
+    "seconde": 15.36
    },
    "en_circulation": false,
    "retard": null,
@@ -3060,26 +3030,16 @@
     {
      "gare": "Bordeaux St-Jean",
      "arrivee": null,
-     "depart": "12:06"
-    },
-    {
-     "gare": "Angoulême",
-     "arrivee": "12:31",
-     "depart": "12:33"
-    },
-    {
-     "gare": "Poitiers",
-     "arrivee": "12:57",
-     "depart": "12:59"
+     "depart": "12:24"
     },
     {
      "gare": "St Pierre des Corps",
-     "arrivee": "13:25",
-     "depart": "13:27"
+     "arrivee": "13:39",
+     "depart": "13:41"
     },
     {
      "gare": "Paris Montparnasse",
-     "arrivee": "14:18",
+     "arrivee": "14:32",
      "depart": null
     }
    ]
@@ -3096,8 +3056,8 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 21.12,
-    "seconde": 15.84
+    "premiere": 20.48,
+    "seconde": 15.36
    },
    "en_circulation": false,
    "retard": null,
@@ -3105,26 +3065,16 @@
     {
      "gare": "Paris Montparnasse",
      "arrivee": null,
-     "depart": "14:38"
+     "depart": "14:52"
     },
     {
      "gare": "St Pierre des Corps",
-     "arrivee": "15:29",
-     "depart": "15:31"
-    },
-    {
-     "gare": "Poitiers",
-     "arrivee": "15:57",
-     "depart": "15:59"
-    },
-    {
-     "gare": "Angoulême",
-     "arrivee": "16:23",
-     "depart": "16:25"
+     "arrivee": "15:43",
+     "depart": "15:45"
     },
     {
      "gare": "Bordeaux St-Jean",
-     "arrivee": "16:50",
+     "arrivee": "17:00",
      "depart": null
     }
    ]
@@ -3141,8 +3091,8 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 21.12,
-    "seconde": 15.84
+    "premiere": 20.48,
+    "seconde": 15.36
    },
    "en_circulation": false,
    "retard": null,
@@ -3150,26 +3100,16 @@
     {
      "gare": "Bordeaux St-Jean",
      "arrivee": null,
-     "depart": "17:10"
-    },
-    {
-     "gare": "Angoulême",
-     "arrivee": "17:35",
-     "depart": "17:37"
-    },
-    {
-     "gare": "Poitiers",
-     "arrivee": "18:01",
-     "depart": "18:03"
+     "depart": "17:20"
     },
     {
      "gare": "St Pierre des Corps",
-     "arrivee": "18:29",
-     "depart": "18:31"
+     "arrivee": "18:35",
+     "depart": "18:37"
     },
     {
      "gare": "Paris Montparnasse",
-     "arrivee": "19:22",
+     "arrivee": "19:28",
      "depart": null
     }
    ]
@@ -3186,8 +3126,8 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 21.12,
-    "seconde": 15.84
+    "premiere": 20.48,
+    "seconde": 15.36
    },
    "en_circulation": false,
    "retard": null,
@@ -3195,26 +3135,16 @@
     {
      "gare": "Paris Montparnasse",
      "arrivee": null,
-     "depart": "19:42"
+     "depart": "19:48"
     },
     {
      "gare": "St Pierre des Corps",
-     "arrivee": "20:33",
-     "depart": "20:35"
-    },
-    {
-     "gare": "Poitiers",
-     "arrivee": "21:01",
-     "depart": "21:03"
-    },
-    {
-     "gare": "Angoulême",
-     "arrivee": "21:27",
-     "depart": "21:29"
+     "arrivee": "20:39",
+     "depart": "20:41"
     },
     {
      "gare": "Bordeaux St-Jean",
-     "arrivee": "21:54",
+     "arrivee": "21:56",
      "depart": null
     }
    ]
@@ -3231,8 +3161,8 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 21.12,
-    "seconde": 15.84
+    "premiere": 20.48,
+    "seconde": 15.36
    },
    "en_circulation": false,
    "retard": null,
@@ -3240,26 +3170,16 @@
     {
      "gare": "Bordeaux St-Jean",
      "arrivee": null,
-     "depart": "22:14"
-    },
-    {
-     "gare": "Angoulême",
-     "arrivee": "22:39",
-     "depart": "22:41"
-    },
-    {
-     "gare": "Poitiers",
-     "arrivee": "23:05",
-     "depart": "23:07"
+     "depart": "22:16"
     },
     {
      "gare": "St Pierre des Corps",
-     "arrivee": "23:33",
-     "depart": "23:35"
+     "arrivee": "23:31",
+     "depart": "23:33"
     },
     {
      "gare": "Paris Montparnasse",
-     "arrivee": "00:26",
+     "arrivee": "00:24",
      "depart": null
     }
    ]
@@ -3276,8 +3196,8 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 21.12,
-    "seconde": 15.84
+    "premiere": 20.48,
+    "seconde": 15.36
    },
    "en_circulation": false,
    "retard": null,
@@ -3285,26 +3205,16 @@
     {
      "gare": "Paris Montparnasse",
      "arrivee": null,
-     "depart": "04:30"
+     "depart": "05:00"
     },
     {
      "gare": "St Pierre des Corps",
-     "arrivee": "05:21",
-     "depart": "05:23"
-    },
-    {
-     "gare": "Poitiers",
-     "arrivee": "05:49",
-     "depart": "05:51"
-    },
-    {
-     "gare": "Angoulême",
-     "arrivee": "06:15",
-     "depart": "06:17"
+     "arrivee": "05:51",
+     "depart": "05:53"
     },
     {
      "gare": "Bordeaux St-Jean",
-     "arrivee": "06:42",
+     "arrivee": "07:08",
      "depart": null
     }
    ]
@@ -3321,8 +3231,8 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 21.12,
-    "seconde": 15.84
+    "premiere": 20.48,
+    "seconde": 15.36
    },
    "en_circulation": false,
    "retard": null,
@@ -3330,26 +3240,16 @@
     {
      "gare": "Bordeaux St-Jean",
      "arrivee": null,
-     "depart": "07:02"
-    },
-    {
-     "gare": "Angoulême",
-     "arrivee": "07:27",
-     "depart": "07:29"
-    },
-    {
-     "gare": "Poitiers",
-     "arrivee": "07:53",
-     "depart": "07:55"
+     "depart": "07:28"
     },
     {
      "gare": "St Pierre des Corps",
-     "arrivee": "08:21",
-     "depart": "08:23"
+     "arrivee": "08:43",
+     "depart": "08:45"
     },
     {
      "gare": "Paris Montparnasse",
-     "arrivee": "09:14",
+     "arrivee": "09:36",
      "depart": null
     }
    ]
@@ -3366,8 +3266,8 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 21.12,
-    "seconde": 15.84
+    "premiere": 20.48,
+    "seconde": 15.36
    },
    "en_circulation": false,
    "retard": null,
@@ -3375,26 +3275,16 @@
     {
      "gare": "Paris Montparnasse",
      "arrivee": null,
-     "depart": "09:34"
+     "depart": "09:56"
     },
     {
      "gare": "St Pierre des Corps",
-     "arrivee": "10:25",
-     "depart": "10:27"
-    },
-    {
-     "gare": "Poitiers",
-     "arrivee": "10:53",
-     "depart": "10:55"
-    },
-    {
-     "gare": "Angoulême",
-     "arrivee": "11:19",
-     "depart": "11:21"
+     "arrivee": "10:47",
+     "depart": "10:49"
     },
     {
      "gare": "Bordeaux St-Jean",
-     "arrivee": "11:46",
+     "arrivee": "12:04",
      "depart": null
     }
    ]
@@ -3411,8 +3301,8 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 21.12,
-    "seconde": 15.84
+    "premiere": 20.48,
+    "seconde": 15.36
    },
    "en_circulation": false,
    "retard": null,
@@ -3420,26 +3310,16 @@
     {
      "gare": "Bordeaux St-Jean",
      "arrivee": null,
-     "depart": "12:06"
-    },
-    {
-     "gare": "Angoulême",
-     "arrivee": "12:31",
-     "depart": "12:33"
-    },
-    {
-     "gare": "Poitiers",
-     "arrivee": "12:57",
-     "depart": "12:59"
+     "depart": "12:24"
     },
     {
      "gare": "St Pierre des Corps",
-     "arrivee": "13:25",
-     "depart": "13:27"
+     "arrivee": "13:39",
+     "depart": "13:41"
     },
     {
      "gare": "Paris Montparnasse",
-     "arrivee": "14:18",
+     "arrivee": "14:32",
      "depart": null
     }
    ]
@@ -3456,8 +3336,8 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 21.12,
-    "seconde": 15.84
+    "premiere": 20.48,
+    "seconde": 15.36
    },
    "en_circulation": false,
    "retard": null,
@@ -3465,26 +3345,16 @@
     {
      "gare": "Paris Montparnasse",
      "arrivee": null,
-     "depart": "14:38"
+     "depart": "14:52"
     },
     {
      "gare": "St Pierre des Corps",
-     "arrivee": "15:29",
-     "depart": "15:31"
-    },
-    {
-     "gare": "Poitiers",
-     "arrivee": "15:57",
-     "depart": "15:59"
-    },
-    {
-     "gare": "Angoulême",
-     "arrivee": "16:23",
-     "depart": "16:25"
+     "arrivee": "15:43",
+     "depart": "15:45"
     },
     {
      "gare": "Bordeaux St-Jean",
-     "arrivee": "16:50",
+     "arrivee": "17:00",
      "depart": null
     }
    ]
@@ -3501,8 +3371,8 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 21.12,
-    "seconde": 15.84
+    "premiere": 20.48,
+    "seconde": 15.36
    },
    "en_circulation": false,
    "retard": null,
@@ -3510,26 +3380,16 @@
     {
      "gare": "Bordeaux St-Jean",
      "arrivee": null,
-     "depart": "17:10"
-    },
-    {
-     "gare": "Angoulême",
-     "arrivee": "17:35",
-     "depart": "17:37"
-    },
-    {
-     "gare": "Poitiers",
-     "arrivee": "18:01",
-     "depart": "18:03"
+     "depart": "17:20"
     },
     {
      "gare": "St Pierre des Corps",
-     "arrivee": "18:29",
-     "depart": "18:31"
+     "arrivee": "18:35",
+     "depart": "18:37"
     },
     {
      "gare": "Paris Montparnasse",
-     "arrivee": "19:22",
+     "arrivee": "19:28",
      "depart": null
     }
    ]
@@ -3546,8 +3406,8 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 21.12,
-    "seconde": 15.84
+    "premiere": 20.48,
+    "seconde": 15.36
    },
    "en_circulation": false,
    "retard": null,
@@ -3555,26 +3415,16 @@
     {
      "gare": "Paris Montparnasse",
      "arrivee": null,
-     "depart": "19:42"
+     "depart": "19:48"
     },
     {
      "gare": "St Pierre des Corps",
-     "arrivee": "20:33",
-     "depart": "20:35"
-    },
-    {
-     "gare": "Poitiers",
-     "arrivee": "21:01",
-     "depart": "21:03"
-    },
-    {
-     "gare": "Angoulême",
-     "arrivee": "21:27",
-     "depart": "21:29"
+     "arrivee": "20:39",
+     "depart": "20:41"
     },
     {
      "gare": "Bordeaux St-Jean",
-     "arrivee": "21:54",
+     "arrivee": "21:56",
      "depart": null
     }
    ]
@@ -3591,8 +3441,8 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 21.12,
-    "seconde": 15.84
+    "premiere": 20.48,
+    "seconde": 15.36
    },
    "en_circulation": false,
    "retard": null,
@@ -3600,26 +3450,16 @@
     {
      "gare": "Bordeaux St-Jean",
      "arrivee": null,
-     "depart": "22:14"
-    },
-    {
-     "gare": "Angoulême",
-     "arrivee": "22:39",
-     "depart": "22:41"
-    },
-    {
-     "gare": "Poitiers",
-     "arrivee": "23:05",
-     "depart": "23:07"
+     "depart": "22:16"
     },
     {
      "gare": "St Pierre des Corps",
-     "arrivee": "23:33",
-     "depart": "23:35"
+     "arrivee": "23:31",
+     "depart": "23:33"
     },
     {
      "gare": "Paris Montparnasse",
-     "arrivee": "00:26",
+     "arrivee": "00:24",
      "depart": null
     }
    ]

@@ -151,6 +151,7 @@
     traverse: "Train traversant Clermont-Ferrand, sans changement.",
   };
   const abreg = (s) => s.replace("Clermont-Ferrand", "Clermont-Fd");
+  const axesDe = ARV.axesParGare(G.circulations);
   function feuille(f, numero, total, corr) {
     const cols = f.trains.map((c) => colonne(c, f.gares));
     const gammes = [...new Set(f.trains.map((c) => c.gamme))];
@@ -188,7 +189,7 @@
         const terminus = g === debut || g === fin;
         const siege = g === ARV.SIEGE;
         return `<tr class="${siege ? "fa-siege" : ""} ${terminus ? "fa-terminus" : ""}">
-          <th scope="row" class="fa-gare"><span class="fa-nom">${esc(gr.nom || g)}</span>${gr.code ? `<span class="fa-code">${esc(gr.code)}</span>` : ""}${gr.tcm ? `<span class="fa-tcm" title="Correspondance avec le réseau TCM">TCM</span>` : ""}</th>
+          <th scope="row" class="fa-gare"><span class="fa-nom">${esc(gr.nom || g)}</span>${gr.code ? `<span class="fa-code">${esc(gr.code)}</span>` : ""}${gr.tcm ? `<span class="fa-tcm" title="Correspondance avec le réseau TCM">TCM</span>` : ""}${(() => { const ax = axesDe(g, f.axe); return ax.length ? `<span class="fa-ax" title="Correspondance avec les axes ${ax.join(", ")}">${ax.length > 3 ? "↔ " + ax.length + " axes" : "↔ axe" + (ax.length > 1 ? "s " : " ") + ax.join("·")}</span>` : ""; })()}</th>
           <td class="fa-voie">${esc(voie(g))}</td>${cols.map((k) => cellule(k.par[g])).join("")}</tr>`;
       })
       .join("");
@@ -234,6 +235,7 @@
               .join("")}
             <li><span class="fa-ex"><span class="fa-arr">07:18</span><b>07:20</b></span><span>Deux heures : arrivée (haut), départ (bas). Une seule : départ de la gare d'origine ou arrivée au terminus.</span></li>
             <li><span class="fa-ex fa-vide">·</span><span>Le train ne dessert pas cette gare. <sup class="fa-jour">+1</sup> : arrivée ou départ le lendemain.</span></li>
+            <li><span class="fa-ex"><span class="fa-ax">↔ axes 4·8</span></span><span>Correspondance possible avec un train d'un autre axe Arverne (voir sa fiche). Au-delà de trois axes, seul leur nombre est indiqué.</span></li>
             <li><span class="fa-voie-ex">Voie</span><span>Voie prévue, susceptible d'être modifiée. Les panneaux en gare font foi.</span></li>
             ${notes.map((n, i) => `<li><span class="fa-voie-ex"><sup class="fa-note">${"ABCDEF"[i]}</sup></span><span>${esc(NOTES[n])}</span></li>`).join("")}
           </ul>

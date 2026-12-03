@@ -87,6 +87,19 @@
     })
     .join("");
 
+  /* filiales */
+  const fils = ARV.FILIALES().filter((f) => f.type !== "infra");
+  $("#a-filiales").innerHTML = fils
+    .map((f) => {
+      const C = aujourdhui.filter((c) => ARV.filiale(c).cle === f.cle);
+      return `<a href="/arverne-filiales.html#${esc(f.cle)}" class="tuile-m flex flex-col gap-3 border border-calcaire/15 bg-basalte-2 p-5 transition hover:border-calcaire/40">
+        <span class="tuile grid h-11 w-11 place-items-center text-lg" style="background:${f.couleur};color:${f.texte}"><i class="fa-solid ${f.icone}"></i></span>
+        <span class="arv-titre text-2xl">${esc(f.court)}</span><span class="text-[11px] font-bold uppercase tracking-[0.14em] text-pierre">${esc(f.standing)}</span>
+        <span class="text-sm text-calcaire/70">${esc(f.accroche)}</span>
+        <span class="arv-chiffres mt-auto pt-2 text-sm text-calcaire/60"><strong class="text-calcaire">${C.length}</strong> train${C.length > 1 ? "s" : ""} aujourd'hui</span></a>`;
+    })
+    .join("");
+
   /* destinations directes depuis Clermont */
   const maintenant = new Date();
   const dest = new Map();

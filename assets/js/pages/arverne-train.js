@@ -45,7 +45,7 @@
   const entete = () => {
     const G = P.gamme(c);
     document.title = `${ARV.libelle(c)} ${P.nomGare(c.origine)} → ${P.nomGare(c.terminus)} — Arverne`;
-    $("#train-etiquette").innerHTML = `${P.etiquette(c, { taille: "l", sombre: true })}<span class="text-sm text-calcaire/60">${esc(G.accroche)}${c.axe && ARV.AXES[c.axe] ? " · axe " + esc(ARV.AXES[c.axe]) : ""}</span>`;
+    $("#train-etiquette").innerHTML = `${P.etiquette(c, { taille: "l", sombre: true })}<span class="text-sm text-calcaire/60"><span class="font-bold" style="color:${esc(ARV.filiale(c).couleur === "#1E2229" ? "#E9E6E1" : ARV.filiale(c).couleur)}"><i class="fa-solid ${esc(ARV.filiale(c).icone)} mr-1"></i>${esc(ARV.filiale(c).nom)}</span> · ${esc(G.accroche)}${c.axe && ARV.AXES[c.axe] ? " · axe " + esc(ARV.AXES[c.axe]) : ""}</span>`;
     $("#train-titre").innerHTML = `${esc(P.nomGare(c.origine))} <span class="text-lave">→</span> ${esc(P.nomGare(c.terminus))}`;
     const dur = P.minutes(c.heureArrivee, c.heureDepart);
     const nb = c.arrets.length - 2;
@@ -105,6 +105,7 @@
 
   /* ---------- frise des arrêts ---------- */
   const corresp = {};
+  const autresAxes = ARV.axesParGare(D.circulations);
   const frise = async (pos) => {
     const A = c.arrets;
     const tcm = await Promise.all(A.map((a) => P.arretTCM(a.gare).catch(() => null)));
@@ -146,6 +147,7 @@
             ${a.supprime ? (a.substitution === "car" ? '<span class="statut-travaux fond-statut pastille"><i class="fa-solid fa-bus-simple"></i>Car de substitution</span>' : '<span class="statut-interruption fond-statut pastille">Arrêt supprimé</span>') : ""}
             ${v.voie && !a.supprime ? `<span class="pastille ${v.change ? "bg-lave text-white" : "bg-carte-2 text-encre"}">Voie ${esc(v.voie)}${v.change ? " (au lieu de " + esc(v.prevue) + ")" : ""}</span>` : ""}
             ${!prem && !der && a.heureArrivee && a.heureDepart && !a.estime ? `<span>arrêt ${Math.max(1, P.minutes(a.heureDepart, a.heureArrivee))} min</span>` : ""}
+            ${autresAxes(a.gare, c.axe).length && !a.supprime ? `<a href="${P.lienGare(a.gare)}" class="pastille bg-basalte text-calcaire hover:bg-lave" style="min-width:0" title="Autres axes Arverne desservant cette gare"><i class="fa-solid fa-shuffle mr-1"></i>Correspondance ${autresAxes(a.gare, c.axe).map((x) => "axe " + x + (ARV.AXES[x] ? " (" + esc(ARV.AXES[x]) + ")" : "")).join(" · ")}</a>` : ""}
             ${T && T.arret ? `<a href="/arret.html?a=${encodeURIComponent(T.arret.id)}" class="pastille bg-tcm-600 text-white hover:bg-tcm-800" title="Correspondance avec le réseau TCM"><i class="fa-solid fa-bus"></i>TCM ${T.lignes.slice(0, 6).map(esc).join(" ")}${T.lignes.length > 6 ? "…" : ""}</a>` : ""}
           </div>
           ${ci && ci.length && !der ? `<p class="mt-1.5 text-xs text-doux"><i class="fa-solid fa-shuffle mr-1 text-lave"></i>Correspondances : ${ci
@@ -198,14 +200,14 @@
       s += voiture(8, 48, "g") + voiture(58, 40) + voiture(100, 48, "d");
       W = 162;
     }
-    return `<svg viewBox="0 0 ${W} 26" shape-rendering="crispEdges" role="img" aria-label="Silhouette de la rame" style="min-width:${W * 2}px">${s}</svg>`;
+    return `<svg viewBox="0 0 ${W} 26" shape-rendering="crispEdges" role="img" aria-label="Silhouette de la rame" style="width:100%;max-width:${W * 2}px">${s}</svg>`;
   };
   const composition = () => {
     const M = ARV.materiel(c);
     const G = P.gamme(c);
     $("#compo-gamme").textContent = G.nom + " " + c.numero;
     $("#compo-livree").innerHTML = M.image
-      ? `<img src="${esc(M.image)}" alt="Livrée ${esc(M.nom)}" style="image-rendering:pixelated;height:auto;max-width:none" class="block" onload="this.style.width=this.naturalWidth*2+'px'" onerror="this.replaceWith(document.createRange().createContextualFragment(this.dataset.repli))" data-repli="${esc(silhouette(c.gamme))}"/>`
+      ? `<img src="${esc(M.image)}" alt="Livrée ${esc(M.nom)}" style="image-rendering:pixelated;height:auto;width:100%" class="block" onload="this.style.maxWidth=this.naturalWidth*2+'px'" onerror="this.replaceWith(document.createRange().createContextualFragment(this.dataset.repli))" data-repli="${esc(silhouette(c.gamme))}"/>`
       : silhouette(c.gamme) + `<p class="mt-2 text-[11px] text-doux">Livrée à venir : silhouette indicative.</p>`;
     const places = M.places ? (M.places.premiere || 0) + (M.places.seconde || 0) : 0;
     const items = [

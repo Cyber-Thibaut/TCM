@@ -22,6 +22,7 @@
 
   const hm = ARV.hm;
   const lien = (c) => "/arverne-train.html?n=" + encodeURIComponent(c.numero) + (c.jour ? "&j=" + c.jour : "");
+  const tous = () => [...D.circulations, ...(D.travaux || [])];
   const gamme = (c) => ARV.GAMMES[c.gamme] || ARV.GAMMES.autre;
   const actives = new Set(Object.keys(ARV.GAMMES));
   const marqueurs = new Map(); // id -> marker
@@ -92,8 +93,10 @@
     if ((c.retard || 0) > 0) return `<span class="ac-etat retard">+${c.retard} min</span>`;
     return '<span class="ac-etat ok">À l\'heure</span>';
   };
-  const pastille = (c) => `<span class="pastille" style="background:${gamme(c).couleur}">${esc(c.numero)}</span>`;
+  const pastille = (c) => `<span class="pastille" style="background:${gamme(c).couleur};color:${gamme(c).texte}">${esc(c.numero)}</span>`;
   const popup = (c, p) => {
+    if (c.gamme === "travaux")
+      return `<div class="ac-pop"><b>Train de travaux ${esc(c.numero)}</b><p>${esc(c.origine)} → ${esc(c.terminus)}</p><p>${esc(ARV.filiale(c).nom)} · ${esc(c.materiel || "")}</p><p style="opacity:.6">Ne transporte aucun voyageur</p></div>`;
     const prochain = p.etat === "arret" ? p.de : p.vers;
     const h = prochain && (p.etat === "arret" ? prochain.arret.heureDepartReelle : prochain.arret.heureArriveeReelle);
     const ligne =
@@ -109,7 +112,7 @@
   const icone = (c, p) =>
     Lf.divIcon({
       className: "",
-      html: `<span class="ac-marqueur ${c.etat === "partiel" ? "partiel" : perturbe(c) ? "retard" : ""} ${p.etat === "avant" ? "attente" : ""}" style="background:${gamme(c).couleur}">${esc(c.numero)}</span>`,
+      html: `<span class="ac-marqueur ${c.etat === "partiel" ? "partiel" : perturbe(c) ? "retard" : ""} ${p.etat === "avant" ? "attente" : ""}" style="background:${gamme(c).couleur};color:${gamme(c).texte}">${esc(c.numero)}</span>`,
       iconSize: null,
       iconAnchor: [19, 11],
     });
@@ -119,13 +122,14 @@
     $("#ac-heure").textContent = hm(now);
     const vus = new Set();
     const enRoute = [],
-      bientot = [];
-    for (const c of D.circulations) {
+      bientot = [],
+      chantiers = [];
+    for (const c of tous()) {
       if (!actives.has(c.gamme)) continue;
       const p = ARV.position(c, now);
       if (!p) continue;
       if (p.etat === "roule" || p.etat === "arret") {
-        enRoute.push({ c, p });
+        (c.gamme === "travaux" ? chantiers : enRoute).push({ c, p });
         vus.add(c.id);
         let m = marqueurs.get(c.id);
         if (!m) {
@@ -140,7 +144,7 @@
           if (m._etat !== c.etat + (c.retard || 0)) m.setIcon(icone(c, p));
         }
         m._etat = c.etat + (c.retard || 0);
-      } else if (p.etat === "avant" && p.de.de - now < 30 * 60000) bientot.push({ c, p });
+      } else if (p.etat === "avant" && p.de.de - now < 30 * 60000 && c.gamme !== "travaux") bientot.push({ c, p });
     }
     for (const [id, m] of marqueurs)
       if (!vus.has(id)) {
@@ -149,7 +153,7 @@
       }
     $("#ac-roulent").textContent = enRoute.length;
     $("#ac-retards").textContent = enRoute.filter((x) => perturbe(x.c)).length;
-    liste(enRoute, bientot, now);
+    liste(enRoute, bientot, now, chantiers);
   }
 
   function ligneListe({ c, p }, now) {
@@ -164,12 +168,19 @@
       <span class="ac-trajet">${esc(c.origine)} → ${esc(c.terminus)}</span>${badge(c)}
       <span class="ac-info">${p.etat === "avant" ? dep + " · " + esc(c.origine) : info}</span></button>`;
   }
-  function liste(enRoute, bientot, now) {
+  function ligneChantier({ c, p }, now) {
+    const info = p.etat === "arret" ? `En gare : ${esc(p.de.gare)}` : `Prochain arrêt : ${esc(p.vers.gare)} dans ${Math.max(0, Math.round((p.vers.ar - now) / 60000))} min`;
+    return `<button type="button" class="ac-train" data-id="${esc(c.id)}"${c.id === choisi ? ' aria-current="true"' : ""}>
+      <span class="ac-num">${pastille(c)}</span><span class="ac-trajet">${esc(c.origine)} → ${esc(c.terminus)}</span><span class="ac-etat ok">Travaux</span>
+      <span class="ac-info">${info} · pas de voyageurs</span></button>`;
+  }
+  function liste(enRoute, bientot, now, chantiers = []) {
     enRoute.sort((a, b) => a.c.terminus.localeCompare(b.c.terminus, "fr") || a.c.numero.localeCompare(b.c.numero));
     bientot.sort((a, b) => a.p.de.de - b.p.de.de);
     $("#ac-liste").innerHTML =
       (enRoute.length ? `<h2>En circulation (${enRoute.length})</h2>` + enRoute.map((x) => ligneListe(x, now)).join("") : '<p class="ac-vide">Aucun train en circulation pour le moment.</p>') +
-      (bientot.length ? `<h2>Départs dans la demi-heure (${bientot.length})</h2>` + bientot.map((x) => ligneListe(x, now)).join("") : "");
+      (bientot.length ? `<h2>Départs dans la demi-heure (${bientot.length})</h2>` + bientot.map((x) => ligneListe(x, now)).join("") : "") +
+      (chantiers.length ? `<h2>Trains de travaux (${chantiers.length})</h2>` + chantiers.map((x) => ligneChantier(x, now)).join("") : "");
   }
   $("#ac-liste").addEventListener("click", (e) => {
     const b = e.target.closest(".ac-train");
@@ -180,7 +191,7 @@
   function choisir(id, centrer) {
     choisi = choisi === id && centrer ? null : id;
     if (traceChoisie) (coucheReseau.removeLayer(traceChoisie), (traceChoisie = null));
-    const c = D.circulations.find((x) => x.id === choisi);
+    const c = tous().find((x) => x.id === choisi);
     if (c) {
       const pts = c.arrets.filter((a) => !a.supprime && typeof ARV.gare(a.gare).lat === "number").map((a) => [ARV.gare(a.gare).lat, ARV.gare(a.gare).lon]);
       traceChoisie = Lf.polyline(pts, { color: gamme(c).couleur, weight: 5, opacity: 0.9, dashArray: "8 6" }).addTo(coucheReseau);

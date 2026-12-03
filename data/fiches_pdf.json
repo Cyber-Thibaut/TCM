@@ -285,49 +285,49 @@
   "arverne": {
     "1": {
       "fichier": "/pdf/arverne/axe-1.pdf",
-      "octets": 406704,
-      "genere": "2026-12-02T16:29:21.041Z"
+      "octets": 410757,
+      "genere": "2026-12-03T19:45:43.020Z"
     },
     "2": {
       "fichier": "/pdf/arverne/axe-2.pdf",
-      "octets": 453138,
-      "genere": "2026-12-02T16:29:21.041Z"
+      "octets": 459798,
+      "genere": "2026-12-03T19:45:43.020Z"
     },
     "3": {
       "fichier": "/pdf/arverne/axe-3.pdf",
-      "octets": 518287,
-      "genere": "2026-12-02T16:29:21.041Z"
+      "octets": 522311,
+      "genere": "2026-12-03T19:45:43.020Z"
     },
     "4": {
       "fichier": "/pdf/arverne/axe-4.pdf",
-      "octets": 533634,
-      "genere": "2026-12-02T16:29:21.041Z"
+      "octets": 538733,
+      "genere": "2026-12-03T19:45:43.020Z"
     },
     "5": {
       "fichier": "/pdf/arverne/axe-5.pdf",
-      "octets": 415078,
-      "genere": "2026-12-02T16:29:21.041Z"
+      "octets": 417617,
+      "genere": "2026-12-03T19:45:43.020Z"
     },
     "6": {
       "fichier": "/pdf/arverne/axe-6.pdf",
-      "octets": 412992,
-      "genere": "2026-12-02T16:29:21.041Z"
+      "octets": 417888,
+      "genere": "2026-12-03T19:45:43.020Z"
     },
     "7": {
       "fichier": "/pdf/arverne/axe-7.pdf",
-      "octets": 413538,
-      "genere": "2026-12-02T16:29:21.041Z"
+      "octets": 416791,
+      "genere": "2026-12-03T19:45:43.020Z"
     },
     "8": {
       "fichier": "/pdf/arverne/axe-8.pdf",
-      "octets": 498762,
-      "genere": "2026-12-02T16:29:21.041Z"
+      "octets": 501865,
+      "genere": "2026-12-03T19:45:43.020Z"
     },
     "tout": {
       "fichier": "/pdf/arverne/arverne-toutes-les-fiches.pdf",
-      "octets": 3514801,
-      "genere": "2026-12-02T16:29:21.041Z"
+      "octets": 3544920,
+      "genere": "2026-12-03T19:45:43.020Z"
     }
   },
-  "genere": "2026-12-02T16:29:21.041Z"
+  "genere": "2026-12-03T19:45:43.020Z"
 }

@@ -1,0 +1,50 @@
+{
+  "_doc": "Filiales Arverne, classées par standing. cle = identifiant interne ; noms = valeurs reconnues dans le champ `filiale` de Train Empire (casse et accents ignorés). gammes = gamme de repli quand le champ filiale est vide ou inconnu. Couleurs : jetons Basalte, sauf `travaux` (jaune de signalisation, réservé aux trains d'infrastructure). tarif = grille indicative en € par km (le prix réel d'un train vient du jeu). type `infra` : jamais vendue, jamais sur les panneaux voyageurs.",
+  "filiales": {
+    "dome": {
+      "nom": "Arverne Dôme", "court": "Dôme", "standing": "Grande vitesse", "rang": 1, "type": "voyageurs",
+      "noms": ["Arverne Dôme", "Arverne Dome", "Dôme", "Dome"],
+      "gammes": ["express"], "axes_repli": [1],
+      "couleur": "#C8461C", "texte": "#FFFFFF", "icone": "fa-bolt",
+      "accroche": "La grande vitesse et l'Express haut standing, de Clermont aux capitales.",
+      "services": ["Réservation obligatoire", "Première classe soignée", "Prise et Wi-Fi à bord", "Bar ou vente à la place"],
+      "tarif": { "premiere_km": 0.2, "seconde_km": 0.15, "minimum": 12 }
+    },
+    "sancy": {
+      "nom": "Arverne Sancy", "court": "Sancy", "standing": "Intercités", "rang": 2, "type": "voyageurs",
+      "noms": ["Arverne Sancy", "Sancy"],
+      "gammes": ["express"],
+      "couleur": "#1E2229", "texte": "#FFFFFF", "icone": "fa-train",
+      "accroche": "Les intercités entre grandes villes : peu d'arrêts, du confort, des prix doux.",
+      "services": ["Réservation conseillée", "Deux classes", "Prises à bord"],
+      "tarif": { "premiere_km": 0.14, "seconde_km": 0.1, "minimum": 8 }
+    },
+    "limagne": {
+      "nom": "Arverne Limagne", "court": "Limagne", "standing": "Régional", "rang": 3, "type": "voyageurs",
+      "noms": ["Arverne Limagne", "Limagne"],
+      "gammes": ["regio", "navette"],
+      "couleur": "#8A8F98", "texte": "#FFFFFF", "icone": "fa-train-subway",
+      "accroche": "Le train du quotidien : omnibus et navettes autour de Clermont, sans réservation.",
+      "services": ["Sans réservation", "Vélos acceptés", "Correspondances TCM en gare"],
+      "tarif": { "premiere_km": 0.1, "seconde_km": 0.07, "minimum": 2 }
+    },
+    "obsidienne": {
+      "nom": "Arverne Obsidienne", "court": "Obsidienne", "standing": "Trains de nuit", "rang": 4, "type": "voyageurs",
+      "noms": ["Arverne Obsidienne", "Obsidienne"],
+      "gammes": ["nuit"],
+      "couleur": "#2B2F5C", "texte": "#FFFFFF", "icone": "fa-moon",
+      "accroche": "Dormir en voyageant : couchettes et sièges inclinables, arrivée au petit matin.",
+      "services": ["Couchettes et sièges inclinables", "Équipements de nuit", "Réservation obligatoire"],
+      "tarif": { "premiere_km": 0.16, "seconde_km": 0.11, "minimum": 15 }
+    },
+    "forge": {
+      "nom": "Arverne Forge", "court": "Forge", "standing": "Infrastructure", "rang": 9, "type": "infra",
+      "noms": ["Arverne Forge", "Forge"],
+      "gammes": ["travaux"],
+      "couleur": "#E0A800", "texte": "#1E2229", "icone": "fa-helmet-safety",
+      "accroche": "Les trains de travaux qui entretiennent les voies : inspection, meulage, ballastage, déneigement.",
+      "services": ["Ne transporte pas de voyageurs", "Pas de billetterie ni de panneau"],
+      "tarif": null
+    }
+  }
+}

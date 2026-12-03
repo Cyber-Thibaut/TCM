@@ -22,13 +22,14 @@ const prix = (s) => {
   return Number.isFinite(n) ? n : 0;
 };
 
-const GAMMES = { 1: "express", 2: "regio", 3: "navette", 4: "nuit" };
+const GAMMES = { 1: "express", 2: "regio", 3: "navette", 4: "nuit", 9: "travaux" };
 function gammeDe(service, numero) {
   const s = sansAccent(service).toLowerCase();
   if (s.startsWith("express")) return "express";
   if (s.startsWith("regio")) return "regio";
   if (s.startsWith("navette")) return "navette";
   if (s.startsWith("nuit")) return "nuit";
+  if (s.startsWith("travaux") || s.startsWith("infra")) return "travaux";
   return (numero && GAMMES[numero[0]]) || "autre";
 }
 
@@ -50,10 +51,10 @@ function isoParis(t = new Date()) {
    Un train = tous les tronçons de même name et même day. Chaque tronçon donne l'heure de départ
    à sa gare d'origine et l'heure d'arrivée à sa gare de destination ; les gares « intermediate »
    d'un tronçon sans tronçon propre restent sans heure. */
-function regrouper(troncons) {
+function regrouper(troncons, infra = false) {
   const groupes = new Map();
   for (const t of troncons) {
-    if (!t || (t.type && t.type !== "v")) continue;
+    if (!t || (t.type || "v") !== (infra ? "i" : "v")) continue;
     const nom = String(t.name || "").trim() || "sans-nom-" + t.innerID;
     const jour = +t.day || 0;
     const cle = nom + "|" + jour;
@@ -94,7 +95,7 @@ function regrouper(troncons) {
 
     /* tronçon principal : celui qui part de l'origine et va le plus loin */
     const principal = ts.find((t) => net(t.from) === ordre[0] && net(t.to) === ordre[ordre.length - 1]) || ts[0];
-    const numero = (/(?:^|\D)([1-4]\d{3})(?!\d)/.exec(g.nom) || [])[1] || null; /* numéro GADD (gamme 1 à 4) */
+    const numero = (/(?:^|\D)([1-49]\d{3})(?!\d)/.exec(g.nom) || [])[1] || null; /* numéro GADD (gamme 1 à 4) */
     const axe = numero && GAMMES[numero[0]] ? +numero[1] : null;
     const sens = numero && GAMMES[numero[0]] ? (+numero[3] % 2 ? "depuis_clermont" : "vers_clermont") : null;
     const term = ts.find((t) => net(t.to) === ordre[ordre.length - 1] && t.arrivalR);
@@ -109,7 +110,7 @@ function regrouper(troncons) {
       id: (numero || g.nom.replace(/\W+/g, "-")) + "-" + g.jour,
       numero: numero || g.nom,
       nom: g.nom,
-      gamme: gammeDe(principal.service, numero),
+      gamme: infra ? "travaux" : gammeDe(principal.service, numero),
       service: principal.service || null,
       axe,
       sens,
@@ -159,6 +160,7 @@ module.exports = async function handler(req, res) {
       source: "train-empire",
       date: dateParis(),
       circulations: regrouper(Array.isArray(brut) ? brut : []),
+      travaux: regrouper(Array.isArray(brut) ? brut : [], true),
     };
     res.setHeader("cache-control", `s-maxage=${CACHE_S}, stale-while-revalidate=600`);
     return res.end(JSON.stringify(out));

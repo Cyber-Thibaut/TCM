@@ -12,10 +12,13 @@
     regio: { nom: "Régio", couleur: "#1E2229", texte: "#FFFFFF", icone: "fa-train", accroche: "Toutes les gares principales de la région" },
     navette: { nom: "Navette", couleur: "#8A8F98", texte: "#FFFFFF", icone: "fa-train-subway", accroche: "Trains de proximité autour de Clermont" },
     nuit: { nom: "Nuit", couleur: "#2B2F5C", texte: "#FFFFFF", icone: "fa-moon", accroche: "Trains de nuit, couchettes et sièges inclinables" },
+    travaux: { nom: "Travaux", couleur: "#E0A800", texte: "#1E2229", icone: "fa-helmet-safety", accroche: "Trains d'infrastructure : jamais de voyageurs" },
     autre: { nom: "Train", couleur: "#5E6168", texte: "#FFFFFF", icone: "fa-train", accroche: "" },
   };
   ARV.AXES = { 1: "Paris", 2: "Lyon – St-Étienne", 3: "Brioude – Cévennes", 4: "Cantal – Aubrac", 5: "Riom – St-Germain des Fossés", 6: "Ussel – Limousin", 7: "Volvic – Laqueuille – Brive", 8: "Issoire" };
   ARV.SIEGE = "Clermont-Ferrand";
+  /* gammes qui transportent des voyageurs (travaux exclus : ni billets, ni panneaux, ni calculateur) */
+  ARV.GAMMES_VOYAGEURS = ["express", "regio", "navette", "nuit", "autre"];
 
   const json = (url, opts) =>
     fetch(url, Object.assign({ cache: "no-cache" }, opts)).then((r) => {
@@ -116,7 +119,7 @@
   /* même nettoyage que api/arverne.js, au cas où le relais renvoie encore des antislashs */
   const net = (s) => String(s == null ? "" : s).replace(/\\+/g, "").trim();
   const nettoyerFlux = (f) => {
-    for (const c of f.circulations) {
+    for (const c of [...f.circulations, ...(f.travaux || [])]) {
       if (c.nom) c.nom = net(c.nom);
       if (c.materiel) c.materiel = nomRame(c.materiel);
       for (const a of c.arrets || []) a.gare = net(a.gare);
@@ -132,6 +135,33 @@
           return nettoyerFlux(f);
         })
         .catch(() => json("/data/arverne/demo.json").then((f) => Object.assign(f, { source: "demo" }))));
+  /* ---------- filiales (data/arverne/filiales.json) ---------- */
+  let F = { filiales: {} };
+  const sa = (x) => cle(x);
+  ARV.chargerFiliales = () =>
+    (cache.filiales =
+      cache.filiales ||
+      json("/data/arverne/filiales.json")
+        .then((f) => (F = f))
+        .catch(() => F));
+  ARV.FILIALES = () => Object.entries(F.filiales || {}).map(([k, v]) => Object.assign({ cle: k }, v)).sort((a, b) => a.rang - b.rang);
+  /* filiale d'une circulation : champ `filiale` du jeu s'il est reconnu, sinon déduite de l'axe puis de la gamme */
+  ARV.filiale = (c) => {
+    const L = ARV.FILIALES();
+    const brut = sa(c && c.filiale);
+    let f = brut && L.find((x) => (x.noms || []).some((n) => sa(n) === brut));
+    if (!f && c) f = L.find((x) => (x.axes_repli || []).includes(c.axe) && (x.gammes || []).includes(c.gamme));
+    if (!f && c) f = L.find((x) => (x.gammes || []).includes(c.gamme));
+    return f || { cle: null, nom: (c && c.filiale) || "Arverne", court: "Arverne", standing: "", couleur: "#5E6168", texte: "#FFFFFF", icone: "fa-train" };
+  };
+  /* prix indicatif d'un parcours (grille de la filiale), en euros, ou null */
+  ARV.prixIndicatif = (c, classe = "seconde") => {
+    const f = ARV.filiale(c);
+    if (!f.tarif) return null;
+    const km = c.km || null;
+    return km ? Math.max(f.tarif.minimum, Math.round(km * f.tarif[classe + "_km"] * 10) / 10) : null;
+  };
+
   /* ---------- matériel : nom de rame Train Empire → série et livrée ---------- */
   let M = { series: {}, rames: {} };
   ARV.chargerMateriel = () =>
@@ -151,16 +181,59 @@
   };
   ARV.incidentsBruts = () => (cache.inc = cache.inc || json("/data/arverne/incidents.json").catch(() => ({ incidents: [] })));
 
+  /* axe d'un train hors numérotation : celui des trains voyageurs dont il dessert le plus de gares */
+  ARV.axeProbable = (t, C) => {
+    const gs = new Set(t.arrets.map((a) => cle(a.gare)));
+    const score = {};
+    for (const c of C) if (c.axe) score[c.axe] = Math.max(score[c.axe] || 0, c.arrets.filter((a) => gs.has(cle(a.gare))).length);
+    const [meilleur] = Object.entries(score).sort((a, b) => b[1] - a[1]);
+    return meilleur && meilleur[1] >= 2 ? +meilleur[0] : null;
+  };
+  /* avis de travaux : un par axe et par jour, d'après les passages des trains Forge */
+  function avisTravaux(T) {
+    const groupes = {};
+    for (const t of T) (groupes[(t.axe || 0) + "|" + t.jour] = groupes[(t.axe || 0) + "|" + t.jour] || []).push(t);
+    const jours = ["aujourd'hui", "demain"];
+    return Object.values(groupes).map((g) => {
+      const axe = g[0].axe || null,
+        jour = g[0].jour;
+      const deb = new Date(Math.min(...g.map((t) => t.heureDepart || Infinity))),
+        fin = new Date(Math.max(...g.map((t) => t.heureArrivee || t.heureDepart || 0)));
+      const gares = [...new Set(g.flatMap((t) => [t.origine, t.terminus]))].map((x) => ARV.gare(x).nom || x);
+      const marge = (d, m) => new Date(d.getTime() + m * 60000);
+      return {
+        id: "travaux-forge-" + (axe || "hors") + "-" + (jour ? "j1" : "j0"),
+        titre: "Travaux de nuit et d'entretien" + (axe && ARV.AXES[axe] ? " : ligne " + ARV.AXES[axe] : ""),
+        detail: `${g.length} train${g.length > 1 ? "s" : ""} de travaux Arverne Forge ${jours[jour] || ""} entre ${ARV.hm(deb)} et ${ARV.hm(fin)} (${g.map((t) => t.numero).join(", ")}). Les circulations voyageurs restent prévues ; de légers ralentissements sont possibles à l'approche des chantiers.`,
+        cause: "travaux",
+        gravite: "travaux",
+        debut: marge(deb, -30),
+        fin: marge(fin, 30),
+        axes: axe ? [axe] : [],
+        gares,
+        conseil: "Les trains Forge ne prennent aucun voyageur : ils n'apparaissent ni sur les panneaux ni dans la billetterie.",
+        effets: [],
+        travaux: true,
+      };
+    });
+  }
+  ARV.avisTravaux = [];
+
   ARV.donnees = (opts = {}) => {
     if (opts.recharger) delete cache.flux, delete cache.donnees, delete cache.inc;
     return (cache.donnees =
       cache.donnees ||
-      Promise.all([ARV.flux(), ARV.chargerGares(), ARV.incidentsBruts(), ARV.chargerMateriel()]).then(async ([f, , inc]) => {
+      Promise.all([ARV.flux(), ARV.chargerGares(), ARV.incidentsBruts(), ARV.chargerMateriel(), ARV.chargerFiliales()]).then(async ([f, , inc]) => {
         const base = jourZero(f);
         let C = f.circulations.map((c) => convertir(c, base));
         if (typeof ARV.appliquerIncidents === "function") C = (await ARV.appliquerIncidents(C, inc.incidents || [])) || C;
         C.forEach(ARV.reelles);
-        return { genere: f.genere, source: f.source, date: f.date, circulations: C, incidents: inc.incidents || [] };
+        /* trains de travaux (type « i » de Train Empire) : à part, jamais mêlés aux voyageurs */
+        const T = (f.travaux || []).map((c) => Object.assign(convertir(c, base), { gamme: "travaux" }));
+        for (const t of T) t.axe = t.axe || ARV.axeProbable(t, C);
+        T.forEach(ARV.reelles);
+        ARV.avisTravaux = avisTravaux(T);
+        return { genere: f.genere, source: f.source, date: f.date, circulations: C, travaux: T, incidents: inc.incidents || [] };
       }));
   };
   /* ---------- position d'un train à l'instant t (estimée d'après les horaires, retard compris) ----------
@@ -230,6 +303,20 @@
   ARV.departs = (gare, o) => lister(gare, "depart", o);
   ARV.arrivees = (gare, o) => lister(gare, "arrivee", o);
 
+  /* axes qui desservent chaque gare : { clé de gare → [axes] }, pour indiquer les correspondances entre axes */
+  ARV.axesParGare = (circulations) => {
+    const m = {};
+    for (const c of circulations) {
+      if (c.axe == null) continue;
+      for (const a of c.arrets) {
+        if (a.supprime) continue;
+        const k = cle(a.gare);
+        (m[k] = m[k] || new Set()).add(c.axe);
+      }
+    }
+    return (gare, sauf) => [...(m[cle(gare)] || [])].filter((x) => x !== sauf).sort((a, b) => a - b);
+  };
+
   /* toutes les gares présentes dans le flux, siège en tête */
   ARV.gares = async () => {
     const D = await ARV.donnees();
@@ -248,6 +335,7 @@
     { titre: "Accueil", href: "/arverne.html" },
     { titre: "Départs et arrivées", href: "/arverne-gare.html?g=Clermont-Ferrand", actif: "/arverne-gare.html" },
     { titre: "Fiches horaires", href: "/arverne-fiches.html" },
+    { titre: "Filiales", href: "/arverne-filiales.html" },
     { titre: "Sillons", href: "/arverne-sillons.html" },
     { titre: "Carte des trains", href: "/arverne-carte.html" },
     { titre: "Info trafic", href: "/arverne-trafic.html" },

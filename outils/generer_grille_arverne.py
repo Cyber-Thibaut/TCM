@@ -249,6 +249,13 @@ def roulements():
     return rames
 
 
+def filiale(gamme, axe):
+    """Filiale par standing (data/arverne/filiales.json)."""
+    if gamme == "express":
+        return "Arverne Dôme" if axe == 1 else "Arverne Sancy"
+    return {"nuit": "Arverne Obsidienne"}.get(gamme, "Arverne Limagne")
+
+
 def circulation(t, jour):
     num = t["numero"]
     minutes = t["arrets"][-1]["_a"] - t["arrets"][0]["_d"]
@@ -256,7 +263,7 @@ def circulation(t, jour):
         "id": f"{num}-{jour}", "numero": num, "nom": num, "gamme": t["gamme"],
         "service": SERVICE[t["gamme"]], "axe": int(num[1]),
         "sens": "depuis_clermont" if int(num) % 2 else "vers_clermont",
-        "jour": jour, "materiel": t["rame"], "filiale": "Arverne",
+        "jour": jour, "materiel": t["rame"], "filiale": filiale(t["gamme"], int(num[1])),
         "prix": {k: round(v * minutes, 2) for k, v in PRIX_MIN.items()},
         "en_circulation": False, "retard": None,
         "arrets": [{"gare": a["gare"],

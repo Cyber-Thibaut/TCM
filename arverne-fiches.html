@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Fiches horaires — Arverne</title>
+    <meta name="description" content="Les fiches horaires Arverne en PDF A4 : tous les trains de chaque axe, gare par gare, avec les correspondances du réseau TCM." />
+    <meta name="theme-color" content="#1E2229" />
+    <link rel="icon" href="/img/arverne.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/img/icones/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Transport Clermont Métropole" />
+    <meta property="og:title" content="Fiches horaires — Arverne" />
+    <meta property="og:description" content="Les fiches horaires Arverne en PDF A4 : tous les trains de chaque axe, gare par gare." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/assets/fonts/Archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/CitroenType-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/dist/output.css" />
+    <link rel="stylesheet" href="/assets/css/arverne-fiches.css" />
+    <script>
+      try {
+        var t = localStorage.getItem("tcm-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "light");
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    </script>
+    <script src="https://kit.fontawesome.com/d8bf012a3e.js" crossorigin="anonymous" defer></script>
+    <script src="/assets/js/site.js" defer></script>
+    <script src="/assets/js/arverne.js" defer></script>
+    <script src="/assets/js/arverne-panneaux.js" defer></script>
+    <script src="/assets/js/vendor/qrcode.js" defer></script>
+    <script src="/assets/js/pages/arverne-fiches.js" defer></script>
+  </head>
+  <body>
+    <div id="entete-arverne"></div>
+    <main id="contenu">
+      <section class="fa-ecran relative overflow-hidden border-b border-black/30 bg-basalte text-calcaire">
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+          <div class="absolute -right-24 top-0 h-full w-[34rem] max-w-[90vw] arv-diagonale opacity-70"></div>
+        </div>
+        <div class="conteneur relative py-12 lg:py-16">
+          <nav class="text-[11px] font-bold uppercase tracking-[0.18em] text-calcaire/50" aria-label="Fil d'Ariane">
+            <a href="/arverne.html" class="hover:text-calcaire">Arverne</a> <span class="mx-2">/</span> <span class="text-calcaire">Fiches horaires</span>
+          </nav>
+          <p class="arv-surtitre mt-8 !text-lave-vif">À imprimer · PDF A4</p>
+          <h1 class="arv-titre mt-3 text-4xl sm:text-6xl">Fiches horaires</h1>
+          <p class="mt-4 max-w-2xl text-calcaire/70">
+            Tous les trains d'un axe sur une page : numéros, gammes, gares, heures d'arrivée et de départ, voies, et les correspondances avec les bus et tramways TCM.
+          </p>
+        </div>
+      </section>
+
+      <div class="fa-ecran fa-outils sticky top-[4.25rem] z-20 border-b border-black/10 bg-calcaire/95 text-basalte backdrop-blur">
+        <div class="conteneur flex flex-wrap items-center gap-3 py-3">
+          <label for="fa-axe" class="sr-only">Axe</label>
+          <select id="fa-axe" class="tuile h-11 min-w-64 border border-basalte bg-white px-4 font-bold text-basalte"></select>
+          <a id="fa-pdf" href="#" download hidden class="tuile inline-flex h-11 items-center gap-3 bg-lave px-5 font-bold text-white transition hover:bg-lave-vif"
+            ><i class="fa-solid fa-file-pdf"></i><span>PDF</span></a
+          >
+          <a id="fa-tout" href="#" download hidden class="tuile inline-flex h-11 items-center gap-3 border border-basalte px-5 font-bold transition hover:bg-basalte hover:text-calcaire"
+            ><i class="fa-solid fa-book-open"></i>Toutes les fiches en un PDF</a
+          >
+          <button type="button" id="fa-imprimer" class="ml-auto text-sm font-bold underline decoration-lave decoration-2 underline-offset-4"><i class="fa-solid fa-print mr-2"></i>Imprimer cette page</button>
+        </div>
+      </div>
+
+      <div id="fa-pile" class="fa-pile flex flex-col items-center gap-8 bg-calcaire-2 px-4 py-10"></div>
+    </main>
+    <div id="pied-arverne"></div>
+  </body>
+</html>

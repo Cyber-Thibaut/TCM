@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Carte des trains en circulation — Arverne</title>
+    <meta name="description" content="Où sont les trains Arverne en ce moment ? Position estimée de chaque train entre les gares, retards et suppressions." />
+    <meta name="theme-color" content="#1E2229" />
+    <link rel="icon" href="/img/arverne.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/img/icones/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Transport Clermont Métropole" />
+    <meta property="og:title" content="Carte des trains en circulation — Arverne" />
+    <meta property="og:description" content="Position estimée des trains Arverne, retards et suppressions." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&display=swap" />
+    <link rel="preload" href="/assets/fonts/CitroenType-Black.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/CitroenType-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/dist/output.css" />
+    <link rel="stylesheet" href="/assets/css/arverne-carte.css" />
+    <script>
+      try {
+        var t = localStorage.getItem("tcm-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "light");
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    </script>
+    <script src="https://kit.fontawesome.com/d8bf012a3e.js" crossorigin="anonymous" defer></script>
+    <script src="/assets/js/site.js" defer></script>
+    <script src="/assets/js/arverne.js" defer></script>
+    <script src="/assets/js/arverne-incidents.js" defer></script>
+    <script src="/assets/js/pages/arverne-carte.js" defer></script>
+  </head>
+  <body>
+    <div id="entete-arverne"></div>
+    <main id="contenu" class="acarte">
+      <aside class="acarte-panneau" aria-label="Trains en circulation">
+        <div class="acarte-tete">
+          <p class="arv-surtitre">Carte en direct</p>
+          <h1 class="arv-titre">Les trains maintenant</h1>
+          <div class="acarte-chiffres">
+            <div><b id="ac-heure" class="arv-chiffres">--:--</b><span>Heure</span></div>
+            <div><b id="ac-roulent" class="arv-chiffres">0</b><span>En route</span></div>
+            <div><b id="ac-retards" class="arv-chiffres">0</b><span>Perturbés</span></div>
+          </div>
+          <div id="ac-filtres" class="acarte-filtres" role="group" aria-label="Filtrer par gamme"></div>
+        </div>
+        <div id="ac-liste" class="acarte-liste" aria-live="polite"></div>
+        <p id="ac-note" class="acarte-note"></p>
+      </aside>
+      <section class="acarte-zone" aria-label="Carte">
+        <div id="ac-carte" class="acarte-carte"></div>
+      </section>
+    </main>
+    <div id="pied-arverne"></div>
+  </body>
+</html>

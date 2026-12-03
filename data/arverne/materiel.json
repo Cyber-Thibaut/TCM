@@ -1,16 +1,185 @@
 {
-  "_doc": "Matériel Arverne. series = une série de matériel (engin Train Empire, livrée Arverne). rames = nom de rame saisi dans Train Empire (champ trainset de l'API) → clé de série. Images : img/arverne/livrees/<cle>.png, vue de profil au format des sprites Train Empire (fond transparent).",
+  "_doc": "Matériel Arverne. series = une série de matériel (engin Train Empire, livrée Arverne). rames = nom de rame saisi dans Train Empire (champ trainset de l'API) → clé de série. Images : img/arverne/livrees/<cle>.png, peintes sur les gabarits Citadis (outils/livrees_arverne.py). Places : à relever dans le jeu. Rames de réserve : la dernière de chaque série (hors roulement).",
   "series": {
-    "exemple": {
-      "nom": "Série d'exemple",
-      "engin_te": "SNCF B 85000 Coradia Liner",
-      "id_te": 468,
+    "intercites": {
+      "nom": "Intercités Basalte",
+      "engin_te": "SNCF BB 26000",
+      "id_te": 176,
+      "vmax": 200,
+      "places": {
+        "premiere": null,
+        "seconde": null
+      },
+      "gammes": [
+        "express"
+      ],
+      "image": "img/arverne/livrees/intercites.png",
+      "livree": "BB 26000 + 9 voitures Corail Intercités VTU (A10, B11 ; ids 257, 258). Caisse basalte, bandeau lave sous les baies, filet calcaire."
+    },
+    "prestige": {
+      "nom": "L'Arverne",
+      "engin_te": "SNCF BB 26000 Carmillon",
+      "id_te": 518,
+      "vmax": 200,
+      "places": {
+        "premiere": null,
+        "seconde": null
+      },
+      "gammes": [
+        "express"
+      ],
+      "image": "img/arverne/livrees/prestige.png",
+      "livree": "BB 26000 + voitures Corail VTU dont voiture-bar (ids 525 à 528, Téoz Carmillon dans le jeu). Intégrale basalte, liseré lave, nom « L'Arverne » sur la locomotive."
+    },
+    "bimode": {
+      "nom": "Bimode Basalte",
+      "engin_te": "BB+BB 99000 (f)",
+      "id_te": 2360,
       "vmax": 160,
-      "places": { "premiere": 0, "seconde": 0 },
-      "gammes": ["regio"],
-      "image": null,
-      "livree": "Basalte : caisse basalte, bandeau lave sous les baies, filets calcaire"
+      "places": {
+        "premiere": null,
+        "seconde": null
+      },
+      "gammes": [
+        "express"
+      ],
+      "image": "img/arverne/livrees/bimode.png",
+      "livree": "BB+BB 99000 bimode (fictive) + voitures Corail Intercités VTU. Même livrée que les Intercités : caisse basalte, bandeau lave."
+    },
+    "transversale": {
+      "nom": "La Transversale",
+      "engin_te": "BB+BB 99000 (f)",
+      "id_te": 2360,
+      "vmax": 160,
+      "places": {
+        "premiere": null,
+        "seconde": null
+      },
+      "gammes": [
+        "express"
+      ],
+      "image": "img/arverne/livrees/transversale.png",
+      "livree": "BB+BB 99000 + Corail VTU en livrée spéciale Lyon–Bordeaux (reprise de la « BB+BB26000 Spéciale Bordeaux - Lyon » de France Avenir) : caisse lave, filet calcaire, bas de caisse basalte."
+    },
+    "lunea": {
+      "nom": "Lunéa Arverne",
+      "engin_te": "BB+BB 99000 (f)",
+      "id_te": 2360,
+      "vmax": 160,
+      "places": {
+        "premiere": null,
+        "seconde": null
+      },
+      "gammes": [
+        "nuit"
+      ],
+      "image": "img/arverne/livrees/lunea.png",
+      "livree": "BB+BB 99000 + voitures Corail Lunéa (A9c, B10cx ; ids 288, 290). Basalte, filet calcaire."
+    },
+    "regiolis": {
+      "nom": "Régiolis",
+      "engin_te": "SNCF B 84500 TER Auvergne-Rhône Alpes",
+      "id_te": 671,
+      "vmax": 160,
+      "places": {
+        "premiere": null,
+        "seconde": null
+      },
+      "gammes": [
+        "regio"
+      ],
+      "image": "img/arverne/livrees/regiolis.png",
+      "livree": "Régiolis bimode 4 caisses. Caisse calcaire, bandeau lave, bas de caisse basalte (base : « B 84500 » de France Avenir)."
+    },
+    "cevenol": {
+      "nom": "Régiolis Cévenol",
+      "engin_te": "SNCF B 84500 liO Cévenol",
+      "id_te": 2393,
+      "vmax": 160,
+      "places": {
+        "premiere": null,
+        "seconde": null
+      },
+      "gammes": [
+        "express"
+      ],
+      "image": "img/arverne/livrees/cevenol.png",
+      "livree": "Régiolis bimode 6 caisses pour le Cévenol et l'Aubrac. Caisse calcaire, bandeau lave, bas de caisse pierre."
+    },
+    "bgc": {
+      "nom": "BGC",
+      "engin_te": "SNCF B 82500 (BiBi)",
+      "id_te": 116,
+      "vmax": 160,
+      "places": {
+        "premiere": null,
+        "seconde": null
+      },
+      "gammes": [
+        "navette"
+      ],
+      "image": "img/arverne/livrees/bgc.png",
+      "livree": "AGC bimode 4 caisses. Caisse calcaire, bandeau lave, bas de caisse pierre."
+    },
+    "x73500": {
+      "nom": "X 73500",
+      "engin_te": "SNCF X 73500 TER Auvergne-Rhône Alpes",
+      "id_te": 2761,
+      "vmax": 140,
+      "places": {
+        "premiere": null,
+        "seconde": null
+      },
+      "gammes": [
+        "navette"
+      ],
+      "image": "img/arverne/livrees/x73500.png",
+      "livree": "Autorail. Caisse calcaire, bandeau lave, bas de caisse pierre."
     }
   },
-  "rames": {}
+  "rames": {
+    "ARVERNE": "prestige",
+    "BGC 01": "bgc",
+    "BGC 02": "bgc",
+    "BGC 03": "bgc",
+    "BGC 04": "bgc",
+    "BGC 05": "bgc",
+    "BGC 06": "bgc",
+    "BIMODE 01": "bimode",
+    "BIMODE 02": "bimode",
+    "BIMODE 03": "bimode",
+    "BIMODE 04": "bimode",
+    "BIMODE 05": "bimode",
+    "CEV 01": "cevenol",
+    "CEV 02": "cevenol",
+    "CEV 03": "cevenol",
+    "CEV 04": "cevenol",
+    "IC 01": "intercites",
+    "IC 02": "intercites",
+    "IC 03": "intercites",
+    "IC 04": "intercites",
+    "IC 05": "intercites",
+    "IC 06": "intercites",
+    "LUNEA 01": "lunea",
+    "LUNEA 02": "lunea",
+    "RGL 01": "regiolis",
+    "RGL 02": "regiolis",
+    "RGL 03": "regiolis",
+    "RGL 04": "regiolis",
+    "RGL 05": "regiolis",
+    "RGL 06": "regiolis",
+    "RGL 07": "regiolis",
+    "RGL 08": "regiolis",
+    "RGL 09": "regiolis",
+    "RGL 10": "regiolis",
+    "RGL 11": "regiolis",
+    "RGL 12": "regiolis",
+    "TRANSV 01": "transversale",
+    "TRANSV 02": "transversale",
+    "X 01": "x73500",
+    "BB 26000 + Corail Intercités": "intercites",
+    "B 81500": "bgc",
+    "Z 55500 Régio 2N": "regiolis",
+    "X 73500": "x73500"
+  }
 }

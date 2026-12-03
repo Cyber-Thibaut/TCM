@@ -6,7 +6,7 @@
       "noms": ["Arverne Dôme", "Arverne Dome", "Dôme", "Dome"],
       "gammes": ["express"], "axes_repli": [1],
       "couleur": "#C8461C", "texte": "#FFFFFF", "icone": "fa-bolt",
-      "accroche": "La grande vitesse et l'Express haut standing, de Clermont aux capitales.",
+      "accroche": "La grande vitesse et l'Express haut standing : de Clermont aux capitales, et en TGV Euroduplex de Paris Gare de Lyon à Lyon, en correspondance avec nos trains.",
       "services": ["Réservation obligatoire", "Première classe soignée", "Prise et Wi-Fi à bord", "Bar ou vente à la place"],
       "tarif": { "premiere_km": 0.2, "seconde_km": 0.15, "minimum": 12 }
     },

@@ -135,6 +135,21 @@
       ],
       "image": "img/arverne/livrees/x73500.png",
       "livree": "Autorail. Caisse calcaire, bandeau lave, bas de caisse pierre."
+    },
+    "euroduplex": {
+      "nom": "TGV Euroduplex Dôme",
+      "engin_te": "SNCF TGV Euroduplex",
+      "id_te": 505,
+      "vmax": 320,
+      "places": {
+        "premiere": null,
+        "seconde": null
+      },
+      "gammes": [
+        "express"
+      ],
+      "image": "img/arverne/livrees/euroduplex.png",
+      "livree": "Rame TGV Euroduplex à deux niveaux, livrée d'origine du jeu (caisse blanche, bandeau bleu, rubans de couleur). Rame unique, Paris Gare de Lyon – Lyon Part-Dieu."
     }
   },
   "rames": {
@@ -180,6 +195,7 @@
     "BB 26000 + Corail Intercités": "intercites",
     "B 81500": "bgc",
     "Z 55500 Régio 2N": "regiolis",
-    "X 73500": "x73500"
+    "X 73500": "x73500",
+    "TGV 01": "euroduplex"
   }
 }

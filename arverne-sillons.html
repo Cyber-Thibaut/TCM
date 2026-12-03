@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Graphique des sillons Arverne — TCM</title>
+    <meta name="description" content="Graphique horaire des trains Arverne : gares en ordonnée, heures en abscisse, un sillon par train, axe par axe." />
+    <meta name="theme-color" content="#1E2229" />
+    <link rel="icon" href="/img/TCM.svg" type="image/svg+xml" />
+    <link rel="icon" href="/img/icones/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/img/icones/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Transport Clermont Métropole" />
+    <meta property="og:title" content="Graphique des sillons Arverne — TCM" />
+    <meta property="og:description" content="Le graphique horaire (sillons) des trains Arverne, axe par axe." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/assets/fonts/CitroenType-Black.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/CitroenType-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&display=swap" />
+    <link rel="stylesheet" href="/dist/output.css" />
+    <link rel="stylesheet" href="/assets/css/arverne-sillons.css" />
+    <script>
+      try {
+        var t = localStorage.getItem("tcm-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "light");
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    </script>
+    <script src="https://kit.fontawesome.com/d8bf012a3e.js" crossorigin="anonymous" defer></script>
+    <script src="/assets/js/site.js" defer></script>
+    <script src="/assets/js/arverne.js" defer></script>
+    <script src="/assets/js/arverne-incidents.js" defer></script>
+    <script src="/assets/js/pages/arverne-sillons.js" defer></script>
+  </head>
+  <body>
+    <div id="entete-arverne"></div>
+    <main id="contenu">
+      <section class="courbes bg-basalte text-calcaire" style="--courbes-opacite: 0.06">
+        <div class="conteneur pb-10 pt-10 sm:pb-12 sm:pt-14">
+          <nav class="text-[11px] font-bold uppercase tracking-[0.18em] text-pierre" aria-label="Fil d'Ariane">
+            <a href="/arverne.html" class="hover:text-calcaire">Arverne</a> <span class="mx-2">/</span>
+            <span class="text-calcaire">Graphique des sillons</span>
+          </nav>
+          <p class="arv-surtitre mt-8">Arverne · graphique horaire</p>
+          <h1 class="arv-titre mt-3 text-5xl sm:text-7xl">Sillons</h1>
+          <p class="mt-5 max-w-3xl text-lg text-calcaire/80">
+            Chaque train est une ligne : les gares en ordonnée, l'heure en abscisse. Là où deux lignes se croisent, deux trains se croisent. Une ligne horizontale est un arrêt.
+          </p>
+          <p class="mt-4 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-pierre">
+            <span id="sg-source">—</span> · mis à jour à <span id="sg-heure" class="arv-chiffres text-calcaire">--:--</span>
+          </p>
+        </div>
+        <div class="arv-diagonale h-1.5 opacity-80" aria-hidden="true"></div>
+      </section>
+
+      <div class="sg-outils sticky top-[4.25rem] z-20 border-b border-trait bg-carte/95 backdrop-blur">
+        <div class="conteneur flex flex-wrap items-center gap-x-6 gap-y-3 py-3 text-sm">
+          <label class="flex items-center gap-2 text-doux">Axe
+            <select id="sg-axe" class="champ !h-10 !w-auto !py-0 !text-sm"></select>
+          </label>
+          <label class="flex items-center gap-2 text-doux">Jour
+            <select id="sg-jour" class="champ !h-10 !w-auto !py-0 !text-sm">
+              <option value="0">Aujourd'hui</option>
+              <option value="1">Demain</option>
+              <option value="tous">Aujourd'hui et demain</option>
+            </select>
+          </label>
+          <label class="flex items-center gap-2 text-doux">Échelle
+            <input id="sg-zoom" type="range" min="40" max="400" step="10" value="120" class="w-32" aria-label="Largeur d'une heure" />
+          </label>
+          <label class="flex items-center gap-2 text-doux"><input id="sg-prop" type="checkbox" />Distances proportionnelles au temps de parcours</label>
+          <fieldset id="sg-gammes" class="flex flex-wrap items-center gap-3"><legend class="sr-only">Gammes</legend></fieldset>
+          <button id="sg-maintenant" type="button" class="bouton !h-10 ml-auto border border-trait"><i class="fa-regular fa-clock"></i>Maintenant</button>
+        </div>
+      </div>
+
+      <div class="conteneur mt-8">
+        <p id="sg-vide" class="carte hidden p-6 text-doux">Aucun train sur cet axe pour la période choisie.</p>
+        <div id="sg-cadre" class="sg-cadre carte">
+          <div id="sg-gares" class="sg-gares" aria-hidden="true"></div>
+          <div id="sg-defil" class="sg-defil" tabindex="0" aria-label="Graphique horaire, défilement horizontal"></div>
+        </div>
+        <div id="sg-bulle" class="sg-bulle" role="status" hidden></div>
+        <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs text-doux" id="sg-legende"></div>
+
+        <section class="mt-12" aria-labelledby="t-sg-liste">
+          <h2 id="t-sg-liste" class="arv-titre text-2xl">Trains de l'axe</h2>
+          <div class="carte mt-4 overflow-x-auto">
+            <table class="w-full min-w-[36rem] text-left text-sm">
+              <thead class="border-b border-trait text-[11px] font-bold uppercase tracking-[0.12em] text-doux">
+                <tr><th class="px-4 py-3">Départ</th><th class="px-4 py-3">Train</th><th class="px-4 py-3">Relation</th><th class="px-4 py-3">Arrivée</th><th class="px-4 py-3">Situation</th></tr>
+              </thead>
+              <tbody id="sg-liste" class="divide-y divide-trait"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+    <div id="pied-arverne"></div>
+  </body>
+</html>

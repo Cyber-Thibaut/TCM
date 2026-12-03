@@ -88,6 +88,7 @@ npm run fiches -- arverne 2    # seulement l'axe 2
 ```
 
 - **TCM** (portrait) : `fiche-horaire.html` (`assets/js/pages/fiche.js`), à partir de `data/reseau.json` et `data/plans_n6.json`. Le bouton « Télécharger le PDF » de la page pointe vers `pdf/tcm/<ligne>.pdf`.
+- **Sillons Arverne** : `arverne-sillons.html` (`assets/js/pages/arverne-sillons.js`, `assets/css/arverne-sillons.css`) trace le graphique horaire d'un axe (gares en ordonnée, heures en abscisse, un trait par train, heures réelles en pointillé orange) à partir de `ARV.donnees()`. `?axe=3&jour=tous` pour l'ouvrir sur un axe.
 - **Arverne** (paysage) : `arverne-fiches.html`, à partir de `data/arverne/grille.json`, `gares.json` et `materiel.json`. Une page par sens et par relation d'un axe, trains en colonnes, gares en lignes, correspondances TCM aux gares reliées.
 - **À relancer** après toute modification de la grille, du réseau ou des plans, puis commiter `pdf/` et `data/fiches_pdf.json` (liste lue par les pages pour afficher les liens). Le script échoue si une fiche déborde de sa page.
 

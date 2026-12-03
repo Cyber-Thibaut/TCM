@@ -62,14 +62,8 @@
   };
   ARV.correspondanceMin = (gare) => ARV.gare(gare).correspondance_min || G.correspondance_min || 6;
 
-  /* ---------- nettoyage des noms venus de l'API (apostrophes échappées, tiret en tête des noms de rame) ---------- */
-  const propre = (x) => String(x == null ? "" : x).replace(/\\+(['"])/g, "$1").replace(/\\+/g, "").trim();
-  ARV.propre = propre;
-  ARV.nomRame = (x) => propre(x).replace(/^[\s\-–—]+/, "");
-
   /* ---------- conversion d'une circulation ---------- */
   function convertir(c, base) {
-    c = Object.assign({}, c, { materiel: c.materiel ? ARV.nomRame(c.materiel) : c.materiel, arrets: c.arrets.map((a) => Object.assign({}, a, { gare: propre(a.gare) })) });
     const debut = plus(base, (c.jour || 0) * 1440);
     let prec = null;
     const A = c.arrets.map((a) => {
@@ -119,13 +113,23 @@
   };
 
   /* ---------- flux ---------- */
+  /* même nettoyage que api/arverne.js, au cas où le relais renvoie encore des antislashs */
+  const net = (s) => String(s == null ? "" : s).replace(/\\+/g, "").trim();
+  const nettoyerFlux = (f) => {
+    for (const c of f.circulations) {
+      if (c.nom) c.nom = net(c.nom);
+      if (c.materiel) c.materiel = nomRame(c.materiel);
+      for (const a of c.arrets || []) a.gare = net(a.gare);
+    }
+    return f;
+  };
   ARV.flux = () =>
     (cache.flux =
       cache.flux ||
       json("/api/arverne")
         .then((f) => {
           if (!f || !Array.isArray(f.circulations)) throw new Error("flux vide");
-          return f;
+          return nettoyerFlux(f);
         })
         .catch(() => json("/data/arverne/demo.json").then((f) => Object.assign(f, { source: "demo" }))));
   /* ---------- matériel : nom de rame Train Empire → série et livrée ---------- */
@@ -136,9 +140,13 @@
       json("/data/arverne/materiel.json")
         .then((m) => (M = m))
         .catch(() => M));
+  /* « –RGL 01 » (tiret cadratin devant le nom) → « RGL 01 », casse et espaces ignorés */
+  const nomRame = (s) => String(s || "").replace(/^[\s\-\u2010-\u2015\u2212]+/, "").replace(/\s+/g, " ").trim();
   ARV.materiel = (c) => {
-    const nom = c && c.materiel ? ARV.nomRame(c.materiel) : c && c.materiel;
-    const cle = (M.rames || {})[nom] || (M.series[nom] ? nom : null);
+    const nom = c && c.materiel;
+    const n = nomRame(nom).toLowerCase();
+    const trouve = (o) => Object.keys(o || {}).find((k) => k === nom || k.toLowerCase() === n);
+    const cle = (M.rames || {})[trouve(M.rames)] || (trouve(M.series) ? trouve(M.series) : null);
     return cle ? Object.assign({ cle }, M.series[cle]) : { cle: null, nom: nom || "Matériel non communiqué", image: null };
   };
   ARV.incidentsBruts = () => (cache.inc = cache.inc || json("/data/arverne/incidents.json").catch(() => ({ incidents: [] })));
@@ -240,6 +248,7 @@
     { titre: "Accueil", href: "/arverne.html" },
     { titre: "Départs et arrivées", href: "/arverne-gare.html?g=Clermont-Ferrand", actif: "/arverne-gare.html" },
     { titre: "Fiches horaires", href: "/arverne-fiches.html" },
+    { titre: "Sillons", href: "/arverne-sillons.html" },
     { titre: "Carte des trains", href: "/arverne-carte.html" },
     { titre: "Info trafic", href: "/arverne-trafic.html" },
     { titre: "Trajet train + bus", href: "/itineraire.html" },

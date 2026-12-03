@@ -424,25 +424,15 @@
       "lat": 44.8256,
       "lon": -0.556
     },
-    "Paris Montparnasse": {
-      "nom": "Paris Montparnasse",
-      "code": "PMO",
-      "ville": "Paris",
+    "Marseille St Charles": {
+      "nom": "Marseille St Charles",
+      "code": "MSC",
+      "ville": "Marseille",
       "voies": {
-        "*": "1"
+        "*": "A"
       },
-      "lat": 48.8412,
-      "lon": 2.3208
-    },
-    "St Pierre des Corps": {
-      "nom": "St Pierre des Corps",
-      "code": "SPC",
-      "ville": "Tours",
-      "voies": {
-        "*": "2"
-      },
-      "lat": 47.3856,
-      "lon": 0.7242
+      "lat": 43.3028,
+      "lon": 5.3806
     }
   }
 }

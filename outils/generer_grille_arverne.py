@@ -225,13 +225,13 @@ retour(ISSOIRE, "navette", "bgc", sorted(toutes(6, 21, 44) + ["08:14", "18:14"])
 
 # ---------------------------------------------------------------- Roulements
 # ---------------------------------------------------------------- Arverne Dôme — TGV Euroduplex
-# Hors Clermont : Paris Montparnasse – Bordeaux St-Jean par la LGV, 4 allers-retours (outils/grille_euroduplex.py).
+# Hors Clermont : Paris Gare de Lyon – Marseille St-Charles par la LGV, 3 allers-retours (outils/grille_euroduplex.py).
 # Numéros 85xx : hors convention GADD (axe et sens nuls dans la grille).
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import grille_euroduplex as tgv  # noqa: E402
 
-_nom, _route, _arrets = tgv.OPTIONS["bordeaux"]
-for _n, _sens, _p in tgv.roulement(_route, _arrets, 5 * 60):
+_nom, _route, _arrets = tgv.OPTIONS["marseille"]
+for _n, _sens, _p in tgv.roulement(_route, _arrets, 3 * 60 + 20):
     TRAINS.append({"numero": str(_n), "gamme": "express", "serie": "euroduplex", "tgv": True,
                    "arrets": [{"gare": g, "_a": a, "_d": d} for g, a, d in _p]})
 

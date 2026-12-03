@@ -2916,25 +2916,20 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 20.48,
-    "seconde": 15.36
+    "premiere": 31.2,
+    "seconde": 23.4
    },
    "en_circulation": false,
    "retard": null,
    "arrets": [
     {
-     "gare": "Paris Montparnasse",
+     "gare": "Paris Gare de Lyon",
      "arrivee": null,
-     "depart": "05:00"
+     "depart": "03:20"
     },
     {
-     "gare": "St Pierre des Corps",
-     "arrivee": "05:51",
-     "depart": "05:53"
-    },
-    {
-     "gare": "Bordeaux St-Jean",
-     "arrivee": "07:08",
+     "gare": "Marseille St Charles",
+     "arrivee": "06:35",
      "depart": null
     }
    ]
@@ -2951,25 +2946,20 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 20.48,
-    "seconde": 15.36
+    "premiere": 31.2,
+    "seconde": 23.4
    },
    "en_circulation": false,
    "retard": null,
    "arrets": [
     {
-     "gare": "Bordeaux St-Jean",
+     "gare": "Marseille St Charles",
      "arrivee": null,
-     "depart": "07:28"
+     "depart": "06:55"
     },
     {
-     "gare": "St Pierre des Corps",
-     "arrivee": "08:43",
-     "depart": "08:45"
-    },
-    {
-     "gare": "Paris Montparnasse",
-     "arrivee": "09:36",
+     "gare": "Paris Gare de Lyon",
+     "arrivee": "10:10",
      "depart": null
     }
    ]
@@ -2986,25 +2976,20 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 20.48,
-    "seconde": 15.36
+    "premiere": 31.2,
+    "seconde": 23.4
    },
    "en_circulation": false,
    "retard": null,
    "arrets": [
     {
-     "gare": "Paris Montparnasse",
+     "gare": "Paris Gare de Lyon",
      "arrivee": null,
-     "depart": "09:56"
+     "depart": "10:30"
     },
     {
-     "gare": "St Pierre des Corps",
-     "arrivee": "10:47",
-     "depart": "10:49"
-    },
-    {
-     "gare": "Bordeaux St-Jean",
-     "arrivee": "12:04",
+     "gare": "Marseille St Charles",
+     "arrivee": "13:45",
      "depart": null
     }
    ]
@@ -3021,25 +3006,20 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 20.48,
-    "seconde": 15.36
+    "premiere": 31.2,
+    "seconde": 23.4
    },
    "en_circulation": false,
    "retard": null,
    "arrets": [
     {
-     "gare": "Bordeaux St-Jean",
+     "gare": "Marseille St Charles",
      "arrivee": null,
-     "depart": "12:24"
+     "depart": "14:05"
     },
     {
-     "gare": "St Pierre des Corps",
-     "arrivee": "13:39",
-     "depart": "13:41"
-    },
-    {
-     "gare": "Paris Montparnasse",
-     "arrivee": "14:32",
+     "gare": "Paris Gare de Lyon",
+     "arrivee": "17:20",
      "depart": null
     }
    ]
@@ -3056,25 +3036,20 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 20.48,
-    "seconde": 15.36
+    "premiere": 31.2,
+    "seconde": 23.4
    },
    "en_circulation": false,
    "retard": null,
    "arrets": [
     {
-     "gare": "Paris Montparnasse",
+     "gare": "Paris Gare de Lyon",
      "arrivee": null,
-     "depart": "14:52"
+     "depart": "17:40"
     },
     {
-     "gare": "St Pierre des Corps",
-     "arrivee": "15:43",
-     "depart": "15:45"
-    },
-    {
-     "gare": "Bordeaux St-Jean",
-     "arrivee": "17:00",
+     "gare": "Marseille St Charles",
+     "arrivee": "20:55",
      "depart": null
     }
    ]
@@ -3091,95 +3066,20 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 20.48,
-    "seconde": 15.36
+    "premiere": 31.2,
+    "seconde": 23.4
    },
    "en_circulation": false,
    "retard": null,
    "arrets": [
     {
-     "gare": "Bordeaux St-Jean",
+     "gare": "Marseille St Charles",
      "arrivee": null,
-     "depart": "17:20"
+     "depart": "21:15"
     },
     {
-     "gare": "St Pierre des Corps",
-     "arrivee": "18:35",
-     "depart": "18:37"
-    },
-    {
-     "gare": "Paris Montparnasse",
-     "arrivee": "19:28",
-     "depart": null
-    }
-   ]
-  },
-  {
-   "id": "8507-0",
-   "numero": "8507",
-   "nom": "8507",
-   "gamme": "express",
-   "service": "Express",
-   "axe": null,
-   "sens": null,
-   "jour": 0,
-   "materiel": "TGV 01",
-   "filiale": "Arverne Dôme",
-   "prix": {
-    "premiere": 20.48,
-    "seconde": 15.36
-   },
-   "en_circulation": false,
-   "retard": null,
-   "arrets": [
-    {
-     "gare": "Paris Montparnasse",
-     "arrivee": null,
-     "depart": "19:48"
-    },
-    {
-     "gare": "St Pierre des Corps",
-     "arrivee": "20:39",
-     "depart": "20:41"
-    },
-    {
-     "gare": "Bordeaux St-Jean",
-     "arrivee": "21:56",
-     "depart": null
-    }
-   ]
-  },
-  {
-   "id": "8508-0",
-   "numero": "8508",
-   "nom": "8508",
-   "gamme": "express",
-   "service": "Express",
-   "axe": null,
-   "sens": null,
-   "jour": 0,
-   "materiel": "TGV 01",
-   "filiale": "Arverne Dôme",
-   "prix": {
-    "premiere": 20.48,
-    "seconde": 15.36
-   },
-   "en_circulation": false,
-   "retard": null,
-   "arrets": [
-    {
-     "gare": "Bordeaux St-Jean",
-     "arrivee": null,
-     "depart": "22:16"
-    },
-    {
-     "gare": "St Pierre des Corps",
-     "arrivee": "23:31",
-     "depart": "23:33"
-    },
-    {
-     "gare": "Paris Montparnasse",
-     "arrivee": "00:24",
+     "gare": "Paris Gare de Lyon",
+     "arrivee": "00:30",
      "depart": null
     }
    ]
@@ -3196,25 +3096,20 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 20.48,
-    "seconde": 15.36
+    "premiere": 31.2,
+    "seconde": 23.4
    },
    "en_circulation": false,
    "retard": null,
    "arrets": [
     {
-     "gare": "Paris Montparnasse",
+     "gare": "Paris Gare de Lyon",
      "arrivee": null,
-     "depart": "05:00"
+     "depart": "03:20"
     },
     {
-     "gare": "St Pierre des Corps",
-     "arrivee": "05:51",
-     "depart": "05:53"
-    },
-    {
-     "gare": "Bordeaux St-Jean",
-     "arrivee": "07:08",
+     "gare": "Marseille St Charles",
+     "arrivee": "06:35",
      "depart": null
     }
    ]
@@ -3231,25 +3126,20 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 20.48,
-    "seconde": 15.36
+    "premiere": 31.2,
+    "seconde": 23.4
    },
    "en_circulation": false,
    "retard": null,
    "arrets": [
     {
-     "gare": "Bordeaux St-Jean",
+     "gare": "Marseille St Charles",
      "arrivee": null,
-     "depart": "07:28"
+     "depart": "06:55"
     },
     {
-     "gare": "St Pierre des Corps",
-     "arrivee": "08:43",
-     "depart": "08:45"
-    },
-    {
-     "gare": "Paris Montparnasse",
-     "arrivee": "09:36",
+     "gare": "Paris Gare de Lyon",
+     "arrivee": "10:10",
      "depart": null
     }
    ]
@@ -3266,25 +3156,20 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 20.48,
-    "seconde": 15.36
+    "premiere": 31.2,
+    "seconde": 23.4
    },
    "en_circulation": false,
    "retard": null,
    "arrets": [
     {
-     "gare": "Paris Montparnasse",
+     "gare": "Paris Gare de Lyon",
      "arrivee": null,
-     "depart": "09:56"
+     "depart": "10:30"
     },
     {
-     "gare": "St Pierre des Corps",
-     "arrivee": "10:47",
-     "depart": "10:49"
-    },
-    {
-     "gare": "Bordeaux St-Jean",
-     "arrivee": "12:04",
+     "gare": "Marseille St Charles",
+     "arrivee": "13:45",
      "depart": null
     }
    ]
@@ -3301,25 +3186,20 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 20.48,
-    "seconde": 15.36
+    "premiere": 31.2,
+    "seconde": 23.4
    },
    "en_circulation": false,
    "retard": null,
    "arrets": [
     {
-     "gare": "Bordeaux St-Jean",
+     "gare": "Marseille St Charles",
      "arrivee": null,
-     "depart": "12:24"
+     "depart": "14:05"
     },
     {
-     "gare": "St Pierre des Corps",
-     "arrivee": "13:39",
-     "depart": "13:41"
-    },
-    {
-     "gare": "Paris Montparnasse",
-     "arrivee": "14:32",
+     "gare": "Paris Gare de Lyon",
+     "arrivee": "17:20",
      "depart": null
     }
    ]
@@ -3336,25 +3216,20 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 20.48,
-    "seconde": 15.36
+    "premiere": 31.2,
+    "seconde": 23.4
    },
    "en_circulation": false,
    "retard": null,
    "arrets": [
     {
-     "gare": "Paris Montparnasse",
+     "gare": "Paris Gare de Lyon",
      "arrivee": null,
-     "depart": "14:52"
+     "depart": "17:40"
     },
     {
-     "gare": "St Pierre des Corps",
-     "arrivee": "15:43",
-     "depart": "15:45"
-    },
-    {
-     "gare": "Bordeaux St-Jean",
-     "arrivee": "17:00",
+     "gare": "Marseille St Charles",
+     "arrivee": "20:55",
      "depart": null
     }
    ]
@@ -3371,95 +3246,20 @@
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
    "prix": {
-    "premiere": 20.48,
-    "seconde": 15.36
+    "premiere": 31.2,
+    "seconde": 23.4
    },
    "en_circulation": false,
    "retard": null,
    "arrets": [
     {
-     "gare": "Bordeaux St-Jean",
+     "gare": "Marseille St Charles",
      "arrivee": null,
-     "depart": "17:20"
+     "depart": "21:15"
     },
     {
-     "gare": "St Pierre des Corps",
-     "arrivee": "18:35",
-     "depart": "18:37"
-    },
-    {
-     "gare": "Paris Montparnasse",
-     "arrivee": "19:28",
-     "depart": null
-    }
-   ]
-  },
-  {
-   "id": "8507-1",
-   "numero": "8507",
-   "nom": "8507",
-   "gamme": "express",
-   "service": "Express",
-   "axe": null,
-   "sens": null,
-   "jour": 1,
-   "materiel": "TGV 01",
-   "filiale": "Arverne Dôme",
-   "prix": {
-    "premiere": 20.48,
-    "seconde": 15.36
-   },
-   "en_circulation": false,
-   "retard": null,
-   "arrets": [
-    {
-     "gare": "Paris Montparnasse",
-     "arrivee": null,
-     "depart": "19:48"
-    },
-    {
-     "gare": "St Pierre des Corps",
-     "arrivee": "20:39",
-     "depart": "20:41"
-    },
-    {
-     "gare": "Bordeaux St-Jean",
-     "arrivee": "21:56",
-     "depart": null
-    }
-   ]
-  },
-  {
-   "id": "8508-1",
-   "numero": "8508",
-   "nom": "8508",
-   "gamme": "express",
-   "service": "Express",
-   "axe": null,
-   "sens": null,
-   "jour": 1,
-   "materiel": "TGV 01",
-   "filiale": "Arverne Dôme",
-   "prix": {
-    "premiere": 20.48,
-    "seconde": 15.36
-   },
-   "en_circulation": false,
-   "retard": null,
-   "arrets": [
-    {
-     "gare": "Bordeaux St-Jean",
-     "arrivee": null,
-     "depart": "22:16"
-    },
-    {
-     "gare": "St Pierre des Corps",
-     "arrivee": "23:31",
-     "depart": "23:33"
-    },
-    {
-     "gare": "Paris Montparnasse",
-     "arrivee": "00:24",
+     "gare": "Paris Gare de Lyon",
+     "arrivee": "00:30",
      "depart": null
     }
    ]

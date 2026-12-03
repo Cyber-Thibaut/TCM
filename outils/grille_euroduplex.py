@@ -1,6 +1,6 @@
-"""Roulement d'une rame TGV Euroduplex au départ de Paris Montparnasse (Train Empire, époque VI).
+"""Roulement d'une rame TGV Euroduplex au départ de Paris Gare de Lyon (Train Empire, époque VI).
 
-Temps : relevés du planificateur du jeu sur la LGV (MESURES), sinon distance / (0,8 × vitesse) ; vmax 320 km/h
+Temps : relevés du planificateur du jeu (MESURES), sinon distance / (0,8 × vitesse) ; vmax 320 km/h
 
     python outils/grille_euroduplex.py [option] [premier départ HH:MM]
 """
@@ -10,28 +10,30 @@ import sys
 FACTEUR, VMAX = 0.8, 320
 PRIX_MIN = {"seconde": 0.12, "premiere": 0.16}     # €/min, barème de la démo
 # Temps relevés dans le planificateur du jeu (3 décembre 2026), en minutes, entre deux gares reliées
-# par une ligne à grande vitesse. Poitiers et Angoulême n'ont pas de liaison LGV avec St-Pierre-des-Corps
-# dans le jeu (lignes classiques seulement, 39 et 36 min) : on ne les dessert pas.
+# par une ligne à grande vitesse. Les liaisons les plus précises (par gares) passent avant les directes.
 MESURES = {
-    ("Paris Montparnasse", "St Pierre des Corps"): 51, ("St Pierre des Corps", "Bordeaux St-Jean"): 75,
-    ("Paris Montparnasse", "Bordeaux St-Jean"): 122,       # LGV Océane, sans arrêt
-    ("Paris Montparnasse", "Toulouse-Matabiau"): 236,      # sans arrêt à Bordeaux
-    ("Paris Montparnasse", "Rennes"): 84,                  # LGV BPL
+    ("Paris Gare de Lyon", "Lyon Perrache"): 117, ("Lyon Perrache", "Marseille St Charles"): 99,
+    ("Paris Gare de Lyon", "Marseille St Charles"): 195,   # sans arrêt
+    ("Paris Gare de Lyon", "Lyon Part-Dieu"): 112,
+    ("Paris Gare de Lyon", "Genève-Cornavin"): 215,
+    ("Paris Gare de Lyon", "Dijon-Ville"): 88,
 }
 RETOURNEMENT, ARRET = 20, 2                         # minutes : terminus ; gare intermédiaire
 
-# (gare, km depuis Paris Montparnasse, vitesse limite du tronçon qui y mène)
-PARIS = ("Paris Montparnasse", 0, 0)
-BORDEAUX = [PARIS, ("St Pierre des Corps", 213, 320), ("Bordeaux St-Jean", 555, 320)]
-DIRECT = [PARIS, ("Bordeaux St-Jean", 555, 320)]
-TOULOUSE = [PARIS, ("Toulouse-Matabiau", 811, 200)]
-RENNES = [PARIS, ("Rennes", 432, 320)]
+# (gare, km depuis Paris Gare de Lyon, vitesse limite du tronçon qui y mène)
+PARIS = ("Paris Gare de Lyon", 0, 0)
+MARSEILLE = [PARIS, ("Marseille St Charles", 747, 320)]
+MARSEILLE_LYON = [PARIS, ("Lyon Perrache", 443, 320), ("Marseille St Charles", 764, 320)]
+GENEVE = [PARIS, ("Genève-Cornavin", 603, 320)]
+LYON = [PARIS, ("Lyon Part-Dieu", 408, 320)]
+DIJON = [PARIS, ("Dijon-Ville", 263, 320)]
 
 OPTIONS = {
-    "bordeaux": ("Paris – Bordeaux, arrêt St-Pierre-des-Corps", BORDEAUX, ("St Pierre des Corps",)),
-    "direct": ("Paris – Bordeaux, sans arrêt", DIRECT, ()),
-    "toulouse": ("Paris – Toulouse, sans arrêt", TOULOUSE, ()),
-    "rennes": ("Paris – Rennes par la LGV BPL", RENNES, ()),
+    "marseille": ("Paris – Marseille, sans arrêt", MARSEILLE, ()),
+    "marseille-lyon": ("Paris – Marseille, arrêt à Lyon Perrache", MARSEILLE_LYON, ("Lyon Perrache",)),
+    "geneve": ("Paris – Genève, sans arrêt", GENEVE, ()),
+    "lyon": ("Paris – Lyon Part-Dieu, sans arrêt", LYON, ()),
+    "dijon": ("Paris – Dijon, sans arrêt", DIJON, ()),
 }
 
 

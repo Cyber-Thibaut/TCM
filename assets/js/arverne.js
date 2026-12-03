@@ -230,6 +230,20 @@
   ARV.departs = (gare, o) => lister(gare, "depart", o);
   ARV.arrivees = (gare, o) => lister(gare, "arrivee", o);
 
+  /* axes qui desservent chaque gare : { clé de gare → [axes] }, pour indiquer les correspondances entre axes */
+  ARV.axesParGare = (circulations) => {
+    const m = {};
+    for (const c of circulations) {
+      if (c.axe == null) continue;
+      for (const a of c.arrets) {
+        if (a.supprime) continue;
+        const k = cle(a.gare);
+        (m[k] = m[k] || new Set()).add(c.axe);
+      }
+    }
+    return (gare, sauf) => [...(m[cle(gare)] || [])].filter((x) => x !== sauf).sort((a, b) => a - b);
+  };
+
   /* toutes les gares présentes dans le flux, siège en tête */
   ARV.gares = async () => {
     const D = await ARV.donnees();

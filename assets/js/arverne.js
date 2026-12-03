@@ -164,6 +164,45 @@
 
   /* ---------- matériel : nom de rame Train Empire → série et livrée ---------- */
   let M = { series: {}, rames: {} };
+  /* ---------- voies : tracé OSM entre gares voisines (data/arverne/voies.json, outils/maj_voies.py) ---------- */
+  let V = {};
+  ARV.chargerVoies = () =>
+    (cache.voies =
+      cache.voies ||
+      json("/data/arverne/voies.json")
+        .then((v) => (V = v.voies || {}))
+        .catch(() => V));
+  const mesure = (a, b) => {
+    const k = Math.PI / 180;
+    return 6371000 * Math.hypot((b[1] - a[1]) * k * Math.cos(((a[0] + b[0]) / 2) * k), (b[0] - a[0]) * k);
+  };
+  const traces = {};
+  /* Tracé de la gare a vers la gare b : { pts: [[lat, lon], …], cum: [m cumulés], total, voie } ; ligne droite si absent */
+  ARV.trace = (a, b) => {
+    const ga = ARV.gare(a),
+      gb = ARV.gare(b),
+      ka = ga.cle || a,
+      kb = gb.cle || b,
+      k = ka + "|" + kb;
+    if (traces[k]) return traces[k];
+    let pts = V[k] || (V[kb + "|" + ka] ? V[kb + "|" + ka].slice().reverse() : null);
+    const voie = !!pts;
+    if (!pts) pts = [[ga.lat, ga.lon], [gb.lat, gb.lon]];
+    const cum = [0];
+    for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + mesure(pts[i - 1], pts[i]));
+    return (traces[k] = { pts, cum, total: cum[cum.length - 1] || 1, voie });
+  };
+  /* point situé à la fraction f (0 à 1) de la longueur du tracé */
+  ARV.pointSur = (tr, f) => {
+    const d = Math.max(0, Math.min(1, f)) * tr.total;
+    let i = 1;
+    while (i < tr.cum.length - 1 && tr.cum[i] < d) i++;
+    const seg = tr.cum[i] - tr.cum[i - 1] || 1,
+      u = (d - tr.cum[i - 1]) / seg,
+      A = tr.pts[i - 1],
+      B = tr.pts[i];
+    return { lat: A[0] + (B[0] - A[0]) * u, lon: A[1] + (B[1] - A[1]) * u };
+  };
   ARV.chargerMateriel = () =>
     (cache.materiel =
       cache.materiel ||
@@ -223,7 +262,7 @@
     if (opts.recharger) delete cache.flux, delete cache.donnees, delete cache.inc;
     return (cache.donnees =
       cache.donnees ||
-      Promise.all([ARV.flux(), ARV.chargerGares(), ARV.incidentsBruts(), ARV.chargerMateriel(), ARV.chargerFiliales()]).then(async ([f, , inc]) => {
+      Promise.all([ARV.flux(), ARV.chargerGares(), ARV.incidentsBruts(), ARV.chargerMateriel(), ARV.chargerFiliales(), ARV.chargerVoies()]).then(async ([f, , inc]) => {
         const base = jourZero(f);
         let C = f.circulations.map((c) => convertir(c, base));
         if (typeof ARV.appliquerIncidents === "function") C = (await ARV.appliquerIncidents(C, inc.incidents || [])) || C;
@@ -239,7 +278,8 @@
   /* ---------- position d'un train à l'instant t (estimée d'après les horaires, retard compris) ----------
      Retourne { etat, lat, lon, de, vers, progression } ou null.
        etat : "avant" (pas encore parti), "arret" (en gare), "roule" (entre deux gares), "termine".
-     Les arrêts supprimés sont ignorés ; les gares sans coordonnées sont sautées (le train les « traverse »). */
+     Les arrêts supprimés sont ignorés ; les gares sans coordonnées sont sautées (le train les « traverse »).
+     Entre deux gares le train suit le tracé de ARV.trace() (voie OSM) ou, à défaut, la ligne droite. */
   ARV.position = (c, t = new Date()) => {
     if (!c || c.etat === "supprime") return null;
     const pts = [];
@@ -262,7 +302,8 @@
       const q = pts[i + 1];
       if (q && t >= p.de && t < q.ar) {
         const f = (t - p.de) / Math.max(1, q.ar - p.de);
-        return { etat: "roule", lat: p.lat + (q.lat - p.lat) * f, lon: p.lon + (q.lon - p.lon) * f, de: p, vers: q, progression: f };
+        const o = ARV.pointSur(ARV.trace(p.gare, q.gare), f); /* le long de la voie si elle est connue */
+        return { etat: "roule", lat: o.lat, lon: o.lon, de: p, vers: q, progression: f };
       }
     }
     return null;

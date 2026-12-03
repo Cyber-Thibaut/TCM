@@ -1,0 +1,35 @@
+# Génère data/arverne/voies.json (tracés de voie ferrée OSM) et ouvre une PR vers beta.
+# À lancer à la main : onglet Actions → « Tracés de voie ferrée Arverne » → Run workflow.
+name: Tracés de voie ferrée Arverne
+on:
+  workflow_dispatch:
+    inputs:
+      refaire:
+        description: "Recalculer aussi les tracés déjà présents"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  voies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: beta
+      - name: Calcul des tracés (Overpass)
+        run: python3 outils/maj_voies.py ${{ inputs.refaire && '--refaire' || '' }}
+      - name: PR vers beta
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/arverne/voies.json
+          git diff --cached --quiet && { echo "Aucun changement."; exit 0; }
+          git checkout -b maj-voies-${{ github.run_id }}
+          git commit -m "Tracés de voie ferrée Arverne (OpenStreetMap)"
+          git push -u origin HEAD
+          gh pr create --base beta --title "Tracés de voie ferrée Arverne (OpenStreetMap)" --body "Généré par outils/maj_voies.py. Données © contributeurs OpenStreetMap (ODbL)."

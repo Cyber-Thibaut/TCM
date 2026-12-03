@@ -2903,6 +2903,726 @@
      "depart": null
     }
    ]
+  },
+  {
+   "id": "8501-0",
+   "numero": "8501",
+   "nom": "8501",
+   "gamme": "express",
+   "service": "Express",
+   "axe": null,
+   "sens": null,
+   "jour": 0,
+   "materiel": "TGV 01",
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": 21.92,
+    "seconde": 16.44
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Paris Montparnasse",
+     "arrivee": null,
+     "depart": "03:50"
+    },
+    {
+     "gare": "St Pierre des Corps",
+     "arrivee": "04:40",
+     "depart": "04:42"
+    },
+    {
+     "gare": "Poitiers",
+     "arrivee": "05:10",
+     "depart": "05:12"
+    },
+    {
+     "gare": "Angoulême",
+     "arrivee": "05:38",
+     "depart": "05:40"
+    },
+    {
+     "gare": "Bordeaux St-Jean",
+     "arrivee": "06:07",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "8502-0",
+   "numero": "8502",
+   "nom": "8502",
+   "gamme": "express",
+   "service": "Express",
+   "axe": null,
+   "sens": null,
+   "jour": 0,
+   "materiel": "TGV 01",
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": 21.92,
+    "seconde": 16.44
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Bordeaux St-Jean",
+     "arrivee": null,
+     "depart": "06:27"
+    },
+    {
+     "gare": "Angoulême",
+     "arrivee": "06:54",
+     "depart": "06:56"
+    },
+    {
+     "gare": "Poitiers",
+     "arrivee": "07:22",
+     "depart": "07:24"
+    },
+    {
+     "gare": "St Pierre des Corps",
+     "arrivee": "07:52",
+     "depart": "07:54"
+    },
+    {
+     "gare": "Paris Montparnasse",
+     "arrivee": "08:44",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "8503-0",
+   "numero": "8503",
+   "nom": "8503",
+   "gamme": "express",
+   "service": "Express",
+   "axe": null,
+   "sens": null,
+   "jour": 0,
+   "materiel": "TGV 01",
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": 21.92,
+    "seconde": 16.44
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Paris Montparnasse",
+     "arrivee": null,
+     "depart": "09:04"
+    },
+    {
+     "gare": "St Pierre des Corps",
+     "arrivee": "09:54",
+     "depart": "09:56"
+    },
+    {
+     "gare": "Poitiers",
+     "arrivee": "10:24",
+     "depart": "10:26"
+    },
+    {
+     "gare": "Angoulême",
+     "arrivee": "10:52",
+     "depart": "10:54"
+    },
+    {
+     "gare": "Bordeaux St-Jean",
+     "arrivee": "11:21",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "8504-0",
+   "numero": "8504",
+   "nom": "8504",
+   "gamme": "express",
+   "service": "Express",
+   "axe": null,
+   "sens": null,
+   "jour": 0,
+   "materiel": "TGV 01",
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": 21.92,
+    "seconde": 16.44
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Bordeaux St-Jean",
+     "arrivee": null,
+     "depart": "11:41"
+    },
+    {
+     "gare": "Angoulême",
+     "arrivee": "12:08",
+     "depart": "12:10"
+    },
+    {
+     "gare": "Poitiers",
+     "arrivee": "12:36",
+     "depart": "12:38"
+    },
+    {
+     "gare": "St Pierre des Corps",
+     "arrivee": "13:06",
+     "depart": "13:08"
+    },
+    {
+     "gare": "Paris Montparnasse",
+     "arrivee": "13:58",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "8505-0",
+   "numero": "8505",
+   "nom": "8505",
+   "gamme": "express",
+   "service": "Express",
+   "axe": null,
+   "sens": null,
+   "jour": 0,
+   "materiel": "TGV 01",
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": 21.92,
+    "seconde": 16.44
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Paris Montparnasse",
+     "arrivee": null,
+     "depart": "14:18"
+    },
+    {
+     "gare": "St Pierre des Corps",
+     "arrivee": "15:08",
+     "depart": "15:10"
+    },
+    {
+     "gare": "Poitiers",
+     "arrivee": "15:38",
+     "depart": "15:40"
+    },
+    {
+     "gare": "Angoulême",
+     "arrivee": "16:06",
+     "depart": "16:08"
+    },
+    {
+     "gare": "Bordeaux St-Jean",
+     "arrivee": "16:35",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "8506-0",
+   "numero": "8506",
+   "nom": "8506",
+   "gamme": "express",
+   "service": "Express",
+   "axe": null,
+   "sens": null,
+   "jour": 0,
+   "materiel": "TGV 01",
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": 21.92,
+    "seconde": 16.44
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Bordeaux St-Jean",
+     "arrivee": null,
+     "depart": "16:55"
+    },
+    {
+     "gare": "Angoulême",
+     "arrivee": "17:22",
+     "depart": "17:24"
+    },
+    {
+     "gare": "Poitiers",
+     "arrivee": "17:50",
+     "depart": "17:52"
+    },
+    {
+     "gare": "St Pierre des Corps",
+     "arrivee": "18:20",
+     "depart": "18:22"
+    },
+    {
+     "gare": "Paris Montparnasse",
+     "arrivee": "19:12",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "8507-0",
+   "numero": "8507",
+   "nom": "8507",
+   "gamme": "express",
+   "service": "Express",
+   "axe": null,
+   "sens": null,
+   "jour": 0,
+   "materiel": "TGV 01",
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": 21.92,
+    "seconde": 16.44
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Paris Montparnasse",
+     "arrivee": null,
+     "depart": "19:32"
+    },
+    {
+     "gare": "St Pierre des Corps",
+     "arrivee": "20:22",
+     "depart": "20:24"
+    },
+    {
+     "gare": "Poitiers",
+     "arrivee": "20:52",
+     "depart": "20:54"
+    },
+    {
+     "gare": "Angoulême",
+     "arrivee": "21:20",
+     "depart": "21:22"
+    },
+    {
+     "gare": "Bordeaux St-Jean",
+     "arrivee": "21:49",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "8508-0",
+   "numero": "8508",
+   "nom": "8508",
+   "gamme": "express",
+   "service": "Express",
+   "axe": null,
+   "sens": null,
+   "jour": 0,
+   "materiel": "TGV 01",
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": 21.92,
+    "seconde": 16.44
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Bordeaux St-Jean",
+     "arrivee": null,
+     "depart": "22:09"
+    },
+    {
+     "gare": "Angoulême",
+     "arrivee": "22:36",
+     "depart": "22:38"
+    },
+    {
+     "gare": "Poitiers",
+     "arrivee": "23:04",
+     "depart": "23:06"
+    },
+    {
+     "gare": "St Pierre des Corps",
+     "arrivee": "23:34",
+     "depart": "23:36"
+    },
+    {
+     "gare": "Paris Montparnasse",
+     "arrivee": "00:26",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "8501-1",
+   "numero": "8501",
+   "nom": "8501",
+   "gamme": "express",
+   "service": "Express",
+   "axe": null,
+   "sens": null,
+   "jour": 1,
+   "materiel": "TGV 01",
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": 21.92,
+    "seconde": 16.44
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Paris Montparnasse",
+     "arrivee": null,
+     "depart": "03:50"
+    },
+    {
+     "gare": "St Pierre des Corps",
+     "arrivee": "04:40",
+     "depart": "04:42"
+    },
+    {
+     "gare": "Poitiers",
+     "arrivee": "05:10",
+     "depart": "05:12"
+    },
+    {
+     "gare": "Angoulême",
+     "arrivee": "05:38",
+     "depart": "05:40"
+    },
+    {
+     "gare": "Bordeaux St-Jean",
+     "arrivee": "06:07",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "8502-1",
+   "numero": "8502",
+   "nom": "8502",
+   "gamme": "express",
+   "service": "Express",
+   "axe": null,
+   "sens": null,
+   "jour": 1,
+   "materiel": "TGV 01",
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": 21.92,
+    "seconde": 16.44
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Bordeaux St-Jean",
+     "arrivee": null,
+     "depart": "06:27"
+    },
+    {
+     "gare": "Angoulême",
+     "arrivee": "06:54",
+     "depart": "06:56"
+    },
+    {
+     "gare": "Poitiers",
+     "arrivee": "07:22",
+     "depart": "07:24"
+    },
+    {
+     "gare": "St Pierre des Corps",
+     "arrivee": "07:52",
+     "depart": "07:54"
+    },
+    {
+     "gare": "Paris Montparnasse",
+     "arrivee": "08:44",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "8503-1",
+   "numero": "8503",
+   "nom": "8503",
+   "gamme": "express",
+   "service": "Express",
+   "axe": null,
+   "sens": null,
+   "jour": 1,
+   "materiel": "TGV 01",
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": 21.92,
+    "seconde": 16.44
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Paris Montparnasse",
+     "arrivee": null,
+     "depart": "09:04"
+    },
+    {
+     "gare": "St Pierre des Corps",
+     "arrivee": "09:54",
+     "depart": "09:56"
+    },
+    {
+     "gare": "Poitiers",
+     "arrivee": "10:24",
+     "depart": "10:26"
+    },
+    {
+     "gare": "Angoulême",
+     "arrivee": "10:52",
+     "depart": "10:54"
+    },
+    {
+     "gare": "Bordeaux St-Jean",
+     "arrivee": "11:21",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "8504-1",
+   "numero": "8504",
+   "nom": "8504",
+   "gamme": "express",
+   "service": "Express",
+   "axe": null,
+   "sens": null,
+   "jour": 1,
+   "materiel": "TGV 01",
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": 21.92,
+    "seconde": 16.44
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Bordeaux St-Jean",
+     "arrivee": null,
+     "depart": "11:41"
+    },
+    {
+     "gare": "Angoulême",
+     "arrivee": "12:08",
+     "depart": "12:10"
+    },
+    {
+     "gare": "Poitiers",
+     "arrivee": "12:36",
+     "depart": "12:38"
+    },
+    {
+     "gare": "St Pierre des Corps",
+     "arrivee": "13:06",
+     "depart": "13:08"
+    },
+    {
+     "gare": "Paris Montparnasse",
+     "arrivee": "13:58",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "8505-1",
+   "numero": "8505",
+   "nom": "8505",
+   "gamme": "express",
+   "service": "Express",
+   "axe": null,
+   "sens": null,
+   "jour": 1,
+   "materiel": "TGV 01",
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": 21.92,
+    "seconde": 16.44
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Paris Montparnasse",
+     "arrivee": null,
+     "depart": "14:18"
+    },
+    {
+     "gare": "St Pierre des Corps",
+     "arrivee": "15:08",
+     "depart": "15:10"
+    },
+    {
+     "gare": "Poitiers",
+     "arrivee": "15:38",
+     "depart": "15:40"
+    },
+    {
+     "gare": "Angoulême",
+     "arrivee": "16:06",
+     "depart": "16:08"
+    },
+    {
+     "gare": "Bordeaux St-Jean",
+     "arrivee": "16:35",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "8506-1",
+   "numero": "8506",
+   "nom": "8506",
+   "gamme": "express",
+   "service": "Express",
+   "axe": null,
+   "sens": null,
+   "jour": 1,
+   "materiel": "TGV 01",
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": 21.92,
+    "seconde": 16.44
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Bordeaux St-Jean",
+     "arrivee": null,
+     "depart": "16:55"
+    },
+    {
+     "gare": "Angoulême",
+     "arrivee": "17:22",
+     "depart": "17:24"
+    },
+    {
+     "gare": "Poitiers",
+     "arrivee": "17:50",
+     "depart": "17:52"
+    },
+    {
+     "gare": "St Pierre des Corps",
+     "arrivee": "18:20",
+     "depart": "18:22"
+    },
+    {
+     "gare": "Paris Montparnasse",
+     "arrivee": "19:12",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "8507-1",
+   "numero": "8507",
+   "nom": "8507",
+   "gamme": "express",
+   "service": "Express",
+   "axe": null,
+   "sens": null,
+   "jour": 1,
+   "materiel": "TGV 01",
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": 21.92,
+    "seconde": 16.44
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Paris Montparnasse",
+     "arrivee": null,
+     "depart": "19:32"
+    },
+    {
+     "gare": "St Pierre des Corps",
+     "arrivee": "20:22",
+     "depart": "20:24"
+    },
+    {
+     "gare": "Poitiers",
+     "arrivee": "20:52",
+     "depart": "20:54"
+    },
+    {
+     "gare": "Angoulême",
+     "arrivee": "21:20",
+     "depart": "21:22"
+    },
+    {
+     "gare": "Bordeaux St-Jean",
+     "arrivee": "21:49",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "8508-1",
+   "numero": "8508",
+   "nom": "8508",
+   "gamme": "express",
+   "service": "Express",
+   "axe": null,
+   "sens": null,
+   "jour": 1,
+   "materiel": "TGV 01",
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": 21.92,
+    "seconde": 16.44
+   },
+   "en_circulation": false,
+   "retard": null,
+   "arrets": [
+    {
+     "gare": "Bordeaux St-Jean",
+     "arrivee": null,
+     "depart": "22:09"
+    },
+    {
+     "gare": "Angoulême",
+     "arrivee": "22:36",
+     "depart": "22:38"
+    },
+    {
+     "gare": "Poitiers",
+     "arrivee": "23:04",
+     "depart": "23:06"
+    },
+    {
+     "gare": "St Pierre des Corps",
+     "arrivee": "23:34",
+     "depart": "23:36"
+    },
+    {
+     "gare": "Paris Montparnasse",
+     "arrivee": "00:26",
+     "depart": null
+    }
+   ]
   }
  ],
  "travaux": [

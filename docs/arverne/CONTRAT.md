@@ -30,6 +30,10 @@ qui n'est ni Paris ni Lyon, la parité se lit depuis Clermont (impair quand le t
 vers cette branche), et les courses **90 à 99** leur sont réservées. Exemples : Paris → Aurillac `1491`,
 Aurillac → Paris `1492`, Lyon → Bordeaux par Ussel et Limoges `1691`.
 
+**Trains hors Clermont** (TGV Euroduplex Paris Montparnasse – Bordeaux St-Jean, filiale Arverne Dôme) :
+numéros **85xx**, hors convention GADD. Le relais les laisse avec `axe` et `sens` nuls ; ils figurent
+sur les panneaux, la fiche train et le calculateur, mais pas dans les fiches horaires par axe.
+
 La gamme **Nuit** (classification `Nuit` dans le jeu) existe pour que les services de nuit
 (équipements nocturnes) ne soient facturés que sur ces trains.
 

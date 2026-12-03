@@ -15,6 +15,7 @@ Même format que data/arverne/demo.json (docs/arverne/CONTRAT.md, §5), sur deux
 import csv
 import json
 import math
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -32,6 +33,7 @@ SERIES = {
     "intercites": (200, "IC"), "prestige": (200, "ARVERNE"), "bimode": (160, "BIMODE"),
     "transversale": (160, "TRANSV"), "lunea": (160, "LUNEA"), "regiolis": (160, "RGL"),
     "cevenol": (160, "CEV"), "bgc": (160, "BGC"), "x73500": (140, "X"),
+    "euroduplex": (320, "TGV"),
 }
 
 # Vitesse limite par ligne (km/h). Par défaut : 200 électrifiée, 140 non électrifiée.
@@ -222,6 +224,18 @@ retour(ISSOIRE, "navette", "bgc", sorted(toutes(6, 21, 44) + ["08:14", "18:14"])
 
 
 # ---------------------------------------------------------------- Roulements
+# ---------------------------------------------------------------- Arverne Dôme — TGV Euroduplex
+# Hors Clermont : Paris Montparnasse – Bordeaux St-Jean par la LGV, 4 allers-retours (outils/grille_euroduplex.py).
+# Numéros 85xx : hors convention GADD (axe et sens nuls dans la grille).
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import grille_euroduplex as tgv  # noqa: E402
+
+_nom, _route, _arrets = tgv.OPTIONS["bordeaux4"]
+for _n, _sens, _p in tgv.roulement(_route, _arrets, 3 * 60 + 50):
+    TRAINS.append({"numero": str(_n), "gamme": "express", "serie": "euroduplex", "tgv": True,
+                   "arrets": [{"gare": g, "_a": a, "_d": d} for g, a, d in _p]})
+
+
 def roulements():
     par_serie = defaultdict(list)
     for t in TRAINS:
@@ -259,11 +273,13 @@ def filiale(gamme, axe):
 def circulation(t, jour):
     num = t["numero"]
     minutes = t["arrets"][-1]["_a"] - t["arrets"][0]["_d"]
+    hors = t.get("tgv")  # TGV Euroduplex : hors convention GADD, filiale Dôme
     return {
         "id": f"{num}-{jour}", "numero": num, "nom": num, "gamme": t["gamme"],
-        "service": SERVICE[t["gamme"]], "axe": int(num[1]),
-        "sens": "depuis_clermont" if int(num) % 2 else "vers_clermont",
-        "jour": jour, "materiel": t["rame"], "filiale": filiale(t["gamme"], int(num[1])),
+        "service": SERVICE[t["gamme"]], "axe": None if hors else int(num[1]),
+        "sens": None if hors else ("depuis_clermont" if int(num) % 2 else "vers_clermont"),
+        "jour": jour, "materiel": t["rame"],
+        "filiale": "Arverne Dôme" if hors else filiale(t["gamme"], int(num[1])),
         "prix": {k: round(v * minutes, 2) for k, v in PRIX_MIN.items()},
         "en_circulation": False, "retard": None,
         "arrets": [{"gare": a["gare"],

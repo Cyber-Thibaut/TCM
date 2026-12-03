@@ -423,6 +423,46 @@
       },
       "lat": 44.8256,
       "lon": -0.556
+    },
+    "Paris Montparnasse": {
+      "nom": "Paris Montparnasse",
+      "code": "PMO",
+      "ville": "Paris",
+      "voies": {
+        "*": "1"
+      },
+      "lat": 48.8412,
+      "lon": 2.3208
+    },
+    "St Pierre des Corps": {
+      "nom": "St Pierre des Corps",
+      "code": "SPC",
+      "ville": "Tours",
+      "voies": {
+        "*": "2"
+      },
+      "lat": 47.3856,
+      "lon": 0.7242
+    },
+    "Poitiers": {
+      "nom": "Poitiers",
+      "code": "POI",
+      "ville": "Poitiers",
+      "voies": {
+        "*": "1"
+      },
+      "lat": 46.5827,
+      "lon": 0.3326
+    },
+    "Angoulême": {
+      "nom": "Angoulême",
+      "code": "ANG",
+      "ville": "Angoulême",
+      "voies": {
+        "*": "1"
+      },
+      "lat": 45.6513,
+      "lon": 0.162
     }
   }
 }

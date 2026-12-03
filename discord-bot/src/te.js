@@ -35,7 +35,7 @@ function regrouper(troncons) {
   const circulations = [];
   for (const g of groupes.values()) {
     const ts = g.troncons;
-    const gares = (t) => [t.from, ...(t.intermediate && t.intermediate !== "direct" ? String(t.intermediate).split(" - ") : []), t.to].map((x) => String(x).trim());
+    const gares = (t) => [t.from, ...(t.intermediate && t.intermediate !== "direct" ? String(t.intermediate).split(/\s*;\s*|\s+-\s+/).filter(Boolean) : []), t.to].map((x) => String(x).trim());
     let ordre = [];
     for (const t of [...ts].sort((a, b) => gares(b).length - gares(a).length)) {
       const gs = gares(t);

@@ -20,7 +20,7 @@ module.exports = {
     .addIntegerOption((o) => o.setName("nombre").setDescription("Nombre de trains (1 à 12)").setMinValue(1).setMaxValue(12)),
 
   async autocomplete(i) {
-    const d = await data.charger();
+    const d = data.instantane();
     const q = i.options.getFocused().toLowerCase();
     const noms = data.nomsDeGares(d).filter((n) => n.toLowerCase().includes(q) || data.trouverGare(d, q) === n);
     await i.respond(noms.slice(0, 25).map((n) => ({ name: n, value: n })));

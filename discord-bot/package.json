@@ -9,7 +9,7 @@
   "scripts": {
     "start": "node src/index.js",
     "deploy": "node src/deploy-commands.js",
-    "postinstall": "playwright install chromium || true",
+    "postinstall": "node -e \"process.exit(process.env.PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD ? 0 : 1)\" || playwright install chromium || true",
     "test": "node --test test/*.test.js"
   },
   "dependencies": {

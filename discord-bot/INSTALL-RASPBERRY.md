@@ -113,6 +113,10 @@ ExecStart=/usr/bin/node src/index.js
 Restart=always
 RestartSec=10
 Environment=NODE_ENV=production
+# Garde-fous si le Pi fait tourner d'autres services (Jarvis…)
+MemoryHigh=700M
+MemoryMax=900M
+Nice=5
 
 [Install]
 WantedBy=multi-user.target
@@ -158,14 +162,21 @@ Si `git pull` se plaint de modifications locales, ne touchez pas à `.env` (non 
 | `/compagnies` affiche 🔴 pour une société | Clé API fausse ou périmée, ou API Train Empire momentanément en panne. |
 | `Used disallowed intents` | Ne cochez aucun intent privilégié ; le bot n'en utilise pas. |
 
-Swap supplémentaire sur un Pi à 2 Go (1 Go de plus) :
+Swap supplémentaire sur un Pi à 2 Go (1 Go de plus), sur Raspberry Pi OS « Bookworm » (les versions « Trixie » gèrent le swap autrement : `rpi-swap`/zram, voir la doc officielle) :
 ```bash
 sudo dphys-swapfile swapoff
 sudo sed -i 's/^CONF_SWAPSIZE=.*/CONF_SWAPSIZE=1024/' /etc/dphys-swapfile
 sudo dphys-swapfile setup && sudo dphys-swapfile swapon
 ```
 
-## 12. Bonnes pratiques
+## 12. Cohabiter avec d'autres services (Jarvis…)
+- Le bot n'ouvre **aucun port** : pas de conflit possible avec un serveur web ou une API locale.
+- Il n'utilise ni le port série ni le GPIO : un Arduino branché en USB pour un autre programme n'est pas concerné.
+- Le poste qui compte est la RAM : Node ~80 Mo au repos, plus Chromium ~400 à 500 Mo pendant les captures. Chromium est refermé après `CHROMIUM_IDLE_SECONDS` (5 min par défaut) sans `/gare` ni `/spot`.
+- Les lignes `MemoryHigh`/`MemoryMax`/`Nice` du service (section 9) empêchent le bot de priver les autres services de mémoire ou de processeur. Sur un Pi 2 Go qui fait aussi tourner Jarvis, prévoyez le swap ci-dessus.
+- Un service systemd distinct par programme (`tcm-bot`, `jarvis`…) : chacun redémarre et se consulte séparément (`journalctl -u …`).
+
+## 13. Bonnes pratiques
 - Coupez l'accès SSH par mot de passe et gardez la clé ; ne redirigez aucun port du routeur : le bot **sort** vers Discord, il n'a rien à recevoir.
 - Faites une copie de `.env` dans un endroit sûr : c'est la seule chose qu'on ne retrouve pas dans git.
 - Régénérez le token Discord (*Reset Token*) si vous pensez qu'il a fuité.

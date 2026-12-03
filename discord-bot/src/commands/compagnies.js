@@ -1,12 +1,12 @@
 "use strict";
-const { SlashCommandBuilder, EmbedBuilder } = require("discord.js");
+const { SlashCommandBuilder, EmbedBuilder, MessageFlags } = require("discord.js");
 const data = require("../data");
 const config = require("../config");
 
 module.exports = {
   data: new SlashCommandBuilder().setName("compagnies").setDescription("État des API des compagnies connectées"),
   async execute(i) {
-    await i.deferReply({ ephemeral: true });
+    await i.deferReply({ flags: MessageFlags.Ephemeral });
     const d = await data.charger(true);
     const e = new EmbedBuilder().setColor(0xc8461c).setTitle("Compagnies connectées");
     if (!d.compagnies.length) e.setDescription("Aucune compagnie configurée : renseignez COMPANY_1_NAME / COMPANY_1_KEY dans le fichier .env.");

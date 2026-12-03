@@ -7,7 +7,7 @@ const { hhmm, duree, parseHeure, maintenant, cleGare } = require("../temps");
 const GAMMES = { express: "Express", regio: "Régio", navette: "Navette", nuit: "Nuit", autre: "Train" };
 
 async function autoGares(i) {
-  const d = await data.charger();
+  const d = data.instantane();
   const q = i.options.getFocused().toLowerCase();
   const noms = data.nomsDeGares(d).filter((n) => n.toLowerCase().includes(q) || data.trouverGare(d, q) === n);
   await i.respond(noms.slice(0, 25).map((n) => ({ name: n, value: n })));

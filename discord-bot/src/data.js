@@ -47,10 +47,32 @@ function correspondanceMin(cle) {
 }
 
 let cache = null;
+let enCours = null;
+const VIDE = { genere: 0, circulations: [], compagnies: [] };
 
-/* → { genere, circulations, compagnies: [{...compagnie, ok, erreur, n}] } */
+/* → { genere, circulations, compagnies: [{...compagnie, ok, erreur, n}] }
+   Certaines API mettent 20 à 30 s : on sert le cache existant tout de suite et on le
+   rafraîchit en arrière-plan quand il est périmé. Seul le tout premier chargement attend. */
 async function charger(force = false) {
-  if (!force && cache && Date.now() - cache.t < config.cacheMs) return cache.val;
+  if (!force && cache) {
+    if (Date.now() - cache.t >= config.cacheMs) rafraichir().catch(() => {});
+    return cache.val;
+  }
+  return rafraichir();
+}
+
+/* Pour l'autocomplétion (Discord exige une réponse en 3 s) : jamais d'attente. */
+function instantane() {
+  if (!cache || Date.now() - cache.t >= config.cacheMs) rafraichir().catch(() => {});
+  return cache ? cache.val : VIDE;
+}
+
+function rafraichir() {
+  if (!enCours) enCours = recharger().finally(() => { enCours = null; });
+  return enCours;
+}
+
+async function recharger() {
   const liste = config.compagnies.length ? config.compagnies : config.demo ? [COMPAGNIE_DEMO] : [];
   const resultats = await Promise.all(
     liste.map(async (co) => {
@@ -87,4 +109,4 @@ function trouverGare(d, texte) {
   return noms.find((n) => cleGare(n) === k) || noms.find((n) => cleGare(n).startsWith(k)) || noms.find((n) => cleGare(n).includes(k)) || null;
 }
 
-module.exports = { charger, nomsDeGares, trouverGare, fiche, voie, correspondanceMin, gares };
+module.exports = { charger, instantane, nomsDeGares, trouverGare, fiche, voie, correspondanceMin, gares };

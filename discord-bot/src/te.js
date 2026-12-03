@@ -88,8 +88,10 @@ function regrouper(troncons) {
   return circulations;
 }
 
+const DELAI_MS = (+process.env.API_TIMEOUT_SECONDS || 45) * 1000;
+
 async function getJson(url) {
-  const r = await fetch(url, { headers: { accept: "application/json" }, signal: AbortSignal.timeout(15000) });
+  const r = await fetch(url, { headers: { accept: "application/json" }, signal: AbortSignal.timeout(DELAI_MS) });
   if (!r.ok) throw new Error("HTTP " + r.status);
   const txt = await r.text();
   try { return JSON.parse(txt); } catch { throw new Error("réponse illisible"); }

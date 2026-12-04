@@ -289,13 +289,49 @@
   }
   ARV.avisTravaux = [];
 
+  /* ---------- trains en cours de route : l'API ne liste que les départs à venir ----------
+     Une fois un train parti, ses tronçons déjà passés disparaissent : il ne reste que les gares devant lui, et on
+     ignore où il est. On complète avec la grille horaire (data/arverne/grille.json, même numéro de train) en
+     recalant ses heures sur la première gare encore listée. */
+  ARV.chargerGrille = () => (cache.grille = cache.grille || json("/data/arverne/grille.json").catch(() => ({ circulations: [] })));
+  const ecart = (a, b) => {
+    let d = a - b;
+    if (d > 720) d -= 1440;
+    if (d < -720) d += 1440;
+    return d;
+  };
+  const hhmm = (m) => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+  function completer(c, G) {
+    if (!G || !c.arrets || c.arrets.length < 2 || (c.jour || 0) !== 0) return c;
+    const refs = G.filter((r) => r.numero === c.numero && (r.jour || 0) === 0);
+    const ref = refs[0];
+    if (!ref) return c;
+    const k0 = cle(c.arrets[0].gare);
+    const i = ref.arrets.findIndex((a) => cle(a.gare) === k0);
+    const t0 = minutes(c.arrets[0].depart),
+      r0 = i >= 0 ? minutes(ref.arrets[i].depart) : null;
+    if (i <= 0 || t0 == null || r0 == null) return c;
+    const delta = ecart(t0, r0);
+    const dec = (h) => (h == null || minutes(h) == null ? null : minutes(h) + delta);
+    const avant = ref.arrets.slice(0, i).map((a) => ({ gare: a.gare, arrivee: dec(a.arrivee), depart: dec(a.depart), reconstitue: true }));
+    if (avant.some((a) => (a.arrivee != null && a.arrivee < 0) || (a.depart != null && a.depart < 0))) return c;
+    const mm = (v) => (v == null ? null : hhmm(v % 1440));
+    const refPar = Object.fromEntries(ref.arrets.map((a) => [cle(a.gare), a]));
+    const suite = c.arrets.map((a) => {
+      const r = refPar[cle(a.gare)];
+      return Object.assign({}, a, a.arrivee == null && r && r.arrivee ? { arrivee: mm(dec(r.arrivee)) } : {});
+    });
+    return Object.assign({}, c, { arrets: avant.map((a) => Object.assign(a, { arrivee: mm(a.arrivee), depart: mm(a.depart) })).concat(suite), reconstitue: true });
+  }
+
   ARV.donnees = (opts = {}) => {
     if (opts.recharger) delete cache.flux, delete cache.donnees, delete cache.inc;
     return (cache.donnees =
       cache.donnees ||
-      Promise.all([ARV.flux(), ARV.chargerGares(), ARV.incidentsBruts(), ARV.chargerMateriel(), ARV.chargerFiliales(), ARV.chargerVoies()]).then(async ([f, , inc]) => {
+      Promise.all([ARV.flux(), ARV.chargerGares(), ARV.incidentsBruts(), ARV.chargerMateriel(), ARV.chargerFiliales(), ARV.chargerVoies(), ARV.chargerGrille()]).then(async ([f, , inc, , , , grille]) => {
         const base = jourZero(f);
-        let C = f.circulations.map((c) => convertir(c, base));
+        const G = f.source === "demo" ? null : grille.circulations;
+        let C = f.circulations.map((c) => convertir(completer(c, G), base));
         if (typeof ARV.appliquerIncidents === "function") C = (await ARV.appliquerIncidents(C, inc.incidents || [])) || C;
         C.forEach(ARV.reelles);
         /* trains de travaux (type « i » de Train Empire) : à part, jamais mêlés aux voyageurs */

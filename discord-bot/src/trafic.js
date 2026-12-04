@@ -1,0 +1,90 @@
+"use strict";
+/* Logique « temps réel » sur les circulations de toutes les compagnies : trains en ligne et leur position,
+   retards, correspondances. Les heures sont des minutes depuis minuit du jour 0 (voir temps.js). */
+const { cleGare } = require("./temps");
+
+const tArr = (a) => a.arr ?? a.dep;
+const tDep = (a) => a.dep ?? a.arr;
+
+/* Position d'un train à l'instant t (minutes) : interpolée entre les deux arrêts qui l'encadrent.
+   → { suivant, precedent, avance (0..1), aQuai, theorique } ou null s'il ne roule pas. */
+function position(c, t) {
+  const st = c.arrets.map((a, i) => ({ ...a, i, a: tArr(a), d: tDep(a) })).filter((s) => s.a != null);
+  if (st.length < 2) return null;
+  const retard = c.retard > 0 ? c.retard : 0;
+  const x = t - retard; /* heure « dans l'horaire » : un train en retard est moins avancé */
+  const premier = st[0].d, dernier = st[st.length - 1].a;
+  const enHoraire = x >= premier && x <= dernier;
+  if (!enHoraire && !c.en_circulation) return null;
+  if (x < premier) return { precedent: st[0], suivant: st[0], avance: 0, aQuai: true, theorique: false };
+  if (x >= dernier) return { precedent: st[st.length - 1], suivant: st[st.length - 1], avance: 1, aQuai: true, theorique: false };
+  for (let k = 0; k < st.length; k++) {
+    const s = st[k];
+    if (x >= s.a && x <= s.d) return { precedent: s, suivant: st[k + 1] || s, avance: 0, aQuai: true, theorique: !c.en_circulation };
+    const n = st[k + 1];
+    if (n && x > s.d && x < n.a) return { precedent: s, suivant: n, avance: (x - s.d) / Math.max(1, n.a - s.d), aQuai: false, theorique: !c.en_circulation };
+  }
+  return null;
+}
+
+/* Trains en ligne à l'instant t, avec leur position. */
+function enLigne(d, t, { compagnie = null } = {}) {
+  const out = [];
+  for (const c of d.circulations) {
+    if (compagnie && c.compagnie.id !== compagnie) continue;
+    const p = position(c, t);
+    if (p) out.push({ circ: c, ...p });
+  }
+  return out.sort((a, b) => (b.circ.retard || 0) - (a.circ.retard || 0) || String(a.circ.numero).localeCompare(String(b.circ.numero)));
+}
+
+/* Trains en retard (retard connu à l'arrivée terminus), du plus grand au plus petit. */
+function retards(d, t, { compagnie = null, mini = 1 } = {}) {
+  const out = [];
+  for (const c of d.circulations) {
+    if (compagnie && c.compagnie.id !== compagnie) continue;
+    if (!(c.retard >= mini)) continue;
+    const fin = c.arrets[c.arrets.length - 1];
+    if (tArr(fin) + c.retard < t - 5) continue; /* déjà arrivé */
+    out.push({ circ: c, retard: c.retard, terminus: fin, origine: c.arrets[0], position: position(c, t) });
+  }
+  return out.sort((a, b) => b.retard - a.retard);
+}
+
+/* Ponctualité par compagnie : trains en ligne / en retard. */
+function ponctualite(d, t) {
+  return d.compagnies.map((co) => {
+    const l = enLigne(d, t, { compagnie: co.id });
+    const r = l.filter((x) => x.circ.retard > 0);
+    return { compagnie: co, enLigne: l.length, enRetard: r.length, retardMax: r.reduce((m, x) => Math.max(m, x.circ.retard), 0) };
+  });
+}
+
+/* Correspondances à une gare : pour chaque arrivée, les départs de AUTRES trains atteignables
+   (temps mini de correspondance respecté, au plus `max` minutes d'attente). */
+function correspondances(d, gare, t, { max = 45, toutes = false, mini = () => 6 } = {}) {
+  const k = cleGare(gare);
+  const arrivees = [], departs = [];
+  for (const c of d.circulations) {
+    const i = c.arrets.findIndex((a) => a.cle === k);
+    if (i < 0) continue;
+    const a = c.arrets[i], retard = c.retard > 0 ? c.retard : 0;
+    if (i > 0 && a.arr != null) arrivees.push({ c, a, heure: a.arr + retard, prevu: a.arr, origine: c.arrets[0], precedent: c.arrets[i - 1] });
+    if (i < c.arrets.length - 1 && a.dep != null) departs.push({ c, a, heure: a.dep, contre: c.arrets[c.arrets.length - 1], suivant: c.arrets[i + 1] });
+  }
+  const m = mini(k);
+  const out = [];
+  for (const ar of arrivees.sort((x, y) => x.heure - y.heure)) {
+    if (ar.heure < t - 2) continue;
+    const liste = departs
+      .filter((dp) => dp.c !== ar.c && (toutes || dp.c.compagnie.id !== ar.c.compagnie.id))
+      .filter((dp) => dp.suivant.cle !== ar.precedent.cle) /* pas de demi-tour sur le même parcours */
+      .map((dp) => ({ ...dp, attente: dp.heure - ar.heure }))
+      .filter((dp) => dp.attente >= m && dp.attente <= max)
+      .sort((x, y) => x.heure - y.heure);
+    if (liste.length) out.push({ arrivee: ar, correspondances: liste });
+  }
+  return out;
+}
+
+module.exports = { position, enLigne, retards, ponctualite, correspondances };

@@ -136,4 +136,15 @@ async function lire(compagnie) {
   return regrouper(j);
 }
 
-module.exports = { lire, regrouper };
+/* Flotte de la compagnie (getCompanyEngines) → [{ id, nom, quantite, img }] ; null si pas d'API directe */
+async function flotte(compagnie) {
+  if (compagnie.url || !compagnie.cle) return null;
+  const u = new URL("getCompanyEngines.php", TE_BASE);
+  u.searchParams.set("auth", compagnie.cle);
+  u.searchParams.set("noPic", "1");
+  const j = await getJson(u);
+  if (!Array.isArray(j)) throw new Error("réponse inattendue");
+  return j.map((e) => ({ id: e.id, nom: propre(e.name), quantite: +e.quant || 0, img: e.img || null }));
+}
+
+module.exports = { lire, regrouper, flotte };

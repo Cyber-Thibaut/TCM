@@ -63,7 +63,7 @@ function html(gare, mode, rows, now) {
           const via = r.via.length > 4 ? [...r.via.slice(0, 3), "…"] : r.via;
           const etat = r.retard > 0 ? `<span class="retard">Retard ${r.retard} min</span>` : r.circ.en_circulation ? `<span class="ok">En route</span>` : "";
           return `<div class="ligne">
-  <div class="heure">${r.arret.estime ? "≈" : ""}${hhmm(r.heure)}${r.retard > 0 ? `<small>${hhmm(r.reelle)}</small>` : ""}</div>
+  <div class="heure">${r.arret.estime ? "≈" : ""}${hhmm(r.heure)}${r.retard > 0 ? `<small>${hhmm(r.reelle)}</small>` : r.heure >= 1440 ? "<small class=\"dem\">demain</small>" : ""}</div>
   <div class="dest"><b>${esc(r.contre)}</b><span>${esc(via.join(" · ")) || (mode === "departs" ? "Direct" : "")}</span></div>
   <div class="train"><i style="background:${esc(r.circ.compagnie.couleur)}"></i><div><b>${esc(GAMMES[r.circ.gamme] || "Train")} ${esc(r.n)}</b><span>${esc(r.circ.compagnie.nom)}</span></div></div>
   <div class="etat">${etat}</div>
@@ -84,7 +84,7 @@ body{width:1100px;background:#14171c;color:#E9E6E1;font-family:"Helvetica Neue",
 .cols{height:34px;font-size:12px;color:#8A8F98;text-transform:uppercase;letter-spacing:.14em;border-bottom:1px solid #2a2f37}
 .ligne{height:72px;border-bottom:1px solid #232830}.ligne:nth-child(even){background:#181c22}
 .heure{font-size:38px;font-weight:800;color:#F2B544;font-variant-numeric:tabular-nums;line-height:1}
-.heure small{display:block;font-size:15px;color:#E36B4A;margin-top:3px}
+.heure small.dem{color:#8A8F98}.heure small{display:block;font-size:15px;color:#E36B4A;margin-top:3px}
 .dest{min-width:0}.dest b{display:block;font-size:26px;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dest span{font-size:14px;color:#8A8F98;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:100%}
 .train{display:flex;align-items:center;gap:12px}.train i{width:8px;height:44px;border-radius:4px}

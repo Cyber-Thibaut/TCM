@@ -7,6 +7,7 @@ on construit le graphe, on cherche le plus court chemin entre les deux gares et 
 simplifiée. La carte (arverne-carte.html) place alors les trains le long de cette polyligne.
 
 Usage :
+  python outils/maj_voies.py --geojson sncf       # sans Overpass (voir --geojson)
   python outils/maj_voies.py                       # paires de la grille et de la démo
   python outils/maj_voies.py --api flux.json       # + paires d'un enregistrement de /api/arverne
   python outils/maj_voies.py --pairs "Neussargues|St Flour-Chaudes-Aigues"   # ajoute une paire
@@ -17,7 +18,15 @@ import argparse, heapq, json, math, os, sys, time, urllib.parse, urllib.request
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SORTIE = os.path.join(RACINE, "data/arverne/voies.json")
-MIROIRS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter", "https://overpass.private.coffee/api/interpreter"]
+MIROIRS = [
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter",
+    "https://overpass.openstreetmap.fr/api/interpreter",
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+]
+# Alternative sans Overpass : GeoJSON des lignes ferroviaires (--geojson). Exemple, formes des lignes du réseau ferré national (SNCF) :
+SNCF = "https://ressources.data.sncf.com/api/explore/v2.1/catalog/datasets/formes-des-lignes-du-rfn/exports/geojson"
 
 
 def dist(a, b):
@@ -75,6 +84,60 @@ def graphe(ways):
     return coords, adj
 
 
+def graphe_geojson(source, arrondi=4, raccord_m=40):
+    """Graphe depuis un GeoJSON de lignes (LineString / MultiLineString), fichier ou URL.
+    Les sommets sont fusionnés à {arrondi} décimales (~10 m) ; les extrémités de lignes distantes de moins
+    de {raccord_m} m sont raccordées (les lignes d'un tel jeu de données se coupent rarement exactement)."""
+    if source.startswith("http"):
+        print("Téléchargement", source, flush=True)
+        req = urllib.request.Request(source, headers={"User-Agent": "tcm-maj-voies/1.2"})
+        with urllib.request.urlopen(req, timeout=600) as r:
+            data = json.load(r)
+    else:
+        data = json.load(open(source, encoding="utf-8"))
+    coords, adj, bouts = {}, {}, []
+    nid = lambda lon, lat: (round(lat, arrondi), round(lon, arrondi))
+    def ligne(pts):
+        ids = []
+        for q in pts:
+            i = nid(q[0], q[1])
+            coords[i] = i
+            if not ids or ids[-1] != i:
+                ids.append(i)
+        for a, b in zip(ids, ids[1:]):
+            d = dist(a, b)
+            adj.setdefault(a, []).append((b, d))
+            adj.setdefault(b, []).append((a, d))
+        if len(ids) > 1:
+            bouts.extend([ids[0], ids[-1]])
+    feats = data["features"] if data.get("type") == "FeatureCollection" else [data]
+    for f in feats:
+        g = f.get("geometry") or {}
+        if g.get("type") == "LineString":
+            ligne(g["coordinates"])
+        elif g.get("type") == "MultiLineString":
+            for l in g["coordinates"]:
+                ligne(l)
+    grille = {}
+    for b in set(bouts):
+        grille.setdefault((int(b[0] * 200), int(b[1] * 200)), []).append(b)  # cases d'environ 500 m
+    for b in set(bouts):
+        cx, cy = int(b[0] * 200), int(b[1] * 200)
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                for c in grille.get((cx + dx, cy + dy), []):
+                    if c != b and dist(b, c) < raccord_m and all(v != c for v, _ in adj.get(b, [])):
+                        d = dist(b, c)
+                        adj[b].append((c, d))
+                        adj[c].append((b, d))
+    print(f"Graphe : {len(coords)} sommets", flush=True)
+    return coords, adj
+
+
+def distance_mini(coords, adj, p):
+    return min((dist(coords[i], p) for i in adj), default=float("inf"))
+
+
 def plus_proche(coords, adj, p, rayon=2500):
     best, bd = None, rayon
     for i in adj:
@@ -104,14 +167,18 @@ def chemin(coords, adj, dep, arr):
     return None
 
 
-def tracer(ways, a, b):
-    """Polyligne [[lat, lon], …] de la gare a (lat, lon) à la gare b, ou None."""
-    coords, adj = graphe(ways)
-    na, nb = plus_proche(coords, adj, a), plus_proche(coords, adj, b)
+def tracer(ways, a, b, g=None, rayon=2500):
+    """Polyligne [[lat, lon], …] de la gare a (lat, lon) à la gare b, ou None.
+    ways : voies Overpass ; ou g = (coords, adj) déjà construit (mode --geojson)."""
+    coords, adj = g or graphe(ways)
+    na, nb = plus_proche(coords, adj, a, rayon), plus_proche(coords, adj, b, rayon)
     if na is None or nb is None:
+        print(f"   diagnostic : {len(coords)} sommets ; gare de départ à {distance_mini(coords, adj, a):.0f} m du rail le plus proche, "
+              f"gare d'arrivée à {distance_mini(coords, adj, b):.0f} m (rayon admis : {rayon} m)", file=sys.stderr)
         return None
     ids = chemin(coords, adj, na, nb)
     if not ids:
+        print(f"   diagnostic : les deux gares sont sur le rail ({len(coords)} sommets) mais aucun chemin ne les relie : trou dans les données", file=sys.stderr)
         return None
     pts = [a] + [coords[i] for i in ids] + [b]
     return [[round(p[0], 5), round(p[1], 5)] for p in simplifier(pts, 15)]
@@ -130,7 +197,10 @@ def requete(bbox):
                 with urllib.request.urlopen(req, timeout=150) as r:
                     brut = r.read()
                 try:
-                    return json.loads(brut)["elements"]
+                    rep = json.loads(brut)
+                    if "error" in str(rep.get("remark", "")).lower():
+                        raise RuntimeError("résultat tronqué : " + str(rep["remark"])[:100])
+                    return rep["elements"]
                 except ValueError:
                     raise RuntimeError("réponse non JSON (serveur saturé ?) : " + brut[:80].decode("utf-8", "replace").replace("\n", " "))
             except Exception as ex:
@@ -180,6 +250,8 @@ def main():
     ap.add_argument("--api", help="enregistrement JSON de /api/arverne dont on lit les paires de gares")
     ap.add_argument("--pairs", action="append", help='paire « Gare A|Gare B » (répétable)')
     ap.add_argument("--refaire", action="store_true", help="recalcule aussi les paires déjà présentes")
+    ap.add_argument("--geojson", help="n'utilise pas Overpass : GeoJSON de lignes ferroviaires (fichier ou URL ; « sncf » = formes des lignes du RFN de data.sncf.com)")
+    ap.add_argument("--rayon", type=int, default=2500, help="distance maximale (m) entre une gare et le rail le plus proche")
     ap.add_argument("--marge", type=float, default=0.05, help="marge (degrés) autour de la boîte des deux gares")
     args = ap.parse_args()
 
@@ -189,6 +261,7 @@ def main():
     if os.path.exists(SORTIE) and not args.refaire:
         out = json.load(open(SORTIE, encoding="utf-8")).get("voies", {})
     cache = {}  # un téléchargement par boîte
+    G = graphe_geojson(SNCF if args.geojson == "sncf" else args.geojson) if args.geojson else None
     faits = echecs = 0
     for a, b in sorted(paires(args)):
         cle = f"{a}|{b}"
@@ -200,9 +273,9 @@ def main():
         m = args.marge
         bbox = (min(pos[a][0], pos[b][0]) - m, min(pos[a][1], pos[b][1]) - m, max(pos[a][0], pos[b][0]) + m, max(pos[a][1], pos[b][1]) + m)
         print(f"- {cle} …", flush=True)
-        if bbox not in cache:
+        if not G and bbox not in cache:
             cache[bbox] = overpass(bbox)
-        t = tracer(cache[bbox], pos[a], pos[b])
+        t = tracer(None if G else cache[bbox], pos[a], pos[b], G, args.rayon)
         if t is None:
             echecs += 1
             print("   aucun tracé continu trouvé (trou dans OSM ou boîte trop petite) : ligne droite conservée", file=sys.stderr)

@@ -51,3 +51,18 @@ test("correspondances entre compagnies, avec retard et sans demi-tour", () => {
   const juste = { ...d, circulations: [A, train("b", "7001", [["Gannat", null, H(9)], ["Vichy", H(9, 20), null]])] };
   assert.strictEqual(trafic.correspondances(juste, "Gannat", H(8, 30), { mini: () => 6 }).length, 0);
 });
+
+test("flotte : galerie avec livrée perso, images relatives résolues", async () => {
+  const { html } = require("../src/flotte");
+  const h = html({ nom: "Arverne", couleur: "#C8461C" }, [
+    { nom: "BB 26000", quantite: 3, img: "https://www.train-empire.com/fr/matos/518.png", perso: false },
+    { nom: "Z 55500", quantite: 2, img: "https://www.train-empire.com/fr/matos/co20649/537.png", perso: true },
+  ]);
+  assert.match(h, /co20649\/537\.png/);
+  assert.strictEqual((h.match(/livrée perso/g) || []).length, 1);
+  /* résolution des URL relatives comme dans te.js */
+  const abs = (u) => new URL(u, "https://www.train-empire.com/fr/matos/").href;
+  assert.strictEqual(abs("/fr/matos/co20649/537.png"), "https://www.train-empire.com/fr/matos/co20649/537.png");
+  assert.strictEqual(abs("518.png"), "https://www.train-empire.com/fr/matos/518.png");
+  assert.ok(/\/matos\/co\d+\//.test(abs("co20649/537.png")));
+});

@@ -144,7 +144,12 @@ async function flotte(compagnie) {
   u.searchParams.set("noPic", "1");
   const j = await getJson(u);
   if (!Array.isArray(j)) throw new Error("réponse inattendue");
-  return j.map((e) => ({ id: e.id, nom: propre(e.name), quantite: +e.quant || 0, img: e.img || null }));
+  return j.map((e) => {
+    /* img = image de l'engin « pour la compagnie » : livrée personnalisée (…/matos/co<id>/<n>.png) si elle existe */
+    let img = null;
+    try { img = e.img ? new URL(e.img, "https://www.train-empire.com/fr/matos/").href : null; } catch { /* URL illisible */ }
+    return { id: e.id, nom: propre(e.name), quantite: +e.quant || 0, img, perso: !!img && /\/matos\/co\d+\//.test(img) };
+  });
 }
 
 module.exports = { lire, regrouper, flotte };

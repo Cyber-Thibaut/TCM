@@ -10,7 +10,7 @@ Bot Discord (Node.js, discord.js v14, commandes slash) qui rassemble les compagn
 | `/retards [compagnie] [minutes]` | Trains en retard en ce moment, avec ponctualité par compagnie. |
 | `/en-ligne [compagnie]` | Trains en circulation, **placés sur une carte** (position interpolée entre deux gares, contour rouge si retard). |
 | `/carte [compagnie]` | Carte du réseau : liaisons par compagnie, gares principales nommées. |
-| `/flotte [compagnie]` | Matériel roulant (`getCompanyEngines` : modèles et quantités). |
+| `/flotte [compagnie]` | Matériel roulant (`getCompanyEngines`) : modèles, quantités et **galerie d'images**. L'image est celle que l'API renvoie pour la compagnie : la **livrée personnalisée** (`…/matos/co<id>/<n>.png`) quand elle existe, sinon l'image du jeu (`…/matos/<n>.png`) ; les livrées perso sont repérées par un badge. |
 | `/train numero:1101` | Fiche d'un train : arrêts, matériel, prix. |
 | `/compagnies` | État des API (visible de vous seul). |
 | `/spot` | Équivalent du dépôt [SpoTE](https://github.com/Cyber-Thibaut/SpoTE) : capture `SPOT_URL` en 1200×484 et poste l'image. |

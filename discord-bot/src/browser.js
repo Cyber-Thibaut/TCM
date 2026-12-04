@@ -32,7 +32,19 @@ async function capture({ html, url, width, height, fullPage = false, attente = 0
     try {
       const page = await ctx.newPage();
       if (url) await page.goto(url, { waitUntil: "networkidle", timeout: 30000 });
-      else await page.setContent(html, { waitUntil: "load" });
+      else {
+        await page.setContent(html, { waitUntil: "load" });
+        /* Attend les images distantes (8 s au plus) : une image en échec reste vide, sans bloquer la capture */
+        await page
+          .evaluate(
+            () =>
+              Promise.race([
+                Promise.all([...document.images].map((im) => (im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; })))),
+                new Promise((r) => setTimeout(r, 8000)),
+              ])
+          )
+          .catch(() => {});
+      }
       if (attente) await page.waitForTimeout(attente);
       if (rogner) {
         /* Ne garde que la hauteur réellement occupée par le contenu (plus une petite marge) */

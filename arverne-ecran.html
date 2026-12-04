@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr" data-theme="night">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <title>Afficheur de gare — Arverne</title>
+    <meta name="description" content="Afficheur plein écran des départs et arrivées Arverne, pour hall de gare ou quai." />
+    <meta name="theme-color" content="#1E2229" />
+    <link rel="icon" href="/img/arverne.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/img/icones/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Transport Clermont Métropole" />
+    <meta property="og:title" content="Afficheur de gare — Arverne" />
+    <meta property="og:description" content="Afficheur plein écran des départs et arrivées Arverne, pour hall de gare ou quai." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&display=swap" />
+    <link rel="preload" href="/assets/fonts/CitroenType-Black.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/CitroenType-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/dist/output.css" />
+    <link rel="stylesheet" href="/assets/css/arverne-panneaux.css" />
+    <script src="https://kit.fontawesome.com/d8bf012a3e.js" crossorigin="anonymous" defer></script>
+    <script src="/assets/js/site.js" defer></script>
+    <script src="/assets/js/arverne.js" defer></script>
+    <script src="/assets/js/arverne-incidents.js" defer></script>
+    <script src="/assets/js/arverne-panneaux.js" defer></script>
+    <script src="/assets/js/pages/arverne-ecran.js" defer></script>
+  </head>
+  <body class="overflow-hidden" data-arv-sans-bandeau>
+    <div id="ecran" class="arv-ecran" role="main">
+      <header class="arv-ecran-tete">
+        <img src="/img/arverne.svg" alt="" width="48" height="48" style="width:6vh;height:6vh" />
+        <div class="min-w-0">
+          <p class="arv-marque">ARVERNE</p>
+          <p id="ecran-gare" class="truncate text-[2vh] font-bold uppercase tracking-[0.18em] text-pierre">…</p>
+        </div>
+        <p id="ecran-sens" class="arv-sens ml-[2vw] border-l-[.4vh] border-lave pl-[2vw]">Départs</p>
+        <p id="ecran-heure" class="arv-heure">--:--</p>
+      </header>
+      <section id="ecran-corps" class="arv-ecran-corps" aria-live="polite"></section>
+      <footer class="arv-ecran-pied">
+        <span class="etiq"><i class="fa-solid fa-circle-info"></i>Info</span>
+        <span class="fil"><span id="ecran-fil"></span></span>
+      </footer>
+      <div class="arv-reglages" aria-label="Réglages de l'afficheur">
+        <select id="r-gare" aria-label="Gare"></select>
+        <select id="r-vue" aria-label="Affichage">
+          <option value="departs">Départs</option>
+          <option value="arrivees">Arrivées</option>
+          <option value="alterne">Départs et arrivées en alternance</option>
+          <option value="quai">Quai (une voie)</option>
+        </select>
+        <select id="r-voie" aria-label="Voie"></select>
+        <button id="r-plein" type="button"><i class="fa-solid fa-expand mr-1"></i>Plein écran</button>
+        <a id="r-retour" href="/arverne-gare.html" class="px-2 font-bold text-calcaire/70 underline">Quitter</a>
+      </div>
+    </div>
+  </body>
+</html>

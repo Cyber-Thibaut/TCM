@@ -2,141 +2,233 @@
     "lignes": [
         {
             "id": "NS",
-            "nom": "Gare SNCF <> Zénith d'Auvergne",
-            "type": "Navette Spéciale",
-            "description": "Situé à l'extrême ouest de la métropole de Clermont-Ferrand, le Zénith d'Auvergne est une salle polyvalente capable d'accueillir une variété d'événements, qu'il s'agisse de manifestations sportives, de spectacles ou de concerts. Avec une capacité maximale de 9 400 spectateurs selon la configuration choisie, il est le troisième plus grand zénith de France depuis 2014.\nPour faciliter vos déplacements et vous offrir une expérience agréable, Transport Clermont Métropole (TCM) met en place une navette spéciale reliant le centre-ville au Zénith d'Auvergne. Profitez d'un trajet confortable et sans souci pour assister à vos événements préférés.\nFréquence et Horaires :\n- Départs : Toutes les 15 minutes environ, à partir de 30 minutes avant l'ouverture des portes jusqu'à 10 minutes avant le début de l'événement.\n- Retours : Les navettes partent dès qu'elles sont pleines, jusqu'à 2 heures après la fin de l'événement. En cas de nécessité, nous prolongeons le service pour assurer le transport de tous les spectateurs.\nPoints clés de la navette :\n- Fréquence : Des navettes régulières pour une meilleure accessibilité\n- Confort : Véhicules modernes et climatisés pour un trajet agréable\n- Accessibilité : Service adapté pour les personnes à mobilité réduite\n- Praticité : Départs et arrivées depuis des points stratégiques de la ville\nNe manquez plus aucun événement et laissez-nous vous conduire en toute sérénité au Zénith d'Auvergne. Pour connaître les horaires détaillés et les points de départ, consultez notre planning en ligne ou téléchargez notre application mobile TCM.\nNous sommes impatients de vous voir à bord et de vous accompagner lors de vos sorties au Zénith d'Auvergne !",
+            "nom": "Hub Caramel Arena",
+            "type": "Spéciale",
+            "description": "Bienvenue à bord du vaisseau amiral de la culture ! La Navette Arena n'est pas un simple bus, c'est le préambule de votre soirée. Conçue spécialement pour desservir la Caramel Arena, cette ligne unique s'active uniquement les soirs de spectacle.\n\n**L'Expérience à bord :**\nDès la montée, l'ambiance est là. Éclairage LED tamisé aux couleurs de l'événement, playlists thématiques diffusées via un système audio haute fidélité... Si vous allez voir un concert de Rock, attendez-vous à ce que le chauffeur monte le son !\n\n**Le Tracé Express :**\nPour éviter les bouchons légendaires des soirs de match, la ligne NS emprunte le 'Couloir Doré', une voie réservée secrète (enfin, plus maintenant) qui longe la voie ferrée et contourne le trafic du boulevard pour vous déposer au pied des gradins en un temps record.\n\n**Anecdote :**\nLors de l'inauguration de l'Arena, le groupe en tête d'affiche a pris cette navette incognito avec les fans pour se rendre à son propre concert. Depuis, une rumeur court : scannez bien les visages sous les capuches, votre voisin de siège est peut-être la star de la soirée !",
             "stats": {
-                "nombre_arrets": 5,
-                "temps_trajet": "17 minutes",
-                "longueur_ligne": "6 km"
+                "nombre_arrets": 6,
+                "temps_trajet": "Variable",
+                "longueur_ligne": "Variable"
             }
         },
         {
-            "id": 1,
-            "nom": "Gare Centrale <> Campus Cézeaux",
-            "type": "Volc'Express",
-            "description": "La ligne 1 du réseau urbain de Clermont-Ferrand assure la liaison essentielle entre la Gare Centrale et le Campus Cézeaux, offrant aux passagers un moyen pratique et efficace de se déplacer entre ces deux points clés de la ville.\nLe trajet débute à la Gare Centrale, un hub de transport majeur où convergent les lignes de train, de bus et de tramway. Les passagers peuvent facilement rejoindre la ligne 1 et monter à bord d'un bus moderne et confortable. Les sièges sont ergonomiques et l'intérieur est climatisé, garantissant un voyage agréable à tout moment de l'année.\nLa ligne 1 traverse ensuite différents quartiers de Clermont-Ferrand, offrant aux passagers un aperçu de la vie urbaine de la ville. Ils peuvent admirer l'architecture historique, les rues animées et les commerces locaux qui bordent l'itinéraire.\nLe terminus de la ligne 1 est situé au Campus Cézeaux, un important pôle universitaire et scientifique de Clermont-Ferrand. Les étudiants, les enseignants et le personnel administratif peuvent se rendre facilement au campus grâce à cette ligne. Cela facilite les déplacements quotidiens des étudiants vers leurs cours, leurs laboratoires et leurs activités universitaires.\nLes horaires de la ligne 1 sont réguliers et adaptés aux besoins des passagers. Que ce soit en semaine ou le week-end, les bus circulent à des intervalles fréquents, minimisant ainsi les temps d'attente et offrant une flexibilité de déplacement.\nEn résumé, la ligne 1 du réseau urbain de Clermont-Ferrand relie la Gare Centrale au Campus Cézeaux, fournissant aux passagers un moyen pratique et efficace de se déplacer entre ces deux points clés de la ville. Avec son confort, ses trajets pittoresques et ses horaires réguliers, la ligne 1 est un choix idéal pour les étudiants, les travailleurs et les résidents de Clermont-Ferrand. ",
+            "id": "NAV1",
+            "nom": "Clinique Saint Paul <> Hotel police",
+            "type": "Navette Arena",
+            "mode": "tram",
+             "color": "#007941",
+            "description": "**La Ligne Verte.**\nNon, pas celle du film, mais celle de l'espérance d'arriver à l'heure ! Cette liaison Tramway dédiée connecte les parkings nord à l'Arena.\n\n**Le Parcours :**\nElle file droit comme une flèche à travers les nouveaux éco-quartiers. C'est la ligne la plus écologique du réseau, alimentée à 100% par l'énergie solaire des panneaux du toit de l'Arena (les jours de beau temps, sinon on a des batteries).\n\n**Secret de ligne :**\nL'arrêt 'Hôtel de Police' n'était pas prévu à l'origine. Il a été ajouté après que le Préfet se soit plaint de ne pas pouvoir aller voir les matchs de basket assez vite depuis son bureau.",
             "stats": {
-                "nombre_arrets": 20,
-                "temps_trajet": "30 minutes",
-                "longueur_ligne": "10 km"
+                "nombre_arrets": 10,
+                "temps_trajet": "15 min",
+                "longueur_ligne": "10.9 km",
+                "vehicule": "Tramway"
+            }
+        },
+        {
+            "id": "NAV2",
+            "nom": "Quartier résidentiel <> Arena",
+            "type": "Navette Arena",
+            "mode": "bus",
+             "color": "#007941",
+            "description": "**Le 'Ramasse-Miettes' (Affectueusement).**\nCette ligne a la lourde tâche de récupérer tous les fans dispersés dans les quartiers labyrinthiques de la Croix de Neyrat et des Vergnes. C'est un bus articulé double, surnommé 'Le Boa' par les riverains à cause de sa capacité à se faufiler dans des ronds-points impossibles.\n\n**Anecdote du chauffeur :**\n'Un soir de victoire, tout le bus chantait tellement fort que les vibrations ont déclenché l'alarme d'une voiture garée au feu rouge. Un grand moment de communion !'",
+            "stats": {
+                "nombre_arrets": 11,
+                "temps_trajet": "22 min",
+                "longueur_ligne": "21.4 km",
+                "vehicule": "Articulé"
+            }
+        },
+        {
+            "id": "NAV3",
+            "nom": "Campus Maryse Esterie <> Arena",
+             "type": "Navette Arena",
+            "mode": "bus",
+             "color": "#007941",
+            "description": "**L'Express Étudiant.**\nDirecte, bruyante, vivante. La NAV3 relie le campus des Cézeaux à l'Arena. C'est officiellement la ligne avec la moyenne d'âge la plus basse et le volume sonore le plus élevé.\n\n**Le Tracé :**\nElle coupe par le boulevard périphérique sud pour éviter le centre-ville. C'est un 'Shot' de transport : court, intense, efficace.\n\n**Info utile :**\nLe dernier départ après le concert attend toujours 10 minutes de plus. On sait que vous traînez pour acheter du merch.",
+            "stats": {
+                "nombre_arrets": 7,
+                "temps_trajet": "18 min",
+                "longueur_ligne": "23.7 km",
+                "vehicule": "Articulé"
+            }
+        },
+        {
+            "id": "NAV4",
+            "nom": "Chatonmeow La poste <> Gare de l'Ouest",
+             "type": "Navette Arena",
+            "mode": "car",
+             "color": "#007941",
+            "description": "**La Croisière de l'Ouest.**\nVous venez de loin ? La NAV4 est faite pour vous. Équipée de sièges inclinables (presque) et de Wi-Fi (quand il marche), elle ramène les spectateurs vers les contrées lointaines de l'ouest clermontois.\n\n**Légende locale :**\nIl paraît que le village de 'Chatonmeow' n'existait pas avant la création de cette ligne. Il se serait formé autour de l'arrêt de bus. (C'est faux, mais c'est une belle histoire).",
+            "stats": {
+                "nombre_arrets": 4,
+                "temps_trajet": "45 min",
+                "longueur_ligne": "65.6 km",
+                "vehicule": "Autocar"
+            }
+        },
+        {
+            "id": "NAV5",
+            "nom": "Ludorgue Mont Ludorgue <> Arena",
+            "type": "Navette Arena",
+            "mode": "car",
+             "color": "#007941",
+            "description": "**L'Alpiniste.**\nDépart des neiges éternelles (ou au moins du plateau venteux) de Ludorgue pour plonger vers la fournaise de l'Arena. Le dénivelé est tel que le bus recharge 40% de sa batterie juste en freinant à la descente.\n\n**Point de vue :**\nEssayez de vous asseoir à droite à l'aller. La vue sur la plaine illuminée de Clermont la nuit est la plus belle de tout le réseau.",
+            "stats": {
+                "nombre_arrets": 4,
+                "temps_trajet": "35 min",
+                "longueur_ligne": "66.3 km",
+                "vehicule": "Autocar"
+            }
+        },
+        {
+            "id": "NAV6",
+            "nom": "Asquillay Blvd de l'Humanité <> Gare de l'Ouest",
+            "type": "Navette Arena",
+            "mode": "car",
+             "color": "#007941",
+            "description": "**La Flèche d'Argent.**\nUtilisant les voies rapides, la NAV6 est la solution pour ceux qui habitent en banlieue dortoir et veulent une injection de culture sans le stress du parking.\n\n**Anecdote :**\nLe Boulevard de l'Humanité est si long que le chauffeur a le temps d'écouter l'album entier de l'artiste du soir avant d'arriver au premier arrêt.",
+            "stats": {
+                "nombre_arrets": 5,
+                "temps_trajet": "28 min",
+                "longueur_ligne": "44.7 km",
+                "vehicule": "Autocar"
+            }
+        },
+        {
+            "id": "A",
+            "nom": "Les Vergnes <> La Pardieu Gare",
+            "type": "Volc'Express",
+            "mode": "tram",
+            "description": "**La Colonne Vertébrale.**\nLa Ligne A ! C'est le cœur battant de Clermont-Ferrand. Unique au monde (ou presque) avec son système sur pneus guidé par un rail central, elle grimpe les pentes que les trams classiques regardent avec effroi.\n\n**Le Tracé Mythique :**\nPartant du Nord aux Vergnes, elle traverse le quartier mythique de Montferrand, passe devant le temple du Rugby (Stade Michelin), fend la Place de Jaude en deux (attention aux piétons distraits !), et s'envole littéralement sur le Viaduc Saint-Jacques. De là-haut, on voit tout : la Cathédrale noire, le Puy de Dôme, et les bouchons en bas.\n\n**Le Saviez-vous ?**\nLe crissement caractéristique des pneus du tram dans le virage de la Maison de la Culture est utilisé par les riverains pour régler leur montre. 'Ah, le tram de 8h12 qui couine, je suis en retard !'\n\n**Conseil :**\nAux heures de pointe, la section Jaude <> Universités est surnommée 'La boîte de sardines'. Si vous êtes claustrophobe, attendez le suivant (qui sera plein aussi, désolé).",
+            "operation": {
+                "start": "04:30",
+                "end": "01:00"
+            },
+            "parkings": ["clinique"],
+            "stats": {
+                "nombre_arrets": 34,
+                "temps_trajet": "46 minutes",
+                "longueur_ligne": "14.6 km"
             }
         },
         {
             "id": 2,
-            "nom": "Aéroport <> Gare Centrale",
+            "nom": "Royat Place Allard <> Aulnat Aéroport",
             "type": "Volc'Express",
-            "description": "La ligne 2 du réseau urbain de Clermont-Ferrand est une ligne à haut niveau de service qui relie la Gare Centrale à l'Aéroport, offrant aux passagers un moyen rapide et pratique de se déplacer entre ces deux points clés de la ville.\nCette ligne spéciale est conçue pour offrir une expérience de voyage confortable et efficace. Les bus sont modernes, équipés de sièges spacieux et confortables, ainsi que de systèmes de climatisation pour assurer le confort des passagers tout au long du trajet. De plus, la ligne 2 bénéficie d'un service fréquent, garantissant des temps d'attente réduits pour les voyageurs.\nLe trajet de la ligne 2 passe par différents quartiers de Clermont-Ferrand, offrant aux passagers un aperçu de la diversité de la ville. Ils peuvent admirer les sites historiques, les rues animées et les espaces verts qui jalonnent le parcours.\nLe terminus de la ligne 2 est situé à l'Aéroport, offrant aux passagers un accès direct et pratique aux vols nationaux et internationaux. Que ce soit pour les voyageurs arrivant ou partant de Clermont-Ferrand, cette ligne à haut niveau de service facilite les déplacements vers et depuis l'aéroport.\nLes horaires de la ligne 2 sont adaptés aux besoins des passagers, en tenant compte des horaires des vols. Cela permet aux voyageurs d'organiser facilement leurs trajets en fonction de leur horaire de vol, en minimisant les contraintes de temps et en offrant une tranquillité d'esprit lors des déplacements.\nEn résumé, la ligne 2 du réseau urbain de Clermont-Ferrand est une ligne à haut niveau de service reliant la Gare Centrale à l'Aéroport. Avec son confort, sa rapidité et sa fréquence de service, la ligne 2 offre une solution pratique et efficace pour les voyageurs, qu'ils soient en partance ou en arrivée à Clermont-Ferrand. ",
+            "description": "**La Ligne des Contrastes.**\nElle relie le luxe feutré des Thermes de Royat à l'efficacité industrielle de la zone aéroportuaire. C'est un voyage temporel en 40 minutes.\n\n**L'Expérience :**\nVous commencez votre trajet entouré de villas Belle Époque et de dames aux chapeaux élégants. Vous traversez Chamalières (le 'Neuilly' local), longez le parc de la Tiretaine. Puis, brutale transition : le centre-ville vibrant, la Gare SNCF et son flot de voyageurs, pour finir au milieu des hangars d'avions et des valises à roulettes.\n\n**Anecdote historique :**\nC'est sur cette ligne qu'a été testé le premier bus électrique de la ville. Il est tombé en panne sèche place de Jaude le jour de l'inauguration, obligeant le Maire à pousser (légende urbaine têtue).",
             "stats": {
-                "nombre_arrets": 34,
-                "temps_trajet": "40 minutes",
-                "longueur_ligne": "10 km"
+                "nombre_arrets": 24,
+                "temps_trajet": "38 minutes",
+                "longueur_ligne": "12.1 km"
             }
         },
         {
             "id": 3,
-            "nom": "Gare Centrale <> Campus Marthe Gautier",
+            "nom": "Tamaris <> Cournon Lycée Descartes",
             "type": "Volc'Express",
-            "description": "La ligne 3 du réseau urbain de Clermont-Ferrand est une ligne à haut niveau de service reliant la Gare Centrale au CHRU Gabriel Montpied, offrant aux passagers un moyen pratique et efficace de se déplacer entre ce pôles ferroviaire et cet ensemble hôspitalier majeur de la ville.\nCette ligne spéciale est conçue pour offrir une expérience de voyage optimale. Les bus modernes et confortables de la ligne 3 sont équipés de sièges ergonomiques et de la climatisation, assurant un confort optimal aux passagers pendant leur trajet. De plus, la ligne 3 bénéficie d'une fréquence élevée, réduisant les temps d'attente et offrant une plus grande flexibilité aux voyageurs.\nLe trajet de la ligne 3 passe par différents quartiers de Clermont-Ferrand, permettant aux passagers de découvrir la diversité de la ville. Ils peuvent admirer l'architecture, les rues animées et les sites touristiques qui jalonnent l'itinéraire.\nLe terminus de la ligne 3 est situé à la Gare Centrale, offrant aux passagers un accès direct aux trains régionaux et nationaux. Que ce soit pour les voyageurs en partance ou en arrivée à Clermont-Ferrand, cette ligne à haut niveau de service facilite les déplacements vers et depuis le CHRU.\nLes horaires de la ligne 3 sont bien adaptés aux besoins des passagers, tenant compte des horaires des trains. Cela permet aux voyageurs de planifier facilement leurs déplacements en fonction de leur horaire de train, en minimisant les contraintes de temps et en offrant une plus grande commodité lors des déplacements.\nEn résumé, la ligne 3 du réseau urbain de Clermont-Ferrand est une ligne à haut niveau de service reliant la Gare Centrale à le CHRU Montpied. Avec son confort, sa fréquence élevée et sa connectivité ferroviaire, la ligne 3 offre une solution pratique et efficace pour les voyageurs, leur permettant de se déplacer facilement entre les deux pôles ferroviaires majeurs de la ville. ",
+            "description": "**L'Orient-Express Clermontois.**\nBon, sans le luxe et les wagons-lits, mais c'est l'axe majeur Est-Ouest du sud de l'agglo. Elle relie les quartiers denses de Tamaris à la deuxième ville du département, Cournon.\n\n**Le Point Fort :**\nElle dessert le Plan d'Eau de Cournon en été. C'est officiellement la 'Ligne de la Plage' dès que le thermomètre dépasse 25°C. Attendez-vous à voir des bouées flamant rose et des parasols encombrer l'allée centrale.\n\n**Secret d'usager :**\nEntre l'arrêt 'Léon Blum' et 'Lycée Descartes', le bus longe l'Allier. Si vous avez de la chance (et de bons yeux), vous pouvez apercevoir des castors au petit matin. (Non, ce ne sont pas des gros rats).",
+            "parkings": ["cezeaux"],
             "stats": {
                 "nombre_arrets": 27,
                 "temps_trajet": "32 minutes",
-                "longueur_ligne": "8 km"
+                "longueur_ligne": "13.7 km"
             }
         },
         {
             "id": 4,
-            "nom": "Gare Centrale <> Gare de l'Est (marchandises)",
+            "nom": "Ceyrat Pradeaux <> Trémonteix Charcot",
             "type": "Erupt'Urbain - Puy-de-Dôme",
-            "description": "La ligne 4 du réseau urbain de Clermont-Ferrand assure la liaison essentielle entre la Gare Centrale et la Gare de l'Est, offrant aux passagers un moyen pratique et efficace de se déplacer entre ces deux pôles ferroviaires majeurs de la ville.\nLe trajet de la ligne 4 commence à la Gare Centrale, un point central de transit où convergent les différents modes de transport. Les passagers peuvent monter à bord d'un bus confortable et moderne, équipé de sièges ergonomiques pour assurer leur confort tout au long du trajet.\nLa ligne 4 traverse ensuite plusieurs quartiers de Clermont-Ferrand, permettant aux passagers d'apprécier la diversité et le dynamisme de la ville. En chemin, ils peuvent admirer l'architecture locale, les rues animées et les différents points d'intérêt qui jalonnent l'itinéraire.\nLe terminus de la ligne 4 est situé à la Gare de l'Est, offrant aux passagers un accès direct aux trains régionaux et nationaux. Que ce soit pour les voyageurs en partance ou en arrivée à Clermont-Ferrand, cette ligne facilite les déplacements vers et depuis la Gare de l'Est, leur permettant de poursuivre leur voyage en toute facilité.\nLes horaires de la ligne 4 sont adaptés aux besoins des passagers, avec des fréquences régulières tout au long de la journée. Cela permet aux utilisateurs de planifier leurs déplacements en fonction de leurs horaires de train, minimisant ainsi les temps d'attente et offrant une plus grande flexibilité.\nEn résumé, la ligne 4 du réseau urbain de Clermont-Ferrand relie la Gare Centrale à la Gare de l'Est, offrant aux passagers un moyen pratique et efficace de se déplacer entre ces deux pôles ferroviaires importants. Avec son confort, ses trajets traversant différents quartiers et ses horaires adaptés, la ligne 4 est un choix idéal pour les voyageurs en quête de commodité et de connectivité ferroviaire. ",
+            "description": "**Le Sherpa Urbain.**\nCette ligne ne connaît pas le plat. Elle passe son temps à grimper ou à descendre. Elle relie le point culminant habitable de Trémonteix (Nord) aux gorges sauvages de Ceyrat (Sud).\n\n**Sensations fortes :**\nLa descente de Ceyrat vers le centre-ville offre des virages en épingle dignes d'une étape du Tour de France. Les chauffeurs de la ligne 4 sont sélectionnés parmi l'élite, capables de manœuvrer un bus standard dans des rues où deux vélos se croisent à peine.\n\n**Le spot photo :**\nArrêt 'Charcot'. Situé tout en haut de la ville, il offre une vue imprenable sur la Cathédrale émergeant de la brume urbaine.",
             "stats": {
-                "nombre_arrets": 24,
-                "temps_trajet": "28 minutes",
-                "longueur_ligne": "7 km"
+                "nombre_arrets": 37,
+                "temps_trajet": "47 minutes",
+                "longueur_ligne": "12.4 km"
             }
         },
         {
             "id": 5,
-            "nom": "Musée d'Art Moderne <> Pôle Luca Pacioli",
-            "type": "Erupt'Urbain - Puy-de-Dôme",
-            "description": "La ligne 5 de bus de Transport Clermont Métropole offre une connexion pratique et rapide entre le Musée d'Art Moderne et le Pôle Luca Pacioli, traversant la ville en seulement 9 km et 40 minutes. Avec 34 arrêts pour permettre à ses passagers de monter et descendre à volonté, cette ligne de bus offre une variété de destinations et permet aux habitants de Clermont d'explorer la ville en toute simplicité.",
+            "nom": "Royat Pépinière <> Gaillard",
+            "type": "Volc'Express",
+            "description": "**La Navette des Curistes.**\nCourte mais essentielle. Elle serpente dans les petites rues de Royat que les gros bus de la ligne 2 ne peuvent pas emprunter. \n\n**Ambiance :**\nTrès calme le matin, elle s'anime à l'heure du marché. C'est la ligne où tout le monde se connaît. Si vous êtes nouveau, on vous regardera, mais on finira par vous dire bonjour.\n\n**Utile :**\nElle dépose pile devant le départ des sentiers de randonnée de la Pépinière. Passez du bitume à la forêt en 30 secondes chrono.",
+            "parkings": ["luca"],
             "stats": {
-                "nombre_arrets": 34,
-                "temps_trajet": "40 minutes",
-                "longueur_ligne": "9 km"
+                "nombre_arrets": 15,
+                "temps_trajet": "22 minutes",
+                "longueur_ligne": "5.3 km"
             }
         },
         {
             "id": 6,
-            "nom": "Grand Palais <> Campus Cézeaux",
+            "nom": "Durtol <> Lycée Lafayette",
             "type": "Erupt'Urbain - Puy-de-Dôme",
-            "description": "La ligne 6 de bus de Transport Clermont Métropole offre un moyen pratique de voyager entre le Grand Palais et le Campus Maryse Esterle en seulement 5 km et 20 minutes. Avec 17 arrêts, cette ligne de bus permet aux habitants de Clermont de se déplacer facilement entre les deux points, sans devoir se soucier des embouteillages. La ligne 6 est un moyen efficace et rapide pour explorer la ville.",
+            "description": "**Le Trait d'Union.**\nElle connecte la commune de Durtol, véritable porte d'entrée du Parc des Volcans, au Lycée Lafayette et ses milliers d'étudiants.\n\n**Le Choc des Mondes :**\nLe matin, le bus transporte un mélange hétéroclite de randonneurs matinaux équipés de bâtons de marche et d'étudiants en informatique à moitié endormis. \n\n**Info Trafic récurrente :**\nLa ligne est parfois déviée les jours de grand marché à Durtol, ou quand un troupeau de moutons décide de traverser la route (c'est arrivé deux fois en 10 ans, mais ça marque).",
             "stats": {
                 "nombre_arrets": 17,
-                "temps_trajet": "20 minutes",
-                "longueur_ligne": "5 km"
+                "temps_trajet": "25 minutes",
+                "longueur_ligne": "7.5 km"
             }
         },
         {
             "id": 7,
-            "nom": "Port fluvial <> Grand Palais",
+            "nom": "Les Côtes de Clermont <> Tilène",
             "type": "Erupt'Urbain - Puy-de-Dôme",
-            "description": "La ligne 7 de bus de Transport Clermont Métropole relie le Port fluvial et le Grand Palais à travers 10 km et 36 minutes. Avec 30 arrêts pour permettre aux passagers de monter et descendre à volonté, cette ligne de bus offre aux habitants de Clermont l'opportunité de découvrir la ville. La ligne 7 est un moyen facile et pratique de voyager entre le port et le centre-ville, sans devoir se soucier des embouteillages.",
+            "description": "**L'Escaladeuse.**\nDesserte fine des quartiers nord de Clermont. Son nom 'Les Côtes' n'est pas usurpé. Le moteur du bus grogne en montant vers Chanturgue, mais la redescende vers Tilène offre une respiration bienvenue.\n\n**L'anecdote botanique :**\nLa ligne traverse plusieurs zones vertes et jardins ouvriers. Au printemps, l'intérieur du bus sent le lilas et la glycine grâce aux branches qui frôlent les fenêtres ouvertes.",
             "stats": {
                 "nombre_arrets": 30,
                 "temps_trajet": "36 minutes",
-                "longueur_ligne": "10 km"
+                "longueur_ligne": "10.2 km"
             }
         },
         {
             "id": 8,
-            "nom": "Place de l'Europe <> Campus Marthe Gautier",
+            "nom": "Vallières <> Matussat",
             "type": "Erupt'Urbain - Puy-de-Dôme",
-            "description": "La ligne 8 du réseau urbain de Clermont-Ferrand est un moyen pratique et fiable de se déplacer entre la Place de l'Europe et le Campus Marthe Gautier. Cette ligne est très appréciée des étudiants, des résidents locaux et des voyageurs qui souhaitent se rendre au campus universitaire.\nLe trajet débute à la Place de l'Europe, un lieu animé où se trouvent de nombreux commerces, restaurants et points d'intérêt. Les passagers peuvent monter à bord d'un bus moderne et confortable, équipé de sièges ergonomiques et de climatisation pour assurer leur confort tout au long du trajet.\nLa ligne 8 traverse différents quartiers de la ville, offrant aux passagers une variété de vues et d'expériences. Ils peuvent admirer l'architecture historique du centre-ville, les rues animées, ainsi que les parcs et espaces verts qui jalonnent le parcours.\nLe bus fait des arrêts stratégiques tout au long de l'itinéraire, permettant aux passagers de descendre à des endroits clés tels que les campus universitaires, les résidences étudiantes, les centres commerciaux et les lieux de loisirs. Cela rend la ligne 8 idéale pour les étudiants se rendant en cours, les employés se rendant au travail ou les résidents cherchant à profiter des installations du campus.\nLes horaires de la ligne 8 sont bien adaptés pour répondre aux besoins des passagers. Que ce soit en semaine ou le week-end, les bus circulent régulièrement, assurant une fréquence suffisante pour minimiser les temps d'attente.\nEn somme, la ligne 8 du réseau urbain de Clermont-Ferrand est un moyen pratique et efficace de se déplacer entre la Place de l'Europe et le Campus Marthe Gautier. Avec des bus confortables, des arrêts stratégiques et des horaires adaptés, elle facilite les déplacements quotidiens des passagers, qu'ils soient étudiants, résidents ou visiteurs de la ville. ",
+            "description": "**La Ligne des Boulevards.**\nElle évite l'hypercentre piéton pour ceinture la ville par l'Muest. Pratique pour contourner Jaude sans changer de bus.\n\n**Public :**\nTrès prisée des étudiants en Lettres (Vallières) qui vont voir leurs amis en Droit (Centre). C'est un lieu d'échange intellectuel intense... ou de sieste, selon l'heure.",
             "stats": {
                 "nombre_arrets": 27,
                 "temps_trajet": "32 minutes",
-                "longueur_ligne": "8 km"
+                "longueur_ligne": "7.8 km"
             }
         },
         {
             "id": 9,
-            "nom": "Haute-Ville <> Campus Alan Turing",
+            "nom": "Trémonteix <> Brézet",
             "type": "Erupt'Urbain - Puy-de-Dôme",
-            "description": "La ligne 9 du réseau urbain de Clermont-Ferrand est une liaison essentielle entre Haute-Ville et le Campus des Cézeaux, offrant une solution de transport pratique pour les étudiants, les résidents et les visiteurs.\nCe trajet débute à Haute-Ville, un quartier historique animé de Clermont-Ferrand, où les passagers peuvent monter à bord d'un bus moderne et confortable. Les sièges sont doux et accueillants, offrant aux passagers un voyage agréable dès le départ. Les grandes fenêtres permettent d'admirer les rues pavées et les bâtiments historiques de la ville.\nEn chemin vers le Campus des Cézeaux, la ligne 9 traverse plusieurs quartiers dynamiques de Clermont-Ferrand. Les passagers peuvent observer la vie quotidienne de la ville, avec ses commerces locaux, ses cafés animés et ses espaces verts accueillants.\nLe bus s'arrête ensuite au Campus des Cézeaux, une plaque tournante de l'enseignement supérieur à Clermont-Ferrand. Le campus abrite de nombreuses universités, écoles et centres de recherche, attirant de nombreux étudiants et chercheurs. La ligne 9 offre une connectivité directe au campus, facilitant les déplacements pour les étudiants et le personnel académique.\nLa ligne 9 est connue pour sa fréquence élevée et ses horaires réguliers, assurant ainsi une disponibilité constante pour les utilisateurs. Que ce soit pour se rendre en cours, accéder aux installations du campus ou explorer les environs, la ligne 9 offre une solution de transport pratique et fiable.\nEn résumé, la ligne 9 du réseau urbain de Clermont-Ferrand relie Haute-Ville au Campus des Cézeaux, offrant une connexion rapide et pratique pour les étudiants et les résidents. Avec son confort, sa connectivité et son engagement envers la communauté étudiante, la ligne 9 est un choix idéal pour se déplacer entre ces deux destinations clés de la ville. ",
+            "description": "**La Ligne du Boulot.**\nElle relie les zones d'habitation paisibles de Trémonteix à la ruche industrielle du Brézet. \n\n**Rythme :**\nLe matin à 7h30, c'est le silence absolu : tout le monde finit sa nuit ou lit ses mails. Le soir à 17h30, c'est la libération, l'ambiance est nettement plus détendue. \n\n**Le piège :**\nAttention à ne pas la confondre avec la ligne 10 au Brézet, sinon vous finirez à Aulnat au lieu de Trémonteix. (Astuce : La 9 est bleue sur le plan, la 11 est violette, mais la nuit, tous les chats sont gris).",
             "stats": {
-                "nombre_arrets": 12,
-                "temps_trajet": "18 minutes",
-                "longueur_ligne": "6 km"
+                "nombre_arrets": 22,
+                "temps_trajet": "28 minutes",
+                "longueur_ligne": "9.2 km"
             }
         },
         {
             "id": 10,
-            "nom": "Campus Cézeaux <> CRT Est",
+            "nom": "Durtol <> Aulnat",
             "type": "Erupt'Urbain - Puy-de-Dôme",
-            "description": "La ligne 10 du réseau urbain de Clermont-Ferrand assure la liaison entre le Campus des Cézeaux et le CRT Est, offrant un moyen pratique et efficace de se déplacer dans la ville.\nLe trajet commence au Campus des Cézeaux, un pôle universitaire important de Clermont-Ferrand. Les étudiants, les enseignants et le personnel administratif peuvent monter à bord d'un bus confortable, spécialement conçu pour répondre aux besoins des voyageurs. Les sièges sont ergonomiques, offrant un soutien optimal pendant le trajet.\nLa ligne 10 traverse ensuite différents quartiers de la ville, permettant aux passagers de découvrir Clermont-Ferrand sous différents angles. Que ce soit en passant par des zones résidentielles, des zones commerçantes ou des espaces verts, les passagers peuvent profiter de la diversité de la ville tout en se déplaçant vers leur destination.\nLe terminus de la ligne 10 se situe au CRT Est, offrant une connexion pratique avec d'autres lignes de transport en commun. Cela permet aux passagers de se déplacer facilement vers d'autres quartiers, zones d'activités ou centres commerciaux de Clermont-Ferrand.\nLa ligne 10 est réputée pour sa ponctualité et sa régularité, offrant des horaires adaptés aux besoins des passagers. Que ce soit pour se rendre en cours, au travail ou pour des activités de loisirs, les passagers peuvent compter sur la ligne 10 pour un service fiable et efficace.\nEn résumé, la ligne 10 du réseau urbain de Clermont-Ferrand relie le Campus des Cézeaux au CRT Est, offrant aux passagers un moyen pratique et fiable de se déplacer dans la ville. Avec son confort, sa diversité de trajet et sa connectivité avec d'autres lignes, la ligne 10 est un choix idéal pour les étudiants, les travailleurs et les résidents de Clermont-Ferrand. ",
+            "description": "**La Transversale Absolue.**\nDe l'extrême Ouest (Durtol) à l'extrême Est (Aulnat). Elle traverse TOUT via la Gare SNCF.\n\n**Le Voyage :**\nPrendre la 10 de bout en bout, c'est un documentaire sociologique sur Clermont. Vous passez des villas cossues des hauteurs, au centre commerçant, aux quartiers populaires près de la gare, pour finir dans la plaine agricole et aéroportuaire d'Aulnat.\n\n**Record :**\nC'est la ligne avec le plus grand nombre de feux rouges sur son parcours. Les chauffeurs de la 10 ont une patience de moine tibétain.",
             "stats": {
-                "nombre_arrets": 20,
-                "temps_trajet": "30 minutes",
-                "longueur_ligne": "10 km"
+                "nombre_arrets": 35,
+                "temps_trajet": "45 minutes",
+                "longueur_ligne": "14.1 km"
             }
         },
         {
             "id": 11,
-            "nom": "Campus Marthe Gautier <> CHU Estaing",
+            "nom": "Aubière Place des Ramacles <> Montferrand",
             "type": "Erupt'Urbain - Puy-de-Dôme",
-            "description": "La ligne 11 du réseau urbain de Clermont-Ferrand est une liaison essentielle qui relie le Campus Marthe Gautier, comprenant la faculté de médecine/pharmacie et le CHU Gabriel Montpied, au CHU Estaing, en passant par la faculté d'endodontie avec ses urgences.\nLe trajet commence au Campus Marthe Gautier, un important centre universitaire abritant la faculté de médecine/pharmacie. Les étudiants, le personnel enseignant et les visiteurs peuvent facilement se rendre à leurs cours, conférences ou événements grâce à la ligne 11. Les bus sont spécialement aménagés pour offrir un confort optimal aux passagers pendant leur voyage.\nEnsuite, la ligne 11 se dirige vers le CHU Estaing, un centre hospitalier majeur à Clermont-Ferrand. Cette liaison est cruciale pour les patients, le personnel médical et les visiteurs qui ont besoin d'accéder aux services médicaux et aux urgences de la faculté d'endodontie. La ligne 11 facilite ainsi les déplacements vers ces installations de soins de santé essentielles.\nLa ligne 11 est réputée pour son efficacité et sa ponctualité, avec des horaires bien adaptés aux besoins des passagers. Que ce soit pour se rendre à des rendez-vous médicaux, assister à des cours ou recevoir des soins d'urgence, les passagers peuvent compter sur la ligne 11 pour un service fiable et pratique.\nEn résumé, la ligne 11 du réseau urbain de Clermont-Ferrand relie le Campus Marthe Gautier (faculté de médecine/pharmacie et CHU Gabriel Montpied) au CHU Estaing, en passant par la faculté d'endodontie avec ses urgences. Cette ligne assure une liaison indispensable entre les établissements universitaires et les services médicaux, offrant aux étudiants, au personnel médical et aux patients un moyen pratique de se déplacer dans la ville. ",
+            "description": "**La Ligne des Bourgs.**\nPlutôt que de passer par le centre moderne, elle relie les deux cœurs historiques périphériques : le vieux bourg d'Aubière et la cité médiévale de Montferrand.\n\n**Ambiance Médiévale :**\nEn passant par Montferrand, le bus frôle des remparts du 13ème siècle. C'est la seule ligne où vous pouvez voir une gargouille vous tirer la langue depuis la fenêtre du bus.",
             "stats": {
                 "nombre_arrets": 14,
                 "temps_trajet": "21 minutes",
-                "longueur_ligne": "7 km"
+                "longueur_ligne": "6.5 km"
             }
         },
         {
             "id": 12,
-            "nom": "Gare centrale <> Parc d'attraction",
+            "nom": "Delille <> Quartier Chambon",
             "type": "Erupt'Urbain - Puy-de-Dôme",
-            "description": "La ligne 12 du réseau urbain de Clermont-Ferrand est une liaison essentielle qui relie la Gare Centrale au Parc d'attraction, offrant aux passagers un moyen pratique et agréable de se déplacer entre ces deux points clés de la ville.\nLe trajet commence à la Gare Centrale, un point névralgique de transport où convergent les lignes de train, de bus et de tramway. Les passagers peuvent monter à bord d'un bus moderne et confortable, équipé de sièges ergonomiques et de la climatisation pour garantir leur confort tout au long du trajet.\nLa ligne 12 traverse ensuite différents quartiers de Clermont-Ferrand, offrant aux passagers une variété de vues et d'expériences. Ils peuvent admirer l'architecture urbaine, les rues animées et les espaces verts qui jalonnent l'itinéraire.\nLe terminus de la ligne 12 est situé au Parc d'attraction, un lieu prisé par les familles et les amateurs de loisirs. Cette liaison est particulièrement utile pour ceux qui souhaitent profiter des attractions du parc, que ce soit pour une journée en famille ou une sortie entre amis.\nLes horaires de la ligne 12 sont bien adaptés pour répondre aux besoins des passagers. Que ce soit en semaine ou le week-end, les bus circulent régulièrement, assurant une fréquence suffisante pour minimiser les temps d'attente.\nEn somme, la ligne 12 du réseau urbain de Clermont-Ferrand est un moyen pratique et efficace de se déplacer entre la Gare Centrale et le Parc d'attraction. Avec des bus confortables, des arrêts stratégiques et des horaires adaptés, elle facilite les déplacements quotidiens des passagers, qu'ils soient étudiants, employés ou résidents de la ville. ",
+            "description": "**L'Express Lycéen.**\nAu départ de la Place Delille (Mecque des coiffeurs clermontois), elle file vers l'Est. \n\n**Alerte Horaire :**\nÀ 8h00 et 17h00, c'est la propriété exclusive des élèves de Blaise Pascal et Jeanne d'Arc. Le niveau sonore atteint 80 décibels. En dehors de ces heures, c'est une ligne paisible qui dessert des quartiers tranquilles.",
             "stats": {
                 "nombre_arrets": 21,
                 "temps_trajet": "27 minutes",
@@ -145,9 +237,9 @@
         },
         {
             "id": 13,
-            "nom": "Haute-Ville <> Aéroport",
+            "nom": "Haut-de-Chanturgue <> Quartier Neyrat",
             "type": "Erupt'Urbain - Puy-de-Dôme",
-            "description": "La ligne 13 du réseau urbain de Clermont-Ferrand est une liaison essentielle qui relie Haute-Ville à l'Aéroport, offrant aux passagers un moyen pratique et efficace de se déplacer entre ces deux points clés de la ville.\nLe trajet commence à Haute-Ville, un quartier historique animé de Clermont-Ferrand, où les passagers peuvent monter à bord d'un bus moderne et confortable. Les sièges sont doux et accueillants, offrant aux passagers un voyage agréable dès le départ. Les grandes fenêtres permettent d'admirer les rues pavées et les bâtiments historiques de la ville.\nEn chemin vers l'Aéroport, la ligne 13 traverse plusieurs quartiers dynamiques de Clermont-Ferrand. Les passagers peuvent observer la vie quotidienne de la ville, avec ses commerces locaux, ses cafés animés et ses espaces verts accueillants.\nLe bus s'arrête ensuite à l'Aéroport, offrant aux passagers un accès direct et pratique aux vols nationaux et internationaux. Que ce soit pour les voyageurs arrivant ou partant de Clermont-Ferrand, cette ligne facilite les déplacements vers et depuis l'aéroport, leur permettant de poursuivre leur voyage en toute facilité.\nLa ligne 13 est connue pour sa fréquence élevée et ses horaires réguliers, assurant ainsi une disponibilité constante pour les utilisateurs. Que ce soit pour se rendre à l'aéroport pour un vol ou pour explorer la ville, la ligne 13 offre une solution de transport pratique et fiable.\nEn résumé, la ligne 13 du réseau urbain de Clermont-Ferrand relie Haute-Ville à l'Aéroport, offrant une connexion rapide et pratique pour les passagers. Avec son confort, sa connectivité et son engagement envers la communauté étudiante, la ligne 13 est un choix idéal pour se déplacer entre ces deux destinations clés de la ville. ",
+            "description": "**La Navette du Plateau.**\nElle tourne sur le plateau nord de la ville. C'est le lien vital pour les habitants de Chanturgue vers le tramway et le centre commercial Auchan.\n\n**Héritage :**\nElle passe près des anciennes pistes d'essais Michelin de Cataroux. On dit que le fantôme de Bibendum hante parfois le terminus (c'est faux, mais ça fait peur aux enfants sages).",
             "stats": {
                 "nombre_arrets": 15,
                 "temps_trajet": "18 minutes",
@@ -155,10 +247,65 @@
             }
         },
         {
+            "id": 14,
+            "nom": "Gare SNCF <> Cébazat",
+            "type": "Erupt'Urbain - Puy-de-Dôme",
+            "description": "**La Nordiste.**\nConnecte Cébazat à la Gare. C'est la ligne préférée du personnel de l'Hôpital Nord (CHUM) qui vit en ville.\n\n**Particularité :**\nElle traverse la zone de Ladoux. Si vous voyez des voitures camouflées avec des motifs zébrés noir et blanc, c'est normal, ce sont les prototypes Michelin qui sortent en essai.",
+            "stats": {
+                "nombre_arrets": 18,
+                "temps_trajet": "24 minutes",
+                "longueur_ligne": "7.2 km"
+            }
+        },
+        {
+            "id": 15,
+            "nom": "Clermont Place de Jaude <> Puy de Dôme",
+            "type": "Erupt'Urbain - Puy-de-Dôme",
+            "description": "**L'Ascension.**\nAussi appelée 'Panoramique des Dômes Express'. Elle vous prend au pied de la statue de Vercingétorix et vous dépose au pied du volcan.\n\n**Tourisme :**\n90% des passagers ont un appareil photo autour du cou et cherchent la Chaîne des Puys par la fenêtre. Le chauffeur joue souvent le guide touristique improvisé : 'À votre droite, un champ de vaches salers bio'.",
+            "stats": {
+                "nombre_arrets": 10,
+                "temps_trajet": "25 minutes",
+                "longueur_ligne": "11.3 km"
+            }
+        },
+        {
+            "id": 16,
+            "nom": "Delille <> Le Cendre",
+            "type": "Erupt'Urbain - Puy-de-Dôme",
+            "description": "**Le Train de Banlieue (sur pneus).**\nLigne rapide vers le Sud-Est. Elle dessert Cournon et finit sa course au Cendre, la ville verte.\n\n**Conseil :**\nTrès pratique pour aller à la Grande Halle d'Auvergne lors de la Foire Internationale si vous voulez éviter les bouchons monstrueux du parking.",
+            "stats": {
+                "nombre_arrets": 20,
+                "temps_trajet": "22 minutes",
+                "longueur_ligne": "6.4 km"
+            }
+        },
+        {
+            "id": 17,
+            "nom": "CHU G. Montpied <> Romagnat",
+            "type": "Erupt'Urbain - Puy-de-Dôme",
+            "description": "**La Ligne Santé.**\nTerminus au CHU. C'est la ligne des infirmières et des médecins de Romagnat.\n\n**Ambiance Zen :**\nTraversant des zones pavillonnaires calmes et finissant près de l'hôpital, c'est sans doute la ligne la plus silencieuse du réseau. On y respecte le repos des gardes de nuit.",
+            "stats": {
+                "nombre_arrets": 28,
+                "temps_trajet": "33 minutes",
+                "longueur_ligne": "9.3 km"
+            }
+        },
+        {
+            "id": 18,
+            "nom": "Mezel <> Jaude",
+            "type": "Erupt'Urbain - Puy-de-Dôme",
+            "description": "**La Campagnarde.**\nMezel, c'est déjà un peu la campagne. Cette ligne permet aux habitants de la vallée du Bedat de venir travailler en ville sans prendre la voiture.\n\n**Trajet :**\nLa route entre Mezel et Clermont est magnifique au lever du soleil, avec la brume sur la rivière.",
+            "stats": {
+                "nombre_arrets": 20,
+                "temps_trajet": "22 minutes",
+                "longueur_ligne": "8.4 km"
+            }
+        },
+        {
             "id": 60,
             "nom": "Préfecture <> Lycée Jeanne d'Arc",
             "type": "Erupt'Urbain - Puy-de-Pariou",
-            "description": "La ligne 60 du réseau urbain de Clermont-Ferrand assure la liaison entre la Préfecture et le Lycée Jeanne d'Arc, offrant un moyen pratique et fiable de se déplacer entre ces deux points clés de la ville.\nCe trajet débute à la Préfecture, un lieu central de Clermont-Ferrand où convergent de nombreuses activités administratives et professionnelles. Les passagers peuvent monter à bord d'un bus moderne et confortable, équipé de sièges ergonomiques et de la climatisation pour garantir leur confort tout au long du trajet.\nLa ligne 60 parcourt différents quartiers de la ville, offrant aux passagers une variété de vues et d'expériences. Ils peuvent admirer l'architecture urbaine, les rues animées et les zones commerçantes qui jalonnent l'itinéraire.\nLe terminus de la ligne 60 est situé au Lycée Jeanne d'Arc, un établissement scolaire réputé de Clermont-Ferrand. Cette liaison est particulièrement utile pour les élèves et le personnel éducatif qui souhaitent se rendre au lycée en toute facilité.\nLes horaires de la ligne 60 sont bien adaptés pour répondre aux besoins des passagers. Que ce soit en semaine ou le week-end, les bus circulent régulièrement, assurant une fréquence suffisante pour minimiser les temps d'attente.\nEn somme, la ligne 60 du réseau urbain de Clermont-Ferrand est un moyen pratique et efficace de se déplacer entre la Préfecture et le Lycée Jeanne d'Arc. Avec des bus confortables, des arrêts stratégiques et des horaires adaptés, elle facilite les déplacements quotidiens des passagers, qu'ils soient étudiants, employés ou résidents de la ville. ",
+            "description": "**Le Circuit Administratif.**\nElle relie la Préfecture aux grands lycées. C'est la ligne des dossiers et des cartables.\n\n**Horaire :**\nElle ne circule qu'aux heures de pointe. Inutile de l'attendre à 14h, elle fait la sieste.",
             "stats": {
                 "nombre_arrets": 17,
                 "temps_trajet": "20 minutes",
@@ -167,20 +314,20 @@
         },
         {
             "id": 61,
-            "nom": "Gare de l'Ouest <> Parc Jolimont",
+            "nom": "Gare de l'Ouest <> Parc Montjuzet",
             "type": "Erupt'Urbain - Puy-de-Pariou",
-            "description": "La ligne 61 du réseau urbain de Clermont-Ferrand relie la Gare de l'Ouest au Puy de Montaudoux, offrant aux passagers un moyen pratique et agréable de se déplacer dans la ville.\nLe trajet commence à la Gare de l'Ouest, un important point d'entrée et de sortie de la ville. Les passagers peuvent monter à bord d'un bus confortable et moderne, avec des sièges spacieux et des commodités pour assurer un voyage agréable dès le départ.\nLa ligne 61 traverse ensuite différents quartiers de Clermont-Ferrand, offrant aux passagers un aperçu de la diversité de la ville. En chemin, ils peuvent admirer les sites historiques, les rues animées et les parcs verdoyants, créant ainsi une expérience visuelle intéressante pendant le trajet.\nLe terminus de la ligne 61 se situe au Puy de Montaudoux, offrant aux passagers un accès pratique à cette destination prisée. Que ce soit pour se promener dans la nature, faire de la randonnée ou profiter des vues panoramiques sur la ville, le Puy de Montaudoux offre une escapade paisible loin de l'agitation urbaine.\nLes horaires de la ligne 61 sont bien planifiés pour répondre aux besoins des passagers, avec des fréquences régulières tout au long de la journée. Cela permet aux utilisateurs de planifier leurs déplacements en toute confiance, que ce soit pour des rendez-vous, des visites touristiques ou des moments de détente.\nEn résumé, la ligne 61 du réseau urbain de Clermont-Ferrand relie la Gare de l'Ouest au Puy de Montaudoux, offrant aux passagers un moyen pratique et agréable de se déplacer dans la ville. Avec son confort, sa diversité de trajet et ses horaires bien pensés, la ligne 61 est un choix idéal pour les résidents et les visiteurs souhaitant explorer Clermont-Ferrand et profiter de ses attractions. ",
+            "description": "**L'Oxygène.**\nDirection le poumon vert de la ville, le Parc Montjuzet.\n\n**Défi Mécanique :**\nLa côte pour monter au parc est redoutable. Le bus passe la seconde et le moteur hurle, mais il arrive toujours en haut. La récompense ? La vue panoramique à l'arrivée.",
             "stats": {
-                "nombre_arrets": 27,
-                "temps_trajet": "32 minutes",
-                "longueur_ligne": "8 km"
+                "nombre_arrets": 15,
+                "temps_trajet": "18 minutes",
+                "longueur_ligne": "4.5 km"
             }
         },
         {
             "id": 62,
-            "nom": "Parc de l'Étang <> Parc de l'Étang",
+            "nom": "Stade Michelin <> Gravanches",
             "type": "Erupt'Urbain - Puy-de-Pariou",
-            "description": "",
+            "description": "**La Sportive.**\nElle connecte le rugby (Michelin) au centre d'entraînement (Gravanches). C'est la ligne où vous avez le plus de chance de croiser un joueur de l'ASM (ou au moins un espoir du centre de formation).",
             "stats": {
                 "nombre_arrets": 30,
                 "temps_trajet": "40 minutes",
@@ -191,7 +338,7 @@
             "id": 63,
             "nom": "Place de Jaude <> L'Aventure Michelin",
             "type": "Erupt'Urbain - Puy-de-Pariou",
-            "description": "",
+            "description": "**La Ligne Bibendum.**\nElle relie le coeur historique à l'histoire industrielle. Terminus devant le musée Michelin.\n\n**Design :**\nPendant un temps, les bus de cette ligne avaient des sièges en forme de pneus (c'était inconfortable, ils ont été changés, mais l'intention était là).",
             "stats": {
                 "nombre_arrets": 26,
                 "temps_trajet": "29 minutes",
@@ -202,7 +349,8 @@
             "id": 64,
             "nom": "Place de Jaude <> Hôtel de région",
             "type": "Erupt'Urbain - Puy-de-Pariou",
-            "description": "",
+            "description": "**L'Institutionnelle.**\nNavette rapide pour les décideurs. Elle va vite, elle est propre, et elle est souvent en avance. C'est la bonne élève du réseau.",
+            "parkings": ["luca"],
             "stats": {
                 "nombre_arrets": 13,
                 "temps_trajet": "14 minutes",
@@ -210,10 +358,21 @@
             }
         },
         {
+            "id": 65,
+            "nom": "Préfecture <> Place de Jaude",
+            "type": "Erupt'Urbain - Puy-de-Pariou",
+            "description": "**Le Saut de Puce.**\nLa ligne la plus courte du monde ? Peut-être pas, mais elle ne sert qu'à éviter de marcher 10 minutes sous la pluie entre la Pref' et Jaude. Très appréciée les jours d'averse.",
+            "stats": {
+                "nombre_arrets": 6,
+                "temps_trajet": "8 minutes",
+                "longueur_ligne": "2.1 km"
+            }
+        },
+        {
             "id": 101,
-            "nom": "Hôtel de Région <> ARRONAY Etangs",
+            "nom": "Hôtel de Région <> Lempdes",
             "type": "Puy'Périphérique",
-            "description": "",
+            "description": "**L'Est Lointain.**\nDirection Lempdes. Une ligne calme qui traverse des kilomètres de zones commerciales colorées avant de retrouver le calme du bourg.",
             "stats": {
                 "nombre_arrets": 16,
                 "temps_trajet": "36 minutes",
@@ -222,9 +381,9 @@
         },
         {
             "id": 102,
-            "nom": "Stade <> BRINTE Avenue de la Liberté",
+            "nom": "Stade <> Gerzat",
             "type": "Puy'Périphérique",
-            "description": "",
+            "description": "**La Banlieue Nord.**\nGerzat, la ville du pantalon (c'est faux, c'est une blague locale). Ligne efficace pour les navetteurs.",
             "stats": {
                 "nombre_arrets": 12,
                 "temps_trajet": "27 minutes",
@@ -233,9 +392,9 @@
         },
         {
             "id": 103,
-            "nom": "Place de l'Europe <> CLORENT Centre de recyclage",
+            "nom": "Place de l'Europe <> Chateaugay",
             "type": "Puy'Périphérique",
-            "description": "",
+            "description": "**La Route des Vins.**\nChateaugay et son vin (à consommer avec modération). La ligne offre de belles vues sur le vignoble auvergnat.",
             "stats": {
                 "nombre_arrets": 8,
                 "temps_trajet": "21 minutes",
@@ -244,9 +403,9 @@
         },
         {
             "id": 104,
-            "nom": "Science Po <> LACANAC Place du marché",
+            "nom": "Science Po <> Pont-du-Château",
             "type": "Puy'Périphérique",
-            "description": "",
+            "description": "**La Castelpontine.**\nElle longe la rivière Allier jusqu'au château. Très bucolique en fin de journée.",
             "stats": {
                 "nombre_arrets": 10,
                 "temps_trajet": "24 minutes",
@@ -254,65 +413,153 @@
             }
         },
         {
+            "id": 105,
+            "nom": "Place de l'Europe <> Saint-Amant-Tallende",
+            "type": "Puy'Périphérique",
+            "description": "**La Sudiste.**\nElle s'enfonce dans la vallée de la Veyre. C'est le début du Sancy. Les passagers ont souvent des chaussures de rando le week-end.",
+            "stats": {
+                "nombre_arrets": 20,
+                "temps_trajet": "50 minutes",
+                "longueur_ligne": "29.1 km"
+            }
+        },
+        {
+            "id": 106,
+            "nom": "Bureau de poste <> Volvic",
+            "type": "Puy'Périphérique",
+            "description": "**La Source.**\nDestination Volvic ! La ville de l'eau. N'oubliez pas votre bouteille, vous pouvez la remplir à la source gratuitement (si vous la trouvez).",
+            "stats": {
+                "nombre_arrets": 11,
+                "temps_trajet": "26 minutes",
+                "longueur_ligne": "13.4 km"
+            }
+        },
+        {
+            "id": 151,
+            "nom": "Gare Routière <> Orcines",
+            "type": "Puy'Périphérique",
+            "description": "**L'Alpage.**\nOrcines, au pied du Puy de Dôme. C'est la ligne qui a le plus de dénivelé positif cumulé. En hiver, elle est parfois la première à être bloquée par la neige, ce qui donne une bonne excuse aux habitants pour ne pas aller travailler.",
+            "stats": {
+                "nombre_arrets": 21,
+                "temps_trajet": "52 minutes",
+                "longueur_ligne": "34.8 km"
+            }
+        },
+        {
             "id": 201,
             "nom": "Campus Cézeaux <> RIOM Gare Routière",
             "type": "Monts'Connection",
-            "description": "",
+            "description": "**L'Intercités express.**\nElle relie les deux plus grandes villes de l'agglo élargie. Pas d'arrêt intermédiaire inutile, on file sur l'autoroute.",
             "stats": {
-                "nombre_arrets": 2,
-                "temps_trajet": "58 minutes",
-                "longueur_ligne": "49 km"
+                "nombre_arrets": 6,
+                "temps_trajet": "67 minutes",
+                "longueur_ligne": "53.8 km"
             }
         },
         {
             "id": 202,
-            "nom": "Campus Cézeaux <> MINIA Gare Routière",
+            "nom": "Campus Cézeaux <> Issoire",
             "type": "Monts'Connection",
-            "description": "",
+            "description": "**L'A75 Express.**\nCap au Sud ! Issoire, son abbatiale, son aluminium. Ligne vitale pour les étudiants qui habitent le sud du département.",
             "stats": {
-                "nombre_arrets": 4,
-                "temps_trajet": "37 minutes",
-                "longueur_ligne": "29 km"
+                "nombre_arrets": 5,
+                "temps_trajet": "46 minutes",
+                "longueur_ligne": "32.8 km"
             }
         },
         {
             "id": 203,
-            "nom": "Gare de l'Ouest <> Montjuzet",
+            "nom": "Gare de l'Ouest <> Thiers",
             "type": "Monts'Connection",
-            "description": "",
+            "description": "**Le Couteau Suisse.**\nThiers, capitale de la coutellerie. La route est longue et sinueuse, surnommée 'La route de la mort' par les anciens, mais le bus est sûr !",
             "stats": {
                 "nombre_arrets": 5,
                 "temps_trajet": "62 minutes",
-                "longueur_ligne": "43 km"
+                "longueur_ligne": "42.1 km"
+            }
+        },
+        {
+            "id": 204,
+            "nom": "Gare de l'Ouest <> Billom",
+            "type": "Monts'Connection",
+            "description": "**La Médiévale.**\nBillom et ses maisons à colombages. Le bus traverse des champs d'ail (l'ail de Billom est réputé). Ouvrez les fenêtres pour sentir le terroir.",
+            "stats": {
+                "nombre_arrets": 8,
+                "temps_trajet": "70 minutes",
+                "longueur_ligne": "44.7 km"
+            }
+        },
+        {
+            "id": 205,
+            "nom": "Gare de l'Ouest <> Veyre-Monton",
+            "type": "Monts'Connection",
+            "description": "**La Vierge.**\nDirection Monton et sa statue de la Vierge géante qui surveille la vallée. Un pèlerinage quotidien pour certains.",
+            "stats": {
+                "nombre_arrets": 7,
+                "temps_trajet": "45 minutes",
+                "longueur_ligne": "30.3 km"
+            }
+        },
+        {
+            "id": 206,
+            "nom": "Beffroi <> Enval",
+            "type": "Monts'Connection",
+            "description": "**Les Gorges.**\nEnval, c'est le point de départ de magnifiques balades le long de la rivière. Le bus vous dépose au frais.",
+            "stats": {
+                "nombre_arrets": 5,
+                "temps_trajet": "48 minutes",
+                "longueur_ligne": "34.2 km"
+            }
+        },
+        {
+            "id": 251,
+            "nom": "Lycée Jeanne d'Arc <> Lezoux",
+            "type": "Monts'Connection",
+            "description": "**Le Bus des Potiers.**\nLezoux, ville de la céramique romaine. Aujourd'hui, on transporte surtout des ados avec des sacs à dos trop lourds.",
+            "stats": {
+                "nombre_arrets": 7,
+                "temps_trajet": "56 minutes",
+                "longueur_ligne": "44 km"
             }
         },
         {
             "id": 601,
-            "nom": "Lycée Jeanne d'Arc <> Lezoux Hôtel de ville",
+            "nom": "Lycée Jeanne d'Arc <> Beaumont",
             "type": "Édu'Volcan",
-            "description": "",
+            "description": "**Le Ramassage.**\nLigne scolaire classique. Ambiance survoltée à 17h, endormie à 7h.",
             "stats": {
                 "nombre_arrets": 5,
                 "temps_trajet": "25 minutes",
-                "longueur_ligne": "13 km"
+                "longueur_ligne": "13.4 km"
             }
         },
         {
             "id": 602,
-            "nom": "Collège Victor Hugo <> LE ROTO Avenue du Parc",
+            "nom": "Collège Victor Hugo <> Ceyrat",
             "type": "Édu'Volcan",
-            "description": "",
+            "description": "**La Récré Mobile.**\nMoins de 10km, mais c'est là que se nouent les amitiés et les premiers amours de collège.",
             "stats": {
                 "nombre_arrets": 7,
                 "temps_trajet": "30 minutes",
-                "longueur_ligne": "18 km"
+                "longueur_ligne": "18.4 km"
+            }
+        },
+        {
+            "id": 603,
+            "nom": "Centre-ville <> Lycée Jean Zay",
+            "type": "Édu'Volcan",
+            "description": "**La Navette Prépa.**\nJean Zay est réputé pour ses classes prépa. Dans ce bus, on révise les maths de dernière minute.",
+            "stats": {
+                "nombre_arrets": 12,
+                "temps_trajet": "45 minutes",
+                "longueur_ligne": "23.9 km"
             }
         },
         {
             "id": 651,
-            "nom": "Lycée Blaise Pascal <> NAUBOURG Grand-Place",
+            "nom": "Lycée Blaise Pascal <> Aubière",
             "type": "Édu'Volcan",
-            "description": "",
+            "description": "**Le Blaise Express.**\nDirect Aubière -> Centre. Pas le temps de niaiser, le bac approche.",
             "stats": {
                 "nombre_arrets": 8,
                 "temps_trajet": "60 minutes",
@@ -321,42 +568,75 @@
         },
         {
             "id": 652,
-            "nom": "Lycée Jeanne d'Arc <> SALANBOURG Eglise Sainte Marie",
+            "nom": "Lycée Jeanne d'Arc <> Romagnat",
             "type": "Édu'Volcan",
-            "description": "",
+            "description": "**La Ligne des Littéraires.**\nJeanne d'Arc a une forte teinte littéraire. Ça lit du Baudelaire sur la banquette arrière (ou ça scrolle sur TikTok).",
             "stats": {
                 "nombre_arrets": 5,
                 "temps_trajet": "40 minutes",
-                "longueur_ligne": "24 km"
+                "longueur_ligne": "23.9 km"
+            }
+        },
+        {
+            "id": 653,
+            "nom": "La Poste <> Lycée Fénelon",
+            "type": "Édu'Volcan",
+            "description": "**La Privée.**\nDesserte de l'institution Fénelon. Uniformes non obligatoires, mais style soigné recommandé.",
+            "stats": {
+                "nombre_arrets": 10,
+                "temps_trajet": "75 minutes",
+                "longueur_ligne": "38 km"
             }
         },
         {
             "id": 901,
             "nom": "Bellevue <> Haute-Ville",
             "type": "Volca'Demande",
-            "description": "",
+            "description": "**Le Petit Grimpeur.**\nBellevue porte bien son nom, mais ça monte dur. Ce minibus passe là où les autres ne peuvent pas.",
             "stats": {
                 "nombre_arrets": 10,
                 "temps_trajet": "12 minutes",
-                "longueur_ligne": "4 km"
+                "longueur_ligne": "4.1 km"
             }
         },
         {
             "id": 902,
             "nom": "Parc de l'Étang <> Observatoire",
             "type": "Volca'Demande",
-            "description": "",
+            "description": "**La Scientifique.**\nDesserte de l'Observatoire météo. C'est ici qu'on sait s'il va neiger demain. Le chauffeur a toujours la météo en avant-première.",
             "stats": {
                 "nombre_arrets": 17,
                 "temps_trajet": "20 minutes",
-                "longueur_ligne": "5 km"
+                "longueur_ligne": "5.6 km"
+            }
+        },
+        {
+            "id": 903,
+            "nom": "Hôtel de police <> Globe",
+            "type": "Volca'Demande",
+            "description": "**La Discrète.**\nMicro-ligne de quartier. Elle sert surtout aux mamies pour aller au marché.",
+             "stats": {
+                "nombre_arrets": 12,
+                "temps_trajet": "17 minutes",
+                "longueur_ligne": "4.9 km"
+            }
+        },
+        {
+            "id": 941,
+            "nom": "Gare de l'Ouest <> Grand-Place",
+            "type": "Volca'Demande",
+            "description": "**L'Ouest Sauvage.**\nZone périurbaine peu dense. Vous réservez, il vient. C'est le Uber du service public.",
+            "stats": {
+                "nombre_arrets": 7,
+                "temps_trajet": "65 minutes",
+                "longueur_ligne": "38 km"
             }
         },
         {
             "id": 805,
-            "nom": "Direction le Marcel Michelin pour les matchs de foot !",
+            "nom": "Navette Stade Michelin",
             "type": "JO",
-            "description": "",
+            "description": "**La Jaune et Bleu.**\nAttention, code vestimentaire implicite : portez du Jaune et Bleu les jours de match de l'ASM sinon vous allez détonner. Ambiance 'Allez les Jaunards' garantie. Ça chante, ça rit, ça vit rugby.",
             "stats": {
                 "nombre_arrets": 3,
                 "temps_trajet": "21 minutes",
@@ -365,9 +645,9 @@
         },
         {
             "id": 809,
-            "nom": "Vous cherchez la fan zone ? Direction le parc Montjuzet !",
+            "nom": "Navette Fan Zone Montjuzet",
             "type": "JO",
-            "description": "",
+            "description": "**La Panoramique.**\nMontjuzet domine la ville. Cette navette monte les fans là-haut pour suivre les épreuves sur écran géant avec la Cathédrale en toile de fond. Magique au coucher du soleil.",
             "stats": {
                 "nombre_arrets": 5,
                 "temps_trajet": "15 minutes",
@@ -376,9 +656,9 @@
         },
         {
             "id": 810,
-            "nom": "Pour les épreuves de voile, on vous emmène au lac de Pavin !",
+            "nom": "Lac Pavin - Voile",
             "type": "JO",
-            "description": "",
+            "description": "**La Mystique.**\nLe Lac Pavin est un lac de cratère profond et mystérieux. Certains disent qu'une cité engloutie dort au fond. Aujourd'hui, ce sont les voiliers olympiques qui voguent sur ses eaux sombres.",
             "stats": {
                 "nombre_arrets": 9,
                 "temps_trajet": "65 minutes",
@@ -387,9 +667,9 @@
         },
         {
             "id": 816,
-            "nom": "Pour le triathlon direction le Lac Chambon !",
+            "nom": "Lac Chambon - Triathlon",
             "type": "JO",
-            "description": "",
+            "description": "**La Plage des Volcans.**\nLe Chambon, c'est la station balnéaire de l'Auvergne. La navette vous dépose les pieds dans le sable (et la vase). Parfait pour encourager les triathlètes.",
             "stats": {
                 "nombre_arrets": 2,
                 "temps_trajet": "7 minutes",
@@ -398,9 +678,9 @@
         },
         {
             "id": 713,
-            "nom": "Direction la Maison des Sports pour les épreuves en intérieur (Trampoline, Handball et Badminton) !",
+            "nom": "Maison des Sports - Indoor",
             "type": "JO",
-            "description": "",
+            "description": "**Le Chaudron.**\nLa Maison des Sports vibre pour le basket et le hand. Cette navette courte distance fait la rotation incessante depuis le centre-ville. C'est le métronome des JO.",
             "stats": {
                 "nombre_arrets": 15,
                 "temps_trajet": "17 minutes",
@@ -409,9 +689,9 @@
         },
         {
             "id": 817,
-            "nom": "Pour les épreuves d'equi handi, direction l'hippodrome de Vichy-Bellerive !",
+            "nom": "Hippodrome de Vichy",
             "type": "JO",
-            "description": "",
+            "description": "**L'Élégante.**\nDirection Vichy, la reine des villes d'eaux. Chapeaux et tenues correctes exigées (non, on rigole, venez comme vous êtes). C'est la ligne la plus chic des JO.",
             "stats": {
                 "nombre_arrets": 2,
                 "temps_trajet": "7 minutes",
@@ -420,9 +700,9 @@
         },
         {
             "id": 813,
-            "nom": "La ligne directe pour la maison du Père Noël !",
+            "nom": "Navette Père Noël",
             "type": "Spéciale",
-            "description": "Au départ de la Gare SNCF rejoignez le village de Noël installé Place de Jaude ! \nHoraires d'ouverture du village : <ul><li>Du lundi au vendredi : de 12h à 22h (sauf le 24/12, fermeture à 18h)</li><li>Le samedi : de 10h à 1h</li><li>Le dimanche : de 12h à 21h</li></ul>\nVenez nombreux profiter des animations ainsi que de la Grande Roue !\nToute l'équipe de TCM vous souhaite de joyeuses fêtes de fin d'année !",
+            "description": "**Le Traîneau sur Roues.**\nUniquement en décembre ! Décorée de guirlandes, conduite par un lutin (ou un chauffeur avec un bonnet rouge). Distribution de papillotes autorisée à bord. C'est la magie de Noël version TCM.",
             "stats": {
                 "nombre_arrets": 10,
                 "temps_trajet": "13 minutes",
@@ -431,16 +711,20 @@
         },
         {
             "id": "BEN1",
-            "nom": "Jaude",
+            "nom": "Jaude - Cézeaux - Circulaire",
             "type": "Nocturne",
-            "description": "BEN1 est votre allié pour des nuits sereines. Il relie le cœur vibrant de la Place de Jaude au quartier des Cézeaux, en passant par les principaux lieux de vie nocturne. Profitez de vos soirées sans vous soucier du retour !<br><br><strong>Les arrêts desservis :</strong><ul class=\"list-disc list-inside pl-4\"><li>Place de Jaude</li><li>Pont de la Victoire</li><li>Gare SNCF</li><li>Musée d’Art Roger-Quilliot</li><li>Stade Marcel-Michelin</li><li>Montferrand</li><li>CHU Gabriel-Montpied</li><li>Campus des Cézeaux</li><li>Gare Routière</li><li>Hôtel de Ville</li><li>Parc Montjuzet</li></ul><br>Et n'oublie pas, c'est BEN qui te ramène !",
-            "terminus": ["Ligne circulaire via le campus des Cézeaux"],
+            "description": "**Le Hibou.**\nBEN1 veille sur vos nuits. C'est la ligne de la fête étudiante. Elle tourne en boucle entre les bars de Jaude et les résidences des Cézeaux.\n\n**Ambiance :**\nEntre 2h et 4h du matin, c'est le karaoké géant. Tout le monde chante (faux), tout le monde est copain. C'est l'esprit BEN.",
+             "terminus": ["Ligne circulaire via le campus des Cézeaux"],
             "circulation": {
-                "startHour": 21,
+                "startHour": 14,
                 "endHour": 5,
                 "default_days": [4, 5, 6],
                 "default_text": "Circule les jeudis, vendredis et samedis soirs.",
-                "frequency": 30,
+                "frequency": {
+                            "weekday": 52,
+                            "saturday": 42,
+                            "sunday_holiday": 69
+                        },
                 "special_periods": [
                     {
                         "start": "2025-07-05",
@@ -448,9 +732,9 @@
                         "text": "Horaires d'été",
                         "days": [1, 2, 3, 4, 5, 6, 0],
                         "frequency": {
-                            "weekday": 35,
-                            "saturday": 26,
-                            "sunday_holiday": 52
+                            "weekday": 52,
+                            "saturday": 42,
+                            "sunday_holiday": 69
                         }
                     }
                 ]
@@ -465,14 +749,18 @@
             "id": "BEN2",
             "nom": "Montferrand <> Chamalières",
             "type": "Nocturne",
-            "description": "Avec BEN2, déplacez-vous facilement entre Montferrand et Chamalières. Idéal pour les sorties entre amis ou pour rentrer après un dîner, il dessert des zones résidentielles et des lieux de divertissement.<br><br><strong>Les arrêts desservis :</strong><ul class=\"list-disc list-inside pl-4\"><li>Montferrand</li><li>Gare Routière</li><li>Préfecture</li><li>Hôtel de Ville</li><li>Gare SNCF</li><li>Pont de la Victoire</li><li>Cathédrale</li><li>Parc des Sports de Chamalières</li></ul><br>Et n'oublie pas, c'est BEN qui te ramène !",
-            "terminus": ["Direction Montferrand (via Gare SNCF de Clermont-Ferrand)", "Direction Chamalières (via Gare SNCF de Clermont-Ferrand)"],
+            "description": "**La Traversée Nocturne.**\nElle ramène les fêtards de la banlieue chic de Chamalières. Plus calme que sa cousine BEN1, c'est la ligne des discussions philosophiques de fin de soirée.",
+             "terminus": ["Direction Montferrand (via Gare SNCF de Clermont-Ferrand)", "Direction Chamalières (via Gare SNCF de Clermont-Ferrand)"],
             "circulation": {
-                "startHour": 21,
+                "startHour": 14,
                 "endHour": 5,
                 "default_days": [4, 5, 6],
                 "default_text": "Circule les jeudis, vendredis et samedis soirs.",
-                "frequency": 45,
+                "frequency": {
+                            "weekday": 41,
+                            "saturday": 41,
+                            "sunday_holiday": 41
+                        },
                 "special_periods": [
                     {
                         "start": "2025-07-05",
@@ -480,8 +768,8 @@
                         "text": "Horaires d'été",
                         "days": [1, 2, 3, 4, 5, 6, 0],
                         "frequency": {
-                            "weekday": 21,
-                            "saturday": 21,
+                            "weekday": 16,
+                            "saturday": 41,
                             "sunday_holiday": 41
                         }
                     }
@@ -491,6 +779,43 @@
                 "nombre_arrets": 35,
                 "temps_trajet": "45 minutes",
                 "longueur_ligne": "10 km"
+            }
+        },
+        {
+            "id": "BEN3",
+            "nom": "Jaude <> Aubière",
+            "type": "Nocturne",
+            "description": "**La Sudiste de Nuit.**\nPour ceux qui habitent Aubière et ont raté le dernier tram A. BEN3 est votre sauveur. \n\n**Héros :**\nLe chauffeur de BEN3 mérite une médaille. Il connaît tous ses passagers réguliers et attend parfois 30 secondes si il voit quelqu'un courir en sortant du bar 'Le Verlaine'.",
+             "terminus": ["Direction Jaude (via Gare SNCF de Clermont-Ferrand)", "Direction Aubière (via Gare SNCF de Clermont-Ferrand)"],
+            "parkings": ["clinique"],
+            "circulation": {
+                "startHour": 14,
+                "endHour": 5,
+                "default_days": [4, 5, 6],
+                "default_text": "Circule les jeudis, vendredis et samedis soirs.",
+                "frequency": {
+                            "weekday": 56,
+                            "saturday": 56,
+                            "sunday_holiday": 56
+                        },
+                "special_periods": [
+                    {
+                        "start": "2025-07-05",
+                        "end": "2025-08-31",
+                        "text": "Horaires d'été",
+                        "days": [1, 2, 3, 4, 5, 6, 0],
+                        "frequency": {
+                            "weekday": 56,
+                            "saturday": 56,
+                            "sunday_holiday": 56
+                        }
+                    }
+                ]
+            },
+            "stats": {
+                "nombre_arrets": 20,
+                "temps_trajet": "35 minutes",
+                "longueur_ligne": "8 km"
             }
         }
     ]

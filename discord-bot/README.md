@@ -1,0 +1,103 @@
+# Bot Discord des compagnies
+
+Bot Discord (Node.js, discord.js v14, commandes slash) qui rassemble les compagnies ferroviaires d'amis jouant à Train Empire.
+
+| Commande | Rôle |
+|---|---|
+| `/gare gare:… [type] [compagnie] [nombre]` | Panneau de gare **départs / arrivées** (image générée, style afficheur original : basalte et lave), avec compagnie, voie et retard. |
+| `/itineraire depart:… arrivee:… [heure]` | Recherche de trajet **mêlant toutes les compagnies**, avec correspondances (temps mini par gare, liaisons à pied). Jusqu'à 3 propositions. Affiche aussi le **prix** du trajet (2de et 1re), calculé comme sur le site : prorata du temps de trajet par tronçon, minimum 2,50 €, somme des tronçons. |
+| `/correspondances gare:… [attente] [meme_compagnie]` | Pour chaque arrivée à une gare, les départs atteignables d'une **autre compagnie** (temps mini de correspondance respecté), avec voie. |
+| `/retards [compagnie] [minutes]` | Trains en retard en ce moment, avec ponctualité par compagnie. |
+| `/en-ligne [compagnie]` | Trains en circulation, **placés sur une carte** (position interpolée entre deux gares, contour rouge si retard). |
+| `/carte [compagnie]` | Carte du réseau : liaisons par compagnie, gares principales nommées. |
+| `/flotte [compagnie]` | Matériel roulant (`getCompanyEngines`) : modèles, quantités et **galerie d'images**. L'image est celle que l'API renvoie pour la compagnie : la **livrée personnalisée** (`…/matos/co<id>/<n>.png`) quand elle existe, sinon l'image du jeu (`…/matos/<n>.png`) ; les livrées perso sont repérées par un badge. |
+| `/train numero:1101` | Fiche d'un train : arrêts, matériel, prix. |
+| `/compagnies` | État des API (visible de vous seul). |
+| `/spot` | Équivalent du dépôt [SpoTE](https://github.com/Cyber-Thibaut/SpoTE) : capture `SPOT_URL` en 1200×484 et poste l'image. |
+
+## Installation
+
+```bash
+cd discord-bot
+npm install            # installe aussi le Chromium de Playwright (panneaux et /spot)
+cp .env.example .env   # puis remplir
+npm run deploy         # enregistre les commandes slash (une seule fois, ou à chaque changement)
+npm start
+```
+
+Prérequis : Node 20 ou plus. Sur un serveur Linux nu, installez les dépendances du navigateur : `npx playwright install --with-deps chromium`.
+
+### Créer le bot Discord
+1. <https://discord.com/developers/applications> → *New Application* → onglet **Bot** → *Reset Token* → `DISCORD_TOKEN`.
+2. L'*Application ID* (onglet General Information) → `DISCORD_CLIENT_ID`.
+3. Invitation : *OAuth2 → URL Generator*, cases `bot` et `applications.commands`, permissions *Send Messages*, *Embed Links*, *Attach Files*.
+4. Aucun intent privilégié n'est nécessaire.
+5. Pour tester, mettez l'id de votre serveur dans `DISCORD_GUILD_ID` : les commandes apparaissent tout de suite (les commandes globales peuvent prendre un moment).
+
+### Brancher les compagnies
+Dans `.env`, jusqu'à 8 blocs `COMPANY_n_NAME` / `COMPANY_n_KEY` / `COMPANY_n_COLOR`. Chaque clé est celle de la société concernée : le bot appelle `getTrajects` de l'[API Train Empire](https://train-empire.com/api/doc/) et regroupe les tronçons en trains, exactement comme `api/arverne.js` du site (numéro `name`, tronçons du même jour, etc.). Les clés ne sont lues que depuis `.env`, jamais écrites dans le code ni envoyées ailleurs qu'à Train Empire.
+
+Si une compagnie possède déjà un relais au format `docs/arverne/CONTRAT.md`, renseignez `COMPANY_n_URL` : le bot lira `circulations` à cette adresse (la clé, si fournie, est passée en paramètre `auth`).
+
+Une API qui tombe n'arrête pas le bot : ses dernières données sont conservées et le bas de l'embed signale l'indisponibilité. Sans aucune clé, `DEMO=1` utilise `data/demo.json`.
+
+### Gares, voies, correspondances
+Dans le dépôt TCM, le bot lit directement `data/arverne/gares.json` (le même fichier que le site) ; la copie `discord-bot/data/gares.json` ne sert que si le dossier est utilisé seul. Le panneau `/gare` affiche sous le titre le nombre de voies à quai, de quais et la longueur du quai maximal quand la gare les connaît (`voies_quai`, `quais`, `longueur_quai_max`). Une voie configurée n'existant pas à quai est écartée, et une gare sans voie configurée reçoit une voie plausible (une par sens sur une gare à 2 voies, sinon répartition stable selon le numéro du train).
+
+Même format que `data/arverne/gares.json` du site : nom, ville, voie par axe, `correspondance_min`. Pour relier deux gares proches (ex. Paris), ajoutez à la racine :
+
+```json
+"a_pied": [["Paris Gare de Lyon", "Paris Nord", 25]]
+```
+
+Pour **toutes** les gares (pas seulement celles du réseau Arverne), voies à quai, quais et longueur de quai viennent de la liste réelle des quais SNCF (`data/quais-sncf.json`, 2 297 gares). Quelques gares du jeu en sont absentes (Brive, Millau, Limoges-Bénédictins, Genève…) : le panneau n'affiche alors pas ces informations.
+
+Les gares sont rapprochées par nom (sans accents ni ponctuation, « Saint » = « St ») : deux compagnies qui écrivent la même gare de la même façon sont connectées automatiquement.
+
+### Cartes
+Les cartes sont dessinées par le bot (pas de fond de carte externe). Les gares du jeu sont placées par leurs coordonnées, dans cet ordre : `data/arverne/gares.json`, liste SNCF, **liste des gares européennes** (`data/gares-europe.json`, 61 500 noms dans toute l'Europe), puis `data/coords-extra.json`. Un nom présent dans plusieurs pays est départagé par une autre gare du même train. Les points de fond dessinent l'Europe. Une gare sans position n'apparaît pas sur la carte ; elle est signalée en bas de l'embed.
+
+`data/gares-europe.json` est généré à partir du fichier [`train_stations_europe.csv`](https://github.com/KJSDR/EU-trains/blob/main/train_stations_europe.csv), tiré du jeu de données Kaggle « Train stations in Europe » de headsortails (qualité des données non garantie, licence à vérifier avant tout usage hors de ce projet) :
+
+```bash
+curl -o /tmp/stations.csv https://raw.githubusercontent.com/KJSDR/EU-trains/refs/heads/main/train_stations_europe.csv
+node scripts/build-gares-europe.js /tmp/stations.csv
+```
+
+## Mise à jour des commandes
+Quand une version ajoute des commandes, relancez `npm run deploy` une fois puis redémarrez le bot.
+
+## Limites connues
+- L'API ne donne ni voie ni quai : la voie vient de `gares.json` (les gares inconnues n'en affichent pas).
+- Le retard n'est connu qu'à l'arrivée terminus ; il est appliqué à tous les arrêts d'un train en circulation. L'itinéraire se base sur l'horaire prévu.
+- L'horizon est celui de l'API (aujourd'hui et demain).
+- `/en-ligne` : la position est une estimation entre deux gares (l'API ne donne pas de position GPS) ; un train que le jeu ne signale pas en circulation mais qui devrait rouler selon l'horaire est marqué ≈.
+- `/flotte` : sans accès direct à l'API d'une compagnie (relais `COMPANY_n_URL`), les rames sont déduites des horaires, sans quantité.
+
+## Hébergement
+Pas à pas pour un Raspberry Pi : [INSTALL-RASPBERRY.md](INSTALL-RASPBERRY.md).
+
+Le bot garde une connexion websocket ouverte en permanence : il lui faut un processus qui tourne 24 h/24. **L'hébergement mutualisé (o2switch) ne convient pas**, il coupe les processus de longue durée. Le Chromium des panneaux demande environ 512 Mo de RAM.
+
+| Option | Coût indicatif | Remarques |
+|---|---|---|
+| **Petit VPS** (Hetzner CX22, OVH, Scaleway) | 4 à 6 €/mois | Le plus simple et le plus stable. `npm i`, puis `pm2 start src/index.js --name tcm-bot` ou un service systemd (`Restart=always`). |
+| **Railway** | environ 5 $/mois d'usage | Déploiement depuis GitHub, dossier racine `discord-bot`, variables d'environnement dans l'interface. Playwright : image Docker conseillée. |
+| **Fly.io** | quelques euros/mois | `fly launch` avec le Dockerfile ci-dessous, une machine de 1 Go, `fly secrets set DISCORD_TOKEN=…`. |
+| Un PC ou un Raspberry Pi 4/5 à la maison | 0 € | Fonctionne très bien tant qu'il reste allumé. |
+
+Dockerfile prêt à l'emploi (base officielle avec Chromium) :
+
+```dockerfile
+FROM mcr.microsoft.com/playwright:v1.48.0-jammy
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --omit=dev
+COPY . .
+CMD ["node", "src/index.js"]
+```
+
+(Alignez le numéro de version de l'image sur celui de `playwright` dans `package-lock.json`.)
+
+## Tests
+`npm test` : tests du moteur d'itinéraires (correspondances inter-compagnies, temps mini, liaisons à pied).

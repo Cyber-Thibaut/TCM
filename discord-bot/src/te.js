@@ -1,0 +1,155 @@
+"use strict";
+/* Lecture d'une compagnie : API Train Empire (getTrajects) ou relais au format Arverne.
+   La logique de regroupement des tronçons en trains est celle de api/arverne.js du site. */
+const { TE_BASE } = require("./config");
+const { sansAccent } = require("./temps");
+
+const min = (hhmm) => {
+  const m = /^(\d{1,2}):(\d{2})/.exec(hhmm || "");
+  return m ? +m[1] * 60 + +m[2] : null;
+};
+const prix = (s) => {
+  const n = parseFloat(String(s || "0").replace(/\s/g, "").replace(",", "."));
+  return Number.isFinite(n) ? n : 0;
+};
+const GAMMES = { 1: "express", 2: "regio", 3: "navette", 4: "nuit" };
+function gammeDe(service, numero) {
+  const s = sansAccent(service).toLowerCase();
+  if (s.startsWith("express")) return "express";
+  if (s.startsWith("regio")) return "regio";
+  if (s.startsWith("navette")) return "navette";
+  if (s.startsWith("nuit")) return "nuit";
+  return (numero && GAMMES[numero[0]]) || "autre";
+}
+
+/* Certaines API renvoient des apostrophes échappées (« St-Georges-d\\\'Aurac ») */
+const propre = (x) => (x == null ? x : String(x).replace(/\\+(['"])/g, "$1"));
+
+/* Les arrêts intermédiaires n'ont pas d'heure dans l'API : on l'estime au prorata entre
+   les deux arrêts horodatés qui les encadrent (marqués estime: true). */
+function estimer(arrets) {
+  const t = arrets.map((a) => min(a.depart) ?? min(a.arrivee));
+  for (let i = 1; i < arrets.length - 1; i++) {
+    if (t[i] != null) continue;
+    let p = i - 1; while (p >= 0 && t[p] == null) p--;
+    let n = i + 1; while (n < arrets.length && t[n] == null) n++;
+    if (p < 0 || n >= arrets.length) continue;
+    let tp = t[p], tn = min(arrets[n].arrivee) ?? t[n];
+    if (tn < tp) tn += 1440;
+    const m = Math.round(tp + ((tn - tp) * (i - p)) / (n - p)) % 1440;
+    const h = String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+    arrets[i].arrivee = arrets[i].depart = h;
+    arrets[i].estime = true;
+  }
+}
+
+function regrouper(troncons) {
+  troncons = (troncons || []).map((t) => t && { ...t, name: propre(t.name), from: propre(t.from), to: propre(t.to), intermediate: propre(t.intermediate) });
+  const groupes = new Map();
+  for (const t of troncons) {
+    if (!t || (t.type && t.type !== "v")) continue;
+    const nom = String(t.name || "").trim() || "sans-nom-" + t.innerID;
+    const jour = +t.day || 0;
+    const cle = nom + "|" + jour;
+    if (!groupes.has(cle)) groupes.set(cle, { nom, jour, troncons: [] });
+    groupes.get(cle).troncons.push(t);
+  }
+  const circulations = [];
+  for (const g of groupes.values()) {
+    const ts = g.troncons;
+    const gares = (t) => [t.from, ...(t.intermediate && t.intermediate !== "direct" ? String(t.intermediate).split(/\s*;\s*|\s+-\s+/).filter(Boolean) : []), t.to].map((x) => String(x).trim());
+    let ordre = [];
+    for (const t of [...ts].sort((a, b) => gares(b).length - gares(a).length)) {
+      const gs = gares(t);
+      if (!ordre.length) ordre = gs;
+      else
+        for (let i = 0; i < gs.length; i++) {
+          if (ordre.includes(gs[i])) continue;
+          const avant = gs.slice(0, i).reverse().find((x) => ordre.includes(x));
+          const apres = gs.slice(i + 1).find((x) => ordre.includes(x));
+          if (avant) ordre.splice(ordre.indexOf(avant) + 1, 0, gs[i]);
+          else if (apres) ordre.splice(ordre.indexOf(apres), 0, gs[i]);
+          else ordre.push(gs[i]);
+        }
+    }
+    const arrets = ordre.map((gare) => ({ gare, arrivee: null, depart: null }));
+    const A = Object.fromEntries(arrets.map((a) => [a.gare, a]));
+    for (const t of ts) {
+      const d = A[String(t.from).trim()], a = A[String(t.to).trim()];
+      if (d && t.departure && (!d.depart || min(t.departure) < min(d.depart))) d.depart = t.departure;
+      if (a && t.arrival && (!a.arrivee || min(t.arrival) > min(a.arrivee))) a.arrivee = t.arrival;
+    }
+    arrets[0].arrivee = null;
+    arrets[arrets.length - 1].depart = null;
+    estimer(arrets);
+    const principal = ts.find((t) => String(t.from).trim() === ordre[0] && String(t.to).trim() === ordre[ordre.length - 1]) || ts[0];
+    const numero = (/(?:^|\D)([1-4]\d{3})(?!\d)/.exec(g.nom) || [])[1] || null;
+    const axe = numero && GAMMES[numero[0]] ? +numero[1] : null;
+    const sens = numero && GAMMES[numero[0]] ? (+numero[3] % 2 ? "depuis_clermont" : "vers_clermont") : null;
+    const term = ts.find((t) => String(t.to).trim() === ordre[ordre.length - 1] && t.arrivalR);
+    let retard = null;
+    if (term && term.arrival) {
+      let r = min(term.arrivalR) - min(term.arrival);
+      if (r < -720) r += 1440;
+      if (r > 720) r -= 1440;
+      retard = r;
+    }
+    circulations.push({
+      id: (numero || g.nom.replace(/\W+/g, "-")) + "-" + g.jour,
+      numero: numero || g.nom,
+      nom: g.nom,
+      gamme: gammeDe(principal.service, numero),
+      service: principal.service || null,
+      axe, sens, jour: g.jour,
+      materiel: principal.trainset || null,
+      prix: { premiere: prix(principal.price1), seconde: prix(principal.price2) },
+      en_circulation: ts.some((t) => String(t.ongoing) === "1"),
+      retard,
+      arrets,
+    });
+  }
+  return circulations;
+}
+
+const DELAI_MS = (+process.env.API_TIMEOUT_SECONDS || 45) * 1000;
+
+async function getJson(url) {
+  const r = await fetch(url, { headers: { accept: "application/json" }, signal: AbortSignal.timeout(DELAI_MS) });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  const txt = await r.text();
+  try { return JSON.parse(txt); } catch { throw new Error("réponse illisible"); }
+}
+
+/* → liste de circulations au format du contrat, pour une compagnie */
+async function lire(compagnie) {
+  if (compagnie.url) {
+    const u = new URL(compagnie.url);
+    if (compagnie.cle) u.searchParams.set("auth", compagnie.cle);
+    const j = await getJson(u);
+    return Array.isArray(j.circulations) ? j.circulations : [];
+  }
+  const u = new URL("getTrajects.php", TE_BASE);
+  u.searchParams.set("auth", compagnie.cle);
+  u.searchParams.set("limit", "1000");
+  const j = await getJson(u);
+  if (!Array.isArray(j)) throw new Error(j && (j.error || j.erreur) ? String(j.error || j.erreur) : "réponse inattendue");
+  return regrouper(j);
+}
+
+/* Flotte de la compagnie (getCompanyEngines) → [{ id, nom, quantite, img }] ; null si pas d'API directe */
+async function flotte(compagnie) {
+  if (compagnie.url || !compagnie.cle) return null;
+  const u = new URL("getCompanyEngines.php", TE_BASE);
+  u.searchParams.set("auth", compagnie.cle);
+  u.searchParams.set("noPic", "1");
+  const j = await getJson(u);
+  if (!Array.isArray(j)) throw new Error("réponse inattendue");
+  return j.map((e) => {
+    /* img = image de l'engin « pour la compagnie » : livrée personnalisée (…/matos/co<id>/<n>.png) si elle existe */
+    let img = null;
+    try { img = e.img ? new URL(e.img, "https://www.train-empire.com/fr/matos/").href : null; } catch { /* URL illisible */ }
+    return { id: e.id, nom: propre(e.name), quantite: +e.quant || 0, img, perso: !!img && /\/matos\/co\d+\//.test(img) };
+  });
+}
+
+module.exports = { lire, regrouper, flotte };

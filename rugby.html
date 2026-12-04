@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Rugby 2027 — Six Nations et Coupe du monde avec TCM</title>
+    <meta
+      name="description"
+      content="Tournoi des Six Nations, Tournoi féminin et Coupe du monde 2027 : tous les matchs des Bleus et des Bleues en fan zone place de Jaude, et un réseau TCM calé sur le coup d'envoi."
+    />
+    <meta name="theme-color" content="#204BFE" />
+    <link rel="icon" href="/img/TCM.svg" type="image/svg+xml" />
+    <link rel="icon" href="/img/icones/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/img/icones/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Transport Clermont Métropole" />
+    <meta property="og:title" content="Rugby 2027 — tous derrière les Bleus avec TCM" />
+    <meta
+      property="og:description"
+      content="Six Nations, Tournoi féminin et Coupe du monde : le calendrier des Bleus, la fan zone place de Jaude et le réseau calé sur le coup d'envoi."
+    />
+    <meta property="og:image" content="https://tcm-mobilite.vercel.app/img/partage/rugby.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/assets/fonts/CitroenType-Black.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/CitroenType-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/dist/output.css" />
+    <script>
+      try {
+        var t = localStorage.getItem("tcm-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "light");
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    </script>
+    <script src="https://kit.fontawesome.com/d8bf012a3e.js" crossorigin="anonymous" defer></script>
+    <script src="/assets/js/site.js" defer></script>
+    <script src="/assets/js/pages/rugby.js" defer></script>
+  </head>
+  <body>
+    <div id="entete-site"></div>
+    <main id="contenu">
+      <!-- ============ HÉROS ============ -->
+      <section class="trame relative overflow-hidden bg-tcm-950 text-white" style="--courbes-pos: 80% 35%">
+        <svg
+          class="pointer-events-none absolute -right-40 -top-24 hidden h-[52rem] w-[52rem] text-white/[0.06] lg:block"
+          viewBox="0 0 400 400"
+          fill="none"
+          stroke="currentColor"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <g transform="translate(200 200) rotate(-32)">
+            <ellipse rx="172" ry="106" stroke-width="3" />
+            <ellipse rx="136" ry="81" stroke-width="2.4" />
+            <ellipse rx="100" ry="56" stroke-width="2" />
+            <ellipse rx="64" ry="32" stroke-width="1.6" />
+            <path d="M-46 0H46M-33-12v24M-11-12v24M11-12v24M33-12v24" stroke-width="3" />
+          </g>
+        </svg>
+        <div class="conteneur relative grid gap-12 py-14 sm:py-20 lg:grid-cols-12">
+          <div class="flex flex-col lg:col-span-7">
+            <nav class="text-[11px] font-bold uppercase tracking-[0.18em] text-white/50" aria-label="Fil d'Ariane">
+              <a href="/index.html" class="hover:text-white">Accueil</a> <span class="mx-2">/</span> <span class="text-white">Rugby 2027</span>
+            </nav>
+            <p class="index-section mt-10 !text-volt">Saison rugby 2027</p>
+            <h1 class="mt-5 text-6xl uppercase leading-[0.86] tracking-[-0.035em] sm:text-8xl xl:text-[7.5rem]">
+              Tous<br />derrière<br /><span class="text-volt">les Bleus</span>
+            </h1>
+            <p class="mt-8 max-w-xl text-lg text-white/70">
+              Six Nations, Tournoi féminin, Coupe du monde en Australie : chaque match du XV de France se vit en fan zone place de Jaude, avec un réseau calé
+              sur le coup d'envoi.
+            </p>
+            <div class="mt-10 flex flex-wrap gap-3">
+              <a href="#calendrier" class="bouton-volt">Le calendrier<i class="fa-solid fa-arrow-right"></i></a>
+              <a href="#fan-zone" class="bouton border border-white/30 text-white hover:bg-white hover:text-tcm-950">Venir en fan zone</a>
+            </div>
+          </div>
+          <div class="self-end lg:col-span-5">
+            <div id="r-prochain" class="relative bg-white p-6 text-tcm-950 shadow-flotte tuile-l sm:p-8" aria-live="polite">
+              <div class="squelette h-64 tuile-m"></div>
+            </div>
+          </div>
+        </div>
+        <div class="conteneur relative pb-14 sm:pb-20">
+          <ol
+            id="r-saison"
+            class="grid gap-px overflow-hidden border border-white/15 bg-white/15 tuile-m md:grid-cols-3"
+            aria-label="Les trois rendez-vous de 2027"
+          ></ol>
+        </div>
+      </section>
+
+      <!-- ============ CALENDRIER ============ -->
+      <section id="calendrier" class="conteneur py-16 sm:py-24" aria-labelledby="t-cal">
+        <div class="flex flex-col justify-between gap-6 border-b border-encre pb-6 lg:flex-row lg:items-end">
+          <div>
+            <p class="index-section">01 — Calendrier</p>
+            <h2 id="t-cal" class="titre-section mt-4">Tous les matchs<br />des Bleus et des Bleues</h2>
+          </div>
+          <div class="rail -mx-4 flex gap-1 overflow-x-auto px-4 sm:mx-0 sm:px-0" role="tablist" aria-label="Compétition" id="r-filtres"></div>
+        </div>
+        <div id="r-matchs" class="mt-2"></div>
+        <p class="mt-6 text-xs text-doux">
+          <i class="fa-solid fa-circle-info mr-1"></i>Heures de Paris. Calendrier officiel publié par World Rugby et Six Nations Rugby, sous réserve de
+          modification. Les stades des matchs à domicile des Bleues seront annoncés par la Fédération française de rugby.
+        </p>
+      </section>
+
+      <!-- ============ FAN ZONE ============ -->
+      <section id="fan-zone" class="border-y border-trait bg-carte" aria-labelledby="t-fz">
+        <div class="conteneur grid gap-10 py-16 sm:py-20 lg:grid-cols-12">
+          <div class="lg:col-span-5">
+            <p class="index-section">02 — Fan zone</p>
+            <h2 id="t-fz" class="titre-section mt-4">Place de Jaude,<br />écran géant</h2>
+            <p id="r-fz-texte" class="mt-6 text-lg text-doux"></p>
+            <ul class="mt-8 border-t border-encre">
+              <li class="flex items-center gap-4 border-b border-trait py-4">
+                <i class="fa-solid fa-door-open w-6 text-center text-xl text-tcm-600 dark:text-tcm-300"></i>
+                <span
+                  ><span class="block font-bold">Ouverture 1 h 30 avant le coup d'envoi</span
+                  ><span class="text-sm text-doux">Entrée libre, dans la limite des places</span></span
+                >
+              </li>
+              <li class="flex items-center gap-4 border-b border-trait py-4">
+                <i class="fa-solid fa-ticket w-6 text-center text-xl text-tcm-600 dark:text-tcm-300"></i>
+                <span
+                  ><span class="block font-bold" id="r-billet">Ticket liberté, 24 h illimitées</span
+                  ><span class="text-sm text-doux">L'aller, le retour et la troisième mi-temps</span></span
+                >
+              </li>
+              <li class="flex items-start gap-4 border-b border-trait py-4">
+                <i class="fa-solid fa-route mt-1 w-6 text-center text-xl text-tcm-600 dark:text-tcm-300"></i>
+                <span class="min-w-0"
+                  ><span class="block font-bold">Lignes à l'arrêt Place de Jaude</span><span id="r-fz-lignes" class="mt-2 flex flex-wrap gap-1"></span
+                ></span>
+              </li>
+            </ul>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a id="r-fz-iti" href="/itineraire.html" class="bouton-plein">Y aller<i class="fa-solid fa-arrow-right"></i></a>
+              <a id="r-fz-arret" href="/reseau.html" class="bouton-ligne">Prochains passages</a>
+            </div>
+          </div>
+          <div class="lg:col-span-7">
+            <div id="r-carte" class="h-[26rem] overflow-hidden border border-trait tuile-l lg:h-full lg:min-h-[32rem]"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ LE RÉSEAU LES JOURS DE MATCH ============ -->
+      <section class="conteneur py-16 sm:py-24" aria-labelledby="t-res">
+        <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div class="lg:col-span-7">
+            <p class="index-section">03 — Le réseau</p>
+            <h2 id="t-res" class="titre-section mt-4">Un réseau calé<br />sur le coup d'envoi</h2>
+          </div>
+          <p class="text-doux lg:col-span-5">
+            Matins de Coupe du monde, soirées de Tournoi ou grand match au Michelin : l'offre suit l'horaire du match, pas l'inverse. Les renforts de chaque
+            rencontre sont affichés dans le calendrier.
+          </p>
+        </div>
+        <div id="r-dispositifs" class="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4"></div>
+        <div class="mt-4 grid gap-4 lg:grid-cols-12">
+          <div class="carte flex flex-col justify-between gap-6 p-6 sm:p-8 lg:col-span-8">
+            <div>
+              <p class="surtitre">Stade Marcel-Michelin</p>
+              <p id="r-stade-texte" class="mt-3 text-lg"></p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="text-sm font-bold text-doux">Desservi par</span><span id="r-stade-lignes" class="flex flex-wrap gap-1"></span>
+            </div>
+          </div>
+          <a href="/trafic.html" class="group flex flex-col justify-between gap-8 p-6 text-white fond-signal tuile-m sm:p-8 lg:col-span-4">
+            <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+            <span
+              ><span class="block text-xl font-black uppercase leading-tight">Avant de partir,<br />l'info trafic</span
+              ><span class="appel mt-3 inline-flex items-center gap-2 text-sm font-bold"
+                >Les renforts et déviations du jour<i class="fa-solid fa-arrow-right"></i></span
+            ></span>
+          </a>
+        </div>
+      </section>
+    </main>
+    <div id="pied-site"></div>
+  </body>
+</html>

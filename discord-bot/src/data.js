@@ -1,0 +1,218 @@
+"use strict";
+const fs = require("fs");
+const path = require("path");
+const config = require("./config");
+const te = require("./te");
+const { cleGare, parseHeure } = require("./temps");
+
+/* Dans le dépôt TCM on lit directement data/arverne/gares.json (même fichier que le site, jamais de dérive) ;
+   sinon (dossier copié seul) on prend la copie data/gares.json. */
+const FICHIER_SITE = path.join(__dirname, "../../data/arverne/gares.json");
+const gares = JSON.parse(fs.readFileSync(fs.existsSync(FICHIER_SITE) ? FICHIER_SITE : path.join(__dirname, "../data/gares.json"), "utf8"));
+const demo = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/demo.json"), "utf8"));
+
+/* Liste réelle des quais SNCF (2 297 gares) : voies à quai, quais, longueur du plus long quai, position. */
+const quaisSncf = new Map(
+  Object.entries(JSON.parse(fs.readFileSync(path.join(__dirname, "../data/quais-sncf.json"), "utf8")).gares).map(([k, v]) => [cleGare(k), v])
+);
+
+/* Gares dont le nom du jeu diffère de celui de la liste SNCF */
+const ALIAS_QUAIS = { [cleGare("Paris Nord")]: cleGare("Paris-Nord-Surface") };
+
+const coordsExtra = new Map(
+  Object.entries(JSON.parse(fs.readFileSync(path.join(__dirname, "../data/coords-extra.json"), "utf8"))).filter(([k]) => k[0] !== "_").map(([k, v]) => [cleGare(k), v])
+);
+
+const COMPAGNIE_DEMO = { id: "arverne", nom: "Arverne", cle: "", url: null, couleur: "#C8461C" };
+
+/* Circulation du contrat → circulation avec heures absolues (minutes depuis minuit du jour 0). */
+function normaliser(c, compagnie) {
+  let prec = c.jour * 1440 - 1;
+  const arrets = [];
+  for (const a of c.arrets || []) {
+    let arr = parseHeure(a.arrivee), dep = parseHeure(a.depart);
+    const mettre = (m) => {
+      if (m == null) return null;
+      let x = Math.floor(prec / 1440) * 1440 + (m % 1440);
+      if (x < prec) x += 1440;
+      prec = x;
+      return x;
+    };
+    arr = mettre(arr);
+    dep = mettre(dep);
+    arrets.push({ gare: a.gare, cle: cleGare(a.gare), arr, dep, estime: !!a.estime });
+  }
+  return { ...c, compagnie, arrets };
+}
+
+/* Gares → nom d'affichage, voies, quais. data/arverne/gares.json (gares du réseau Arverne : voies par axe,
+   correspondances) complété pour TOUTES les gares par la liste réelle des quais SNCF. */
+function fiche(nom) {
+  const k = cleGare(nom);
+  let f = { nom };
+  for (const [n, g] of Object.entries(gares.gares)) if (cleGare(n) === k || cleGare(g.nom || "") === k) { f = { ...g, nom: g.nom || n }; break; }
+  const q = quaisSncf.get(k) || quaisSncf.get(ALIAS_QUAIS[k]);
+  if (q) {
+    if (!f.voies_quai) f.voies_quai = q.v;
+    if (!f.quais) f.quais = q.q;
+    if (!f.longueur_quai_max) f.longueur_quai_max = q.l;
+    if (f.lat == null) { f.lat = q.la; f.lon = q.lo; }
+  }
+  return f;
+}
+/* Gares européennes (data/gares-europe.json, voir scripts/build-gares-europe.js) : chargées à la demande. */
+let europe = null;
+function lireEurope() {
+  if (europe) return europe;
+  try {
+    const j = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/gares-europe.json"), "utf8"));
+    europe = { gares: new Map(Object.entries(j.gares)), fond: j.fond || [] };
+  } catch {
+    europe = { gares: new Map(), fond: [] };
+  }
+  return europe;
+}
+
+const distance2 = (a, b) => (a[0] - b[0]) ** 2 + ((a[1] - b[1]) * Math.cos((a[0] * Math.PI) / 180)) ** 2;
+
+/* Position [lat, lon] d'une gare, ou null. Ordre : gares.json, liste SNCF, liste européenne, positions
+   approximatives. Un nom présent dans plusieurs pays (liste européenne) est départagé par `ref` : la
+   position d'une autre gare du même train. */
+function coordonnees(nom, ref = null) {
+  const f = fiche(nom);
+  if (f.lat != null && f.lon != null) return [f.lat, f.lon];
+  const k = cleGare(nom);
+  const eu = lireEurope().gares.get(k);
+  if (eu && eu.length) {
+    const c = ref && eu.length > 1 ? [...eu].sort((x, y) => distance2(x, ref) - distance2(y, ref))[0] : eu[0];
+    return [c[0], c[1]];
+  }
+  return coordsExtra.get(k) || null;
+}
+
+/* Points de fond des cartes : l'Europe (liste européenne), sinon les gares SNCF */
+const pointsFond = () => {
+  const e = lireEurope().fond;
+  return e.length ? e : [...quaisSncf.values()].map((q) => [q.la, q.lo]);
+};
+
+/* Voie d'un train en gare. La voie configurée (par axe) est gardée si elle existe réellement à quai ;
+   sinon, ou si la gare n'a pas de voie configurée, on en choisit une plausible parmi les voies à quai :
+   gare à 2 voies = une voie par sens, sinon répartition stable selon le numéro du train. */
+function voie(gare, circ) {
+  const f = fiche(gare);
+  const n = f.voies_quai;
+  const cfg = f.voies ? f.voies[String(circ.axe)] || f.voies["*"] || null : null;
+  if (cfg && (!n || !/^\d+$/.test(String(cfg)) || +cfg <= n)) return String(cfg);
+  if (!n) return cfg ? String(cfg) : null;
+  if (n === 1) return "1";
+  const num = parseInt(circ.numero, 10) || 0;
+  if (n === 2) return circ.sens === "vers_clermont" ? "2" : circ.sens === "depuis_clermont" ? "1" : String((num % 2) + 1);
+  return String(((num * 7 + (circ.axe || 0)) % n) + 1);
+}
+
+/* « 8 voies à quai · 4 quais · quai max 498 m » (null si inconnu) */
+function infosQuais(gare) {
+  const f = fiche(gare);
+  const p = [];
+  if (f.voies_quai) p.push(`${f.voies_quai} voie${f.voies_quai > 1 ? "s" : ""} à quai`);
+  if (f.quais) p.push(`${f.quais} quai${f.quais > 1 ? "s" : ""}`);
+  if (f.longueur_quai_max) p.push(`quai max ${f.longueur_quai_max} m`);
+  return p.length ? p.join(" · ") : null;
+}
+
+function correspondanceMin(cle) {
+  for (const [n, g] of Object.entries(gares.gares)) if (cleGare(n) === cle && g.correspondance_min) return g.correspondance_min;
+  return gares.correspondance_min || 6;
+}
+
+let cache = null;
+let enCours = null;
+const VIDE = { genere: 0, circulations: [], compagnies: [] };
+
+/* → { genere, circulations, compagnies: [{...compagnie, ok, erreur, n}] }
+   Certaines API mettent 20 à 30 s : on sert le cache existant tout de suite et on le
+   rafraîchit en arrière-plan quand il est périmé. Seul le tout premier chargement attend. */
+async function charger(force = false) {
+  if (!force && cache) {
+    if (Date.now() - cache.t >= config.cacheMs) rafraichir().catch(() => {});
+    return cache.val;
+  }
+  return rafraichir();
+}
+
+/* Pour l'autocomplétion (Discord exige une réponse en 3 s) : jamais d'attente. */
+function instantane() {
+  if (!cache || Date.now() - cache.t >= config.cacheMs) rafraichir().catch(() => {});
+  return cache ? cache.val : VIDE;
+}
+
+function rafraichir() {
+  if (!enCours) enCours = recharger().finally(() => { enCours = null; });
+  return enCours;
+}
+
+async function recharger() {
+  const liste = config.compagnies.length ? config.compagnies : config.demo ? [COMPAGNIE_DEMO] : [];
+  const resultats = await Promise.all(
+    liste.map(async (co) => {
+      try {
+        const brut = config.compagnies.length ? await te.lire(co) : demo.circulations;
+        const circ = brut.map((c) => normaliser(c, co));
+        return { co: { ...co, ok: true, n: circ.length }, circ };
+      } catch (e) {
+        const ancien = cache && cache.val.circulations.filter((c) => c.compagnie.id === co.id);
+        return { co: { ...co, ok: false, erreur: e.message, n: ancien ? ancien.length : 0, perime: !!(ancien && ancien.length) }, circ: ancien || [] };
+      }
+    })
+  );
+  const val = {
+    genere: Date.now(),
+    circulations: resultats.flatMap((r) => r.circ),
+    compagnies: resultats.map((r) => r.co),
+  };
+  cache = { t: Date.now(), val };
+  return val;
+}
+
+/* Flottes (getCompanyEngines), en cache 10 min ; sans accès direct, rames déduites des horaires. */
+const cacheFlottes = new Map();
+async function flottes(compagnies) {
+  const out = {};
+  await Promise.all(
+    compagnies.map(async (co) => {
+      const c = cacheFlottes.get(co.id);
+      if (c && Date.now() - c.t < 600000) return void (out[co.id] = c.v);
+      let v;
+      try {
+        const api = await te.flotte(co);
+        if (api) v = { source: "api", engins: api };
+      } catch (e) {
+        v = { erreur: e.message };
+      }
+      if (!v) {
+        const noms = new Set(((cache && cache.val.circulations) || []).filter((x) => x.compagnie.id === co.id && x.materiel).map((x) => x.materiel));
+        v = { source: "horaires", engins: [...noms].sort().map((nom) => ({ nom, quantite: 0 })) };
+      }
+      if (!v.erreur) cacheFlottes.set(co.id, { t: Date.now(), v });
+      out[co.id] = v;
+    })
+  );
+  return out;
+}
+
+function nomsDeGares(d) {
+  const m = new Map();
+  for (const c of d.circulations) for (const a of c.arrets) if (!m.has(a.cle)) m.set(a.cle, a.gare);
+  return [...m.values()].sort((a, b) => a.localeCompare(b, "fr"));
+}
+
+/* Retrouve une gare à partir d'un texte libre (exact, puis préfixe, puis contient). */
+function trouverGare(d, texte) {
+  const k = cleGare(texte);
+  if (!k) return null;
+  const noms = nomsDeGares(d);
+  return noms.find((n) => cleGare(n) === k) || noms.find((n) => cleGare(n).startsWith(k)) || noms.find((n) => cleGare(n).includes(k)) || null;
+}
+
+module.exports = { flottes, coordonnees, pointsFond, charger, instantane, nomsDeGares, trouverGare, fiche, voie, infosQuais, correspondanceMin, gares };

@@ -1,0 +1,105 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert");
+const trafic = require("../src/trafic");
+const { cleGare } = require("../src/temps");
+
+const H = (h, m = 0) => h * 60 + m;
+const co = (id) => ({ id, nom: id, couleur: "#000", ok: true });
+const train = (cie, numero, arrets, extra = {}) => ({
+  numero, compagnie: co(cie), jour: 0, gamme: "regio", retard: null, en_circulation: false,
+  arrets: arrets.map(([gare, arr, dep]) => ({ gare, cle: cleGare(gare), arr, dep })), ...extra,
+});
+const A = train("a", "2101", [["Clermont", null, H(8)], ["Riom", H(8, 20), H(8, 22)], ["Gannat", H(8, 50), null]], { retard: 6 });
+const B = train("b", "7003", [["Gannat", null, H(9, 5)], ["Vichy", H(9, 25), null]]);
+const C = train("a", "2103", [["Gannat", null, H(9, 5)], ["Clermont", H(9, 50), null]]); /* demi-tour : exclu */
+const d = { circulations: [A, B, C], compagnies: [co("a"), co("b")] };
+
+test("position : interpolée entre deux arrêts, retard pris en compte", () => {
+  const p = trafic.position(A, H(8, 11)); /* retard 6 → 8:05 dans l'horaire */
+  assert.strictEqual(p.precedent.gare, "Clermont");
+  assert.strictEqual(p.suivant.gare, "Riom");
+  assert.ok(Math.abs(p.avance - 5 / 20) < 1e-9);
+  assert.strictEqual(trafic.position(A, H(7)), null);
+  assert.strictEqual(trafic.position(A, H(11)), null);
+});
+
+test("position : à quai pendant l'arrêt", () => {
+  const p = trafic.position(A, H(8, 28)); /* 8:22 dans l'horaire = fin d'arrêt à Riom */
+  assert.strictEqual(p.aQuai, true);
+  assert.strictEqual(p.precedent.gare, "Riom");
+});
+
+test("en ligne et retards", () => {
+  assert.strictEqual(trafic.enLigne(d, H(8, 30)).length, 1);
+  const r = trafic.retards(d, H(8, 30));
+  assert.strictEqual(r.length, 1);
+  assert.strictEqual(r[0].retard, 6);
+  assert.strictEqual(trafic.retards(d, H(8, 30), { compagnie: "b" }).length, 0);
+  assert.strictEqual(trafic.retards(d, H(12)).length, 0); /* déjà arrivé */
+  const pct = trafic.ponctualite(d, H(8, 30));
+  assert.deepStrictEqual([pct[0].enLigne, pct[0].enRetard, pct[1].enLigne], [1, 1, 0]);
+});
+
+test("correspondances entre compagnies, avec retard et sans demi-tour", () => {
+  const r = trafic.correspondances(d, "Gannat", H(8, 30), { mini: () => 6 });
+  assert.strictEqual(r.length, 1);
+  assert.strictEqual(r[0].arrivee.heure, H(8, 56)); /* 8:50 + 6 */
+  assert.deepStrictEqual(r[0].correspondances.map((x) => x.c.numero), ["7003"]); /* 2103 = demi-tour et même compagnie */
+  assert.strictEqual(r[0].correspondances[0].attente, 9); /* 9:05 - 8:56 */
+  /* trop juste (8:56 → 9:00 = 4 min < 6) : pas de correspondance */
+  const juste = { ...d, circulations: [A, train("b", "7001", [["Gannat", null, H(9)], ["Vichy", H(9, 20), null]])] };
+  assert.strictEqual(trafic.correspondances(juste, "Gannat", H(8, 30), { mini: () => 6 }).length, 0);
+});
+
+test("flotte : galerie avec livrée perso, images relatives résolues", async () => {
+  const { html } = require("../src/flotte");
+  const h = html({ nom: "Arverne", couleur: "#C8461C" }, [
+    { nom: "BB 26000", quantite: 3, img: "https://www.train-empire.com/fr/matos/518.png", perso: false },
+    { nom: "Z 55500", quantite: 2, img: "https://www.train-empire.com/fr/matos/co20649/537.png", perso: true },
+  ]);
+  assert.match(h, /co20649\/537\.png/);
+  assert.strictEqual((h.match(/livrée perso/g) || []).length, 1);
+  /* résolution des URL relatives comme dans te.js */
+  const abs = (u) => new URL(u, "https://www.train-empire.com/fr/matos/").href;
+  assert.strictEqual(abs("/fr/matos/co20649/537.png"), "https://www.train-empire.com/fr/matos/co20649/537.png");
+  assert.strictEqual(abs("518.png"), "https://www.train-empire.com/fr/matos/518.png");
+  assert.ok(/\/matos\/co\d+\//.test(abs("co20649/537.png")));
+});
+
+test("gares européennes : positions, homonymes départagés par le voisinage", () => {
+  const data = require("../src/data");
+  /* gare hors réseau Arverne et hors liste SNCF */
+  const g = data.coordonnees("Genève-Cornavin");
+  assert.ok(g && Math.abs(g[0] - 46.21) < 0.1 && Math.abs(g[1] - 6.14) < 0.1);
+  const m = data.coordonnees("Millau");
+  assert.ok(m && Math.abs(m[0] - 44.1) < 0.1);
+  assert.strictEqual(data.coordonnees("Gare Imaginaire Du Néant"), null);
+  assert.ok(data.pointsFond().length > 5000);
+});
+
+test("couleurs des compagnies : distinctes par défaut, couleur valide conservée", () => {
+  process.env.COMPANY_1_NAME = "A"; process.env.COMPANY_1_KEY = "k";
+  process.env.COMPANY_2_NAME = "B"; process.env.COMPANY_2_KEY = "k";
+  process.env.COMPANY_3_NAME = "C"; process.env.COMPANY_3_KEY = "k"; process.env.COMPANY_3_COLOR = "#123456";
+  process.env.COMPANY_4_NAME = "D"; process.env.COMPANY_4_KEY = "k"; process.env.COMPANY_4_COLOR = "#123456"; /* doublon */
+  delete require.cache[require.resolve("../src/config")];
+  const { compagnies } = require("../src/config");
+  const couleurs = compagnies.map((c) => c.couleur);
+  assert.strictEqual(new Set(couleurs).size, 4);
+  assert.ok(couleurs.every((c) => /^#[0-9a-f]{6}$/i.test(c) && c !== "#888888"));
+  assert.strictEqual(compagnies[2].couleur, "#123456");
+  for (const i of [1, 2, 3, 4]) { delete process.env[`COMPANY_${i}_NAME`]; delete process.env[`COMPANY_${i}_KEY`]; delete process.env[`COMPANY_${i}_COLOR`]; }
+  delete require.cache[require.resolve("../src/config")];
+});
+
+test("flotte : les livrées perso passent en premier", () => {
+  const { trier } = require("../src/flotte");
+  const t = trier([
+    { nom: "A", quantite: 9, perso: false },
+    { nom: "B", quantite: 1, perso: true },
+    { nom: "C", quantite: 5, perso: true },
+    { nom: "D", quantite: 7, perso: false },
+  ]);
+  assert.deepStrictEqual(t.map((x) => x.nom), ["C", "B", "A", "D"]);
+});

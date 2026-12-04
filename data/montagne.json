@@ -1,0 +1,116 @@
+{
+  "_aide": "Navettes montagne : la même flotte de cars fait le Skibus l'hiver et les navettes VTT l'été. saisons : une entrée par saison (type hiver ou ete) ; le site affiche tout seul la saison du jour, annonce la suivante dans le menu annonce_jours avant son ouverture, et propose une bascule pour consulter l'autre saison. modes : textes, atouts, tarifs (en euros) et conseils de chaque saison. lignes : arrêts dans l'ordre avec leur temps depuis le départ (min) ; horaires par saison : aller = départs du premier arrêt, retour = départs du dernier arrêt. Jours de service : tous les jours pendant les vacances scolaires (zone A, data/calendrier.json), les samedis, dimanches et jours fériés le reste de la saison. Une ligne marquée seulement: ete ne roule que l'été.",
+  "annonce_jours": 21,
+  "saisons": [
+    { "type": "hiver", "nom": "Skibus", "libelle": "Hiver 2026-2027", "debut": "2026-12-19", "fin": "2027-03-21" },
+    { "type": "ete", "nom": "Navettes VTT", "libelle": "Été 2027", "debut": "2027-06-19", "fin": "2027-09-12" },
+    { "type": "hiver", "nom": "Skibus", "libelle": "Hiver 2027-2028", "debut": "2027-12-18", "fin": "2028-03-19", "provisoire": true }
+  ],
+  "modes": {
+    "hiver": {
+      "titre": "Skibus",
+      "accroche": "Le Sancy skis aux pieds. Sans chaînes, sans parking, sans bouchons.",
+      "icone": "fa-person-skiing",
+      "condition": "Selon l'ouverture des domaines skiables.",
+      "atouts": [
+        {
+          "icone": "fa-snowflake",
+          "titre": "Skis en soute",
+          "texte": "Skis, snowboards et luges voyagent en soute, sans supplément. Chaussures aux pieds ou dans un sac."
+        },
+        {
+          "icone": "fa-snowplow",
+          "titre": "Un car équipé neige",
+          "texte": "Pneus hiver et chaînes à bord : la route de montagne, c'est le conducteur qui s'en occupe."
+        },
+        {
+          "icone": "fa-clock",
+          "titre": "Toute la journée sur les pistes",
+          "texte": "Arrivée avant l'ouverture des remontées, retour après la dernière descente."
+        }
+      ],
+      "tarifs": [
+        { "nom": "Aller-retour", "prix": 12, "detail": "Skis ou snowboard en soute compris." },
+        { "nom": "Moins de 26 ans", "prix": 8, "detail": "Aller-retour, sur présentation d'un justificatif." },
+        { "nom": "Abonnés TCM", "prix": 6, "detail": "Aller-retour avec un Pass TCM, Étudiant ou Retraite en cours de validité." }
+      ],
+      "conseils": [
+        "Présentez-vous 10 minutes avant le départ pour charger le matériel en soute.",
+        "Avant de partir, vérifiez l'ouverture des pistes et le bulletin neige des stations.",
+        "Si un domaine ferme, la navette ne circule pas : l'information est publiée dans l'info trafic dès 6h."
+      ]
+    },
+    "ete": {
+      "titre": "Navettes VTT",
+      "accroche": "Les pistes de descente du Sancy, vélo compris. Vous roulez, on s'occupe de la route.",
+      "icone": "fa-person-biking",
+      "condition": "Selon l'ouverture des remontées mécaniques.",
+      "atouts": [
+        {
+          "icone": "fa-trailer",
+          "titre": "Remorque 18 vélos",
+          "texte": "Chaque car tracte une remorque de 18 vélos. La place vélo se réserve en agence, jusqu'à la veille 18h."
+        },
+        {
+          "icone": "fa-cable-car",
+          "titre": "Au pied des remontées",
+          "texte": "Terminus au téléphérique de la Perdrix à Super-Besse et au pied du Sancy au Mont-Dore."
+        },
+        {
+          "icone": "fa-route",
+          "titre": "La navette des cols",
+          "texte": "Entre Le Mont-Dore et Super-Besse par le col de la Croix-Saint-Robert, pour enchaîner les deux domaines."
+        }
+      ],
+      "tarifs": [
+        { "nom": "Aller-retour avec vélo", "prix": 15, "detail": "Place réservée sur la remorque." },
+        { "nom": "Aller-retour sans vélo", "prix": 10, "detail": "Pour les randonneurs et les accompagnateurs." },
+        { "nom": "Navette des cols", "prix": 4, "detail": "Le trajet, vélo compris." }
+      ],
+      "conseils": [
+        "Vélos à assistance électrique acceptés : batterie retirée et rangée dans un sac pendant le trajet.",
+        "Présentez-vous 15 minutes avant le départ pour charger les vélos sur la remorque.",
+        "Par orage ou vent fort, les remontées ferment : la navette ne circule pas et l'information est publiée dans l'info trafic."
+      ]
+    }
+  },
+  "lignes": [
+    {
+      "id": "S1",
+      "nom": "Le Mont-Dore",
+      "arrets": [
+        { "nom": "Gare de Clermont-Ferrand", "min": 0 },
+        { "nom": "Place de Jaude", "min": 8 },
+        { "nom": "Gare de Royat-Chamalières", "min": 18, "pr": true },
+        { "nom": "Le Mont-Dore - Centre", "min": 62 },
+        { "nom": "Le Mont-Dore - Pied du Sancy", "min": 70 }
+      ],
+      "hiver": { "aller": ["07:20", "08:20", "09:20"], "retour": ["16:20", "17:20"] },
+      "ete": { "aller": ["08:00", "09:30", "11:00"], "retour": ["16:30", "18:00"] }
+    },
+    {
+      "id": "S2",
+      "nom": "Super-Besse",
+      "arrets": [
+        { "nom": "Gare de Clermont-Ferrand", "min": 0 },
+        { "nom": "Les Salins", "min": 14 },
+        { "nom": "Murol - Centre", "min": 52 },
+        { "nom": "Besse - Centre", "min": 66 },
+        { "nom": "Super-Besse - Station", "min": 75 }
+      ],
+      "hiver": { "aller": ["07:10", "08:10", "09:40"], "retour": ["16:30", "17:30"] },
+      "ete": { "aller": ["08:10", "09:40", "11:10"], "retour": ["16:40", "18:10"] }
+    },
+    {
+      "id": "S3",
+      "nom": "Navette des cols",
+      "seulement": "ete",
+      "arrets": [
+        { "nom": "Le Mont-Dore - Pied du Sancy", "min": 0 },
+        { "nom": "Col de la Croix-Saint-Robert", "min": 18 },
+        { "nom": "Super-Besse - Station", "min": 35 }
+      ],
+      "ete": { "aller": ["09:30", "11:00", "13:30", "15:00", "16:30"], "retour": ["10:15", "11:45", "14:15", "15:45", "17:15"] }
+    }
+  ]
+}

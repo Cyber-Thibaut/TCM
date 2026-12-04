@@ -1,0 +1,10 @@
+{
+  "_doc": "Positions approximatives (lat, lon) des gares absentes de la liste des quais SNCF. Clé = nom du jeu.",
+  "Brive-la-Gaillarde": [45.1585, 1.5333],
+  "Limoges-Bénédictins": [45.8357, 1.2676],
+  "Millau": [44.1010, 3.0770],
+  "Genève-Cornavin": [46.2100, 6.1425],
+  "St Flour-Chaudes-Aigues": [44.9370, 3.0310],
+  "St-Chély-d'Apcher": [44.8033, 3.2733],
+  "Ste-Cécile-d'Andorge": [44.2397, 4.1306]
+}

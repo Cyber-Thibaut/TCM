@@ -1,0 +1,173 @@
+"use strict";
+/* Cartes du réseau (SVG → PNG) : sans fond de carte externe. Les 2 297 gares SNCF servent de points de fond
+   et dessinent la France ; les lignes sont tracées entre arrêts consécutifs, par compagnie. */
+const { coordonnees, pointsFond } = require("./data");
+const { hhmm, cleGare } = require("./temps");
+const { position } = require("./trafic");
+const { capture } = require("./browser");
+
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const W = 1100;
+
+/* Réseau : arêtes (paire de gares, par compagnie) et gares (nombre de circulations). */
+function reseau(d, { compagnie = null } = {}) {
+  const aretes = new Map();
+  const gares = new Map();
+  let sansPosition = new Set();
+  for (const c of d.circulations) {
+    if (compagnie && c.compagnie.id !== compagnie) continue;
+    let prec = null;
+    /* un nom présent dans plusieurs pays est départagé par une gare sûre du même train */
+    const sure = c.arrets.map((a) => { const g = gares.get(a.cle); return g ? g.p : null; }).find(Boolean) || c.arrets.map((a) => coordonnees(a.gare)).find(Boolean) || null;
+    for (const a of c.arrets) {
+      const deja = gares.get(a.cle);
+      const p = deja ? deja.p : coordonnees(a.gare, prec ? prec.p : sure);
+      if (!p) { sansPosition.add(a.gare); continue; }
+      const g = gares.get(a.cle) || { nom: a.gare, p, n: 0, cies: new Set() };
+      g.n++; g.cies.add(c.compagnie.id); gares.set(a.cle, g);
+      if (prec && prec.cle !== a.cle) {
+        const [x, y] = prec.cle < a.cle ? [prec, { cle: a.cle, p }] : [{ cle: a.cle, p }, prec];
+        const key = x.cle + "|" + y.cle + "|" + c.compagnie.id;
+        if (!aretes.has(key)) aretes.set(key, { a: x.p, b: y.p, cie: c.compagnie, n: 0 });
+        aretes.get(key).n++;
+      }
+      prec = { cle: a.cle, p };
+    }
+  }
+  return { aretes: [...aretes.values()], gares, sansPosition: [...sansPosition] };
+}
+
+/* Projection équirectangulaire ajustée au cadre. */
+function projection(points, haut) {
+  const pad = 70;
+  let [la0, la1, lo0, lo1] = [90, -90, 180, -180];
+  for (const [la, lo] of points) { la0 = Math.min(la0, la); la1 = Math.max(la1, la); lo0 = Math.min(lo0, lo); lo1 = Math.max(lo1, lo); }
+  if (!points.length) [la0, la1, lo0, lo1] = [41, 51.5, -5, 9.5];
+  const marge = 0.8;
+  la0 -= marge; la1 += marge; lo0 -= marge; lo1 += marge;
+  const k = Math.cos((((la0 + la1) / 2) * Math.PI) / 180);
+  const larg = (lo1 - lo0) * k, hauteur = la1 - la0;
+  const H = Math.round(Math.min(950, Math.max(520, ((W - 2 * pad) * hauteur) / larg + 2 * pad + (haut || 0))));
+  const echelle = Math.min((W - 2 * pad) / larg, (H - 2 * pad - (haut || 0)) / hauteur);
+  const ox = (W - larg * echelle) / 2, oy = pad + (haut || 0) + (H - 2 * pad - (haut || 0) - hauteur * echelle) / 2;
+  const f = ([la, lo]) => [ox + (lo - lo0) * k * echelle, oy + (la1 - la) * echelle];
+  return { f, H, bornes: [la0, la1, lo0, lo1] };
+}
+
+function svg({ titre, sous, r, trains = [], legende, tamise = false }) {
+  const pts = [...r.gares.values()].map((g) => g.p);
+  const { f, H, bornes } = projection(pts, 0);
+  const [la0, la1, lo0, lo1] = bornes;
+  const fond = pointsFond()
+    .filter(([la, lo]) => la >= la0 && la <= la1 && lo >= lo0 && lo <= lo1)
+    .map((p) => f(p))
+    .map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.4"/>`)
+    .join("");
+  /* décalage parallèle quand plusieurs compagnies partagent une arête */
+  const parPaire = new Map();
+  for (const a of r.aretes) {
+    const k = [a.a, a.b].map((p) => p.join(",")).join("|");
+    if (!parPaire.has(k)) parPaire.set(k, []);
+    parPaire.get(k).push(a);
+  }
+  let lignes = "";
+  for (const liste of parPaire.values())
+    liste.forEach((a, i) => {
+      const [x1, y1] = f(a.a), [x2, y2] = f(a.b);
+      const dx = x2 - x1, dy = y2 - y1, l = Math.hypot(dx, dy) || 1;
+      const o = (i - (liste.length - 1) / 2) * 4;
+      const nx = (-dy / l) * o, ny = (dx / l) * o;
+      lignes += `<line x1="${(x1 + nx).toFixed(1)}" y1="${(y1 + ny).toFixed(1)}" x2="${(x2 + nx).toFixed(1)}" y2="${(y2 + ny).toFixed(1)}" stroke="${esc(a.cie.couleur)}" stroke-width="${Math.min(5, 2 + Math.log2(1 + a.n) * 0.5)}" stroke-linecap="round" opacity="${tamise ? 0.28 : 0.9}"/>`;
+    });
+  /* gares, étiquettes des principales sans chevauchement */
+  const gs = [...r.gares.values()].sort((a, b) => b.n - a.n);
+  const posees = [];
+  let points = "", etiquettes = "";
+  for (const g of gs) {
+    const [x, y] = f(g.p);
+    const rayon = Math.min(7, 2.5 + Math.sqrt(g.n) * 0.6);
+    points += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rayon.toFixed(1)}" fill="${tamise ? "#3a404a" : "#14171c"}" stroke="${tamise ? "#5d636d" : "#E9E6E1"}" stroke-width="1.6"/>`;
+    if (posees.length < 28 && !posees.some(([px, py]) => Math.hypot(px - x, py - y) < 46)) {
+      posees.push([x, y]);
+      const droite = x < W - 190;
+      etiquettes += `<text x="${(x + (droite ? 10 : -10)).toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="${droite ? "start" : "end"}">${esc(g.nom)}</text>`;
+    }
+  }
+  /* trains en ligne : les retardataires d'abord, étiquettes sans chevauchement (avec celles des gares) */
+  let marqueurs = "";
+  const petit = trains.length > 40;
+  const placerTrain = (t) => {
+    const pa = coordonnees(t.precedent.gare, coordonnees(t.suivant.gare)), ps = coordonnees(t.suivant.gare, pa);
+    const base = pa || ps, cible = ps || pa;
+    if (!base) return;
+    const [x1, y1] = f(base), [x2, y2] = f(cible);
+    return [x1 + (x2 - x1) * t.avance, y1 + (y2 - y1) * t.avance];
+  };
+  const ordre = [...trains].sort((a, b) => (b.circ.retard > 0) - (a.circ.retard > 0) || (b.circ.retard || 0) - (a.circ.retard || 0));
+  const etiq = [...posees];
+  const rayon = petit ? 5 : 8;
+  /* cercles d'abord, étiquettes ensuite pour qu'elles restent lisibles par-dessus */
+  let cercles = "", textes = "";
+  for (const t of ordre) {
+    const p = placerTrain(t);
+    if (!p) continue;
+    const [x, y] = p;
+    const retard = t.circ.retard > 0;
+    cercles += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rayon}" fill="${esc(t.circ.compagnie.couleur)}" stroke="${retard ? "#ff5a3c" : "#fff"}" stroke-width="${retard ? 3 : 1.6}"/>`;
+    if (!etiq.some(([px, py]) => Math.hypot(px - x, py - y) < 34) && (retard || !petit || etiq.length < 90)) {
+      etiq.push([x, y]);
+      textes += `<text x="${(x + rayon + 4).toFixed(1)}" y="${(y - rayon).toFixed(1)}">${esc(t.circ.numero)}${retard ? " +" + t.circ.retard : ""}</text>`;
+    }
+  }
+  marqueurs = cercles + `<g fill="#F2B544" font-size="11" font-weight="800" stroke="#14171c" stroke-width="3" paint-order="stroke">${textes}</g>`;
+  const lg = legende
+    .map((l, i) => `<g transform="translate(36,${H - 30 - (legende.length - 1 - i) * 22})"><rect width="22" height="8" rx="4" fill="${esc(l.couleur)}" y="-8"/><text x="32" y="0">${esc(l.texte)}</text></g>`)
+    .join("");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Helvetica Neue,Arial,sans-serif">
+<rect width="${W}" height="${H}" fill="#14171c"/><g fill="#323843">${fond}</g>
+${lignes}${points}
+<g fill="#E9E6E1" font-size="12" font-weight="600" stroke="#14171c" stroke-width="3" paint-order="stroke">${etiquettes}</g>
+<g>${marqueurs}</g>
+<rect width="${W}" height="64" fill="#1E2229"/><rect y="64" width="${W}" height="3" fill="#C8461C"/>
+<text x="36" y="40" fill="#E9E6E1" font-size="26" font-weight="800" letter-spacing="1.5">${esc(titre.toUpperCase())}</text>
+<text x="${W - 36}" y="40" fill="#8A8F98" font-size="15" text-anchor="end">${esc(sous)}</text>
+<g fill="#E9E6E1" font-size="13" font-weight="600" stroke="#14171c" stroke-width="3" paint-order="stroke">${lg}</g>
+</svg>`;
+}
+
+async function png(s) {
+  const h = +/height="(\d+)"/.exec(s)[1];
+  return capture({ html: `<!doctype html><body style="margin:0;background:#14171c">${s}</body>`, width: W, height: h });
+}
+
+function legendeCies(d, compagnie, compte) {
+  return d.compagnies.filter((c) => !compagnie || c.id === compagnie).map((c) => ({ couleur: c.couleur, texte: `${c.nom}${compte && compte[c.id] != null ? " · " + compte[c.id] : ""}` }));
+}
+
+async function rendreReseau(d, { compagnie = null, now } = {}) {
+  const r = reseau(d, { compagnie });
+  const parCie = {};
+  for (const a of r.aretes) parCie[a.cie.id] = (parCie[a.cie.id] || 0) + 1;
+  const s = svg({
+    titre: "Réseau des compagnies",
+    sous: `${r.gares.size} gares · ${r.aretes.length} liaisons · ${hhmm(now)}`,
+    r,
+    legende: legendeCies(d, compagnie, Object.fromEntries(d.compagnies.map((c) => [c.id, d.circulations.filter((x) => x.compagnie.id === c.id).length + " trains"]).map(([k, v]) => [k, v]))).map((l) => l),
+  });
+  return { png: await png(s), gares: r.gares.size, liaisons: r.aretes.length, sansPosition: r.sansPosition };
+}
+
+async function rendreEnLigne(d, trains, { compagnie = null, now } = {}) {
+  const r = reseau(d, { compagnie });
+  const s = svg({
+    titre: "Trains en ligne",
+    sous: `${trains.length} train${trains.length > 1 ? "s" : ""} · ${hhmm(now)}`,
+    r,
+    trains,
+    tamise: true,
+    legende: legendeCies(d, compagnie).concat([{ couleur: "#ff5a3c", texte: "contour rouge : train en retard" }]),
+  });
+  return { png: await png(s), sansPosition: r.sansPosition };
+}
+
+module.exports = { reseau, rendreReseau, rendreEnLigne, projection };

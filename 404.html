@@ -1,108 +1,48 @@
-<!DOCTYPE html>
-<html lang="fr">
-
-<head>
-  <!-- Métadonnées du site -->
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Partenaire de vos déplacements dans Clermont-Ferrand depuis 1989.">
-  <meta name="keywords" content="Transport, Clermont-Ferrand, Mobilité">
-  <meta name="author" content="Transport Clermont Métropole">
-  <title>Transport Clermont Métropole</title>
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="https://tcm-mobilite.vercel.app/img/TCM.png">
-
-  <!-- Intégrations pour réseaux sociaux -->
-  <meta property="og:title" content="Transport Clermont Métropole">
-  <meta property="og:description" content="Partenaire de vos déplacements dans Clermont-Ferrand depuis 1989.">
-  <meta property="og:image" content="https://tcm-mobilite.vercel.app/img/TCM Clair.png">
-  <meta property="og:url" content="https://tcm-mobilite.vercel.app/">
-  <meta name="twitter:title" content="Transport Clermont Métropole">
-  <meta name="twitter:description" content="Partenaire de vos déplacements dans Clermont-Ferrand depuis 1989.">
-  <meta name="twitter:image" content="https://tcm-mobilite.vercel.app/img/TCM Clair.png">
-  <meta name="twitter:card" content="summary_large_image">
-
-  <!-- Couleur de fond pour l'intégration -->
-  <meta name="theme-color" content="#204BFE">
-
-  <link href="../dist/output.css" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-
-  <script src="src/menu.js"></script>
-  <link rel="stylesheet" href="/404.css">
-  <script>document.addEventListener('contextmenu', function (e) { e.preventDefault(); e.stopPropagation(); }); document.addEventListener('copy', function (e) { e.preventDefault(); e.stopPropagation(); }); document.addEventListener('cut', function (e) { e.preventDefault(); e.stopPropagation(); });</script>
-  <style>
-    .jw-album-image img,
-    .jw-element-image img {
-      pointer-events: none;
-      -webkit-touch-callout: none;
-    }
-
-    .pswp__share-tooltip .pswp__share--download {
-      display: none;
-    }
-  </style>
-</head>
-
-<body>
-
-
-  <section class="wrapper">
-
-    <div class="container">
-
-      <div id="scene" class="scene" data-hover-only="false">
-
-
-        <div class="circle" data-depth="1.2"></div>
-
-        <div class="one" data-depth="0.9">
-          <div class="content">
-            <span class="piece"></span>
-            <span class="piece"></span>
-            <span class="piece"></span>
+<!doctype html>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Page introuvable — TCM</title>
+    <meta name="description" content="Cette page n'existe pas ou plus." />
+    <meta name="theme-color" content="#204BFE" />
+    <link rel="icon" href="/img/TCM.svg" type="image/svg+xml" />
+    <link rel="icon" href="/img/icones/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/img/icones/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Transport Clermont Métropole" />
+    <meta property="og:title" content="Page introuvable — TCM" />
+    <meta property="og:description" content="Cette page n'existe pas ou plus." />
+    <meta property="og:image" content="https://tcm-mobilite.vercel.app/img/photos/ecitaro-1920.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/assets/fonts/CitroenType-Black.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/CitroenType-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/dist/output.css" />
+    <script>
+      try {
+        var t = localStorage.getItem("tcm-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "light");
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    </script>
+    <script src="https://kit.fontawesome.com/d8bf012a3e.js" crossorigin="anonymous" defer></script>
+    <script src="/assets/js/site.js" defer></script>
+  </head>
+  <body>
+    <div id="entete-site"></div>
+    <main id="contenu">
+      <section class="conteneur grid min-h-[60vh] items-center py-20">
+        <div>
+          <p class="index-section">Erreur 404</p>
+          <h1 class="mt-6 text-6xl uppercase leading-[0.9] tracking-[-0.03em] sm:text-8xl">Terminus.</h1>
+          <p class="mt-6 max-w-xl text-lg text-doux">Cette page n'existe pas ou n'existe plus. Avec le nouveau réseau, certaines adresses ont changé.</p>
+          <div class="mt-10 flex flex-wrap gap-3">
+            <a href="/index.html" class="bouton-plein">Accueil <i class="fa-solid fa-arrow-right"></i></a
+            ><a href="/reseau.html" class="bouton-ligne">Toutes les lignes</a>
           </div>
         </div>
-
-        <div class="two" data-depth="0.60">
-          <div class="content">
-            <span class="piece"></span>
-            <span class="piece"></span>
-            <span class="piece"></span>
-          </div>
-        </div>
-
-        <div class="three" data-depth="0.40">
-          <div class="content">
-            <span class="piece"></span>
-            <span class="piece"></span>
-            <span class="piece"></span>
-          </div>
-        </div>
-
-        <p class="p404" data-depth="0.50">404</p>
-        <p class="p404" data-depth="0.10">404</p>
-
-      </div>
-
-      <div class="text">
-        <article>
-          <p>Uh oh! On dirait que tu t'es perdu. <br>Retournez à la page d'accueil si vous l'osez !</p>
-          <a href="/index.html">
-            <button type="button" class="btn bg-gradient-info w-auto me-2">J'ose !</button>
-          </a>
-
-        </article>
-      </div>
-
-    </div>
-  </section>
-  <!-- partial -->
-  <script src='https://cdnjs.cloudflare.com/ajax/libs/parallax/3.1.0/parallax.min.js'></script>
-  <script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js'></script>
-  <script src="./404.js"></script>
-
-</body>
-
+      </section>
+    </main>
+    <div id="pied-site"></div>
+  </body>
 </html>

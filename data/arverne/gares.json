@@ -1,0 +1,527 @@
+{
+  "_doc": "Gares Arverne. Clé = nom exact dans Train Empire. tcm = nom de l'arrêt TCM de correspondance (tel qu'affiché dans le calculateur d'itinéraire). voies = voie par axe (1 à 8) ou par défaut (*). Noms = gares existant dans Train Empire (lines.csv du jeu, 2 décembre 2026). lat/lon : position approximative de la gare (WGS84), utilisée par la carte des trains (arverne-carte.html). voies_quai / quais / longueur_quai_max (m) : données réelles de la liste des quais SNCF (nombre de voies à quai, de quais, longueur du plus long quai) ; absents si la gare n'est pas dans cette liste. Distinct de `voies`, qui attribue une voie par axe.",
+  "correspondance_min": 6,
+  "gares": {
+    "Clermont-Ferrand": {
+      "nom": "Clermont-Ferrand",
+      "code": "CFD",
+      "ville": "Clermont-Ferrand",
+      "tcm": "Gare de Clermont-Ferrand",
+      "siege": true,
+      "voies": {
+        "1": "2",
+        "2": "1",
+        "3": "4",
+        "4": "5",
+        "5": "3",
+        "6": "1",
+        "7": "6",
+        "8": "4",
+        "*": "3"
+      },
+      "correspondance_min": 8,
+      "lat": 45.7786,
+      "lon": 3.1,
+      "voies_quai": 8,
+      "quais": 4,
+      "longueur_quai_max": 498
+    },
+    "Riom-Châtel-Guyon": {
+      "nom": "Riom-Châtel-Guyon",
+      "code": "RIO",
+      "ville": "Riom",
+      "voies": {
+        "*": "A"
+      },
+      "lat": 45.892,
+      "lon": 3.113,
+      "voies_quai": 5,
+      "quais": 3,
+      "longueur_quai_max": 492
+    },
+    "Volvic": {
+      "nom": "Volvic",
+      "code": "VOL",
+      "ville": "Volvic",
+      "voies": {
+        "*": "1"
+      },
+      "lat": 45.8718,
+      "lon": 3.0393,
+      "voies_quai": 2,
+      "quais": 2,
+      "longueur_quai_max": 196
+    },
+    "Issoire": {
+      "nom": "Issoire",
+      "code": "ISS",
+      "ville": "Issoire",
+      "tcm": "Issoire - Gare routière",
+      "voies": {
+        "*": "B"
+      },
+      "lat": 45.5448,
+      "lon": 3.249,
+      "voies_quai": 3,
+      "quais": 2,
+      "longueur_quai_max": 388
+    },
+    "Brioude": {
+      "nom": "Brioude",
+      "code": "BRI",
+      "ville": "Brioude",
+      "voies": {
+        "*": "1"
+      },
+      "lat": 45.2923,
+      "lon": 3.3855,
+      "voies_quai": 2,
+      "quais": 1,
+      "longueur_quai_max": 297
+    },
+    "Arvant": {
+      "nom": "Arvant",
+      "code": "ARV",
+      "ville": "Bournoncle-Saint-Pierre",
+      "voies": {
+        "*": "1"
+      },
+      "lat": 45.4003,
+      "lon": 3.2897,
+      "voies_quai": 4,
+      "quais": 3,
+      "longueur_quai_max": 338
+    },
+    "Nevers": {
+      "nom": "Nevers",
+      "code": "NEV",
+      "ville": "Nevers",
+      "voies": {
+        "*": "2"
+      },
+      "lat": 46.9876,
+      "lon": 3.1527,
+      "voies_quai": 5,
+      "quais": 3,
+      "longueur_quai_max": 537
+    },
+    "Roanne": {
+      "nom": "Roanne",
+      "code": "ROA",
+      "ville": "Roanne",
+      "voies": {
+        "*": "1"
+      },
+      "lat": 46.0418,
+      "lon": 4.073,
+      "voies_quai": 3,
+      "quais": 2,
+      "longueur_quai_max": 397
+    },
+    "Paris Gare de Lyon": {
+      "nom": "Paris Gare de Lyon",
+      "code": "PLY",
+      "ville": "Paris",
+      "voies": {
+        "*": "M"
+      },
+      "lat": 48.8443,
+      "lon": 2.3744,
+      "voies_quai": 6,
+      "quais": 7,
+      "longueur_quai_max": 434
+    },
+    "Paris Nord": {
+      "nom": "Paris Nord",
+      "code": "PNO",
+      "ville": "Paris",
+      "voies": {
+        "*": "11"
+      },
+      "lat": 48.8809,
+      "lon": 2.3553
+    },
+    "Gannat": {
+      "nom": "Gannat",
+      "code": "GAN",
+      "ville": "Gannat",
+      "voies": {
+        "*": "1"
+      },
+      "lat": 46.1011,
+      "lon": 3.1982,
+      "voies_quai": 3,
+      "quais": 2,
+      "longueur_quai_max": 343
+    },
+    "St-Germain des Fossés": {
+      "nom": "St-Germain des Fossés",
+      "code": "SGF",
+      "ville": "Saint-Germain-des-Fossés",
+      "voies": {
+        "*": "1"
+      },
+      "lat": 46.2059,
+      "lon": 3.4312,
+      "voies_quai": 6,
+      "quais": 3,
+      "longueur_quai_max": 500
+    },
+    "Laqueuille": {
+      "nom": "Laqueuille",
+      "code": "LQL",
+      "ville": "Saint-Julien-Puy-Lavèze",
+      "voies": {
+        "*": "1"
+      },
+      "lat": 45.6577,
+      "lon": 2.7083,
+      "voies_quai": 3,
+      "quais": 2,
+      "longueur_quai_max": 228
+    },
+    "Eygurande-Merlines": {
+      "nom": "Eygurande-Merlines",
+      "code": "EYG",
+      "ville": "Merlines",
+      "voies": {
+        "*": "1"
+      },
+      "lat": 45.6693,
+      "lon": 2.4411,
+      "voies_quai": 3,
+      "quais": 2,
+      "longueur_quai_max": 255
+    },
+    "Ussel": {
+      "nom": "Ussel",
+      "code": "USS",
+      "ville": "Ussel",
+      "voies": {
+        "*": "1"
+      },
+      "lat": 45.5467,
+      "lon": 2.3092,
+      "voies_quai": 2,
+      "quais": 3,
+      "longueur_quai_max": 224
+    },
+    "Meymac": {
+      "nom": "Meymac",
+      "code": "MEY",
+      "ville": "Meymac",
+      "voies": {
+        "*": "1"
+      },
+      "lat": 45.538,
+      "lon": 2.147,
+      "voies_quai": 3,
+      "quais": 2,
+      "longueur_quai_max": 180
+    },
+    "Limoges-Bénédictins": {
+      "nom": "Limoges-Bénédictins",
+      "code": "LIM",
+      "ville": "Limoges",
+      "voies": {
+        "*": "3"
+      },
+      "lat": 45.835,
+      "lon": 1.264
+    },
+    "Brive-la-Gaillarde": {
+      "nom": "Brive-la-Gaillarde",
+      "code": "BRV",
+      "ville": "Brive-la-Gaillarde",
+      "voies": {
+        "*": "2"
+      },
+      "lat": 45.1575,
+      "lon": 1.533
+    },
+    "Vic-le-Comte": {
+      "nom": "Vic-le-Comte",
+      "code": "VLC",
+      "ville": "Vic-le-Comte",
+      "voies": {
+        "*": "1"
+      },
+      "lat": 45.6429,
+      "lon": 3.2392,
+      "voies_quai": 3,
+      "quais": 2,
+      "longueur_quai_max": 232
+    },
+    "St-Georges-d'Aurac": {
+      "nom": "St-Georges-d'Aurac",
+      "code": "SGA",
+      "ville": "Saint-Georges-d'Aurac",
+      "voies": {
+        "*": "1"
+      },
+      "lat": 45.1021,
+      "lon": 3.4592,
+      "voies_quai": 4,
+      "quais": 4,
+      "longueur_quai_max": 262
+    },
+    "Langogne": {
+      "nom": "Langogne",
+      "code": "LGN",
+      "ville": "Langogne",
+      "voies": {
+        "*": "1"
+      },
+      "lat": 44.7246,
+      "lon": 3.8582,
+      "voies_quai": 2,
+      "quais": 2,
+      "longueur_quai_max": 327
+    },
+    "La Bastide-St-Laurent-les-Bains": {
+      "nom": "La Bastide-St-Laurent-les-Bains",
+      "code": "LBS",
+      "ville": "La Bastide-Puylaurent",
+      "voies": {
+        "*": "1"
+      },
+      "lat": 44.6444,
+      "lon": 3.9892,
+      "voies_quai": 2,
+      "quais": 2,
+      "longueur_quai_max": 262
+    },
+    "Génolhac": {
+      "nom": "Génolhac",
+      "code": "GNL",
+      "ville": "Génolhac",
+      "voies": {
+        "*": "1"
+      },
+      "lat": 44.351,
+      "lon": 3.9467,
+      "voies_quai": 2,
+      "quais": 2,
+      "longueur_quai_max": 260
+    },
+    "Alès": {
+      "nom": "Alès",
+      "code": "ALS",
+      "ville": "Alès",
+      "voies": {
+        "*": "1"
+      },
+      "lat": 44.1275,
+      "lon": 4.0805,
+      "voies_quai": 4,
+      "quais": 3,
+      "longueur_quai_max": 338
+    },
+    "Nîmes": {
+      "nom": "Nîmes",
+      "code": "NIM",
+      "ville": "Nîmes",
+      "voies": {
+        "*": "A"
+      },
+      "lat": 43.8325,
+      "lon": 4.366,
+      "voies_quai": 3,
+      "quais": 2,
+      "longueur_quai_max": 453
+    },
+    "Massiac": {
+      "nom": "Massiac",
+      "code": "MSC",
+      "ville": "Massiac",
+      "voies": {
+        "*": "1"
+      },
+      "lat": 45.2528,
+      "lon": 3.1894,
+      "voies_quai": 2,
+      "quais": 2,
+      "longueur_quai_max": 354
+    },
+    "Neussargues": {
+      "nom": "Neussargues",
+      "code": "NSG",
+      "ville": "Neussargues en Pinatelle",
+      "voies": {
+        "*": "1"
+      },
+      "lat": 45.1233,
+      "lon": 2.9758,
+      "voies_quai": 3,
+      "quais": 2,
+      "longueur_quai_max": 377
+    },
+    "St Flour-Chaudes-Aigues": {
+      "nom": "St Flour-Chaudes-Aigues",
+      "code": "SFL",
+      "ville": "Saint-Flour",
+      "voies": {
+        "*": "1"
+      },
+      "lat": 45.0346,
+      "lon": 3.0905
+    },
+    "St-Chély-d'Apcher": {
+      "nom": "St-Chély-d'Apcher",
+      "code": "SCA",
+      "ville": "Saint-Chély-d'Apcher",
+      "voies": {
+        "*": "1"
+      },
+      "lat": 44.8029,
+      "lon": 3.2747
+    },
+    "Millau": {
+      "nom": "Millau",
+      "code": "MLA",
+      "ville": "Millau",
+      "voies": {
+        "*": "1"
+      },
+      "lat": 44.1006,
+      "lon": 3.0778
+    },
+    "Béziers": {
+      "nom": "Béziers",
+      "code": "BEZ",
+      "ville": "Béziers",
+      "voies": {
+        "*": "2"
+      },
+      "lat": 43.3412,
+      "lon": 3.2326,
+      "voies_quai": 2,
+      "quais": 1,
+      "longueur_quai_max": 367
+    },
+    "St-Étienne-Châteaucreux": {
+      "nom": "St-Étienne-Châteaucreux",
+      "code": "SEC",
+      "ville": "Saint-Étienne",
+      "voies": {
+        "*": "2"
+      },
+      "lat": 45.4434,
+      "lon": 4.3995,
+      "voies_quai": 6,
+      "quais": 3,
+      "longueur_quai_max": 364
+    },
+    "Lyon Perrache": {
+      "nom": "Lyon Perrache",
+      "code": "LPR",
+      "ville": "Lyon",
+      "voies": {
+        "*": "B"
+      },
+      "lat": 45.7487,
+      "lon": 4.8268,
+      "voies_quai": 5,
+      "quais": 4,
+      "longueur_quai_max": 525
+    },
+    "Lyon Part-Dieu": {
+      "nom": "Lyon Part-Dieu",
+      "code": "LPD",
+      "ville": "Lyon",
+      "voies": {
+        "*": "H"
+      },
+      "lat": 45.7606,
+      "lon": 4.859,
+      "voies_quai": 8,
+      "quais": 8,
+      "longueur_quai_max": 509
+    },
+    "Ambérieu": {
+      "nom": "Ambérieu",
+      "code": "AMB",
+      "ville": "Ambérieu-en-Bugey",
+      "voies": {
+        "*": "1"
+      },
+      "lat": 45.9593,
+      "lon": 5.3367,
+      "voies_quai": 4,
+      "quais": 3,
+      "longueur_quai_max": 315
+    },
+    "Culoz": {
+      "nom": "Culoz",
+      "code": "CUL",
+      "ville": "Culoz",
+      "voies": {
+        "*": "1"
+      },
+      "lat": 45.8606,
+      "lon": 5.7647,
+      "voies_quai": 4,
+      "quais": 5,
+      "longueur_quai_max": 406
+    },
+    "Bellegarde": {
+      "nom": "Bellegarde",
+      "code": "BGD",
+      "ville": "Valserhône",
+      "voies": {
+        "*": "1"
+      },
+      "lat": 46.1083,
+      "lon": 5.8277,
+      "voies_quai": 5,
+      "quais": 3,
+      "longueur_quai_max": 474
+    },
+    "Genève-Cornavin": {
+      "nom": "Genève-Cornavin",
+      "code": "GVA",
+      "ville": "Genève",
+      "voies": {
+        "*": "7"
+      },
+      "lat": 46.2102,
+      "lon": 6.1424
+    },
+    "Ste-Cécile-d'Andorge": {
+      "nom": "Ste-Cécile-d'Andorge",
+      "code": "SCD",
+      "ville": "Sainte-Cécile-d'Andorge",
+      "voies": {
+        "*": "1"
+      },
+      "lat": 44.238,
+      "lon": 4.067
+    },
+    "Périgueux": {
+      "nom": "Périgueux",
+      "code": "PGX",
+      "ville": "Périgueux",
+      "voies": {
+        "*": "1"
+      },
+      "lat": 45.1913,
+      "lon": 0.7215,
+      "voies_quai": 2,
+      "quais": 2,
+      "longueur_quai_max": 375
+    },
+    "Bordeaux St-Jean": {
+      "nom": "Bordeaux St-Jean",
+      "code": "BDX",
+      "ville": "Bordeaux",
+      "voies": {
+        "*": "2"
+      },
+      "lat": 44.8256,
+      "lon": -0.556,
+      "voies_quai": 15,
+      "quais": 7,
+      "longueur_quai_max": 561
+    }
+  }
+}

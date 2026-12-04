@@ -117,22 +117,47 @@ def tracer(ways, a, b):
     return [[round(p[0], 5), round(p[1], 5)] for p in simplifier(pts, 15)]
 
 
-def overpass(bbox):
+def requete(bbox):
+    """Une requête Overpass pour une petite boîte ; réessaie avec attente croissante (serveurs souvent saturés)."""
     s, w, n, e = bbox
-    # voies ferrées principales et secondaires ; on écarte voies de service, industrielles, musées, etc.
-    q = f'[out:json][timeout:120];way["railway"="rail"]["service"!~"."]["usage"!~"industrial|military|test|tourism"]({s:.4f},{w:.4f},{n:.4f},{e:.4f});out body geom;'
+    # voies ferrées ; on écarte voies de service, industrielles, musées, etc. « out skel geom » = pas d'étiquettes, plus léger
+    q = f'[out:json][timeout:90];way["railway"="rail"]["service"!~"."]["usage"!~"industrial|military|test|tourism"]({s:.4f},{w:.4f},{n:.4f},{e:.4f});out skel geom;'
     derniere = None
-    for tour in range(3):
+    for tour in range(4):
         for url in MIROIRS:
             try:
-                req = urllib.request.Request(url, data=urllib.parse.urlencode({"data": q}).encode(), headers={"User-Agent": "tcm-maj-voies/1.0"})
-                with urllib.request.urlopen(req, timeout=180) as r:
-                    return json.load(r)["elements"]
-            except Exception as e:
-                derniere = e
-                print("   ", url.split("/")[2], "→", e, file=sys.stderr)
-        time.sleep(10 * (tour + 1))
+                req = urllib.request.Request(url, data=urllib.parse.urlencode({"data": q}).encode(), headers={"User-Agent": "tcm-maj-voies/1.1 (carte Arverne)", "Accept": "application/json"})
+                with urllib.request.urlopen(req, timeout=150) as r:
+                    brut = r.read()
+                try:
+                    return json.loads(brut)["elements"]
+                except ValueError:
+                    raise RuntimeError("réponse non JSON (serveur saturé ?) : " + brut[:80].decode("utf-8", "replace").replace("\n", " "))
+            except Exception as ex:
+                derniere = ex
+                print("   ", url.split("/")[2], "→", ex, file=sys.stderr)
+            time.sleep(3)
+        attente = 20 * (tour + 1)
+        print(f"    nouvel essai dans {attente} s…", file=sys.stderr)
+        time.sleep(attente)
     raise SystemExit(f"Overpass injoignable : {derniere}")
+
+
+def overpass(bbox, pas=0.5):
+    """Découpe une grande boîte en tuiles de {pas}° (requêtes légères) et fusionne les voies."""
+    s, w, n, e = bbox
+    lats = [s + i * pas for i in range(int(math.ceil((n - s) / pas)))]
+    lons = [w + i * pas for i in range(int(math.ceil((e - w) / pas)))]
+    vus, out = set(), []
+    for la in lats:
+        for lo in lons:
+            tuile = (la, lo, min(la + pas, n) + 0.01, min(lo + pas, e) + 0.01)  # léger recouvrement
+            for el in requete(tuile):
+                if el.get("type") == "way" and el["id"] not in vus:
+                    vus.add(el["id"])
+                    out.append(el)
+            time.sleep(3)
+    return out
 
 
 def paires(args):
@@ -155,7 +180,7 @@ def main():
     ap.add_argument("--api", help="enregistrement JSON de /api/arverne dont on lit les paires de gares")
     ap.add_argument("--pairs", action="append", help='paire « Gare A|Gare B » (répétable)')
     ap.add_argument("--refaire", action="store_true", help="recalcule aussi les paires déjà présentes")
-    ap.add_argument("--marge", type=float, default=0.06, help="marge (degrés) autour de la boîte des deux gares")
+    ap.add_argument("--marge", type=float, default=0.05, help="marge (degrés) autour de la boîte des deux gares")
     args = ap.parse_args()
 
     gares = json.load(open(os.path.join(RACINE, "data/arverne/gares.json"), encoding="utf-8"))["gares"]
@@ -177,7 +202,6 @@ def main():
         print(f"- {cle} …", flush=True)
         if bbox not in cache:
             cache[bbox] = overpass(bbox)
-            time.sleep(2)
         t = tracer(cache[bbox], pos[a], pos[b])
         if t is None:
             echecs += 1

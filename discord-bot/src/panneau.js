@@ -2,7 +2,7 @@
 /* Panneau de gare départs / arrivées : sélection des circulations + rendu HTML → PNG. */
 const { hhmm, maintenant } = require("./temps");
 const { cleGare } = require("./temps");
-const { voie, fiche } = require("./data");
+const { voie, fiche, infosQuais } = require("./data");
 const { capture } = require("./browser");
 
 const GAMMES = { express: "Express", regio: "Régio", navette: "Navette", nuit: "Nuit", autre: "Train" };
@@ -72,7 +72,7 @@ body{width:1100px;background:#14171c;color:#E9E6E1;font-family:"Helvetica Neue",
 .vide{padding:60px;text-align:center;font-size:24px;color:#8A8F98}
 .pied{padding:12px 32px;font-size:12px;color:#5d636d;letter-spacing:.06em}
 </style></head><body>
-<div class="tete"><h1>${esc(f.nom)}${f.ville && f.ville !== f.nom ? `<small>${esc(f.ville)}</small>` : ""}</h1><div style="display:flex;align-items:center"><div class="mode">${titre}</div><div class="horloge">${hhmm(now)}</div></div></div>
+<div class="tete"><h1>${esc(f.nom)}${[f.ville && f.ville !== f.nom ? f.ville : null, infosQuais(gare)].filter(Boolean).length ? `<small>${esc([f.ville && f.ville !== f.nom ? f.ville : null, infosQuais(gare)].filter(Boolean).join(" · "))}</small>` : ""}</h1><div style="display:flex;align-items:center"><div class="mode">${titre}</div><div class="horloge">${hhmm(now)}</div></div></div>
 <div class="cols"><div>Heure</div><div>${mode === "departs" ? "Destination" : "Provenance"}</div><div>Train</div><div>Information</div><div style="text-align:center">Voie</div></div>
 ${corps}
 <div class="pied">Horaires issus des API des compagnies · TCM Bot</div>

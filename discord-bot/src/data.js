@@ -5,7 +5,10 @@ const config = require("./config");
 const te = require("./te");
 const { cleGare, parseHeure } = require("./temps");
 
-const gares = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/gares.json"), "utf8"));
+/* Dans le dépôt TCM on lit directement data/arverne/gares.json (même fichier que le site, jamais de dérive) ;
+   sinon (dossier copié seul) on prend la copie data/gares.json. */
+const FICHIER_SITE = path.join(__dirname, "../../data/arverne/gares.json");
+const gares = JSON.parse(fs.readFileSync(fs.existsSync(FICHIER_SITE) ? FICHIER_SITE : path.join(__dirname, "../data/gares.json"), "utf8"));
 const demo = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/demo.json"), "utf8"));
 
 const COMPAGNIE_DEMO = { id: "arverne", nom: "Arverne", cle: "", url: null, couleur: "#C8461C" };
@@ -36,11 +39,31 @@ function fiche(nom) {
   for (const [n, g] of Object.entries(gares.gares)) if (cleGare(n) === k || cleGare(g.nom || "") === k) return { ...g, nom: g.nom || n };
   return { nom };
 }
+/* Voie d'un train en gare. La voie configurée (par axe) est gardée si elle existe réellement à quai ;
+   sinon, ou si la gare n'a pas de voie configurée, on en choisit une plausible parmi les voies à quai :
+   gare à 2 voies = une voie par sens, sinon répartition stable selon le numéro du train. */
 function voie(gare, circ) {
   const f = fiche(gare);
-  if (!f.voies) return null;
-  return f.voies[String(circ.axe)] || f.voies["*"] || null;
+  const n = f.voies_quai;
+  const cfg = f.voies ? f.voies[String(circ.axe)] || f.voies["*"] || null : null;
+  if (cfg && (!n || !/^\d+$/.test(String(cfg)) || +cfg <= n)) return String(cfg);
+  if (!n) return cfg ? String(cfg) : null;
+  if (n === 1) return "1";
+  const num = parseInt(circ.numero, 10) || 0;
+  if (n === 2) return circ.sens === "vers_clermont" ? "2" : circ.sens === "depuis_clermont" ? "1" : String((num % 2) + 1);
+  return String(((num * 7 + (circ.axe || 0)) % n) + 1);
 }
+
+/* « 8 voies à quai · 4 quais · quai max 498 m » (null si inconnu) */
+function infosQuais(gare) {
+  const f = fiche(gare);
+  const p = [];
+  if (f.voies_quai) p.push(`${f.voies_quai} voie${f.voies_quai > 1 ? "s" : ""} à quai`);
+  if (f.quais) p.push(`${f.quais} quai${f.quais > 1 ? "s" : ""}`);
+  if (f.longueur_quai_max) p.push(`quai max ${f.longueur_quai_max} m`);
+  return p.length ? p.join(" · ") : null;
+}
+
 function correspondanceMin(cle) {
   for (const [n, g] of Object.entries(gares.gares)) if (cleGare(n) === cle && g.correspondance_min) return g.correspondance_min;
   return gares.correspondance_min || 6;
@@ -109,4 +132,4 @@ function trouverGare(d, texte) {
   return noms.find((n) => cleGare(n) === k) || noms.find((n) => cleGare(n).startsWith(k)) || noms.find((n) => cleGare(n).includes(k)) || null;
 }
 
-module.exports = { charger, instantane, nomsDeGares, trouverGare, fiche, voie, correspondanceMin, gares };
+module.exports = { charger, instantane, nomsDeGares, trouverGare, fiche, voie, infosQuais, correspondanceMin, gares };

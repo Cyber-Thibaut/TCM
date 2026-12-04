@@ -60,3 +60,13 @@ test("prix : prorata du tronçon, minimum 2,50 € et somme des tronçons", () =
   const [k] = p.chercher("Clermont", "Paris", H(8));
   assert.strictEqual(prixTrajet(k).seconde, 30);
 });
+
+test("voies à quai : voie configurée gardée si elle existe, sinon voie plausible", () => {
+  process.env.DEMO = "1";
+  const data = require("../src/data");
+  /* voie configurée et existante : conservée */
+  assert.strictEqual(data.voie("Brioude", { axe: 3, sens: "vers_clermont", numero: "2302" }), "1");
+  const v = data.voie("Clermont-Ferrand", { axe: 1, sens: "depuis_clermont", numero: "1101" });
+  assert.ok(+v >= 1 && +v <= 8);
+  assert.match(data.infosQuais("Clermont-Ferrand"), /8 voies à quai · 4 quais · quai max 498 m/);
+});

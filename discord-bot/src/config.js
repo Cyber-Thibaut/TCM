@@ -1,5 +1,6 @@
 "use strict";
-require("dotenv").config();
+/* dotenv est facultatif : sur Vercel (api/reseau.js) les variables viennent de l'environnement */
+try { require("dotenv").config(); } catch { /* pas de fichier .env */ }
 
 const TE_BASE = "https://train-empire.com/api/";
 

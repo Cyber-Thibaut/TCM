@@ -1,4 +1,10 @@
 {
+  "functions": {
+    "api/reseau.js": {
+      "maxDuration": 60,
+      "includeFiles": "{discord-bot/src/**,discord-bot/data/**,data/arverne/gares.json}"
+    }
+  },
   "redirects": [
     {
       "source": "/src/reseau.html",

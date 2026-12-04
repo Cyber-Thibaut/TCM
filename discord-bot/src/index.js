@@ -21,11 +21,12 @@ client.once(Events.ClientReady, (c) => {
 });
 
 client.on(Events.InteractionCreate, async (i) => {
-  const cmd = parNom.get(i.commandName);
+  const cmd = i.isButton() ? parNom.get(i.customId.split("|")[0]) : parNom.get(i.commandName);
   if (!cmd) return;
   try {
     if (i.isAutocomplete()) return await cmd.autocomplete(i);
     if (i.isChatInputCommand()) return await cmd.execute(i);
+    if (i.isButton() && cmd.bouton) return await cmd.bouton(i);
   } catch (e) {
     if (i.isAutocomplete()) return;
     const msg = { embeds: [erreurEmbed(e)] };

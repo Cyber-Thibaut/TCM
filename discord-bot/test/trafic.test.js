@@ -1,0 +1,53 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert");
+const trafic = require("../src/trafic");
+const { cleGare } = require("../src/temps");
+
+const H = (h, m = 0) => h * 60 + m;
+const co = (id) => ({ id, nom: id, couleur: "#000", ok: true });
+const train = (cie, numero, arrets, extra = {}) => ({
+  numero, compagnie: co(cie), jour: 0, gamme: "regio", retard: null, en_circulation: false,
+  arrets: arrets.map(([gare, arr, dep]) => ({ gare, cle: cleGare(gare), arr, dep })), ...extra,
+});
+const A = train("a", "2101", [["Clermont", null, H(8)], ["Riom", H(8, 20), H(8, 22)], ["Gannat", H(8, 50), null]], { retard: 6 });
+const B = train("b", "7003", [["Gannat", null, H(9, 5)], ["Vichy", H(9, 25), null]]);
+const C = train("a", "2103", [["Gannat", null, H(9, 5)], ["Clermont", H(9, 50), null]]); /* demi-tour : exclu */
+const d = { circulations: [A, B, C], compagnies: [co("a"), co("b")] };
+
+test("position : interpolée entre deux arrêts, retard pris en compte", () => {
+  const p = trafic.position(A, H(8, 11)); /* retard 6 → 8:05 dans l'horaire */
+  assert.strictEqual(p.precedent.gare, "Clermont");
+  assert.strictEqual(p.suivant.gare, "Riom");
+  assert.ok(Math.abs(p.avance - 5 / 20) < 1e-9);
+  assert.strictEqual(trafic.position(A, H(7)), null);
+  assert.strictEqual(trafic.position(A, H(11)), null);
+});
+
+test("position : à quai pendant l'arrêt", () => {
+  const p = trafic.position(A, H(8, 28)); /* 8:22 dans l'horaire = fin d'arrêt à Riom */
+  assert.strictEqual(p.aQuai, true);
+  assert.strictEqual(p.precedent.gare, "Riom");
+});
+
+test("en ligne et retards", () => {
+  assert.strictEqual(trafic.enLigne(d, H(8, 30)).length, 1);
+  const r = trafic.retards(d, H(8, 30));
+  assert.strictEqual(r.length, 1);
+  assert.strictEqual(r[0].retard, 6);
+  assert.strictEqual(trafic.retards(d, H(8, 30), { compagnie: "b" }).length, 0);
+  assert.strictEqual(trafic.retards(d, H(12)).length, 0); /* déjà arrivé */
+  const pct = trafic.ponctualite(d, H(8, 30));
+  assert.deepStrictEqual([pct[0].enLigne, pct[0].enRetard, pct[1].enLigne], [1, 1, 0]);
+});
+
+test("correspondances entre compagnies, avec retard et sans demi-tour", () => {
+  const r = trafic.correspondances(d, "Gannat", H(8, 30), { mini: () => 6 });
+  assert.strictEqual(r.length, 1);
+  assert.strictEqual(r[0].arrivee.heure, H(8, 56)); /* 8:50 + 6 */
+  assert.deepStrictEqual(r[0].correspondances.map((x) => x.c.numero), ["7003"]); /* 2103 = demi-tour et même compagnie */
+  assert.strictEqual(r[0].correspondances[0].attente, 9); /* 9:05 - 8:56 */
+  /* trop juste (8:56 → 9:00 = 4 min < 6) : pas de correspondance */
+  const juste = { ...d, circulations: [A, train("b", "7001", [["Gannat", null, H(9)], ["Vichy", H(9, 20), null]])] };
+  assert.strictEqual(trafic.correspondances(juste, "Gannat", H(8, 30), { mini: () => 6 }).length, 0);
+});

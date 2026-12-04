@@ -2,7 +2,15 @@
 /* Les heures sont des minutes depuis minuit (Paris) du jour 0. 1440 = demain 00:00. */
 
 const sansAccent = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "");
-const cleGare = (s) => sansAccent(s).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+/* Clé de rapprochement des gares : sans accents ni ponctuation, « Saint(e) » = « St(e) »,
+   pour que « Saint-Germain-des-Fossés » (une compagnie) = « St-Germain des Fossés » (une autre). */
+const cleGare = (s) =>
+  sansAccent(s)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .replace(/\bsaint\b/g, "st")
+    .replace(/\bsainte\b/g, "ste")
+    .trim();
 
 const hhmm = (m) => {
   if (m == null) return "--:--";

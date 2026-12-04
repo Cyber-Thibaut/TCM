@@ -57,17 +57,9 @@ module.exports = {
 async function construire(d, { gare, mode, cie, n, depuis }) {
   const { png, rows } = await panneau.rendre(d, gare, mode, { n, compagnie: cie, depuis: depuis ?? undefined });
   const e = new EmbedBuilder().setColor(0xc8461c).setImage("attachment://panneau.png");
-  /* Qui dessert cette gare ? (toutes les compagnies, pas seulement celles du panneau) */
+  const absentes = d.compagnies.filter((c) => !c.ok && (!cie || c.id === cie));
+  if (absentes.length) e.setFooter({ text: "API indisponible : " + absentes.map((c) => c.nom).join(", ") });
   const k = cleGare(gare);
-  const lignes = d.compagnies
-    .filter((c) => !cie || c.id === cie)
-    .map((c) => {
-      if (!c.ok) return `🔴 ${c.nom} : API indisponible`;
-      const total = d.circulations.filter((x) => x.compagnie.id === c.id && x.arrets.some((a) => a.cle === k)).length;
-      const affiches = rows.filter((r) => r.circ.compagnie.id === c.id).length;
-      return total ? `🟢 ${c.nom} : ${affiches} affiché${affiches > 1 ? "s" : ""} sur ${total} circulations` : `⚪ ${c.nom} : ne dessert pas cette gare`;
-    });
-  if (lignes.length) e.setDescription(lignes.join("\n"));
   const id = (m) => ["gare", m, k, cie || "", n, depuis ?? ""].join("|").slice(0, 100);
   const boutons = new ActionRowBuilder().addComponents(
     new ButtonBuilder().setCustomId(id("departs")).setLabel("Départs").setEmoji("🚆").setStyle(mode === "departs" ? ButtonStyle.Primary : ButtonStyle.Secondary),

@@ -45,7 +45,9 @@ Même format que `data/arverne/gares.json` du site : nom, ville, voie par axe, `
 "a_pied": [["Paris Gare de Lyon", "Paris Nord", 25]]
 ```
 
-Les gares sont rapprochées par nom (sans accents ni ponctuation) : deux compagnies qui écrivent la même gare de la même façon sont connectées automatiquement.
+Pour **toutes** les gares (pas seulement celles du réseau Arverne), voies à quai, quais et longueur de quai viennent de la liste réelle des quais SNCF (`data/quais-sncf.json`, 2 297 gares). Quelques gares du jeu en sont absentes (Brive, Millau, Limoges-Bénédictins, Genève…) : le panneau n'affiche alors pas ces informations.
+
+Les gares sont rapprochées par nom (sans accents ni ponctuation, « Saint » = « St ») : deux compagnies qui écrivent la même gare de la même façon sont connectées automatiquement.
 
 ## Limites connues
 - L'API ne donne ni voie ni quai : la voie vient de `gares.json` (les gares inconnues n'en affichent pas).

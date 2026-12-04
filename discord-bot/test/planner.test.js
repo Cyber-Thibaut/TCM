@@ -70,3 +70,27 @@ test("voies à quai : voie configurée gardée si elle existe, sinon voie plausi
   assert.ok(+v >= 1 && +v <= 8);
   assert.match(data.infosQuais("Clermont-Ferrand"), /8 voies à quai · 4 quais · quai max 498 m/);
 });
+
+test("gares : « Saint » = « St » entre compagnies, et quais réels pour toute gare", () => {
+  const data = require("../src/data");
+  assert.strictEqual(cleGare("Saint-Germain-des-Fossés"), cleGare("St-Germain des Fossés"));
+  /* gare absente de gares.json : voies et quais viennent de la liste SNCF */
+  const f = data.fiche("Mont-sur-Meurthe");
+  assert.strictEqual(f.voies_quai, 2);
+  assert.strictEqual(f.longueur_quai_max, 206);
+  /* sans voie configurée : une voie qui existe à quai */
+  const v = data.voie("Mont-sur-Meurthe", { axe: null, sens: null, numero: "7345" });
+  assert.ok(+v >= 1 && +v <= 2);
+  assert.strictEqual(data.fiche("Paris Nord").voies_quai > 0, true);
+});
+
+test("panneau : chaque compagnie présente garde des lignes", () => {
+  const { panacher } = require("../src/panneau");
+  const r = (cie, t) => ({ circ: { compagnie: { id: cie } }, reelle: t });
+  const tous = [...Array.from({ length: 10 }, (_, i) => r("a", i)), r("b", 50), r("b", 60), r("c", 70)];
+  const sel = panacher(tous, 8);
+  assert.strictEqual(sel.length, 8);
+  assert.ok(sel.filter((x) => x.circ.compagnie.id === "b").length >= 2);
+  assert.ok(sel.some((x) => x.circ.compagnie.id === "c"));
+  assert.deepStrictEqual(sel.map((x) => x.reelle), [...sel.map((x) => x.reelle)].sort((x, y) => x - y));
+});

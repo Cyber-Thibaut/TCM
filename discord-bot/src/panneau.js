@@ -28,7 +28,30 @@ function lignes(d, gare, mode, { n = 8, compagnie = null, depuis = maintenant() 
     const via = mode === "departs" ? c.arrets.slice(i + 1, -1) : c.arrets.slice(1, i);
     out.push({ heure, reelle, retard, circ: c, arret: a, voie: voie(a.gare, c), contre: contre.gare, via: via.map((x) => x.gare), n: c.numero });
   }
-  return out.sort((x, y) => x.reelle - y.reelle).slice(0, n);
+  out.sort((x, y) => x.reelle - y.reelle);
+  return panacher(out, n);
+}
+
+/* Prend les n premiers trains, mais garantit à chaque compagnie présente à la gare au moins 2 lignes
+   (sinon une compagnie très fréquente occupe tout le panneau et les autres semblent absentes). */
+function panacher(tous, n) {
+  const choisis = tous.slice(0, n);
+  const cies = [...new Set(tous.map((r) => r.circ.compagnie.id))];
+  if (cies.length < 2) return choisis;
+  const quota = Math.max(1, Math.min(2, Math.floor(n / cies.length)));
+  for (const id of cies) {
+    const deLui = (l) => l.filter((r) => r.circ.compagnie.id === id);
+    while (deLui(choisis).length < Math.min(quota, deLui(tous).length)) {
+      const ajout = tous.find((r) => r.circ.compagnie.id === id && !choisis.includes(r));
+      /* on retire le dernier train de la compagnie la plus représentée (au-dessus de son quota) */
+      const compte = (c) => choisis.filter((r) => r.circ.compagnie.id === c).length;
+      const gros = [...cies].sort((a, b) => compte(b) - compte(a))[0];
+      if (compte(gros) <= quota) break;
+      const dernier = [...choisis].reverse().find((r) => r.circ.compagnie.id === gros);
+      choisis.splice(choisis.indexOf(dernier), 1, ajout);
+    }
+  }
+  return choisis.sort((x, y) => x.reelle - y.reelle);
 }
 
 function html(gare, mode, rows, now) {
@@ -86,4 +109,4 @@ async function rendre(d, gare, mode, opts = {}) {
   return { png, rows };
 }
 
-module.exports = { lignes, rendre, html };
+module.exports = { lignes, rendre, html, panacher };

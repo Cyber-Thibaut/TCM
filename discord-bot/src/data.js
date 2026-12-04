@@ -11,6 +11,14 @@ const FICHIER_SITE = path.join(__dirname, "../../data/arverne/gares.json");
 const gares = JSON.parse(fs.readFileSync(fs.existsSync(FICHIER_SITE) ? FICHIER_SITE : path.join(__dirname, "../data/gares.json"), "utf8"));
 const demo = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/demo.json"), "utf8"));
 
+/* Liste réelle des quais SNCF (2 297 gares) : voies à quai, quais, longueur du plus long quai, position. */
+const quaisSncf = new Map(
+  Object.entries(JSON.parse(fs.readFileSync(path.join(__dirname, "../data/quais-sncf.json"), "utf8")).gares).map(([k, v]) => [cleGare(k), v])
+);
+
+/* Gares dont le nom du jeu diffère de celui de la liste SNCF */
+const ALIAS_QUAIS = { [cleGare("Paris Nord")]: cleGare("Paris-Nord-Surface") };
+
 const COMPAGNIE_DEMO = { id: "arverne", nom: "Arverne", cle: "", url: null, couleur: "#C8461C" };
 
 /* Circulation du contrat → circulation avec heures absolues (minutes depuis minuit du jour 0). */
@@ -33,11 +41,20 @@ function normaliser(c, compagnie) {
   return { ...c, compagnie, arrets };
 }
 
-/* Gares → nom d'affichage, voie par axe */
+/* Gares → nom d'affichage, voies, quais. data/arverne/gares.json (gares du réseau Arverne : voies par axe,
+   correspondances) complété pour TOUTES les gares par la liste réelle des quais SNCF. */
 function fiche(nom) {
   const k = cleGare(nom);
-  for (const [n, g] of Object.entries(gares.gares)) if (cleGare(n) === k || cleGare(g.nom || "") === k) return { ...g, nom: g.nom || n };
-  return { nom };
+  let f = { nom };
+  for (const [n, g] of Object.entries(gares.gares)) if (cleGare(n) === k || cleGare(g.nom || "") === k) { f = { ...g, nom: g.nom || n }; break; }
+  const q = quaisSncf.get(k) || quaisSncf.get(ALIAS_QUAIS[k]);
+  if (q) {
+    if (!f.voies_quai) f.voies_quai = q.v;
+    if (!f.quais) f.quais = q.q;
+    if (!f.longueur_quai_max) f.longueur_quai_max = q.l;
+    if (f.lat == null) { f.lat = q.la; f.lon = q.lo; }
+  }
+  return f;
 }
 /* Voie d'un train en gare. La voie configurée (par axe) est gardée si elle existe réellement à quai ;
    sinon, ou si la gare n'a pas de voie configurée, on en choisit une plausible parmi les voies à quai :

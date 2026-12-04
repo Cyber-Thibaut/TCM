@@ -3,6 +3,7 @@ const { SlashCommandBuilder, AttachmentBuilder, EmbedBuilder } = require("discor
 const data = require("../data");
 const config = require("../config");
 const panneau = require("../panneau");
+const { cleGare } = require("../temps");
 
 module.exports = {
   data: new SlashCommandBuilder()
@@ -39,7 +40,18 @@ module.exports = {
     const fichier = new AttachmentBuilder(png, { name: "panneau.png" });
     const absentes = d.compagnies.filter((c) => !c.ok);
     const e = new EmbedBuilder().setColor(0xc8461c).setImage("attachment://panneau.png");
-    if (absentes.length) e.setFooter({ text: "API indisponible : " + absentes.map((c) => c.nom).join(", ") });
+    /* Qui dessert cette gare ? (toutes les compagnies, pas seulement celles du panneau) */
+    const k = cleGare(gare);
+    const filtre = i.options.getString("compagnie");
+    const lignes = d.compagnies
+      .filter((c) => !filtre || c.id === filtre)
+      .map((c) => {
+        if (!c.ok) return `🔴 ${c.nom} : API indisponible`;
+        const n = d.circulations.filter((x) => x.compagnie.id === c.id && x.arrets.some((a) => a.cle === k)).length;
+        const affiches = rows.filter((r) => r.circ.compagnie.id === c.id).length;
+        return n ? `🟢 ${c.nom} : ${affiches} affiché${affiches > 1 ? "s" : ""} sur ${n} circulations` : `⚪ ${c.nom} : ne dessert pas cette gare`;
+      });
+    if (lignes.length) e.setDescription(lignes.join("\n"));
     await i.editReply({ embeds: [e], files: [fichier] });
   },
 };

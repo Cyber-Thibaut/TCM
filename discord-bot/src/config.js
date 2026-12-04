@@ -3,8 +3,14 @@ require("dotenv").config();
 
 const TE_BASE = "https://train-empire.com/api/";
 
+/* Couleurs par défaut, bien distinctes sur fond sombre : utilisées quand COMPANY_n_COLOR est absent,
+   invalide ou déjà prise par une autre compagnie. */
+const PALETTE = ["#C8461C", "#2E9BC4", "#7BB33A", "#E3B023", "#A56BD6", "#E0568F", "#35B8A8", "#E0813A"];
+const HEX = /^#[0-9a-f]{6}$/i;
+
 function lireCompagnies() {
   const out = [];
+  const prises = new Set();
   for (let i = 1; i <= 8; i++) {
     const nom = (process.env[`COMPANY_${i}_NAME`] || "").trim();
     const cle = (process.env[`COMPANY_${i}_KEY`] || "").trim();
@@ -15,10 +21,18 @@ function lireCompagnies() {
       nom,
       cle,
       url: url || null,
-      couleur: (process.env[`COMPANY_${i}_COLOR`] || "#888888").trim(),
+      couleur: choisirCouleur((process.env[`COMPANY_${i}_COLOR`] || "").trim(), prises, out.length),
     });
   }
   return out;
+}
+
+function choisirCouleur(voulue, prises, rang) {
+  let c = HEX.test(voulue) && voulue.toLowerCase() !== "#888888" ? voulue.toLowerCase() : null;
+  if (!c || prises.has(c)) c = PALETTE.find((p) => !prises.has(p.toLowerCase()) ) ;
+  if (!c) c = PALETTE[rang % PALETTE.length];
+  prises.add(c.toLowerCase());
+  return c;
 }
 
 module.exports = {

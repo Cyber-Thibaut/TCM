@@ -77,3 +77,18 @@ test("gares européennes : positions, homonymes départagés par le voisinage", 
   assert.strictEqual(data.coordonnees("Gare Imaginaire Du Néant"), null);
   assert.ok(data.pointsFond().length > 5000);
 });
+
+test("couleurs des compagnies : distinctes par défaut, couleur valide conservée", () => {
+  process.env.COMPANY_1_NAME = "A"; process.env.COMPANY_1_KEY = "k";
+  process.env.COMPANY_2_NAME = "B"; process.env.COMPANY_2_KEY = "k";
+  process.env.COMPANY_3_NAME = "C"; process.env.COMPANY_3_KEY = "k"; process.env.COMPANY_3_COLOR = "#123456";
+  process.env.COMPANY_4_NAME = "D"; process.env.COMPANY_4_KEY = "k"; process.env.COMPANY_4_COLOR = "#123456"; /* doublon */
+  delete require.cache[require.resolve("../src/config")];
+  const { compagnies } = require("../src/config");
+  const couleurs = compagnies.map((c) => c.couleur);
+  assert.strictEqual(new Set(couleurs).size, 4);
+  assert.ok(couleurs.every((c) => /^#[0-9a-f]{6}$/i.test(c) && c !== "#888888"));
+  assert.strictEqual(compagnies[2].couleur, "#123456");
+  for (const i of [1, 2, 3, 4]) { delete process.env[`COMPANY_${i}_NAME`]; delete process.env[`COMPANY_${i}_KEY`]; delete process.env[`COMPANY_${i}_COLOR`]; }
+  delete require.cache[require.resolve("../src/config")];
+});

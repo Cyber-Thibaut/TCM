@@ -93,18 +93,33 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false }) {
       etiquettes += `<text x="${(x + (droite ? 10 : -10)).toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="${droite ? "start" : "end"}">${esc(g.nom)}</text>`;
     }
   }
-  /* trains en ligne */
+  /* trains en ligne : les retardataires d'abord, étiquettes sans chevauchement (avec celles des gares) */
   let marqueurs = "";
-  for (const t of trains) {
+  const petit = trains.length > 40;
+  const placerTrain = (t) => {
     const pa = coordonnees(t.precedent.gare, coordonnees(t.suivant.gare)), ps = coordonnees(t.suivant.gare, pa);
     const base = pa || ps, cible = ps || pa;
-    if (!base) continue;
+    if (!base) return;
     const [x1, y1] = f(base), [x2, y2] = f(cible);
-    const x = x1 + (x2 - x1) * t.avance, y = y1 + (y2 - y1) * t.avance;
+    return [x1 + (x2 - x1) * t.avance, y1 + (y2 - y1) * t.avance];
+  };
+  const ordre = [...trains].sort((a, b) => (b.circ.retard > 0) - (a.circ.retard > 0) || (b.circ.retard || 0) - (a.circ.retard || 0));
+  const etiq = [...posees];
+  const rayon = petit ? 5 : 8;
+  /* cercles d'abord, étiquettes ensuite pour qu'elles restent lisibles par-dessus */
+  let cercles = "", textes = "";
+  for (const t of ordre) {
+    const p = placerTrain(t);
+    if (!p) continue;
+    const [x, y] = p;
     const retard = t.circ.retard > 0;
-    marqueurs += `<g><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8" fill="${esc(t.circ.compagnie.couleur)}" stroke="${retard ? "#ff5a3c" : "#fff"}" stroke-width="${retard ? 3 : 2}"/>` +
-      `<text class="tr" x="${(x + 12).toFixed(1)}" y="${(y - 8).toFixed(1)}">${esc(t.circ.numero)}${retard ? " +" + t.circ.retard : ""}</text></g>`;
+    cercles += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rayon}" fill="${esc(t.circ.compagnie.couleur)}" stroke="${retard ? "#ff5a3c" : "#fff"}" stroke-width="${retard ? 3 : 1.6}"/>`;
+    if (!etiq.some(([px, py]) => Math.hypot(px - x, py - y) < 34) && (retard || !petit || etiq.length < 90)) {
+      etiq.push([x, y]);
+      textes += `<text x="${(x + rayon + 4).toFixed(1)}" y="${(y - rayon).toFixed(1)}">${esc(t.circ.numero)}${retard ? " +" + t.circ.retard : ""}</text>`;
+    }
   }
+  marqueurs = cercles + `<g fill="#F2B544" font-size="11" font-weight="800" stroke="#14171c" stroke-width="3" paint-order="stroke">${textes}</g>`;
   const lg = legende
     .map((l, i) => `<g transform="translate(36,${H - 30 - (legende.length - 1 - i) * 22})"><rect width="22" height="8" rx="4" fill="${esc(l.couleur)}" y="-8"/><text x="32" y="0">${esc(l.texte)}</text></g>`)
     .join("");
@@ -112,7 +127,7 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false }) {
 <rect width="${W}" height="${H}" fill="#14171c"/><g fill="#323843">${fond}</g>
 ${lignes}${points}
 <g fill="#E9E6E1" font-size="12" font-weight="600" stroke="#14171c" stroke-width="3" paint-order="stroke">${etiquettes}</g>
-<g fill="#F2B544" font-size="12" font-weight="800" stroke="#14171c" stroke-width="3" paint-order="stroke" class="trains">${marqueurs.replace(/class="tr"/g, "")}</g>
+<g>${marqueurs}</g>
 <rect width="${W}" height="64" fill="#1E2229"/><rect y="64" width="${W}" height="3" fill="#C8461C"/>
 <text x="36" y="40" fill="#E9E6E1" font-size="26" font-weight="800" letter-spacing="1.5">${esc(titre.toUpperCase())}</text>
 <text x="${W - 36}" y="40" fill="#8A8F98" font-size="15" text-anchor="end">${esc(sous)}</text>

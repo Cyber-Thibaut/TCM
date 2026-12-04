@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Réseau multi-compagnies en direct</title>
+    <meta name="theme-color" content="#1E2229" />
+    <link rel="icon" href="/img/arverne.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&display=swap" />
+    <link rel="stylesheet" href="/dist/output.css" />
+    <link rel="stylesheet" href="/assets/css/arverne-carte.css" />
+    <link rel="stylesheet" href="/assets/css/reseau-direct.css" />
+    <script src="/assets/js/site.js" defer></script>
+    <script src="/assets/js/pages/reseau-direct.js" defer></script>
+  </head>
+  <body class="rd">
+    <header class="rd-barre">
+      <h1>Réseau en direct</h1>
+      <nav class="rd-onglets" aria-label="Affichage">
+        <button type="button" data-vue="carte" aria-pressed="true">Carte</button>
+        <button type="button" data-vue="gare" aria-pressed="false">Gare</button>
+      </nav>
+      <span id="rd-cies" class="rd-cies"></span>
+    </header>
+
+    <main id="rd-carte" class="acarte rd-vue">
+      <aside class="acarte-panneau" aria-label="Trains en circulation">
+        <div class="acarte-tete">
+          <div class="acarte-chiffres">
+            <div><b id="rd-heure">--:--</b><span>Heure</span></div>
+            <div><b id="rd-roulent">0</b><span>En route</span></div>
+            <div><b id="rd-retards">0</b><span>En retard</span></div>
+          </div>
+          <div id="rd-filtres" class="acarte-filtres" role="group" aria-label="Filtrer par compagnie"></div>
+        </div>
+        <div id="rd-liste" class="acarte-liste" aria-live="polite"></div>
+        <p id="rd-note" class="acarte-note"></p>
+      </aside>
+      <section class="acarte-zone" aria-label="Carte"><div id="rd-map" class="acarte-carte"></div></section>
+    </main>
+
+    <main id="rd-gare" class="rd-vue rd-gare" hidden>
+      <div class="rd-gare-tete">
+        <input id="rd-recherche" list="rd-gares" type="search" placeholder="Nom de la gare" autocomplete="off" aria-label="Gare" />
+        <datalist id="rd-gares"></datalist>
+        <div class="rd-mode" role="group" aria-label="Sens">
+          <button type="button" data-mode="departs" aria-pressed="true">Départs</button>
+          <button type="button" data-mode="arrivees" aria-pressed="false">Arrivées</button>
+        </div>
+      </div>
+      <div id="rd-panneau" class="rd-panneau" aria-live="polite"></div>
+    </main>
+  </body>
+</html>

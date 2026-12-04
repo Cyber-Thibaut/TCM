@@ -31,10 +31,13 @@ body{width:1100px;background:#14171c;color:#E9E6E1;font-family:"Helvetica Neue",
 <div class="g">${cartes}</div></body></html>`;
 }
 
-/* → Buffer PNG (12 modèles au plus, les plus nombreux d'abord) */
+/* Livrées perso d'abord, puis les plus nombreux */
+const trier = (engins) => [...engins].sort((a, b) => !!b.perso - !!a.perso || b.quantite - a.quantite || a.nom.localeCompare(b.nom, "fr"));
+
+/* → Buffer PNG (12 modèles au plus : les livrées perso en priorité) */
 async function rendre(compagnie, engins) {
-  const top = [...engins].sort((a, b) => b.quantite - a.quantite || a.nom.localeCompare(b.nom, "fr")).slice(0, 12);
+  const top = trier(engins).slice(0, 12);
   return capture({ html: html(compagnie, top), width: 1100, height: 300, fullPage: true });
 }
 
-module.exports = { rendre, html };
+module.exports = { rendre, html, trier };

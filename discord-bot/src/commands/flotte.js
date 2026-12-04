@@ -28,7 +28,7 @@ module.exports = {
       const total = f.engins.reduce((s, x) => s + x.quantite, 0);
       const perso = f.engins.filter((x) => x.perso).length;
       e.setTitle(f.source === "api" ? `${co.nom} · ${total} engins, ${f.engins.length} modèles${perso ? `, ${perso} en livrée perso` : ""}` : `${co.nom} · ${f.engins.length} rames en service`);
-      const lignes = [...f.engins].sort((a, b) => b.quantite - a.quantite).map((x) => `${x.quantite ? "**" + x.quantite + "×** " : ""}${x.nom}${x.perso ? " 🎨" : ""}`);
+      const lignes = galerie.trier(f.engins).map((x) => `${x.quantite ? "**" + x.quantite + "×** " : ""}${x.nom}${x.perso ? " 🎨" : ""}`);
       let txt = lignes.join("\n");
       if (txt.length > 3800) txt = txt.slice(0, 3790).replace(/\n[^\n]*$/, "") + "\n…";
       e.setDescription(txt || "Aucun engin.");

@@ -92,3 +92,14 @@ test("couleurs des compagnies : distinctes par défaut, couleur valide conservé
   for (const i of [1, 2, 3, 4]) { delete process.env[`COMPANY_${i}_NAME`]; delete process.env[`COMPANY_${i}_KEY`]; delete process.env[`COMPANY_${i}_COLOR`]; }
   delete require.cache[require.resolve("../src/config")];
 });
+
+test("flotte : les livrées perso passent en premier", () => {
+  const { trier } = require("../src/flotte");
+  const t = trier([
+    { nom: "A", quantite: 9, perso: false },
+    { nom: "B", quantite: 1, perso: true },
+    { nom: "C", quantite: 5, perso: true },
+    { nom: "D", quantite: 7, perso: false },
+  ]);
+  assert.deepStrictEqual(t.map((x) => x.nom), ["C", "B", "A", "D"]);
+});

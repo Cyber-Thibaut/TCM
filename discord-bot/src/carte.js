@@ -17,8 +17,11 @@ function reseau(d, { compagnie = null } = {}) {
   for (const c of d.circulations) {
     if (compagnie && c.compagnie.id !== compagnie) continue;
     let prec = null;
+    /* un nom présent dans plusieurs pays est départagé par une gare sûre du même train */
+    const sure = c.arrets.map((a) => { const g = gares.get(a.cle); return g ? g.p : null; }).find(Boolean) || c.arrets.map((a) => coordonnees(a.gare)).find(Boolean) || null;
     for (const a of c.arrets) {
-      const p = coordonnees(a.gare);
+      const deja = gares.get(a.cle);
+      const p = deja ? deja.p : coordonnees(a.gare, prec ? prec.p : sure);
       if (!p) { sansPosition.add(a.gare); continue; }
       const g = gares.get(a.cle) || { nom: a.gare, p, n: 0, cies: new Set() };
       g.n++; g.cies.add(c.compagnie.id); gares.set(a.cle, g);
@@ -93,7 +96,7 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false }) {
   /* trains en ligne */
   let marqueurs = "";
   for (const t of trains) {
-    const pa = coordonnees(t.precedent.gare), ps = coordonnees(t.suivant.gare);
+    const pa = coordonnees(t.precedent.gare, coordonnees(t.suivant.gare)), ps = coordonnees(t.suivant.gare, pa);
     const base = pa || ps, cible = ps || pa;
     if (!base) continue;
     const [x1, y1] = f(base), [x2, y2] = f(cible);

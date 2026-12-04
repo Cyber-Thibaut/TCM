@@ -55,7 +55,14 @@ Pour **toutes** les gares (pas seulement celles du réseau Arverne), voies à qu
 Les gares sont rapprochées par nom (sans accents ni ponctuation, « Saint » = « St ») : deux compagnies qui écrivent la même gare de la même façon sont connectées automatiquement.
 
 ### Cartes
-Les cartes sont dessinées par le bot (pas de fond de carte externe) : les 2 297 gares SNCF forment la silhouette de la France, les gares du jeu sont placées par leurs coordonnées (`data/arverne/gares.json`, liste SNCF, puis `data/coords-extra.json` pour les gares qui n'y sont pas). Une gare sans position n'apparaît pas sur la carte ; elle est signalée en bas de l'embed.
+Les cartes sont dessinées par le bot (pas de fond de carte externe). Les gares du jeu sont placées par leurs coordonnées, dans cet ordre : `data/arverne/gares.json`, liste SNCF, **liste des gares européennes** (`data/gares-europe.json`, 61 500 noms dans toute l'Europe), puis `data/coords-extra.json`. Un nom présent dans plusieurs pays est départagé par une autre gare du même train. Les points de fond dessinent l'Europe. Une gare sans position n'apparaît pas sur la carte ; elle est signalée en bas de l'embed.
+
+`data/gares-europe.json` est généré à partir du fichier [`train_stations_europe.csv`](https://github.com/KJSDR/EU-trains/blob/main/train_stations_europe.csv), tiré du jeu de données Kaggle « Train stations in Europe » de headsortails (qualité des données non garantie, licence à vérifier avant tout usage hors de ce projet) :
+
+```bash
+curl -o /tmp/stations.csv https://raw.githubusercontent.com/KJSDR/EU-trains/refs/heads/main/train_stations_europe.csv
+node scripts/build-gares-europe.js /tmp/stations.csv
+```
 
 ## Mise à jour des commandes
 Quand une version ajoute des commandes, relancez `npm run deploy` une fois puis redémarrez le bot.

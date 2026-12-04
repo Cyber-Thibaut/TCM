@@ -66,3 +66,14 @@ test("flotte : galerie avec livrée perso, images relatives résolues", async ()
   assert.strictEqual(abs("518.png"), "https://www.train-empire.com/fr/matos/518.png");
   assert.ok(/\/matos\/co\d+\//.test(abs("co20649/537.png")));
 });
+
+test("gares européennes : positions, homonymes départagés par le voisinage", () => {
+  const data = require("../src/data");
+  /* gare hors réseau Arverne et hors liste SNCF */
+  const g = data.coordonnees("Genève-Cornavin");
+  assert.ok(g && Math.abs(g[0] - 46.21) < 0.1 && Math.abs(g[1] - 6.14) < 0.1);
+  const m = data.coordonnees("Millau");
+  assert.ok(m && Math.abs(m[0] - 44.1) < 0.1);
+  assert.strictEqual(data.coordonnees("Gare Imaginaire Du Néant"), null);
+  assert.ok(data.pointsFond().length > 5000);
+});

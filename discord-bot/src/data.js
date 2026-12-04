@@ -60,15 +60,41 @@ function fiche(nom) {
   }
   return f;
 }
-/* Position [lat, lon] d'une gare, ou null */
-function coordonnees(nom) {
-  const f = fiche(nom);
-  if (f.lat != null && f.lon != null) return [f.lat, f.lon];
-  return coordsExtra.get(cleGare(nom)) || null;
+/* Gares européennes (data/gares-europe.json, voir scripts/build-gares-europe.js) : chargées à la demande. */
+let europe = null;
+function lireEurope() {
+  if (europe) return europe;
+  try {
+    const j = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/gares-europe.json"), "utf8"));
+    europe = { gares: new Map(Object.entries(j.gares)), fond: j.fond || [] };
+  } catch {
+    europe = { gares: new Map(), fond: [] };
+  }
+  return europe;
 }
 
-/* Toutes les gares françaises de la liste SNCF : points de fond des cartes (dessinent la France) */
-const pointsFond = () => [...quaisSncf.values()].map((q) => [q.la, q.lo]);
+const distance2 = (a, b) => (a[0] - b[0]) ** 2 + ((a[1] - b[1]) * Math.cos((a[0] * Math.PI) / 180)) ** 2;
+
+/* Position [lat, lon] d'une gare, ou null. Ordre : gares.json, liste SNCF, liste européenne, positions
+   approximatives. Un nom présent dans plusieurs pays (liste européenne) est départagé par `ref` : la
+   position d'une autre gare du même train. */
+function coordonnees(nom, ref = null) {
+  const f = fiche(nom);
+  if (f.lat != null && f.lon != null) return [f.lat, f.lon];
+  const k = cleGare(nom);
+  const eu = lireEurope().gares.get(k);
+  if (eu && eu.length) {
+    const c = ref && eu.length > 1 ? [...eu].sort((x, y) => distance2(x, ref) - distance2(y, ref))[0] : eu[0];
+    return [c[0], c[1]];
+  }
+  return coordsExtra.get(k) || null;
+}
+
+/* Points de fond des cartes : l'Europe (liste européenne), sinon les gares SNCF */
+const pointsFond = () => {
+  const e = lireEurope().fond;
+  return e.length ? e : [...quaisSncf.values()].map((q) => [q.la, q.lo]);
+};
 
 /* Voie d'un train en gare. La voie configurée (par axe) est gardée si elle existe réellement à quai ;
    sinon, ou si la gare n'a pas de voie configurée, on en choisit une plausible parmi les voies à quai :

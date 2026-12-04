@@ -2,6 +2,7 @@
 const { SlashCommandBuilder, EmbedBuilder } = require("discord.js");
 const data = require("../data");
 const { creerPlanificateur } = require("../planner");
+const { prixTrajet, euros } = require("../prix");
 const { hhmm, duree, parseHeure, maintenant, cleGare } = require("../temps");
 
 const GAMMES = { express: "Express", regio: "Régio", navette: "Navette", nuit: "Nuit", autre: "Train" };
@@ -68,7 +69,7 @@ module.exports = {
       const cies = [...new Set(j.legs.filter((l) => l.type === "train").map((l) => l.c.compagnie.nom))];
       e.addFields({
         name: `${n + 1}. ${hhmm(j.depart)} → ${hhmm(j.arrivee)} · ${duree(j.arrivee - j.depart)} · ${j.correspondances ? j.correspondances + " corresp." : "direct"}`,
-        value: (decrire(j) + `\n_${cies.join(" + ")}_`).slice(0, 1020),
+        value: (decrire(j) + `\n💶 2de **${euros(prixTrajet(j).seconde)}** · 1re ${euros(prixTrajet(j).premiere)}\n_${cies.join(" + ")}_`).slice(0, 1020),
       });
     });
     const absentes = d.compagnies.filter((c) => !c.ok);

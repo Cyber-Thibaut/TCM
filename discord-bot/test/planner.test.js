@@ -45,3 +45,18 @@ test("liaison à pied entre deux gares", () => {
   assert.strictEqual(r[0].legs[1].type, "pied");
   assert.strictEqual(r[0].arrivee, H(10, 40));
 });
+
+test("prix : prorata du tronçon, minimum 2,50 € et somme des tronçons", () => {
+  const { prixTrajet } = require("../src/prix");
+  const a = train("A", "1101", [["Clermont", null, H(8)], ["Nevers", H(9), H(9, 2)], ["Paris", H(10), null]]);
+  a.prix = { seconde: 30, premiere: 40 };
+  const b = train("B", "9001", [["Paris", null, H(10, 20)], ["Lille", H(11, 20), null]]);
+  b.prix = { seconde: 20, premiere: 25 };
+  const p = creerPlanificateur([a, b]);
+  const [j] = p.chercher("Nevers", "Lille", H(8));
+  /* Nevers→Paris = 58 min sur 120 : 30 × 0,483 = 14,5 ; Paris→Lille = train entier : 20 */
+  assert.strictEqual(j.correspondances, 1);
+  assert.strictEqual(prixTrajet(j).seconde, 34.5);
+  const [k] = p.chercher("Clermont", "Paris", H(8));
+  assert.strictEqual(prixTrajet(k).seconde, 30);
+});

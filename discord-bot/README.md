@@ -5,7 +5,7 @@ Bot Discord (Node.js, discord.js v14, commandes slash) qui rassemble les compagn
 | Commande | Rôle |
 |---|---|
 | `/gare gare:… [type] [compagnie] [nombre]` | Panneau de gare **départs / arrivées** (image générée, style afficheur original : basalte et lave), avec compagnie, voie et retard. |
-| `/itineraire depart:… arrivee:… [heure]` | Recherche de trajet **mêlant toutes les compagnies**, avec correspondances (temps mini par gare, liaisons à pied). Jusqu'à 3 propositions. |
+| `/itineraire depart:… arrivee:… [heure]` | Recherche de trajet **mêlant toutes les compagnies**, avec correspondances (temps mini par gare, liaisons à pied). Jusqu'à 3 propositions. Affiche aussi le **prix** du trajet (2de et 1re), calculé comme sur le site : prorata du temps de trajet par tronçon, minimum 2,50 €, somme des tronçons. |
 | `/train numero:1101` | Fiche d'un train : arrêts, matériel, prix. |
 | `/compagnies` | État des API (visible de vous seul). |
 | `/spot` | Équivalent du dépôt [SpoTE](https://github.com/Cyber-Thibaut/SpoTE) : capture `SPOT_URL` en 1200×484 et poste l'image. |

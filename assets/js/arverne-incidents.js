@@ -573,7 +573,7 @@
           const rep = repercussion(ctx, c, m, "bagage abandonné");
           if (rep) effets.push(rep);
         }
-        const voies = Object.values(ARV.gare(g).voies || {});
+        const voies = ARV.voiesGare ? ARV.voiesGare(g) : Object.values(ARV.gare(g).voies || {});
         if (voies.length > 1) {
           const ferme = r.un(voies);
           const autres = [...new Set(voies.filter((v) => v !== ferme))];
@@ -646,7 +646,7 @@
         const duree = +p.duree || r.entre(60, 150);
         const d = ctx.maintenant,
           f = plus(d, duree);
-        const voies = [...new Set(Object.values(ARV.gare(g).voies || {}))].sort();
+        const voies = [...new Set(ARV.voiesGare ? ARV.voiesGare(g) : Object.values(ARV.gare(g).voies || {}))].sort();
         const hs = voies.length > 2 ? [voies[0], voies[1]] : voies.slice(0, 1);
         const ok = voies.filter((v) => !hs.includes(v));
         const effets = [];
@@ -705,7 +705,7 @@
         if (!c) return null;
         const g = p.gare && c.arrets.some((a) => memeGare(a.gare, p.gare)) ? p.gare : c.origine;
         const avant = ARV.voie(c, g);
-        const voies = [...new Set(Object.values(ARV.gare(g).voies || {}))].filter((v) => v !== avant);
+        const voies = [...new Set(ARV.voiesGare ? ARV.voiesGare(g) : Object.values(ARV.gare(g).voies || {}))].filter((v) => v !== avant);
         const v = p.voie || (voies.length ? r.un(voies) : String((+avant || 1) + 1));
         return Object.assign(fenetre(plus(passage(c, g), -60), plus(passage(c, g), 15)), {
           cause: "exploitation",

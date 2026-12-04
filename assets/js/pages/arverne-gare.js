@@ -182,6 +182,69 @@
       <a href="/itineraire.html?de=${encodeURIComponent(T.arret.id)}" class="lien mt-4 inline-block text-xs">Continuer en bus ou en tram</a>`;
   };
 
+  /* ---------- fiche de la gare : quais SNCF, voies, plan ---------- */
+  const rendreFiche = async (initial) => {
+    const Q = ARV.quaiGare(etat.gare);
+    const now = new Date();
+    const horizon = new Date(now.getTime() + 3 * 3600000);
+    /* prochain train de chaque voie (départs et arrivées de l'heure qui vient) */
+    const parVoie = new Map();
+    const dep = await ARV.departs(etat.gare, { depuis: now, n: 0, jusqua: horizon });
+    const arr = await P.arrivees(etat.gare, { depuis: now, n: 0, jusqua: horizon });
+    for (const [sens, L] of [["depart", dep], ["arrivee", arr]])
+      for (const x of L) {
+        if (x.circulation.etat === "supprime" || x.arret.supprime) continue;
+        const v = P.voie(x).voie;
+        if (!v) continue;
+        const k = { x, sens };
+        const cur = parVoie.get(v);
+        if (!cur || x.heureReelle < cur.x.heureReelle) parVoie.set(v, k);
+      }
+    if (initial) {
+      $("#fiche-code").textContent = fiche.code || "";
+      const cases = Q
+        ? [
+            [Q.voies, Q.voies > 1 ? "voies à quai" : "voie à quai"],
+            [Q.quais, Q.quais > 1 ? "quais" : "quai"],
+            [Q.longueur, "m, plus long quai"],
+          ]
+        : [];
+      $("#fiche-chiffres").innerHTML = cases
+        .map(([n, l]) => `<div class="px-2 py-4"><dd class="arv-num text-3xl font-black leading-none">${n == null ? "—" : n}</dd><dt class="mt-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-doux">${esc(l)}</dt></div>`)
+        .join("");
+      if (!Q) $("#fiche-chiffres").remove();
+      $("#fiche-note").innerHTML = Q
+        ? Q.longueur
+          ? `Le plus long quai (${Q.longueur} m) accueille environ ${Q.voituresCorail} voitures Corail de 26,4 m, locomotive comprise. Source : liste des quais SNCF.`
+          : "Source : liste des quais SNCF."
+        : "Cette gare ne figure pas dans la liste des quais SNCF : seule la voie attribuée par Arverne est connue.";
+      if (typeof fiche.lat === "number" && window.TCM && TCM.leaflet)
+        TCM.leaflet()
+          .then((Lf) => {
+            const el = $("#fiche-carte");
+            el.hidden = false;
+            const carte = Lf.map(el, { zoomControl: false, attributionControl: true, scrollWheelZoom: false, dragging: !Lf.Browser.mobile }).setView([fiche.lat, fiche.lon], 15);
+            TCM.fondCarte(Lf, carte);
+            Lf.circleMarker([fiche.lat, fiche.lon], { radius: 9, color: "#1E2229", weight: 4, fillColor: "#C8461C", fillOpacity: 1 }).addTo(carte);
+          })
+          .catch(() => {});
+    }
+    /* au plus 8 voies ; les voies utilisées par un train passent devant */
+    const voies = ARV.voiesGare(etat.gare);
+    const tri = [...voies].sort((a, b) => (parVoie.has(b) ? 1 : 0) - (parVoie.has(a) ? 1 : 0) || voies.indexOf(a) - voies.indexOf(b));
+    const montrees = tri.slice(0, 8).sort((a, b) => voies.indexOf(a) - voies.indexOf(b));
+    $("#fiche-voies").innerHTML =
+      montrees
+        .map((v) => {
+          const k = parVoie.get(v);
+          const txt = k
+            ? `<span class="arv-num font-black text-encre">${P.hm(k.x.heureReelle)}</span> <span class="text-doux">${k.sens === "depart" ? "→" : "←"}</span> <span class="font-bold text-encre">${esc(P.nomGare(k.sens === "depart" ? P.terminusReel(k.x.circulation) : P.origineReelle(k.x.circulation)))}</span>`
+            : '<span class="text-doux">libre</span>';
+          return `<li class="flex items-center gap-3"><span class="arv-voie !h-8 !min-w-8 !text-base">${esc(v)}</span><span class="h-0.5 w-6 shrink-0 bg-[repeating-linear-gradient(90deg,var(--color-pierre)_0_6px,transparent_6px_9px)]"></span><span class="min-w-0 flex-1 truncate text-sm">${txt}</span></li>`;
+        })
+        .join("") + (voies.length > 8 ? `<li class="pl-1 text-xs text-doux">et ${voies.length - 8} autres voies</li>` : "");
+  };
+
   /* ---------- formulaire « trouver un train » ---------- */
   $("#train-form").addEventListener("submit", (e) => {
     e.preventDefault();
@@ -192,12 +255,15 @@
   P.surIncidents((d) => {
     D = d;
     rendre();
+    rendreFiche(false).catch(() => {});
   });
   await rendre();
+  rendreFiche(true).catch(() => ($("#fiche-voies").innerHTML = ""));
   rendreTCM().catch(() => ($("#tcm-corps").textContent = "Correspondances indisponibles."));
   /* rafraîchissement : affichage toutes les 20 s, données toutes les 2 min (cache du relais) */
   setInterval(rendre, 20000);
   setInterval(() => rendreTCM().catch(() => {}), 60000);
+  setInterval(() => rendreFiche(false).catch(() => {}), 30000);
   setInterval(async () => {
     try {
       D = await P.donnees(true);

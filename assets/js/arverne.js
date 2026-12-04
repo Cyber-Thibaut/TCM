@@ -59,9 +59,40 @@
         })
         .catch(() => G));
   ARV.gare = (nom) => index[cle(nom)] || { cle: nom, nom, voies: {} };
+  /* Voie d'un train dans une gare. gares.json donne la voie par axe (ou "*" par défaut) ; quand la gare figure dans la
+     liste des quais SNCF (voies_quai), on s'en sert pour rester plausible : une voie numérique ne dépasse jamais le
+     nombre de voies à quai, et dans une gare à voie par défaut unique les trains de sens opposés n'occupent pas la
+     même voie (vers Clermont sur la voie par défaut, depuis Clermont sur la suivante). Les voies lettrées (Part-Dieu H,
+     Perrache B…) et les voies fixées par axe (Clermont) sont conservées telles quelles. */
   ARV.voie = (c, gare) => {
-    const v = (ARV.gare(gare).voies || {});
-    return v[String(c.axe)] || v["*"] || "";
+    const g = ARV.gare(gare);
+    const v = g.voies || {};
+    const parAxe = v[String(c.axe)];
+    const e = parAxe || v["*"] || "";
+    const n = +g.voies_quai || 0;
+    if (!n || !/^\d+$/.test(String(e))) return e;
+    let k = Math.min(+e, n);
+    if (!parAxe && n >= 2 && (c.sens === "depuis_clermont" || c.sens === "vers_clermont")) {
+      const deux = c.sens === "depuis_clermont";
+      k = deux ? (k < n ? k + 1 : k - 1) : k;
+    }
+    return String(Math.max(1, k));
+  };
+  /* voies que la gare possède : 1 à voies_quai (liste SNCF), plus les voies lettrées déclarées dans gares.json */
+  ARV.voiesGare = (gare) => {
+    const g = ARV.gare(gare);
+    const decl = [...new Set(Object.values(g.voies || {}).map(String))];
+    const n = +g.voies_quai || 0;
+    if (!n) return decl;
+    const lettres = decl.filter((x) => !/^\d+$/.test(x));
+    const nums = Array.from({ length: n }, (_, i) => String(i + 1));
+    return [...lettres.filter((x) => !nums.includes(x)), ...nums];
+  };
+  /* fiche quai d'une gare d'après la liste des quais SNCF ; null si la gare n'y figure pas */
+  ARV.quaiGare = (gare) => {
+    const g = ARV.gare(gare);
+    if (!g.voies_quai && !g.quais && !g.longueur_quai_max) return null;
+    return { voies: g.voies_quai || null, quais: g.quais || null, longueur: g.longueur_quai_max || null, voituresCorail: g.longueur_quai_max ? Math.max(1, Math.floor((g.longueur_quai_max - 20) / 26.4)) : null };
   };
   ARV.correspondanceMin = (gare) => ARV.gare(gare).correspondance_min || G.correspondance_min || 6;
 

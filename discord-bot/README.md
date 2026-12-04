@@ -10,7 +10,7 @@ Bot Discord (Node.js, discord.js v14, commandes slash) qui rassemble les compagn
 | `/retards [compagnie] [minutes]` | Trains en retard en ce moment, avec ponctualité par compagnie. |
 | `/en-ligne [compagnie]` | Trains en circulation, **placés sur une carte** (position interpolée entre deux gares, contour rouge si retard). |
 | `/carte [compagnie]` | Carte du réseau : liaisons par compagnie, gares principales nommées. |
-| `/flotte [compagnie]` | Matériel roulant (`getCompanyEngines` : modèles et quantités). |
+| `/flotte [compagnie]` | Matériel roulant (`getCompanyEngines`) : modèles, quantités et **galerie d'images**. L'image est celle que l'API renvoie pour la compagnie : la **livrée personnalisée** (`…/matos/co<id>/<n>.png`) quand elle existe, sinon l'image du jeu (`…/matos/<n>.png`) ; les livrées perso sont repérées par un badge. |
 | `/train numero:1101` | Fiche d'un train : arrêts, matériel, prix. |
 | `/compagnies` | État des API (visible de vous seul). |
 | `/spot` | Équivalent du dépôt [SpoTE](https://github.com/Cyber-Thibaut/SpoTE) : capture `SPOT_URL` en 1200×484 et poste l'image. |
@@ -55,7 +55,14 @@ Pour **toutes** les gares (pas seulement celles du réseau Arverne), voies à qu
 Les gares sont rapprochées par nom (sans accents ni ponctuation, « Saint » = « St ») : deux compagnies qui écrivent la même gare de la même façon sont connectées automatiquement.
 
 ### Cartes
-Les cartes sont dessinées par le bot (pas de fond de carte externe) : les 2 297 gares SNCF forment la silhouette de la France, les gares du jeu sont placées par leurs coordonnées (`data/arverne/gares.json`, liste SNCF, puis `data/coords-extra.json` pour les gares qui n'y sont pas). Une gare sans position n'apparaît pas sur la carte ; elle est signalée en bas de l'embed.
+Les cartes sont dessinées par le bot (pas de fond de carte externe). Les gares du jeu sont placées par leurs coordonnées, dans cet ordre : `data/arverne/gares.json`, liste SNCF, **liste des gares européennes** (`data/gares-europe.json`, 61 500 noms dans toute l'Europe), puis `data/coords-extra.json`. Un nom présent dans plusieurs pays est départagé par une autre gare du même train. Les points de fond dessinent l'Europe. Une gare sans position n'apparaît pas sur la carte ; elle est signalée en bas de l'embed.
+
+`data/gares-europe.json` est généré à partir du fichier [`train_stations_europe.csv`](https://github.com/KJSDR/EU-trains/blob/main/train_stations_europe.csv), tiré du jeu de données Kaggle « Train stations in Europe » de headsortails (qualité des données non garantie, licence à vérifier avant tout usage hors de ce projet) :
+
+```bash
+curl -o /tmp/stations.csv https://raw.githubusercontent.com/KJSDR/EU-trains/refs/heads/main/train_stations_europe.csv
+node scripts/build-gares-europe.js /tmp/stations.csv
+```
 
 ## Mise à jour des commandes
 Quand une version ajoute des commandes, relancez `npm run deploy` une fois puis redémarrez le bot.

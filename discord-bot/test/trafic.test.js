@@ -51,3 +51,44 @@ test("correspondances entre compagnies, avec retard et sans demi-tour", () => {
   const juste = { ...d, circulations: [A, train("b", "7001", [["Gannat", null, H(9)], ["Vichy", H(9, 20), null]])] };
   assert.strictEqual(trafic.correspondances(juste, "Gannat", H(8, 30), { mini: () => 6 }).length, 0);
 });
+
+test("flotte : galerie avec livrée perso, images relatives résolues", async () => {
+  const { html } = require("../src/flotte");
+  const h = html({ nom: "Arverne", couleur: "#C8461C" }, [
+    { nom: "BB 26000", quantite: 3, img: "https://www.train-empire.com/fr/matos/518.png", perso: false },
+    { nom: "Z 55500", quantite: 2, img: "https://www.train-empire.com/fr/matos/co20649/537.png", perso: true },
+  ]);
+  assert.match(h, /co20649\/537\.png/);
+  assert.strictEqual((h.match(/livrée perso/g) || []).length, 1);
+  /* résolution des URL relatives comme dans te.js */
+  const abs = (u) => new URL(u, "https://www.train-empire.com/fr/matos/").href;
+  assert.strictEqual(abs("/fr/matos/co20649/537.png"), "https://www.train-empire.com/fr/matos/co20649/537.png");
+  assert.strictEqual(abs("518.png"), "https://www.train-empire.com/fr/matos/518.png");
+  assert.ok(/\/matos\/co\d+\//.test(abs("co20649/537.png")));
+});
+
+test("gares européennes : positions, homonymes départagés par le voisinage", () => {
+  const data = require("../src/data");
+  /* gare hors réseau Arverne et hors liste SNCF */
+  const g = data.coordonnees("Genève-Cornavin");
+  assert.ok(g && Math.abs(g[0] - 46.21) < 0.1 && Math.abs(g[1] - 6.14) < 0.1);
+  const m = data.coordonnees("Millau");
+  assert.ok(m && Math.abs(m[0] - 44.1) < 0.1);
+  assert.strictEqual(data.coordonnees("Gare Imaginaire Du Néant"), null);
+  assert.ok(data.pointsFond().length > 5000);
+});
+
+test("couleurs des compagnies : distinctes par défaut, couleur valide conservée", () => {
+  process.env.COMPANY_1_NAME = "A"; process.env.COMPANY_1_KEY = "k";
+  process.env.COMPANY_2_NAME = "B"; process.env.COMPANY_2_KEY = "k";
+  process.env.COMPANY_3_NAME = "C"; process.env.COMPANY_3_KEY = "k"; process.env.COMPANY_3_COLOR = "#123456";
+  process.env.COMPANY_4_NAME = "D"; process.env.COMPANY_4_KEY = "k"; process.env.COMPANY_4_COLOR = "#123456"; /* doublon */
+  delete require.cache[require.resolve("../src/config")];
+  const { compagnies } = require("../src/config");
+  const couleurs = compagnies.map((c) => c.couleur);
+  assert.strictEqual(new Set(couleurs).size, 4);
+  assert.ok(couleurs.every((c) => /^#[0-9a-f]{6}$/i.test(c) && c !== "#888888"));
+  assert.strictEqual(compagnies[2].couleur, "#123456");
+  for (const i of [1, 2, 3, 4]) { delete process.env[`COMPANY_${i}_NAME`]; delete process.env[`COMPANY_${i}_KEY`]; delete process.env[`COMPANY_${i}_COLOR`]; }
+  delete require.cache[require.resolve("../src/config")];
+});

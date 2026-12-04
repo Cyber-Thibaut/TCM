@@ -143,6 +143,8 @@ async function appeler(script, params) {
 module.exports = async function handler(req, res) {
   const cle = process.env.TE_API_KEY;
   res.setHeader("content-type", "application/json; charset=utf-8");
+  /* Données publiques en lecture seule : l'Atelier de grilles (fichier HTML local) peut les lire */
+  res.setHeader("access-control-allow-origin", "*");
   if (!cle) {
     res.statusCode = 503;
     return res.end(JSON.stringify({ erreur: "TE_API_KEY absente : le site utilise les données de démonstration." }));

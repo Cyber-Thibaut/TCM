@@ -104,7 +104,9 @@
         ? `En gare à ${esc(p.de.gare)}${h ? ", départ " + hm(h) : ""}`
         : p.etat === "roule"
           ? `Prochain arrêt : ${esc(p.vers.gare)}${h ? " à " + hm(h) : ""}`
-          : "Départ de " + esc(p.de.gare) + (p.de.de ? " à " + hm(p.de.de) : "");
+          : p.etat === "avant" && c.en_circulation
+            ? "En route vers " + esc(p.de.gare)
+            : "Départ de " + esc(p.de.gare) + (p.de.de ? " à " + hm(p.de.de) : "");
     return `<div class="ac-pop"><b>${esc(ARV.libelle(c))}</b><p>${esc(c.origine)} → ${esc(c.terminus)}</p><p>${ligne}</p>
       <p>${badge(c)}${c.message ? " " + esc(c.message) : ""}</p>
       <p style="opacity:.6">Position estimée d'après les horaires</p><p><a href="${lien(c)}">Fiche du train →</a></p></div>`;
@@ -128,7 +130,9 @@
       if (!actives.has(c.gamme)) continue;
       const p = ARV.position(c, now);
       if (!p) continue;
-      if (p.etat === "roule" || p.etat === "arret") {
+      /* train annoncé en route (ongoing) mais dont on ne connaît pas les gares déjà passées : affiché à sa prochaine gare */
+      if (p.etat === "avant" && c.en_circulation && c.gamme !== "travaux") p.approche = true;
+      if (p.etat === "roule" || p.etat === "arret" || p.approche) {
         (c.gamme === "travaux" ? chantiers : enRoute).push({ c, p });
         vus.add(c.id);
         let m = marqueurs.get(c.id);
@@ -161,12 +165,14 @@
     const info =
       p.etat === "arret"
         ? `En gare : ${esc(p.de.gare)}`
-        : `Prochain arrêt : ${esc(p.vers.gare)} dans ${Math.max(0, Math.round((p.vers.ar - now) / 60000))} min`;
+        : p.approche
+          ? `En route vers ${esc(p.de.gare)}`
+          : `Prochain arrêt : ${esc(p.vers.gare)} dans ${Math.max(0, Math.round((p.vers.ar - now) / 60000))} min`;
     const dep = p.etat === "avant" ? `Départ ${hm(p.de.de)}` : "";
     return `<button type="button" class="ac-train" data-id="${esc(c.id)}"${c.id === choisi ? ' aria-current="true"' : ""}>
       <span class="ac-num">${pastille(c)}</span>
       <span class="ac-trajet">${esc(c.origine)} → ${esc(c.terminus)}</span>${badge(c)}
-      <span class="ac-info">${p.etat === "avant" ? dep + " · " + esc(c.origine) : info}</span></button>`;
+      <span class="ac-info">${p.etat === "avant" && !p.approche ? dep + " · " + esc(c.origine) : info}</span></button>`;
   }
   function ligneChantier({ c, p }, now) {
     const info = p.etat === "arret" ? `En gare : ${esc(p.de.gare)}` : `Prochain arrêt : ${esc(p.vers.gare)} dans ${Math.max(0, Math.round((p.vers.ar - now) / 60000))} min`;

@@ -40,6 +40,12 @@
     })
     .join("");
 
+  const projets = ARV.PROJETS().filter((p) => p.statut !== "en_service");
+  if (projets.length) {
+    $("#fl-projets").innerHTML = projets.map((p) => ARV.carteProjet(p)).join("");
+    $("#fl-projets-bloc").hidden = false;
+  }
+
   const T = (D.travaux || []).slice().sort((a, b) => a.heureDepart - b.heureDepart);
   $("#fl-travaux").innerHTML = T.length
     ? `<table class="w-full min-w-[34rem] text-left text-sm"><thead class="border-b border-trait text-[11px] font-bold uppercase tracking-[0.12em] text-doux"><tr><th class="px-4 py-3">Départ</th><th class="px-4 py-3">Train</th><th class="px-4 py-3">Parcours</th><th class="px-4 py-3">Arrivée</th><th class="px-4 py-3">Engin</th></tr></thead><tbody class="divide-y divide-trait">${T.map(

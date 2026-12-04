@@ -100,6 +100,13 @@
     })
     .join("");
 
+  /* projets à venir */
+  const projets = ARV.PROJETS().filter((p) => p.statut !== "en_service");
+  if (projets.length) {
+    $("#a-projets").innerHTML = projets.map((p) => ARV.carteProjet(p)).join("");
+    $("#a-projets-bloc").hidden = false;
+  }
+
   /* destinations directes depuis Clermont */
   const maintenant = new Date();
   const dest = new Map();

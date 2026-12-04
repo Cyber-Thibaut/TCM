@@ -235,7 +235,7 @@
           select(
             "axe",
             "Axe",
-            Object.entries(ARV.AXES).map(([k, n]) => [k, `${k} · Clermont ⇄ ${n}${axesOk.includes(+k) ? "" : " (aucun train)"}`, !axesOk.includes(+k)]),
+            Object.entries(ARV.AXES).map(([k, n]) => [k, `${ARV.nomAxe(k)}${axesOk.includes(+k) ? "" : " (aucun train)"}`, !axesOk.includes(+k)]),
             axeSel
           )
         );

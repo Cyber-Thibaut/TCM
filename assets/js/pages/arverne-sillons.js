@@ -30,7 +30,7 @@
   const cle = (s) => ARV.gare(s).nom;
   /* trains hors numérotation (ex. « test ») : axe null, regroupés sous l'axe 0 */
   const axeDe = (c) => (Number.isInteger(c.axe) ? c.axe : 0);
-  const nomAxe = (k) => (+k ? `${k} · Clermont ⇄ ${ARV.AXES[k] || ""}` : "Hors numérotation (trains de test…)");
+  const nomAxe = (k) => (+k ? ARV.nomAxe(k) : "Hors numérotation (trains de test…)");
   const heures = (d) => (d - base) / 36e5;
   const sombre = () => document.documentElement.getAttribute("data-theme") === "night";
   const couleur = (c) => {

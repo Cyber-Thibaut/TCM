@@ -15,7 +15,10 @@
     travaux: { nom: "Travaux", couleur: "#E0A800", texte: "#1E2229", icone: "fa-helmet-safety", accroche: "Trains d'infrastructure : jamais de voyageurs" },
     autre: { nom: "Train", couleur: "#5E6168", texte: "#FFFFFF", icone: "fa-train", accroche: "" },
   };
-  ARV.AXES = { 1: "Paris", 2: "Lyon – St-Étienne", 3: "Brioude – Cévennes", 4: "Cantal – Aubrac", 5: "Riom – St-Germain des Fossés", 6: "Ussel – Limousin", 7: "Volvic – Laqueuille – Brive", 8: "Issoire" };
+  /* axes qui ne passent pas par Clermont */
+  ARV.HORS_CLERMONT = { 9: true };
+  ARV.nomAxe = (k) => (ARV.HORS_CLERMONT[k] ? `${k} · ${ARV.AXES[k]}` : `${k} · Clermont ⇄ ${ARV.AXES[k] || ""}`);
+  ARV.AXES = { 1: "Paris", 2: "Lyon – St-Étienne", 3: "Brioude – Cévennes", 4: "Cantal – Aubrac", 5: "Riom – St-Germain des Fossés", 6: "Ussel – Limousin", 7: "Volvic – Laqueuille – Brive", 8: "Issoire", 9: "Paris – Lyon" };
   ARV.SIEGE = "Clermont-Ferrand";
   /* gammes qui transportent des voyageurs (travaux exclus : ni billets, ni panneaux, ni calculateur) */
   ARV.GAMMES_VOYAGEURS = ["express", "regio", "navette", "nuit", "autre"];
@@ -130,6 +133,8 @@
       A[i].estime = true;
     }
     const out = Object.assign({}, c, { arrets: A, etat: "prevu", message: null });
+    /* TGV Euroduplex Paris – Lyon (85xx, hors Clermont) : axe 9 */
+    if (out.axe == null && /^85\d\d$/.test(String(out.numero || out.nom || ""))) out.axe = 9;
     out.origine = A[0].gare;
     out.terminus = A[A.length - 1].gare;
     out.heureDepart = A[0].heureDepart;

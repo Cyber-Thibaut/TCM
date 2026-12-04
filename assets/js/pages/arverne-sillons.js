@@ -29,9 +29,8 @@
 
   const cle = (s) => ARV.gare(s).nom;
   /* trains hors numérotation (ex. « test ») : axe null, regroupés sous l'axe 0 */
-  const AXE_PROJET = 100; // trains d'un projet à venir (Paris – Lyon…), à part
-  const axeDe = (c) => (c.projet ? AXE_PROJET : Number.isInteger(c.axe) ? c.axe : 0);
-  const nomAxe = (k) => (+k === AXE_PROJET ? "Projet · Paris Gare de Lyon ⇄ Lyon Part-Dieu (à venir)" : +k ? `${k} · Clermont ⇄ ${ARV.AXES[k] || ""}` : "Hors numérotation (trains de test…)");
+  const axeDe = (c) => (Number.isInteger(c.axe) ? c.axe : 0);
+  const nomAxe = (k) => (+k ? `${k} · Clermont ⇄ ${ARV.AXES[k] || ""}` : "Hors numérotation (trains de test…)");
   const heures = (d) => (d - base) / 36e5;
   const sombre = () => document.documentElement.getAttribute("data-theme") === "night";
   const couleur = (c) => {
@@ -40,8 +39,7 @@
     return k === "#1E2229" && sombre() ? "#E8E4DA" : k;
   };
   /* voyageurs + trains de travaux (Forge), ces derniers selon la case à cocher */
-  const voyageurs = () => [...D.circulations, ...(D.projets || [])];
-  const tousTrains = () => (avecTravaux ? [...voyageurs(), ...(D.travaux || [])] : voyageurs());
+  const tousTrains = () => (avecTravaux ? [...D.circulations, ...(D.travaux || [])] : D.circulations);
   const el = (nom, attrs = {}, parent) => {
     const e = document.createElementNS(NS, nom);
     for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
@@ -59,7 +57,7 @@
      à côté de leurs voisines déjà placées. */
   function calculerOrdre() {
     const parAxe = {};
-    for (const c of voyageurs()) (parAxe[axeDe(c)] = parAxe[axeDe(c)] || []).push(c);
+    for (const c of D.circulations) (parAxe[axeDe(c)] = parAxe[axeDe(c)] || []).push(c);
     for (const [k, trains] of Object.entries(parAxe)) {
       const seqs = trains.map((c) => c.arrets.map((a) => cle(a.gare))).sort((a, b) => b.length - a.length);
       let ordre = seqs[0].slice();
@@ -263,7 +261,7 @@
     $("#sg-liste").innerHTML = T.map((c) => {
       const g = ARV.GAMMES[c.gamme] || ARV.GAMMES.autre;
       return `<tr data-id="${esc(c.id)}"><td class="arv-chiffres px-4 py-3 font-black">${hm(c.heureDepart)}${c.jour ? '<span class="block text-[10px] font-bold uppercase text-doux">demain</span>' : ""}</td>
-        <td class="px-4 py-3"><${c.gamme === "travaux" || c.projet ? "span" : `a href="${lienTrain(c)}"`} class="arv-chiffres inline-flex h-7 min-w-[3.6rem] items-center justify-center gap-1.5 px-2 text-[13px] font-black tuile-s" style="background:${g.couleur};color:${g.texte}"><i class="fa-solid ${g.icone} text-[0.8em] opacity-80"></i>${esc(c.numero)}</${c.gamme === "travaux" || c.projet ? "span" : "a"}>${c.gamme === "travaux" ? ' <span class="text-xs text-doux">Forge</span>' : c.projet ? ' <span class="text-xs text-doux">projet</span>' : ""}</td>
+        <td class="px-4 py-3"><${c.gamme === "travaux" ? "span" : `a href="${lienTrain(c)}"`} class="arv-chiffres inline-flex h-7 min-w-[3.6rem] items-center justify-center gap-1.5 px-2 text-[13px] font-black tuile-s" style="background:${g.couleur};color:${g.texte}"><i class="fa-solid ${g.icone} text-[0.8em] opacity-80"></i>${esc(c.numero)}</${c.gamme === "travaux" ? "span" : "a"}>${c.gamme === "travaux" ? ' <span class="text-xs text-doux">Forge</span>' : ""}</td>
         <td class="px-4 py-3 font-bold">${esc(ARV.gare(c.origine).nom)} → ${esc(ARV.gare(c.terminus).nom)}</td>
         <td class="arv-chiffres px-4 py-3">${hm(c.heureArrivee)}</td>
         <td class="px-4 py-3">${situation(c)}</td></tr>`;
@@ -310,7 +308,7 @@
     defil.addEventListener("pointerleave", () => (surligner(null), bulle(null)));
     defil.addEventListener("click", (e) => {
       const c = trouver(e);
-      if (!c || c.gamme === "travaux" || c.projet) return; // pas de fiche voyageur pour un train de travaux
+      if (!c || c.gamme === "travaux") return; // pas de fiche voyageur pour un train de travaux
       // au doigt : un premier toucher affiche la bulle, un second ouvre la fiche
       if (e.pointerType === "touch" || (matchMedia("(pointer: coarse)").matches && dernierTouche !== c.id)) {
         if (dernierTouche !== c.id) return void ((dernierTouche = c.id), surligner(c.id), bulle(c, e));
@@ -340,11 +338,11 @@
   }
   function remplirAxes() {
     const nb = {};
-    voyageurs().forEach((c) => (nb[axeDe(c)] = (nb[axeDe(c)] || 0) + 1));
+    D.circulations.forEach((c) => (nb[axeDe(c)] = (nb[axeDe(c)] || 0) + 1));
     const ids = Object.keys(nb).filter((k) => ordres[k]).map(Number).sort((a, b) => (a || 99) - (b || 99));
     if (!ids.includes(axe)) axe = ids.find((k) => k > 0) ?? ids[0] ?? 0;
     $("#sg-axe").innerHTML = ids.map((k) => `<option value="${k}" ${k === axe ? "selected" : ""}>${esc(nomAxe(k))} (${nb[k]})</option>`).join("");
-    const gs = [...new Set(voyageurs().map((c) => c.gamme))];
+    const gs = [...new Set(D.circulations.map((c) => c.gamme))];
     $("#sg-gammes").innerHTML =
       '<legend class="sr-only">Gammes</legend>' +
       gs.map((k) => `<label class="flex items-center gap-1.5"><input type="checkbox" data-gamme="${k}" ${gammesOff.has(k) ? "" : "checked"} />${esc((ARV.GAMMES[k] || ARV.GAMMES.autre).nom)}</label>`).join("");

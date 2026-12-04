@@ -61,19 +61,6 @@
         .bindPopup(`<div class="ac-pop"><b>${esc(g.nom)}</b><p><a href="/arverne-gare.html?g=${encodeURIComponent(g.nom)}">Départs et arrivées →</a></p></div>`)
         .addTo(coucheGares);
     }
-    /* projets à venir : tracé en pointillés, sans train */
-    for (const p of ARV.PROJETS().filter((x) => x.statut !== "en_service")) {
-      const gs = (p.gares || []).map((n) => ARV.gare(n)).filter((g) => typeof g.lat === "number");
-      for (let i = 1; i < gs.length; i++)
-        Lf.polyline(ARV.trace(gs[i - 1].nom, gs[i].nom).pts, { color: p.couleur || "#C8461C", weight: 4, opacity: 0.8, dashArray: "3 9" })
-          .bindTooltip(`${p.nom} : projet à venir`, { sticky: true })
-          .addTo(coucheReseau);
-      for (const g of gs)
-        if (!gares.has(g.nom))
-          Lf.marker([g.lat, g.lon], { icon: Lf.divIcon({ className: "", html: '<span class="ac-gare"></span>', iconSize: [9, 9] }), keyboard: false })
-            .bindTooltip(g.nom + " (projet)", { direction: "top", offset: [0, -6] })
-            .addTo(coucheGares);
-    }
     const pts = [...gares.values()].map((g) => [g.lat, g.lon]);
     if (pts.length && !dessinerReseau.fait) {
       carte.fitBounds(Lf.latLngBounds(pts).pad(0.1));
@@ -224,7 +211,6 @@
   dessinerReseau();
   $("#ac-note").textContent =
     (D.source === "demo" ? "Données de démonstration. " : "") +
-    (ARV.PROJETS().some((p) => p.statut !== "en_service") ? "Les pointillés montrent les projets à venir (" + ARV.PROJETS().filter((p) => p.statut !== "en_service").map((p) => p.nom).join(", ") + ") : aucun train n'y circule encore. " : "") +
     "Positions estimées d'après les horaires et les retards connus, le long de la voie ferrée quand son tracé est connu, en ligne droite sinon. Mise à jour toutes les 5 secondes.";
   maj();
   setInterval(maj, 5000);

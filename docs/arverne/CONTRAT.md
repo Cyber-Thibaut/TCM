@@ -31,7 +31,7 @@ vers cette branche), et les courses **90 à 99** leur sont réservées. Exemples
 Aurillac → Paris `1492`, Lyon → Bordeaux par Ussel et Limoges `1691`.
 
 **Trains hors Clermont** (TGV Euroduplex Paris Gare de Lyon – Lyon Part-Dieu, filiale Arverne Dôme) :
-numéros **85xx**, hors convention GADD. Cette ligne est un **projet à venir** (`data/arverne/projets.json`, statut `a_venir`) : tant qu'il n'est pas `en_service`, ces trains sont retirés des circulations (carte, panneaux, billetterie, calculateur) et rangés dans `D.projets`, visibles seulement sur l'accueil Arverne, la page Filiales, la carte (pointillés) et les sillons (axe 100). Le relais les laisse avec `axe` et `sens` nuls ; ils figurent
+numéros **85xx**, hors convention GADD. Le relais les laisse avec `axe` et `sens` nuls ; ils figurent
 sur les panneaux, la fiche train et le calculateur, mais pas dans les fiches horaires par axe.
 
 La gamme **Nuit** (classification `Nuit` dans le jeu) existe pour que les services de nuit

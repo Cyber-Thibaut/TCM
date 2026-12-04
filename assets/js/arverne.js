@@ -175,37 +175,6 @@
       json("/data/arverne/filiales.json")
         .then((f) => (F = f))
         .catch(() => F));
-  /* projets à venir (data/arverne/projets.json) : leurs trains sont retirés des circulations tant que le statut n'est pas « en_service » */
-  let PJ = { projets: [] };
-  ARV.chargerProjets = () =>
-    (cache.projets =
-      cache.projets ||
-      json("/data/arverne/projets.json")
-        .then((f) => (PJ = f))
-        .catch(() => PJ));
-  ARV.PROJETS = () => (PJ.projets || []).slice();
-  const duProjet = (c) => ARV.PROJETS().find((p) => p.statut !== "en_service" && (p.trains || []).some((t) => (t.prefixe && String(c.numero || c.nom || "").startsWith(t.prefixe)) || (t.materiel && c.materiel === t.materiel)));
-  /* carte HTML d'un projet à venir (accueil Arverne et page Filiales) ; `dessus` = fond sombre */
-  ARV.carteProjet = (p, dessus) => {
-    const e = TCM.esc;
-    const f = ARV.FILIALES().find((x) => x.cle === p.filiale) || {};
-    const couleur = p.couleur || f.couleur || "#C8461C";
-    const h = Math.floor((p.duree_min || 0) / 60),
-      m = (p.duree_min || 0) % 60;
-    const duree = p.duree_min ? `${h} h ${String(m).padStart(2, "0")}` : "";
-    return `<article class="carte overflow-hidden ${dessus ? "!bg-transparent !text-calcaire !border-calcaire/20" : ""}" style="border-left:8px solid ${e(couleur)}">
-      <div class="flex flex-wrap items-center gap-3 p-5 sm:p-6">
-        <span class="tuile grid h-12 w-12 shrink-0 place-items-center text-xl" style="background:${e(couleur)};color:#fff"><i class="fa-solid ${e(f.icone || "fa-train")}"></i></span>
-        <div class="min-w-0"><p class="text-[11px] font-bold uppercase tracking-[0.16em] opacity-70">${e(f.nom || "Arverne")} · Projet à venir</p><h3 class="arv-titre text-2xl">${e(p.titre || p.nom)}</h3></div>
-        <span class="ml-auto inline-flex items-center gap-2 border border-current px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em]"><i class="fa-regular fa-hourglass-half"></i>${p.statut === "en_service" ? "En service" : "À venir"}</span>
-      </div>
-      <div class="border-t border-current/15 p-5 sm:p-6">
-        <p class="font-bold">${e(p.annonce || "")}</p>
-        <p class="mt-2 max-w-3xl opacity-80">${e(p.description || "")}</p>
-        <p class="arv-chiffres mt-3 text-sm opacity-80">${[p.distance_km && p.distance_km + " km", duree && duree + " de trajet", p.vitesse_max && "jusqu'à " + p.vitesse_max + " km/h", p.materiel, p.nb_trains && p.nb_trains + " train" + (p.nb_trains > 1 ? "s" : "") + " pour commencer"].filter(Boolean).map(e).join(" · ")}</p>
-        <p class="mt-3 text-sm"><a class="lien" href="/arverne-carte.html">Voir sur la carte</a> · <a class="lien" href="/arverne-sillons.html?axe=100">Sillons prévus</a></p>
-      </div></article>`;
-  };
   ARV.FILIALES = () => Object.entries(F.filiales || {}).map(([k, v]) => Object.assign({ cle: k }, v)).sort((a, b) => a.rang - b.rang);
   /* filiale d'une circulation : champ `filiale` du jeu s'il est reconnu, sinon déduite de l'axe puis de la gamme */
   ARV.filiale = (c) => {
@@ -324,25 +293,17 @@
     if (opts.recharger) delete cache.flux, delete cache.donnees, delete cache.inc;
     return (cache.donnees =
       cache.donnees ||
-      Promise.all([ARV.flux(), ARV.chargerGares(), ARV.incidentsBruts(), ARV.chargerMateriel(), ARV.chargerFiliales(), ARV.chargerVoies(), ARV.chargerProjets()]).then(async ([f, , inc]) => {
+      Promise.all([ARV.flux(), ARV.chargerGares(), ARV.incidentsBruts(), ARV.chargerMateriel(), ARV.chargerFiliales(), ARV.chargerVoies()]).then(async ([f, , inc]) => {
         const base = jourZero(f);
         let C = f.circulations.map((c) => convertir(c, base));
-        /* trains d'un projet pas encore réalisé : à part, jamais sur la carte, les panneaux, la billetterie ni le calculateur */
-        const P = [];
-        C = C.filter((c) => {
-          const p = duProjet(c);
-          if (p) P.push(Object.assign(c, { projet: p.id }));
-          return !p;
-        });
         if (typeof ARV.appliquerIncidents === "function") C = (await ARV.appliquerIncidents(C, inc.incidents || [])) || C;
         C.forEach(ARV.reelles);
-        P.forEach(ARV.reelles);
         /* trains de travaux (type « i » de Train Empire) : à part, jamais mêlés aux voyageurs */
         const T = (f.travaux || []).map((c) => Object.assign(convertir(c, base), { gamme: "travaux" }));
         for (const t of T) t.axe = t.axe || ARV.axeProbable(t, C);
         T.forEach(ARV.reelles);
         ARV.avisTravaux = avisTravaux(T);
-        return { genere: f.genere, source: f.source, date: f.date, circulations: C, projets: P, travaux: T, incidents: inc.incidents || [] };
+        return { genere: f.genere, source: f.source, date: f.date, circulations: C, travaux: T, incidents: inc.incidents || [] };
       }));
   };
   /* ---------- position d'un train à l'instant t (estimée d'après les horaires, retard compris) ----------

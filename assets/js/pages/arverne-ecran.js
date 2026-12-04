@@ -24,7 +24,7 @@
 
   /* voies connues de la gare (gares.json) + voies vues dans les données */
   const voiesGare = async () => {
-    const V = new Set(Object.values(ARV.gare(etat.gare).voies || {}));
+    const V = new Set(ARV.voiesGare(etat.gare));
     for (const x of await ARV.departs(etat.gare, { n: 0, depuis: new Date(Date.now() - 864e5) })) V.add(P.voie(x).voie);
     return [...V].filter(Boolean).sort((a, b) => a.localeCompare(b, "fr", { numeric: true }));
   };

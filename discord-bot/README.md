@@ -36,7 +36,9 @@ Si une compagnie possède déjà un relais au format `docs/arverne/CONTRAT.md`, 
 
 Une API qui tombe n'arrête pas le bot : ses dernières données sont conservées et le bas de l'embed signale l'indisponibilité. Sans aucune clé, `DEMO=1` utilise `data/demo.json`.
 
-### Gares, voies, correspondances (`data/gares.json`)
+### Gares, voies, correspondances
+Dans le dépôt TCM, le bot lit directement `data/arverne/gares.json` (le même fichier que le site) ; la copie `discord-bot/data/gares.json` ne sert que si le dossier est utilisé seul. Le panneau `/gare` affiche sous le titre le nombre de voies à quai, de quais et la longueur du quai maximal quand la gare les connaît (`voies_quai`, `quais`, `longueur_quai_max`). Une voie configurée n'existant pas à quai est écartée, et une gare sans voie configurée reçoit une voie plausible (une par sens sur une gare à 2 voies, sinon répartition stable selon le numéro du train).
+
 Même format que `data/arverne/gares.json` du site : nom, ville, voie par axe, `correspondance_min`. Pour relier deux gares proches (ex. Paris), ajoutez à la racine :
 
 ```json

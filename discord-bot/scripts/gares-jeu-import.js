@@ -15,6 +15,10 @@ const lignes = csv.flatMap((f) => lireCsv(fs.readFileSync(f, "utf8"), (/^([A-Z]{
 const r = rapprocher(JSON.parse(fs.readFileSync(jeu, "utf8")), lignes, ancien, { approx: accepter });
 const total = { ...ancien, ...r.gares };
 fs.writeFileSync(sortie, JSON.stringify({ _doc: "Positions des gares du jeu (clé = temps.cleGare du nom). [lat, lon, source, uic]. Source : osm (scripts/gares-jeu-import.js) ou manuel (conservé aux mises à jour).", gares: total }, null, 0) + "\n");
+/* gares encore sans position OSM, au format de l'export du jeu → scripts/gares-jeu-requete.js */
+const restes = {};
+for (const a of r.restes) (restes[a.g] = restes[a.g] || []).push({ name: a.nom });
+fs.writeFileSync(path.join(__dirname, "../data/gares-jeu-restes.json"), JSON.stringify(restes));
 console.log(`${lignes.length} lignes OSM · ${Object.keys(r.gares).length} gares rapprochées · ${r.absentes.length} sans correspondance`);
 if (r.approx.length) console.log("\nRapprochements approximatifs (--approx pour les écrire ; sinon à ajouter à la main avec la source « manuel ») :\n  " + r.approx.join("\n  "));
 if (r.absentes.length) console.log("\nSans correspondance OSM :\n  " + r.absentes.join(", "));

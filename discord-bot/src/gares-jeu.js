@@ -30,6 +30,7 @@ function formesDetail(nom) {
   const f = new Map([[base, true]]);
   const ajout = (s, sur) => { s = s.replace(/\s+/g, " ").trim(); if (s.length >= 3 && !(f.get(s))) f.set(s, sur); };
   ajout(base.replace(/\bHbf\b/g, "Hauptbahnhof"), true);
+  ajout(base.replace(/\bHB\b/g, "Hauptbahnhof"), true);
   ajout(base.replace(/\bam Main\b/g, "(Main)"), true);
   ajout(base.replace(/\bam Main\b/g, "(Main)").replace(/\bHbf\b/g, "Hauptbahnhof"), true);
   ajout(base.replace(/\bSt\b\.?/g, "Saint").replace(/\bSte\b\.?/g, "Sainte"), true);
@@ -43,7 +44,7 @@ function formesDetail(nom) {
 }
 const formesOsm = (nom) => formesDetail(nom).map((x) => x.forme);
 
-const echapper = (s) => s.replace(/[.*+?^${}()|[\]\\"]/g, ".");
+const echapper = (s) => s.replace(/[.*+?^${}()|[\]\\"\s'’-]/g, ".");
 
 const ENTETE = '[out:csv(::lat, ::lon, name, "name:fr", "name:nl", "name:de", alt_name, official_name, uic_ref, wikidata, railway; true)][timeout:180];';
 
@@ -130,7 +131,7 @@ function rapprocher(gares, lignes, ancien = {}, { approx: accepter = false } = {
   }
   /* on ne signale que les pays couverts par l'export */
   const couverts = new Set(pris.filter((p) => p.exact || accepter).map((p) => p.g));
-  return { gares: sortie, approx, absentes: absentes.filter((a) => couverts.has(a.g)).map((a) => a.nom) };
+  return { gares: sortie, approx, absentes: absentes.filter((a) => couverts.has(a.g)).map((a) => a.nom), restes: absentes };
 }
 
 module.exports = { requeteNoms, requetes, rapprocher, lireCsv, formesOsm, pays };

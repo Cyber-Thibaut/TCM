@@ -10,7 +10,8 @@ const [jeu, ...csv] = args.filter((a) => a !== "--approx");
 if (!jeu || !csv.length) { console.error("usage : node scripts/gares-jeu-import.js gares.json export.csv [...] [--approx]"); process.exit(1); }
 const sortie = path.join(__dirname, "../data/gares-jeu.json");
 const ancien = fs.existsSync(sortie) ? JSON.parse(fs.readFileSync(sortie, "utf8")).gares || {} : {};
-const lignes = csv.flatMap((f) => lireCsv(fs.readFileSync(f, "utf8")));
+/* un fichier nommé FR-1.csv, DE2.csv… est rattaché à son pays (sinon : deviné d'après la position) */
+const lignes = csv.flatMap((f) => lireCsv(fs.readFileSync(f, "utf8"), (/^([A-Z]{2})[-_]?\d*\.[a-z]+$/.exec(path.basename(f)) || [])[1] || null));
 const r = rapprocher(JSON.parse(fs.readFileSync(jeu, "utf8")), lignes, ancien, { approx: accepter });
 const total = { ...ancien, ...r.gares };
 fs.writeFileSync(sortie, JSON.stringify({ _doc: "Positions des gares du jeu (clé = temps.cleGare du nom). [lat, lon, source, uic]. Source : osm (scripts/gares-jeu-import.js) ou manuel (conservé aux mises à jour).", gares: total }, null, 0) + "\n");

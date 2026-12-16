@@ -21,22 +21,28 @@ const pays = (g) => PAYS_GROUPE[g] || g;
 
 const nettoyer = (n) => String(n || "").replace(/\\'/g, "'").replace(/\([A-Za-z]{2}\)/g, " ").replace(/[^\p{L}\p{N}\s'’./()-]/gu, " ").replace(/\s+/g, " ").trim();
 
-/* Noms sous lesquels OpenStreetMap peut écrire la gare */
-function formesOsm(nom) {
+/* Noms sous lesquels OpenStreetMap peut écrire la gare. `sur` = variante qui désigne forcément la même gare
+   (Hbf → Hauptbahnhof, « am Main » → « (Main) », Saint → St…) ; les troncatures (« Kontich-Lint » → Kontich) ne le sont pas,
+   sauf quand le morceau retiré est générique (« -Ville », « -Centre »…). */
+const GENERIQUES = new Set(["ville", "centre", "centrale", "central", "hbf", "gare"]);
+function formesDetail(nom) {
   const base = nettoyer(nom);
-  const f = new Set([base]);
-  const ajout = (s) => { s = s.replace(/\s+/g, " ").trim(); if (s.length >= 3) f.add(s); };
-  ajout(base.replace(/\bHbf\b/g, "Hauptbahnhof"));
-  ajout(base.replace(/\bam Main\b/g, "(Main)"));
-  ajout(base.replace(/\bam Main\b/g, "(Main)").replace(/\bHbf\b/g, "Hauptbahnhof"));
-  ajout(base.replace(/\bSt\b\.?/g, "Saint").replace(/\bSte\b\.?/g, "Sainte"));
-  ajout(base.replace(/\([^)]*\)/g, ""));
-  /* « Kontich-Lint » → Kontich ; « Bruxelles-Aéroport-Zaventem » → Zaventem (coupures aux tirets seulement) */
-  for (const m of base.matchAll(/\s*[-–/]\s*/g)) { ajout(base.slice(0, m.index)); ajout(base.slice(m.index + m[0].length)); }
-  return [...f];
+  const f = new Map([[base, true]]);
+  const ajout = (s, sur) => { s = s.replace(/\s+/g, " ").trim(); if (s.length >= 3 && !(f.get(s))) f.set(s, sur); };
+  ajout(base.replace(/\bHbf\b/g, "Hauptbahnhof"), true);
+  ajout(base.replace(/\bam Main\b/g, "(Main)"), true);
+  ajout(base.replace(/\bam Main\b/g, "(Main)").replace(/\bHbf\b/g, "Hauptbahnhof"), true);
+  ajout(base.replace(/\bSt\b\.?/g, "Saint").replace(/\bSte\b\.?/g, "Sainte"), true);
+  ajout(base.replace(/\([^)]*\)/g, ""), true);
+  for (const m of base.matchAll(/\s*[-–/]\s*/g)) {
+    const avant = base.slice(0, m.index), apres = base.slice(m.index + m[0].length);
+    ajout(avant, GENERIQUES.has(cleGare(apres)));
+    ajout(apres, GENERIQUES.has(cleGare(avant)));
+  }
+  return [...f].map(([forme, sur]) => ({ forme, sur }));
 }
+const formesOsm = (nom) => formesDetail(nom).map((x) => x.forme);
 
-/* dans une chaîne Overpass, un caractère spécial de regex devient simplement « n'importe quel caractère » */
 const echapper = (s) => s.replace(/[.*+?^${}()|[\]\\"]/g, ".");
 
 const ENTETE = '[out:csv(::lat, ::lon, name, "name:fr", "name:nl", "name:de", alt_name, official_name, uic_ref, wikidata, railway; true)][timeout:180];';
@@ -67,11 +73,12 @@ function requeteNoms(noms) {
   return `${ENTETE}\nnwr(34,-11,72,32)[railway~"^(station|halt)$"][name~"^(${n.join("|")})$",i];\nout center;`;
 }
 
-function lireCsv(texte) {
+/* `pays` : code du pays de la requête (nom de fichier FR-1.csv, DE2.csv…) ; sans lui on devine d'après la position */
+function lireCsv(texte, codePays = null) {
   const l = texte.replace(/^﻿/, "").split(/\r?\n/).filter(Boolean);
   const cols = l[0].split("\t").map((c) => c.replace(/^@/, "").replace(/^::/, ""));
   return l.slice(1).map((x) => { const v = x.split("\t"); return Object.fromEntries(cols.map((c, i) => [c, v[i] || ""])); })
-    .map((r) => ({ ...r, lat: +r.lat, lon: +r.lon })).filter((r) => isFinite(r.lat) && isFinite(r.lon) && (r.lat || r.lon));
+    .map((r) => ({ ...r, lat: +r.lat, lon: +r.lon, pays: codePays })).filter((r) => isFinite(r.lat) && isFinite(r.lon) && (r.lat || r.lon));
 }
 
 const d2 = (a, b) => (a[0] - b[0]) ** 2 + ((a[1] - b[1]) * Math.cos((a[0] * Math.PI) / 180)) ** 2;
@@ -81,7 +88,7 @@ function rapprocher(gares, lignes, ancien = {}, { approx: accepter = false } = {
   const index = new Map();
   for (const r of lignes) {
     const noms = [r.name, r["name:fr"], r["name:nl"], r["name:de"], r.official_name, ...String(r.alt_name || "").split(";")];
-    for (const n of noms.filter(Boolean)) for (const p of String(n).split(/ - | – /)) {
+    for (const n of noms.filter(Boolean)) for (const p of [String(n), ...String(n).split(/ - | – /)]) {
       const k = cleGare(p);
       if (!k) continue;
       if (!index.has(k)) index.set(k, new Set());
@@ -93,9 +100,9 @@ function rapprocher(gares, lignes, ancien = {}, { approx: accepter = false } = {
   for (const [g, liste] of Object.entries(gares)) {
     for (const x of liste) {
       let trouvee = false;
-      const formes = formesOsm(x.name).map((f) => ({ k: cleGare(f), exact: f === nettoyer(x.name) }));
+      const formes = formesDetail(x.name).map((f) => ({ k: cleGare(f.forme), exact: f.sur }));
       for (const f of formes) {
-        const c = [...(index.get(f.k) || [])].filter((r) => dans(pays(g), r.lat, r.lon));
+        const c = [...(index.get(f.k) || [])].filter((r) => (r.pays ? r.pays === pays(g) : dans(pays(g), r.lat, r.lon)));
         if (!c.length) continue;
         pris.push({ g: pays(g), nom: x.name, cle: cleGare(x.name), rows: c, exact: f.exact });
         trouvee = true;

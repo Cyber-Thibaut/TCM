@@ -109,6 +109,6 @@ CMD ["node", "src/index.js"]
 À chaque mise à jour du jeu :
 1. `/gares-controle` (administrateurs) liste les gares sans position sûre et joint la requête Overpass pour ces gares uniquement.
 2. Collez la requête dans <https://overpass-turbo.eu/>, exécutez, exportez en CSV.
-3. `node scripts/gares-jeu-import.js data/jeu-gares-export.json export.csv` écrit `data/gares-jeu.json` et affiche les rapprochements douteux (`--approx` pour les accepter). Les entrées dont la source est `manuel` ne sont jamais écrasées.
+3. Exportez en **CSV** (pas GeoJSON ni JSON : en mode CSV ils sont vides) et nommez le fichier `FR-1.csv`, `DE2.csv`… (le préfixe = pays de la requête). Rangez-les dans `data/overpass-csv/` puis `node scripts/gares-jeu-import.js data/jeu-gares-export.json data/overpass-csv/*.csv` écrit `data/gares-jeu.json` et affiche les rapprochements douteux (`--approx` pour les accepter). Les entrées dont la source est `manuel` ne sont jamais écrasées.
 
 Pour toutes les gares d'un export du jeu : `node scripts/gares-jeu-requete.js data/jeu-gares-export.json requetes/` (un fichier par pays et par lot de 60 gares).

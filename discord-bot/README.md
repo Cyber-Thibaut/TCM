@@ -112,3 +112,6 @@ CMD ["node", "src/index.js"]
 3. Exportez en **CSV** (pas GeoJSON ni JSON : en mode CSV ils sont vides) et nommez le fichier `FR-1.csv`, `DE2.csv`… (le préfixe = pays de la requête). Rangez-les dans `data/overpass-csv/` puis `node scripts/gares-jeu-import.js data/jeu-gares-export.json data/overpass-csv/*.csv` écrit `data/gares-jeu.json` et affiche les rapprochements douteux (`--approx` pour les accepter). Les entrées dont la source est `manuel` ne sont jamais écrasées.
 
 Pour toutes les gares d'un export du jeu : `node scripts/gares-jeu-requete.js data/jeu-gares-export.json requetes/` (un fichier par pays et par lot de 60 gares).
+
+### Purger d'anciennes commandes
+Si le token vient d'un ancien projet dont les commandes slash traînent encore : `npm run purge` supprime toutes les commandes du bot (globales et celles du serveur `DISCORD_GUILD_ID`), puis `npm run deploy` enregistre les bonnes. `deploy` ne remplace que la portée (serveur ou globale) qu'il utilise : les commandes de l'autre portée restent, d'où les fantômes.

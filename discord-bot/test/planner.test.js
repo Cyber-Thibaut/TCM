@@ -121,10 +121,10 @@ test("itinéraire : on garde l'option sans correspondance même si plus lente, e
 });
 
 test("gares du jeu : positions OSM prioritaires, requête Overpass et rapprochement du CSV", () => {
-  const { requete, rapprocher, lireCsv } = require("../src/gares-jeu");
+  const { requetes, rapprocher, lireCsv } = require("../src/gares-jeu");
   const data = require("../src/data");
   const jeu = { BE: [{ id: "1", name: "Essen (BE)" }, { id: "2", name: "Kontich-Lint" }], DB: [{ id: "3", name: "Berlin Hbf-Lehrter" }] };
-  const q = requete(jeu);
+  const q = requetes(jeu).map((x) => x.texte).join("\n");
   assert.match(q, /area\["ISO3166-1"="BE"\]/);
   assert.match(q, /Kontich\|/);
   assert.match(q, /Berlin Hauptbahnhof/);

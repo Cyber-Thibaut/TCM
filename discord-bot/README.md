@@ -111,4 +111,4 @@ CMD ["node", "src/index.js"]
 2. Collez la requête dans <https://overpass-turbo.eu/>, exécutez, exportez en CSV.
 3. `node scripts/gares-jeu-import.js data/jeu-gares-export.json export.csv` écrit `data/gares-jeu.json` et affiche les rapprochements douteux (`--approx` pour les accepter). Les entrées dont la source est `manuel` ne sont jamais écrasées.
 
-Pour toutes les gares d'un export du jeu : `node scripts/gares-jeu-requete.js data/jeu-gares-export.json`.
+Pour toutes les gares d'un export du jeu : `node scripts/gares-jeu-requete.js data/jeu-gares-export.json requetes/` (un fichier par pays et par lot de 60 gares).

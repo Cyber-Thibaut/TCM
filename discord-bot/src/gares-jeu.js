@@ -39,24 +39,32 @@ function formesOsm(nom) {
 /* dans une chaîne Overpass, un caractère spécial de regex devient simplement « n'importe quel caractère » */
 const echapper = (s) => s.replace(/[.*+?^${}()|[\]\\"]/g, ".");
 
-/* gares : { PAYS: [{id,name}] } (export du jeu). Une requête, un bloc par pays. */
-function requete(gares) {
-  const zones = [], blocs = [];
+const ENTETE = '[out:csv(::lat, ::lon, name, "name:fr", "name:nl", "name:de", alt_name, official_name, uic_ref, wikidata, railway; true)][timeout:180];';
+
+/* gares : { PAYS: [{id,name}] } (export du jeu) → liste de requêtes { fichier, pays, nb, texte }, une par pays et par
+   lot de `lot` gares : Overpass Turbo refuse les requêtes trop longues ou trop lourdes. */
+function requetes(gares, lot = 60) {
   const parPays = {};
   for (const [g, liste] of Object.entries(gares)) (parPays[pays(g)] = parPays[pays(g)] || []).push(...liste);
+  const out = [];
   for (const [g, liste] of Object.entries(parPays)) {
-    const noms = [...new Set(liste.flatMap((x) => formesOsm(x.name)))].map(echapper);
-    if (!noms.length) continue;
-    zones.push(`area["ISO3166-1"="${g}"]["admin_level"="2"]->.a${blocs.length};`);
-    blocs.push(`nwr(area.a${blocs.length})[railway~"^(station|halt)$"][~"^(name|name:.*|alt_name|official_name)$"~"^(${noms.join("|")})$",i];`);
+    for (let i = 0; i < liste.length; i += lot) {
+      const part = liste.slice(i, i + lot);
+      const noms = [...new Set(part.flatMap((x) => formesOsm(x.name)))].map(echapper);
+      const n = Math.floor(i / lot) + 1;
+      out.push({
+        fichier: `${g}-${n}.overpassql`, pays: g, nb: part.length,
+        texte: `${ENTETE}\narea["ISO3166-1"="${g}"]["admin_level"="2"]->.z;\nnwr(area.z)[railway~"^(station|halt)$"][name~"^(${noms.join("|")})$",i];\nout center;`,
+      });
+    }
   }
-  return `[out:csv(::lat, ::lon, name, "name:fr", "name:nl", "name:de", alt_name, official_name, uic_ref, wikidata, railway; true)][timeout:600];\n${zones.join("\n")}\n(\n  ${blocs.join("\n  ")}\n);\nout center;`;
+  return out;
 }
 
 /* Requête pour une simple liste de noms (gares sans position sûre), sur toute l'Europe */
 function requeteNoms(noms) {
   const n = [...new Set(noms.flatMap(formesOsm))].map(echapper);
-  return `[out:csv(::lat, ::lon, name, "name:fr", "name:nl", "name:de", alt_name, official_name, uic_ref, wikidata, railway; true)][timeout:300];\nnwr(34,-11,72,32)[railway~"^(station|halt)$"][~"^(name|name:.*|alt_name|official_name)$"~"^(${n.join("|")})$",i];\nout center;`;
+  return `${ENTETE}\nnwr(34,-11,72,32)[railway~"^(station|halt)$"][name~"^(${n.join("|")})$",i];\nout center;`;
 }
 
 function lireCsv(texte) {
@@ -118,4 +126,4 @@ function rapprocher(gares, lignes, ancien = {}, { approx: accepter = false } = {
   return { gares: sortie, approx, absentes: absentes.filter((a) => couverts.has(a.g)).map((a) => a.nom) };
 }
 
-module.exports = { requeteNoms, requete, rapprocher, lireCsv, formesOsm, pays };
+module.exports = { requeteNoms, requetes, rapprocher, lireCsv, formesOsm, pays };

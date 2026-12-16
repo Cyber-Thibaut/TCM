@@ -127,7 +127,7 @@ test("gares du jeu : positions OSM prioritaires, requête Overpass et rapprochem
   const q = requetes(jeu).map((x) => x.texte).join("\n");
   assert.match(q, /area\["ISO3166-1"="BE"\]/);
   assert.match(q, /Kontich\|/);
-  assert.match(q, /Berlin Hauptbahnhof/);
+  assert.match(q, /Berlin.Hauptbahnhof/);
   assert.ok(!q.includes("(BE)"));
   const csv = "@lat\t@lon\tname\tname:fr\tname:nl\tname:de\talt_name\tofficial_name\tuic_ref\twikidata\trailway\n51.4626\t4.451\tEssen\t\t\t\t\t\t8\tQ1\tstation\n51.1342\t4.4766\tKontich\t\t\t\t\t\t9\tQ2\tstation\n";
   const r = rapprocher(jeu, lireCsv(csv), {}, { approx: true });

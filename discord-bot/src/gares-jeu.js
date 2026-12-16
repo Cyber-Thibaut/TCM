@@ -46,6 +46,13 @@ const formesOsm = (nom) => formesDetail(nom).map((x) => x.forme);
 
 const echapper = (s) => s.replace(/[.*+?^${}()|[\]\\"\s'’-]/g, ".");
 
+/* Motif tolérant pour un nom du jeu : séparateurs (espace, tiret, « - ») = 1 à 3 caractères, St = St ou Saint,
+   et le nom peut être suivi d'un complément (« Valence TGV » → « Valence TGV Sud Rhône-Alpes »). */
+function motif(nom) {
+  const base = nettoyer(nom).replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
+  return base.split(/[\s\-–/]+/).filter(Boolean).map((m) => (/^(st|ste)\.?$/i.test(m) ? `(${m.toLowerCase() === "st" ? "St|Saint" : "Ste|Sainte"})` : echapper(m))).join(".{1,3}");
+}
+
 const ENTETE = '[out:csv(::lat, ::lon, name, "name:fr", "name:nl", "name:de", alt_name, official_name, uic_ref, wikidata, railway; true)][timeout:180];';
 
 /* gares : { PAYS: [{id,name}] } (export du jeu) → liste de requêtes { fichier, pays, nb, texte }, une par pays et par
@@ -57,11 +64,11 @@ function requetes(gares, lot = 60) {
   for (const [g, liste] of Object.entries(parPays)) {
     for (let i = 0; i < liste.length; i += lot) {
       const part = liste.slice(i, i + lot);
-      const noms = [...new Set(part.flatMap((x) => formesOsm(x.name)))].map(echapper);
+      const noms = [...new Set(part.map((x) => motif(x.name)))];
       const n = Math.floor(i / lot) + 1;
       out.push({
         fichier: `${g}-${n}.overpassql`, pays: g, nb: part.length,
-        texte: `${ENTETE}\narea["ISO3166-1"="${g}"]["admin_level"="2"]->.z;\nnwr(area.z)[railway~"^(station|halt)$"][name~"^(${noms.join("|")})$",i];\nout center;`,
+        texte: `${ENTETE}\narea["ISO3166-1"="${g}"]["admin_level"="2"]->.z;\nnwr(area.z)[railway~"^(station|halt)$"][name~"^(${noms.join("|")})",i];\nout center;`,
       });
     }
   }
@@ -70,8 +77,8 @@ function requetes(gares, lot = 60) {
 
 /* Requête pour une simple liste de noms (gares sans position sûre), sur toute l'Europe */
 function requeteNoms(noms) {
-  const n = [...new Set(noms.flatMap(formesOsm))].map(echapper);
-  return `${ENTETE}\nnwr(34,-11,72,32)[railway~"^(station|halt)$"][name~"^(${n.join("|")})$",i];\nout center;`;
+  const n = [...new Set(noms.map(motif))];
+  return `${ENTETE}\nnwr(34,-11,72,32)[railway~"^(station|halt)$"][name~"^(${n.join("|")})",i];\nout center;`;
 }
 
 /* `pays` : code du pays de la requête (nom de fichier FR-1.csv, DE2.csv…) ; sans lui on devine d'après la position */
@@ -108,6 +115,12 @@ function rapprocher(gares, lignes, ancien = {}, { approx: accepter = false } = {
         pris.push({ g: pays(g), nom: x.name, cle: cleGare(x.name), rows: c, exact: f.exact });
         trouvee = true;
         break;
+      }
+      if (!trouvee) {
+        /* repli : le nom OSM commence par celui du jeu (« Valence TGV » → « Valence TGV Sud Rhône-Alpes »), jamais écrit sans --approx */
+        const k = cleGare(nettoyer(x.name));
+        const c = k.length >= 5 ? [...index].filter(([n]) => n.startsWith(k + " ")).flatMap(([, v]) => [...v]).filter((r) => (r.pays ? r.pays === pays(g) : dans(pays(g), r.lat, r.lon))) : [];
+        if (c.length) { pris.push({ g: pays(g), nom: x.name, cle: cleGare(x.name), rows: c, exact: false }); trouvee = true; }
       }
       if (!trouvee) absentes.push({ g: pays(g), nom: x.name });
     }

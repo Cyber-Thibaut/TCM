@@ -94,3 +94,28 @@ test("panneau : chaque compagnie présente garde des lignes", () => {
   assert.ok(sel.some((x) => x.circ.compagnie.id === "c"));
   assert.deepStrictEqual(sel.map((x) => x.reelle), [...sel.map((x) => x.reelle)].sort((x, y) => x - y));
 });
+
+test("positions : noms du jeu avec pays, pictogrammes ou suffixes", () => {
+  const data = require("../src/data");
+  for (const n of ["Essen (BE)", "Bruxelles-Aéroport-Zaventem ✈", "Kontich-Lint", "Hove (BE)", "Berlin Hbf-Lehrter", "Frankfurt am Main Hbf"])
+    assert.ok(data.coordonnees(n), "position manquante : " + n);
+  /* le pays entre parenthèses départage les homonymes */
+  assert.ok(Math.abs(data.coordonnees("Essen (BE)")[1] - 4.451) < 0.01);
+  assert.ok(Math.abs(data.coordonnees("Hove (BE)")[0] - 51.1531) < 0.01);
+  assert.ok(Math.abs(data.coordonnees("Essen Hbf")[1] - 7.0148) < 0.01);
+});
+
+test("itinéraire : on garde l'option sans correspondance même si plus lente, et les trains roulent chaque jour", () => {
+  const c = [
+    train("A", "1", [["X", null, H(8)], ["Y", H(8, 30), null]]),
+    train("B", "2", [["Y", null, H(8, 45)], ["Z", H(9, 10), null]]),
+    train("C", "3", [["X", null, H(8)], ["Z", H(10), null]]),
+  ];
+  const r = creerPlanificateur(c).chercher("X", "Z", H(7, 50), 3);
+  assert.ok(r.some((j) => j.correspondances === 0 && j.arrivee === H(10)));
+  assert.ok(r.some((j) => j.correspondances === 1 && j.arrivee === H(9, 10)));
+  /* tard le soir : sans répétition rien, avec répétition le train du lendemain */
+  assert.deepStrictEqual(creerPlanificateur(c).chercher("X", "Z", H(22)), []);
+  const l = creerPlanificateur(c, { repeter: { depuis: H(22), jusqua: H(22) + 2880 } }).chercher("X", "Z", H(22), 1);
+  assert.strictEqual(l[0].depart, H(8) + 1440);
+});

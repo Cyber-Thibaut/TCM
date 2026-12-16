@@ -75,19 +75,56 @@ function lireEurope() {
 
 const distance2 = (a, b) => (a[0] - b[0]) ** 2 + ((a[1] - b[1]) * Math.cos((a[0] * Math.PI) / 180)) ** 2;
 
-/* Position [lat, lon] d'une gare, ou null. Ordre : gares.json, liste SNCF, liste européenne, positions
-   approximatives. Un nom présent dans plusieurs pays (liste européenne) est départagé par `ref` : la
-   position d'une autre gare du même train. */
+/* Noms du jeu → clés de recherche. « Essen (BE) », « Bruxelles-Aéroport-Zaventem ✈ », « Kontich-Lint »,
+   « Berlin Hbf-Lehrter », « Frankfurt am Main Hbf » : on retire pays entre parenthèses et pictogrammes, on
+   normalise (Hauptbahnhof → Hbf, « am Main » → « Main »), puis on raccourcit le nom mot par mot. */
+const PAYS = new Set(["FR", "BE", "DE", "NL", "LU", "CH", "IT", "ES", "GB", "AT", "PL", "CZ", "DK", "PT"]);
+function variantesNom(nom) {
+  let pays = null;
+  let txt = String(nom || "").replace(/\(([A-Za-z]{2})\)/g, (m, c) => { if (PAYS.has(c.toUpperCase())) pays = c.toUpperCase(); return " "; });
+  txt = txt.replace(/\([^)]*\)/g, " ").replace(/[^\p{L}\p{N}\s'’.-]/gu, " ");
+  const base = cleGare(txt)
+    .replace(/\b(hauptbahnhof|hauptbf)\b/g, "hbf")
+    .replace(/\b(am|an der|im) main\b/g, "main")
+    .replace(/\b(aeroport|airport|flughafen|aeropuerto)\b/g, "aeroport");
+  const mots = base.split(" ").filter(Boolean);
+  const cles = [];
+  const ajouter = (k) => { if (k && !cles.includes(k)) cles.push(k); };
+  ajouter(cleGare(txt));
+  ajouter(base);
+  ajouter(base.replace(/\bhbf\b/g, "hauptbahnhof"));
+  ajouter(base.replace(/\b(main|am main)\b/g, "").trim());
+  const sans = mots.filter((m) => m !== "aeroport");
+  for (let n = mots.length - 1; n >= 1; n--) ajouter(mots.slice(0, n).join(" ")); /* préfixes : « berlin hbf lehrter » → « berlin hbf » */
+  for (let d = 1; d < mots.length; d++) ajouter(mots.slice(d).join(" ")); /* suffixes : « bruxelles aeroport zaventem » → « zaventem » */
+  if (sans.length !== mots.length) ajouter(sans.join(" "));
+  return { pays, cles: cles.filter((k) => k.length >= 4) };
+}
+
+/* Entre plusieurs gares homonymes : le pays indiqué, sinon la plus proche de `ref` (autre gare du train). */
+function choisir(liste, pays, ref) {
+  let l = liste;
+  if (pays) { const f = l.filter((x) => x[2] === pays); if (f.length) l = f; else return null; }
+  if (ref && l.length > 1) l = [...l].sort((x, y) => distance2(x, ref) - distance2(y, ref));
+  return [l[0][0], l[0][1]];
+}
+
+/* Position [lat, lon] d'une gare, ou null. Ordre : gares.json, liste SNCF, liste européenne (nom exact, puis
+   variantes du nom), positions approximatives. Un nom présent dans plusieurs pays est départagé par le pays
+   entre parenthèses (« Essen (BE) »), sinon par `ref` : la position d'une autre gare du même train. */
 function coordonnees(nom, ref = null) {
   const f = fiche(nom);
   if (f.lat != null && f.lon != null) return [f.lat, f.lon];
   const k = cleGare(nom);
-  const eu = lireEurope().gares.get(k);
-  if (eu && eu.length) {
-    const c = ref && eu.length > 1 ? [...eu].sort((x, y) => distance2(x, ref) - distance2(y, ref))[0] : eu[0];
-    return [c[0], c[1]];
+  if (coordsExtra.has(k)) return coordsExtra.get(k);
+  const { pays, cles } = variantesNom(nom);
+  const eu = lireEurope().gares;
+  for (const c of cles) {
+    const liste = eu.get(c);
+    if (liste && liste.length) { const r = choisir(liste, pays, ref); if (r) return r; }
   }
-  return coordsExtra.get(k) || null;
+  for (const c of cles) if (coordsExtra.has(c)) return coordsExtra.get(c);
+  return null;
 }
 
 /* Points de fond des cartes : l'Europe (liste européenne), sinon les gares SNCF */
@@ -215,4 +252,4 @@ function trouverGare(d, texte) {
   return noms.find((n) => cleGare(n) === k) || noms.find((n) => cleGare(n).startsWith(k)) || noms.find((n) => cleGare(n).includes(k)) || null;
 }
 
-module.exports = { flottes, coordonnees, pointsFond, charger, instantane, nomsDeGares, trouverGare, fiche, voie, infosQuais, correspondanceMin, gares };
+module.exports = { flottes, coordonnees, variantesNom, pointsFond, charger, instantane, nomsDeGares, trouverGare, fiche, voie, infosQuais, correspondanceMin, gares };

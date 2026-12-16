@@ -23,6 +23,11 @@ const coordsExtra = new Map(
   Object.entries(JSON.parse(fs.readFileSync(path.join(__dirname, "../data/coords-extra.json"), "utf8"))).filter(([k]) => k[0] !== "_").map(([k, v]) => [cleGare(k), v])
 );
 
+/* Positions exactes des gares du jeu (OpenStreetMap, voir gares-jeu.js et scripts/gares-jeu-import.js) */
+const garesJeu = (() => {
+  try { return JSON.parse(fs.readFileSync(path.join(__dirname, "../data/gares-jeu.json"), "utf8")).gares || {}; } catch { return {}; }
+})();
+
 const COMPAGNIE_DEMO = { id: "arverne", nom: "Arverne", cle: "", url: null, couleur: "#C8461C" };
 
 /* Circulation du contrat → circulation avec heures absolues (minutes depuis minuit du jour 0). */
@@ -98,7 +103,7 @@ function variantesNom(nom) {
   for (let n = mots.length - 1; n >= 1; n--) ajouter(mots.slice(0, n).join(" ")); /* préfixes : « berlin hbf lehrter » → « berlin hbf » */
   for (let d = 1; d < mots.length; d++) ajouter(mots.slice(d).join(" ")); /* suffixes : « bruxelles aeroport zaventem » → « zaventem » */
   if (sans.length !== mots.length) ajouter(sans.join(" "));
-  return { pays, cles: cles.filter((k) => k.length >= 4) };
+  return { pays, cles: cles.filter((k, i) => i === 0 || k.length >= 4) };
 }
 
 /* Entre plusieurs gares homonymes : le pays indiqué, sinon la plus proche de `ref` (autre gare du train). */
@@ -109,14 +114,15 @@ function choisir(liste, pays, ref) {
   return [l[0][0], l[0][1]];
 }
 
-/* Position [lat, lon] d'une gare, ou null. Ordre : gares.json, liste SNCF, liste européenne (nom exact, puis
+/* Position [lat, lon] d'une gare, ou null. Ordre : coords-extra.json (manuel), gares-jeu.json (OSM), gares.json, liste SNCF, liste européenne (nom exact, puis
    variantes du nom), positions approximatives. Un nom présent dans plusieurs pays est départagé par le pays
    entre parenthèses (« Essen (BE) »), sinon par `ref` : la position d'une autre gare du même train. */
 function coordonnees(nom, ref = null) {
+  const k = cleGare(nom);
+  if (coordsExtra.has(k)) return coordsExtra.get(k); /* corrections manuelles : toujours prioritaires */
+  if (garesJeu[k]) return [garesJeu[k][0], garesJeu[k][1]];
   const f = fiche(nom);
   if (f.lat != null && f.lon != null) return [f.lat, f.lon];
-  const k = cleGare(nom);
-  if (coordsExtra.has(k)) return coordsExtra.get(k);
   const { pays, cles } = variantesNom(nom);
   const eu = lireEurope().gares;
   for (const c of cles) {
@@ -125,6 +131,14 @@ function coordonnees(nom, ref = null) {
   }
   for (const c of cles) if (coordsExtra.has(c)) return coordsExtra.get(c);
   return null;
+}
+
+/* « sûre » = position du jeu (manuelle ou OSM) ou de gares.json / liste SNCF ; sinon approximative (liste européenne, variantes) */
+function positionConnue(nom) {
+  const k = cleGare(nom);
+  if (coordsExtra.has(k) || garesJeu[k]) return true;
+  const f = fiche(nom);
+  return f.lat != null && f.lon != null;
 }
 
 /* Points de fond des cartes : l'Europe (liste européenne), sinon les gares SNCF */
@@ -252,4 +266,4 @@ function trouverGare(d, texte) {
   return noms.find((n) => cleGare(n) === k) || noms.find((n) => cleGare(n).startsWith(k)) || noms.find((n) => cleGare(n).includes(k)) || null;
 }
 
-module.exports = { flottes, coordonnees, variantesNom, pointsFond, charger, instantane, nomsDeGares, trouverGare, fiche, voie, infosQuais, correspondanceMin, gares };
+module.exports = { positionConnue, flottes, coordonnees, variantesNom, pointsFond, charger, instantane, nomsDeGares, trouverGare, fiche, voie, infosQuais, correspondanceMin, gares };

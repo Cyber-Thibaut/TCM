@@ -10,4 +10,5 @@ module.exports = [
   require("./train"),
   require("./compagnies"),
   require("./spot"),
+  require("./gares-controle"),
 ];

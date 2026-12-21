@@ -67,6 +67,8 @@ La gamme **Nuit** (classification `Nuit` dans le jeu) existe pour que les servic
 | `billets.html`, `assets/js/arverne-reservation.js`, `assets/js/arverne-billet-pdf.js` | réservation fictive et e-billet PDF (voir `BILLETS.md`) | fil billets |
 | `arverne-carte.html`, `assets/js/pages/arverne-carte.js`, `assets/css/arverne-carte.css` | carte des trains en circulation (position estimée par `ARV.position`, coordonnées `lat`/`lon` de `gares.json`) | fil carte |
 | `data/arverne/voies.json`, `outils/maj_voies.py`, `.github/workflows/maj-voies.yml` | tracés de voie ferrée entre gares voisines (OSM) ; la carte y place les trains, ligne droite si absent. Générer : `python outils/maj_voies.py` ou l'action GitHub « Tracés de voie ferrée Arverne » | fil carte |
+| `arverne-atelier.html`, `data/arverne/atelier-projet.json` | Atelier de grilles horaires (page autonome, données dans le navigateur) et export du projet de référence | fil grilles |
+| `outils/proposer_grille.js`, `outils/grilles/`, `docs/arverne/GRILLES.md` | script de propositions (rame d'infrastructure, liaisons cadencées) : moteur de l'atelier + API Train Empire | fil grilles |
 | `itineraire.html`, `assets/js/pages/itineraire.js`, graphe dans `site.js` | calcul trains + bus/tram | fil itinéraire |
 
 ## 5. Format `GET /api/arverne` (et `data/arverne/demo.json`)

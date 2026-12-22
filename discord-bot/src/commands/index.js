@@ -9,6 +9,8 @@ module.exports = [
   require("./flotte"),
   require("./train"),
   require("./compagnies"),
+  require("./compagnie"),
+  require("./direct"),
   require("./spot"),
   require("./gares-controle"),
 ];

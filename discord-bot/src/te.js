@@ -43,6 +43,49 @@ function estimer(arrets) {
   }
 }
 
+/* Un train qui franchit minuit apparaît dans l'API avec day=0 pour la partie avant minuit et day=1 pour la
+   suite : on le recolle en une seule circulation. Deux groupes de même nom sont fusionnés quand le second
+   repart de la gare où le premier s'arrête, au plus 2 h après (un même train quotidien, lui, repart de son origine). */
+function bornes(g) {
+  let debut = Infinity, fin = -Infinity, origine = null, terminus = null;
+  for (const t of g.troncons) {
+    const d = min(t.departure), a = min(t.arrival);
+    if (d == null) continue;
+    const ad = g.jour * 1440 + d;
+    const aa = a == null ? ad : ad + ((a - d + 1440) % 1440);
+    if (ad < debut) { debut = ad; origine = sansAccent(String(t.from).trim()).toLowerCase(); }
+    if (aa > fin) { fin = aa; terminus = sansAccent(String(t.to).trim()).toLowerCase(); }
+  }
+  return { debut, fin, origine, terminus };
+}
+function fusionnerMinuit(groupes) {
+  const parNom = new Map();
+  for (const g of groupes) {
+    if (!parNom.has(g.nom)) parNom.set(g.nom, []);
+    parNom.get(g.nom).push(g);
+  }
+  const out = [];
+  for (const liste of parNom.values()) {
+    liste.sort((a, b) => a.jour - b.jour);
+    const restants = liste.map((g) => ({ g, b: bornes(g) }));
+    while (restants.length) {
+      let { g, b } = restants.shift();
+      for (let i = 0; i < restants.length; ) {
+        const s = restants[i];
+        const ecart = s.b.debut - b.fin;
+        if (s.g.jour > g.jour && s.b.origine && s.b.origine === b.terminus && ecart >= -5 && ecart <= 120) {
+          g = { ...g, troncons: [...g.troncons, ...s.g.troncons] };
+          b = bornes(g);
+          restants.splice(i, 1);
+          i = 0;
+        } else i++;
+      }
+      out.push(g);
+    }
+  }
+  return out;
+}
+
 function regrouper(troncons) {
   troncons = (troncons || []).map((t) => t && { ...t, name: propre(t.name), from: propre(t.from), to: propre(t.to), intermediate: propre(t.intermediate) });
   const groupes = new Map();
@@ -55,7 +98,7 @@ function regrouper(troncons) {
     groupes.get(cle).troncons.push(t);
   }
   const circulations = [];
-  for (const g of groupes.values()) {
+  for (const g of fusionnerMinuit([...groupes.values()])) {
     const ts = g.troncons;
     const gares = (t) => [t.from, ...(t.intermediate && t.intermediate !== "direct" ? String(t.intermediate).split(/\s*;\s*|\s+-\s+/).filter(Boolean) : []), t.to].map((x) => String(x).trim());
     let ordre = [];

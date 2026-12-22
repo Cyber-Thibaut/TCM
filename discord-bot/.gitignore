@@ -1,2 +1,5 @@
 node_modules/
 .env
+
+# direct.json (salons suivis par /direct)
+direct.json

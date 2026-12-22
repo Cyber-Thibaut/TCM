@@ -79,6 +79,7 @@ const distance2 = (a, b) => (a[0] - b[0]) ** 2 + ((a[1] - b[1]) * Math.cos((a[0]
    approximatives. Un nom présent dans plusieurs pays (liste européenne) est départagé par `ref` : la
    position d'une autre gare du même train. */
 function coordonnees(nom, ref = null) {
+  if (coordsExtra.has(cleGare(nom))) return coordsExtra.get(cleGare(nom)); /* liste manuelle prioritaire (corrige les homonymes, ex. Chessy) */
   const f = fiche(nom);
   if (f.lat != null && f.lon != null) return [f.lat, f.lon];
   const k = cleGare(nom);

@@ -103,3 +103,8 @@ test("flotte : les livrées perso passent en premier", () => {
   ]);
   assert.deepStrictEqual(t.map((x) => x.nom), ["C", "B", "A", "D"]);
 });
+
+test("coordonnées : Chessy est Marne-la-Vallée (pas l'homonyme du Rhône)", () => {
+  const [la, lo] = require("../src/data").coordonnees("Chessy", [48.84, 2.37]);
+  assert.ok(Math.abs(la - 48.87) < 0.05 && Math.abs(lo - 2.78) < 0.05);
+});

@@ -22,7 +22,7 @@ function reseau(d, { compagnie = null } = {}) {
     for (const a of c.arrets) {
       const deja = gares.get(a.cle);
       const p = deja ? deja.p : coordonnees(a.gare, prec ? prec.p : sure);
-      if (!p) { sansPosition.add(a.gare); continue; }
+      if (!p) { sansPosition.add(a.gare); prec = null; continue; } /* pas de trait à travers une gare inconnue */
       const g = gares.get(a.cle) || { nom: a.gare, p, n: 0, cies: new Set() };
       g.n++; g.cies.add(c.compagnie.id); gares.set(a.cle, g);
       if (prec && prec.cle !== a.cle) {

@@ -132,3 +132,13 @@ test("spot : rame Arverne → série → engin de la flotte, sinon livrée local
   assert.strictEqual(imageDe("IC 01", engins, opt), "data:local");
   assert.strictEqual(imageDe("TGV 01", engins, opt), null);
 });
+
+test("carte : un direct longue distance suit les liaisons connues si le détour est raisonnable", () => {
+  const { tracerChemins } = require("../src/carte");
+  const P = [45.18, 0.72], L = [45.83, 1.27], C = [45.78, 3.08], Y = [45.76, 4.86], N = [48.85, 2.37];
+  const e = (a, b) => ({ a, b });
+  const ch = tracerChemins([e(P, L), e(L, C), e(C, Y), e(P, Y), e(N, Y), e(N, C)]);
+  const p = ch.get(P.join(",") + "|" + Y.join(","));
+  assert.deepStrictEqual(p, [P, L, C, Y]); /* Périgueux → Limoges → Clermont → Lyon */
+  assert.ok(!ch.has(N.join(",") + "|" + Y.join(","))); /* Paris–Lyon : pas de détour raisonnable, reste droit */
+});

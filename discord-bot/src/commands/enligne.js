@@ -27,7 +27,9 @@ module.exports = {
     if (!trains.length) return i.editReply("Aucun train en circulation pour le moment.");
     const { png, sansPosition } = await carte.rendreEnLigne(d, trains, { compagnie: cie, now });
     const e = new EmbedBuilder().setColor(0xc8461c).setTitle("Trains en ligne").setImage("attachment://en-ligne.png");
+    const nGare = trains.filter((t) => t.aQuai).length;
     e.setDescription(
+      `**${trains.length - nGare} en route** · **${nGare} en gare**\n` +
       trains
         .slice(0, 12)
         .map((t) => {

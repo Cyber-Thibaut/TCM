@@ -12,4 +12,5 @@ module.exports = [
   require("./compagnie"),
   require("./direct"),
   require("./spot"),
+  require("./gares-controle"),
 ];

@@ -15,7 +15,8 @@ Bot Discord (Node.js, discord.js v14, commandes slash) qui rassemble les compagn
 | `/compagnie [compagnie]` | Fiche d'une compagnie : trains au programme, en ligne, retards, gares desservies, terminus fréquents, flotte. |
 | `/direct demarrer [compagnie]` · `/direct arreter` | Poste dans le salon un tableau (carte des trains en ligne, liste, retards) **republié automatiquement** toutes les 3 min (`DIRECT_INTERVAL_SECONDS`, 60 s minimum). Réservé à qui peut gérer les messages. Les salons suivis sont mémorisés dans `direct.json` et repris après un redémarrage. |
 | `/compagnies` | État des API (visible de vous seul). |
-| `/spot` | Équivalent du dépôt [SpoTE](https://github.com/Cyber-Thibaut/SpoTE) : capture `SPOT_URL` en 1200×484 et poste l'image. |
+| `/spot [taille]` | Trains en circulation sur Train Empire, lus directement sur la page du jeu : composition, service, joueur, trajet et avancement, en carte aux couleurs du bot (bouton Actualiser, cache `SPOT_CACHE_SECONDS`, source `SPOT_SOURCE`). |
+| `/spot gare:… [compagnie:…]` | Seulement les trains de **nos** compagnies à quai ou attendus (45 min) dans la gare, avec l'image du matériel de chacun. |
 
 ## Installation
 
@@ -103,3 +104,17 @@ CMD ["node", "src/index.js"]
 
 ## Tests
 `npm test` : tests du moteur d'itinéraires (correspondances inter-compagnies, temps mini, liaisons à pied).
+
+## Positions des gares
+
+`coordonnees()` cherche dans l'ordre : `data/coords-extra.json` (corrections manuelles) → `data/gares-jeu.json` (positions OpenStreetMap des gares du jeu) → `gares.json` / liste SNCF → liste européenne approximative.
+
+À chaque mise à jour du jeu :
+1. `/gares-controle` (administrateurs) liste les gares sans position sûre et joint la requête Overpass pour ces gares uniquement.
+2. Collez la requête dans <https://overpass-turbo.eu/>, exécutez, exportez en CSV.
+3. Exportez en **CSV** (pas GeoJSON ni JSON : en mode CSV ils sont vides) et nommez le fichier `FR-1.csv`, `DE2.csv`… (le préfixe = pays de la requête). Rangez-les dans `data/overpass-csv/` puis `node scripts/gares-jeu-import.js data/jeu-gares-export.json data/overpass-csv/*.csv` écrit `data/gares-jeu.json` et affiche les rapprochements douteux (`--approx` pour les accepter). Les entrées dont la source est `manuel` ne sont jamais écrasées.
+
+Pour toutes les gares d'un export du jeu : `node scripts/gares-jeu-requete.js data/jeu-gares-export.json requetes/` (un fichier par pays et par lot de 60 gares).
+
+### Purger d'anciennes commandes
+Si le token vient d'un ancien projet dont les commandes slash traînent encore : `npm run purge` supprime toutes les commandes du bot (globales et celles du serveur `DISCORD_GUILD_ID`), puis `npm run deploy` enregistre les bonnes. `deploy` ne remplace que la portée (serveur ou globale) qu'il utilise : les commandes de l'autre portée restent, d'où les fantômes.

@@ -59,6 +59,7 @@ module.exports = {
     const plan = creerPlanificateur(d.circulations, {
       correspondanceMin: data.correspondanceMin,
       aPied: data.gares.a_pied || [],
+      repeter: { depuis, jusqua: depuis + 48 * 60 },
     });
     const res = plan.chercher(de, vers, depuis, 3);
     if (!res.length) return i.editReply(`Aucun trajet trouvé de **${de}** à **${vers}** dans les prochaines 48 heures.`);

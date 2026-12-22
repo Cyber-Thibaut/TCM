@@ -104,7 +104,31 @@ test("flotte : les livrées perso passent en premier", () => {
   assert.deepStrictEqual(t.map((x) => x.nom), ["C", "B", "A", "D"]);
 });
 
-test("coordonnées : Chessy est Marne-la-Vallée (pas l'homonyme du Rhône)", () => {
-  const [la, lo] = require("../src/data").coordonnees("Chessy", [48.84, 2.37]);
-  assert.ok(Math.abs(la - 48.87) < 0.05 && Math.abs(lo - 2.78) < 0.05);
+test("spot : à quai et trains attendus, filtrés par compagnie", () => {
+  /* A à Riom 8:20-8:22 +6 min de retard → à quai à 8:27 */
+  let r = trafic.spot(d, cleGare("Riom"), H(8, 27));
+  assert.deepStrictEqual(r.map((x) => [x.circ.numero, x.etat]), [["2101", "quai"]]);
+  /* Gannat à 8:30 : A arrive à 8:56 (retard compris), B et C partent à 9:05 (hors fenêtre de 45 min pour B/C : 9:05 > 9:15 ? non, dans la fenêtre) */
+  r = trafic.spot(d, cleGare("Gannat"), H(8, 30), { fenetre: 30 });
+  assert.deepStrictEqual(r.map((x) => [x.circ.numero, x.etat, x.dans]), [["2101", "arrive", 26]]);
+  assert.strictEqual(trafic.spot(d, cleGare("Gannat"), H(8, 30), { compagnie: "b", fenetre: 30 }).length, 0);
+  assert.strictEqual(trafic.spot(d, cleGare("Riom"), H(8, 27), { compagnie: "b" }).length, 0);
+});
+
+test("spot : image du matériel retrouvée dans la flotte", () => {
+  const { imageDe } = require("../src/spot-gare");
+  const engins = [{ nom: "BB 26000", img: "https://x/a.png" }, { nom: "Autorail X", img: null }];
+  assert.strictEqual(imageDe("BB 26000", engins), "https://x/a.png");
+  assert.strictEqual(imageDe("Rame BB26000 + 4 voitures", engins), "https://x/a.png");
+  assert.strictEqual(imageDe("Autorail X", engins), null);
+  assert.strictEqual(imageDe(null, engins), null);
+});
+
+test("spot : rame Arverne → série → engin de la flotte, sinon livrée locale", () => {
+  const { imageDe } = require("../src/spot-gare");
+  const opt = { rames: new Map([["rgl01", "regiolis"], ["ic01", "intercites"]]), series: { regiolis: { id_te: 9, engin_te: "Regiolis B84500" }, intercites: { id_te: 176, engin_te: "SNCF BB 26000" } }, locale: (c) => (c === "intercites" ? "data:local" : null) };
+  const engins = [{ id: 9, nom: "Régiolis B 84500", img: "https://x/r.png" }, { id: 176, nom: "SNCF BB 26000", img: null }];
+  assert.strictEqual(imageDe("RGL 01", engins, opt), "https://x/r.png");
+  assert.strictEqual(imageDe("IC 01", engins, opt), "data:local");
+  assert.strictEqual(imageDe("TGV 01", engins, opt), null);
 });

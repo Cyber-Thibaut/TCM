@@ -8,10 +8,32 @@ const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toL
 const hhmm = (m) => String(Math.floor((((m % 1440) + 1440) % 1440) / 60)).padStart(2, "0") + ":" + String(Math.round(((m % 60) + 60) % 60)).padStart(2, "0");
 const GAMMES = { express: "Express", regio: "Régio", navette: "Navette", nuit: "Nuit", autre: "Train" };
 
-/* Engin de la flotte correspondant au matériel d'une circulation (nom égal ou contenu dans l'autre) */
-function imageDe(materiel, engins) {
+/* Matériel Arverne : nom de rame saisi dans le jeu (trainset) → série → engin TE et livrée locale.
+   Fichier facultatif : sans lui, seule la correspondance par nom d'engin s'applique. */
+const fs = require("fs");
+const path = require("path");
+let MAT = { rames: {}, series: {} };
+try { MAT = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "data", "arverne", "materiel.json"), "utf8")); } catch { /* pas de données Arverne */ }
+const RAMES = new Map(Object.entries(MAT.rames || {}).map(([k, v]) => [norm(k), v]));
+const livreeLocale = (cle) => {
+  try {
+    return "data:image/png;base64," + fs.readFileSync(path.join(__dirname, "..", "..", "img", "arverne", "livrees", cle + ".png")).toString("base64");
+  } catch { return null; }
+};
+
+/* Image du matériel d'une circulation : 1) engin de la flotte de la série (id puis nom), 2) livrée Arverne locale,
+   3) engin de la flotte dont le nom est égal ou contenu dans celui du matériel. */
+function imageDe(materiel, engins, { rames = RAMES, series = MAT.series || {}, locale = livreeLocale } = {}) {
   const m = norm(materiel);
   if (!m) return null;
+  const cle = rames.get(m);
+  const serie = cle && series[cle];
+  if (serie) {
+    const e = engins.find((x) => x.img && ((serie.id_te != null && String(x.id) === String(serie.id_te)) || (serie.engin_te && norm(x.nom) === norm(serie.engin_te))));
+    if (e) return e.img;
+    const l = locale(cle);
+    if (l) return l;
+  }
   const e = engins.find((x) => x.img && norm(x.nom) && (norm(x.nom) === m || m.includes(norm(x.nom)) || norm(x.nom).includes(m)));
   return e ? e.img : null;
 }

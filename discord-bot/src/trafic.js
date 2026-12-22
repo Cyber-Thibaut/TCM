@@ -51,6 +51,23 @@ function retards(d, t, { compagnie = null, mini = 1 } = {}) {
   return out.sort((a, b) => b.retard - a.retard);
 }
 
+/* « Spot » d'une gare : trains à quai ou attendus dans les `fenetre` prochaines minutes (retard compris),
+   pour les compagnies du jeu (toutes ou une seule). → [{ circ, arret, etat: 'quai'|'arrive', dans, arr, dep }] triés par heure. */
+function spot(d, cle, t, { compagnie = null, fenetre = 45 } = {}) {
+  const out = [];
+  for (const c of d.circulations) {
+    if (compagnie && c.compagnie.id !== compagnie) continue;
+    const retard = c.retard > 0 ? c.retard : 0;
+    const arret = c.arrets.find((a) => a.cle === cle);
+    if (!arret) continue;
+    const arr = tArr(arret) + retard, dep = tDep(arret) + retard;
+    if (arr == null || isNaN(arr)) continue;
+    if (t >= arr && t <= dep) out.push({ circ: c, arret, etat: "quai", dans: 0, arr, dep });
+    else if (arr > t && arr <= t + fenetre) out.push({ circ: c, arret, etat: "arrive", dans: Math.round(arr - t), arr, dep });
+  }
+  return out.sort((a, b) => (a.etat === b.etat ? a.arr - b.arr : a.etat === "quai" ? -1 : 1));
+}
+
 /* Ponctualité par compagnie : trains en ligne / en retard. */
 function ponctualite(d, t) {
   return d.compagnies.map((co) => {
@@ -87,4 +104,4 @@ function correspondances(d, gare, t, { max = 45, toutes = false, mini = () => 6 
   return out;
 }
 
-module.exports = { position, enLigne, retards, ponctualite, correspondances };
+module.exports = { position, enLigne, spot, retards, ponctualite, correspondances };

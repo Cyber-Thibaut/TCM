@@ -103,3 +103,14 @@ test("flotte : les livrées perso passent en premier", () => {
   ]);
   assert.deepStrictEqual(t.map((x) => x.nom), ["C", "B", "A", "D"]);
 });
+
+test("spot : à quai et trains attendus, filtrés par compagnie", () => {
+  /* A à Riom 8:20-8:22 +6 min de retard → à quai à 8:27 */
+  let r = trafic.spot(d, cleGare("Riom"), H(8, 27));
+  assert.deepStrictEqual(r.map((x) => [x.circ.numero, x.etat]), [["2101", "quai"]]);
+  /* Gannat à 8:30 : A arrive à 8:56 (retard compris), B et C partent à 9:05 (hors fenêtre de 45 min pour B/C : 9:05 > 9:15 ? non, dans la fenêtre) */
+  r = trafic.spot(d, cleGare("Gannat"), H(8, 30), { fenetre: 30 });
+  assert.deepStrictEqual(r.map((x) => [x.circ.numero, x.etat, x.dans]), [["2101", "arrive", 26]]);
+  assert.strictEqual(trafic.spot(d, cleGare("Gannat"), H(8, 30), { compagnie: "b", fenetre: 30 }).length, 0);
+  assert.strictEqual(trafic.spot(d, cleGare("Riom"), H(8, 27), { compagnie: "b" }).length, 0);
+});

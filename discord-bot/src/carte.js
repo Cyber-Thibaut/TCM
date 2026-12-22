@@ -34,7 +34,51 @@ function reseau(d, { compagnie = null } = {}) {
       prec = { cle: a.cle, p };
     }
   }
-  return { aretes: [...aretes.values()], gares, sansPosition: [...sansPosition] };
+  const liste = [...aretes.values()];
+  return { aretes: liste, gares, sansPosition: [...sansPosition], chemins: tracerChemins(liste) };
+}
+
+/* Un train « direct » (sans arrêt dans l'API) relie deux gares éloignées : le trait droit traverserait la carte
+   en ignorant le réseau. On le fait suivre les liaisons connues quand elles offrent un détour raisonnable
+   (≤ 1,2 × la distance à vol d'oiseau), comme le ferait la voie ferrée. Clé « a|b » (points « lat,lon »). */
+const cleP = (p) => p.join(",");
+const km = (a, b) => Math.hypot((a[0] - b[0]) * 111, (a[1] - b[1]) * 111 * Math.cos((((a[0] + b[0]) / 2) * Math.PI) / 180));
+function tracerChemins(aretes, { mini = 40, tolerance = 1.2 } = {}) {
+  const adj = new Map(), pts = new Map();
+  const ajouter = (u, v, w) => { if (!adj.has(u)) adj.set(u, []); adj.get(u).push([v, w]); };
+  const uniques = new Map();
+  for (const e of aretes) {
+    const u = cleP(e.a), v = cleP(e.b);
+    if (u === v) continue;
+    pts.set(u, e.a); pts.set(v, e.b);
+    const k = u < v ? u + "|" + v : v + "|" + u;
+    if (!uniques.has(k)) uniques.set(k, [u, v]);
+  }
+  for (const [u, v] of uniques.values()) { const w = km(pts.get(u), pts.get(v)); ajouter(u, v, w); ajouter(v, u, w); }
+  const out = new Map();
+  for (const [u, v] of uniques.values()) {
+    const D = km(pts.get(u), pts.get(v));
+    if (D < mini) continue;
+    /* Dijkstra de u à v sans l'arête u–v, abandonné au-delà de tolerance × D */
+    const dist = new Map([[u, 0]]), prec = new Map(), fait = new Set();
+    for (;;) {
+      let cur = null, cd = Infinity;
+      for (const [n, dd] of dist) if (!fait.has(n) && dd < cd) { cur = n; cd = dd; }
+      if (cur == null || cd > D * tolerance || cur === v) break;
+      fait.add(cur);
+      for (const [n, w] of adj.get(cur) || []) {
+        if ((cur === u && n === v) || (cur === v && n === u)) continue;
+        const nd = cd + w;
+        if (nd < (dist.has(n) ? dist.get(n) : Infinity)) { dist.set(n, nd); prec.set(n, cur); }
+      }
+    }
+    if (!dist.has(v) || dist.get(v) > D * tolerance || !prec.has(v)) continue;
+    const chemin = [];
+    for (let n = v; n != null; n = prec.get(n)) chemin.unshift(pts.get(n));
+    out.set(u + "|" + v, chemin);
+    out.set(v + "|" + u, [...chemin].reverse());
+  }
+  return out;
 }
 
 /* Projection équirectangulaire ajustée au cadre. */
@@ -73,11 +117,14 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false }) {
   let lignes = "";
   for (const liste of parPaire.values())
     liste.forEach((a, i) => {
-      const [x1, y1] = f(a.a), [x2, y2] = f(a.b);
+      const chemin = r.chemins.get(cleP(a.a) + "|" + cleP(a.b)) || [a.a, a.b];
+      const pp = chemin.map((p) => f(p));
+      const [x1, y1] = pp[0], [x2, y2] = pp[pp.length - 1];
       const dx = x2 - x1, dy = y2 - y1, l = Math.hypot(dx, dy) || 1;
       const o = (i - (liste.length - 1) / 2) * 4;
       const nx = (-dy / l) * o, ny = (dx / l) * o;
-      lignes += `<line x1="${(x1 + nx).toFixed(1)}" y1="${(y1 + ny).toFixed(1)}" x2="${(x2 + nx).toFixed(1)}" y2="${(y2 + ny).toFixed(1)}" stroke="${esc(a.cie.couleur)}" stroke-width="${Math.min(5, 2 + Math.log2(1 + a.n) * 0.5)}" stroke-linecap="round" opacity="${tamise ? 0.28 : 0.9}"/>`;
+      const d = pp.map(([x, y], j) => (j ? "L" : "M") + (x + nx).toFixed(1) + " " + (y + ny).toFixed(1)).join("");
+      lignes += `<path d="${d}" fill="none" stroke="${esc(a.cie.couleur)}" stroke-width="${Math.min(5, 2 + Math.log2(1 + a.n) * 0.5)}" stroke-linecap="round" stroke-linejoin="round" opacity="${tamise ? 0.28 : 0.9}"/>`;
     });
   /* gares, étiquettes des principales sans chevauchement */
   const gs = [...r.gares.values()].sort((a, b) => b.n - a.n);
@@ -97,11 +144,25 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false }) {
   let marqueurs = "";
   const petit = trains.length > 40;
   const placerTrain = (t) => {
-    const pa = coordonnees(t.precedent.gare, coordonnees(t.suivant.gare)), ps = coordonnees(t.suivant.gare, pa);
+    const gp = (a, autre) => (r.gares.get(a.cle) || {}).p || coordonnees(a.gare, autre);
+    const pa = gp(t.precedent, null), ps = gp(t.suivant, pa);
     const base = pa || ps, cible = ps || pa;
     if (!base) return;
-    const [x1, y1] = f(base), [x2, y2] = f(cible);
-    return [x1 + (x2 - x1) * t.avance, y1 + (y2 - y1) * t.avance];
+    const chemin = (pa && ps && r.chemins.get(cleP(pa) + "|" + cleP(ps))) || [base, cible];
+    const pp = chemin.map((p) => f(p));
+    const long = [];
+    let total = 0;
+    for (let i = 1; i < pp.length; i++) { total += Math.hypot(pp[i][0] - pp[i - 1][0], pp[i][1] - pp[i - 1][1]); long.push(total); }
+    let reste = total * Math.min(1, Math.max(0, t.avance || 0));
+    for (let i = 1; i < pp.length; i++) {
+      const seg = long[i - 1] - (long[i - 2] || 0);
+      if (reste <= seg || i === pp.length - 1) {
+        const k = seg ? Math.min(1, reste / seg) : 0;
+        return [pp[i - 1][0] + (pp[i][0] - pp[i - 1][0]) * k, pp[i - 1][1] + (pp[i][1] - pp[i - 1][1]) * k];
+      }
+      reste -= seg;
+    }
+    return pp[0];
   };
   const ordre = [...trains].sort((a, b) => (b.circ.retard > 0) - (a.circ.retard > 0) || (b.circ.retard || 0) - (a.circ.retard || 0));
   const etiq = [...posees];
@@ -170,4 +231,4 @@ async function rendreEnLigne(d, trains, { compagnie = null, now } = {}) {
   return { png: await png(s), sansPosition: r.sansPosition };
 }
 
-module.exports = { reseau, rendreReseau, rendreEnLigne, projection };
+module.exports = { reseau, rendreReseau, rendreEnLigne, projection, tracerChemins };

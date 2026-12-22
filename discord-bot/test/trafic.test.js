@@ -114,3 +114,12 @@ test("spot : à quai et trains attendus, filtrés par compagnie", () => {
   assert.strictEqual(trafic.spot(d, cleGare("Gannat"), H(8, 30), { compagnie: "b", fenetre: 30 }).length, 0);
   assert.strictEqual(trafic.spot(d, cleGare("Riom"), H(8, 27), { compagnie: "b" }).length, 0);
 });
+
+test("spot : image du matériel retrouvée dans la flotte", () => {
+  const { imageDe } = require("../src/spot");
+  const engins = [{ nom: "BB 26000", img: "https://x/a.png" }, { nom: "Autorail X", img: null }];
+  assert.strictEqual(imageDe("BB 26000", engins), "https://x/a.png");
+  assert.strictEqual(imageDe("Rame BB26000 + 4 voitures", engins), "https://x/a.png");
+  assert.strictEqual(imageDe("Autorail X", engins), null);
+  assert.strictEqual(imageDe(null, engins), null);
+});

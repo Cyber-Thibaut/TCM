@@ -5,6 +5,7 @@ const { SlashCommandBuilder, AttachmentBuilder, EmbedBuilder } = require("discor
 const config = require("../config");
 const data = require("../data");
 const trafic = require("../trafic");
+const planche = require("../spot");
 const { capture } = require("../browser");
 const { erreurEmbed } = require("../erreurs");
 const { cleGare, maintenant } = require("../temps");
@@ -47,19 +48,22 @@ module.exports = {
     const cie = i.options.getString("compagnie");
     const L = trafic.spot(d, cleGare(gare), maintenant(), { compagnie: cie });
     const e = new EmbedBuilder().setColor(0xc8461c).setTitle(`Spot · ${gare}`);
-    if (!L.length) {
-      e.setDescription("Aucun train de nos compagnies à quai ni attendu dans les 45 prochaines minutes.");
-    } else {
-      e.setDescription(
-        L.slice(0, 15)
-          .map((x) => {
-            const c = x.circ;
-            const quand = x.etat === "quai" ? `à quai jusqu'à ${hhmm(x.dep)}` : `arrive à ${hhmm(x.arr)} (dans ${x.dans} min)`;
-            return `${c.retard > 0 ? "🟠" : "🟢"} **${GAMMES[c.gamme] || "Train"} ${c.numero}** · ${c.compagnie.nom} · vers ${c.arrets[c.arrets.length - 1].gare} · ${quand}${c.retard > 0 ? ` (+${c.retard} min)` : ""}`;
-          })
-          .join("\n") + (L.length > 15 ? `\n… et ${L.length - 15} autres` : "")
-      );
+    if (!L.length) return i.editReply({ embeds: [e.setDescription("Aucun train de nos compagnies à quai ni attendu dans les 45 prochaines minutes.")] });
+    const texte = L.slice(0, 15)
+      .map((x) => {
+        const c = x.circ;
+        const quand = x.etat === "quai" ? `à quai jusqu'à ${hhmm(x.dep)}` : `arrive à ${hhmm(x.arr)} (dans ${x.dans} min)`;
+        return `${c.retard > 0 ? "🟠" : "🟢"} **${GAMMES[c.gamme] || "Train"} ${c.numero}** · ${c.compagnie.nom} · vers ${c.arrets[c.arrets.length - 1].gare} · ${quand}${c.retard > 0 ? ` (+${c.retard} min)` : ""}`;
+      })
+      .join("\n") + (L.length > 15 ? `\n… et ${L.length - 15} autres` : "");
+    try {
+      const cies = d.compagnies.filter((c) => L.some((x) => x.circ.compagnie.id === c.id));
+      const png = await planche.rendre(gare, L, await data.flottes(cies));
+      e.setDescription(L.length > 8 ? texte.split("\n").slice(8).join("\n") : null).setImage("attachment://spot.png");
+      return await i.editReply({ embeds: [e], files: [new AttachmentBuilder(png, { name: "spot.png" })] });
+    } catch (err) {
+      console.error("[spot] planche :", err.message);
+      return await i.editReply({ embeds: [e.setDescription(texte)] });
     }
-    await i.editReply({ embeds: [e] });
   },
 };

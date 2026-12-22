@@ -17,11 +17,12 @@ module.exports = {
     if (!liste.length) return i.editReply(`Train **${num}** introuvable.`);
     /* prochaine circulation à venir, sinon la première */
     const fin = (c) => c.arrets[c.arrets.length - 1].arr ?? 0;
+    /* en cours (déjà parti, pas encore arrivé) d'abord, sinon la prochaine ; « fin » dépasse 1440 pour un train passé minuit */
     const c = liste.filter((x) => fin(x) >= now).sort((a, b) => fin(a) - fin(b))[0] || liste[0];
     const e = new EmbedBuilder()
       .setColor(parseInt(c.compagnie.couleur.replace("#", ""), 16) || 0xc8461c)
       .setTitle(`${c.service || "Train"} ${c.numero} · ${c.compagnie.nom}`)
-      .setDescription(c.arrets.map((a) => `\`${hhmm(a.arr ?? a.dep)}\` ${a.gare}`).join("\n").slice(0, 4000));
+      .setDescription(c.arrets.map((a) => { const m = a.arr ?? a.dep; return `\`${hhmm(m)}\`${m >= 1440 ? " *(+1 j)*" : ""} ${a.gare}`; }).join("\n").slice(0, 4000));
     const infos = [];
     if (c.materiel) infos.push("Matériel : " + c.materiel);
     if (c.prix && c.prix.seconde) infos.push(`2de ${c.prix.seconde.toFixed(2)} € · 1re ${c.prix.premiere.toFixed(2)} €`);

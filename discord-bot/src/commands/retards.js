@@ -27,7 +27,7 @@ module.exports = {
     const e = new EmbedBuilder().setColor(liste.length ? 0xe36b4a : 0x4caf50).setTitle("Retards");
     const pct = trafic.ponctualite(d, now).filter((p) => !cie || p.compagnie.id === cie);
     e.setDescription(
-      pct.map((p) => (!p.compagnie.ok ? `🔴 **${p.compagnie.nom}** : API indisponible` : `${p.enRetard ? "🟠" : "🟢"} **${p.compagnie.nom}** : ${p.enRetard} train${p.enRetard > 1 ? "s" : ""} en retard sur ${p.enLigne} en ligne`)).join("\n") || "Aucune compagnie."
+      pct.map((p) => (!p.compagnie.ok ? `🔴 **${p.compagnie.nom}** : API indisponible` : `${p.enRetard ? "🟠" : "🟢"} **${p.compagnie.nom}** : ${p.enRetard} train${p.enRetard > 1 ? "s" : ""} en retard sur ${p.enLigne} en ligne (${p.enRoute} en route, ${p.enGare} en gare)`)).join("\n") || "Aucune compagnie."
     );
     if (!liste.length) e.addFields({ name: "Tout est à l'heure", value: "Aucun train en retard pour le moment." });
     for (const co of d.compagnies.filter((c) => !cie || c.id === cie)) {

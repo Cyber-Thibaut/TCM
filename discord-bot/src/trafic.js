@@ -56,7 +56,7 @@ function ponctualite(d, t) {
   return d.compagnies.map((co) => {
     const l = enLigne(d, t, { compagnie: co.id });
     const r = l.filter((x) => x.circ.retard > 0);
-    return { compagnie: co, enLigne: l.length, enRetard: r.length, retardMax: r.reduce((m, x) => Math.max(m, x.circ.retard), 0) };
+    return { compagnie: co, enLigne: l.length, enRoute: l.filter((x) => !x.aQuai).length, enGare: l.filter((x) => x.aQuai).length, enRetard: r.length, retardMax: r.reduce((m, x) => Math.max(m, x.circ.retard), 0) };
   });
 }
 

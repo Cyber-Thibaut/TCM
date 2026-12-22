@@ -137,7 +137,9 @@
       m._r = retard;
     }
     for (const [id, m] of marqueurs) if (!vus.has(id)) (couche.removeLayer(m), marqueurs.delete(id));
-    $("#rd-roulent").textContent = liste.length;
+    /* « En route » = trains qui roulent entre deux gares ; « En gare » = à quai (arrêt ou départ proche) */
+    $("#rd-roulent").textContent = liste.filter((x) => !x.p.quai).length;
+    $("#rd-engare").textContent = liste.filter((x) => x.p.quai).length;
     $("#rd-retards").textContent = liste.filter((x) => x.c.retard > 0).length;
     liste.sort((a, b) => a.co.nom.localeCompare(b.co.nom) || String(a.c.numero).localeCompare(String(b.c.numero)));
     $("#rd-liste").innerHTML = liste.length

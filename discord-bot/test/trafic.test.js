@@ -116,7 +116,7 @@ test("spot : à quai et trains attendus, filtrés par compagnie", () => {
 });
 
 test("spot : image du matériel retrouvée dans la flotte", () => {
-  const { imageDe } = require("../src/spot");
+  const { imageDe } = require("../src/spot-gare");
   const engins = [{ nom: "BB 26000", img: "https://x/a.png" }, { nom: "Autorail X", img: null }];
   assert.strictEqual(imageDe("BB 26000", engins), "https://x/a.png");
   assert.strictEqual(imageDe("Rame BB26000 + 4 voitures", engins), "https://x/a.png");
@@ -125,7 +125,7 @@ test("spot : image du matériel retrouvée dans la flotte", () => {
 });
 
 test("spot : rame Arverne → série → engin de la flotte, sinon livrée locale", () => {
-  const { imageDe } = require("../src/spot");
+  const { imageDe } = require("../src/spot-gare");
   const opt = { rames: new Map([["rgl01", "regiolis"], ["ic01", "intercites"]]), series: { regiolis: { id_te: 9, engin_te: "Regiolis B84500" }, intercites: { id_te: 176, engin_te: "SNCF BB 26000" } }, locale: (c) => (c === "intercites" ? "data:local" : null) };
   const engins = [{ id: 9, nom: "Régiolis B 84500", img: "https://x/r.png" }, { id: 176, nom: "SNCF BB 26000", img: null }];
   assert.strictEqual(imageDe("RGL 01", engins, opt), "https://x/r.png");

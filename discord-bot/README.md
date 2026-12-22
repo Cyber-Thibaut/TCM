@@ -13,7 +13,8 @@ Bot Discord (Node.js, discord.js v14, commandes slash) qui rassemble les compagn
 | `/flotte [compagnie]` | Matériel roulant (`getCompanyEngines`) : modèles, quantités et **galerie d'images**. L'image est celle que l'API renvoie pour la compagnie : la **livrée personnalisée** (`…/matos/co<id>/<n>.png`) quand elle existe, sinon l'image du jeu (`…/matos/<n>.png`) ; les livrées perso sont repérées par un badge. |
 | `/train numero:1101` | Fiche d'un train : arrêts, matériel, prix. |
 | `/compagnies` | État des API (visible de vous seul). |
-| `/spot [gare] [compagnie]` | Trains de nos compagnies à quai ou attendus (45 min) dans une gare. Sans gare : équivalent du dépôt [SpoTE](https://github.com/Cyber-Thibaut/SpoTE), capture `SPOT_URL` en 1200×484. |
+| `/spot [taille]` | Trains en circulation sur Train Empire, lus directement sur la page du jeu : composition, service, joueur, trajet et avancement, en carte aux couleurs du bot (bouton Actualiser, cache `SPOT_CACHE_SECONDS`, source `SPOT_SOURCE`). |
+| `/spot gare:… [compagnie:…]` | Seulement les trains de **nos** compagnies à quai ou attendus (45 min) dans la gare, avec l'image du matériel de chacun. |
 
 ## Installation
 

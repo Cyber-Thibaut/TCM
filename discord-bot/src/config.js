@@ -48,5 +48,8 @@ module.exports = {
     url: process.env.SPOT_URL || "https://mylines.fr/luca/spot",
     width: +process.env.SPOT_WIDTH || 1200,
     height: +process.env.SPOT_HEIGHT || 484,
+    /* /spot : page d'accueil de Train Empire (encadré « Trains en circulation »), lue directement */
+    source: process.env.SPOT_SOURCE || "https://train-empire.com/fr/",
+    cacheMs: (+process.env.SPOT_CACHE_SECONDS || 60) * 1000,
   },
 };

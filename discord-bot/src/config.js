@@ -44,6 +44,13 @@ module.exports = {
   demo: process.env.DEMO === "1",
   cacheMs: (+process.env.CACHE_SECONDS || 120) * 1000,
   compagnies: lireCompagnies(),
+  /* Accès local pour Jarvis (src/jarvis.js) */
+  jarvis: {
+    actif: process.env.JARVIS !== "0",
+    port: +process.env.JARVIS_PORT || 7455,
+    jeton: (process.env.JARVIS_TOKEN || "").trim() || null,
+    guildId: (process.env.JARVIS_GUILD_ID || process.env.DISCORD_GUILD_ID || "").trim() || null,
+  },
   spot: {
     url: process.env.SPOT_URL || "https://mylines.fr/luca/spot",
     width: +process.env.SPOT_WIDTH || 1200,

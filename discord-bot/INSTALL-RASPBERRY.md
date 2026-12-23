@@ -170,7 +170,7 @@ sudo dphys-swapfile setup && sudo dphys-swapfile swapon
 ```
 
 ## 12. Cohabiter avec d'autres services (Jarvis…)
-- Le bot n'ouvre **aucun port** : pas de conflit possible avec un serveur web ou une API locale.
+- Le bot n'ouvre qu'un port, `127.0.0.1:7455`, joignable depuis le Pi seulement et protégé par un jeton : c'est par là que Jarvis lit qui est en vocal et envoie un message (`JARVIS=0` dans `.env` pour le couper, `JARVIS_PORT` pour en changer).
 - Il n'utilise ni le port série ni le GPIO : un Arduino branché en USB pour un autre programme n'est pas concerné.
 - Le poste qui compte est la RAM : Node ~80 Mo au repos, plus Chromium ~400 à 500 Mo pendant les captures. Chromium est refermé après `CHROMIUM_IDLE_SECONDS` (5 min par défaut) sans `/gare` ni `/spot`.
 - Les lignes `MemoryHigh`/`MemoryMax`/`Nice` du service (section 9) empêchent le bot de priver les autres services de mémoire ou de processeur. Sur un Pi 2 Go qui fait aussi tourner Jarvis, prévoyez le swap ci-dessus.

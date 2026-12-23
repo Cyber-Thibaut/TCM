@@ -28,6 +28,27 @@ const garesJeu = (() => {
   try { return JSON.parse(fs.readFileSync(path.join(__dirname, "../data/gares-jeu.json"), "utf8")).gares || {}; } catch { return {}; }
 })();
 
+/* Voies à quai saisies à la main pour les gares absentes de la liste SNCF (ex. gares étrangères) :
+   { "Milano Centrale": { "voies_quai": 24, "quais": 12 }, … } */
+const quaisExtra = new Map();
+try {
+  for (const [n, v] of Object.entries(JSON.parse(fs.readFileSync(path.join(__dirname, "../data/quais-extra.json"), "utf8")))) if (n[0] !== "_") quaisExtra.set(cleGare(n), v);
+} catch { /* fichier facultatif */ }
+
+/* Estimation du nombre de voies d'une gare sans donnée réelle, d'après le trafic des horaires chargés :
+   1 + √(trains par jour / 2), de 1 à 12 voies. Recalculée à chaque chargement des horaires. */
+let voiesEstimees = new Map();
+function estimerVoies(circulations) {
+  const trains = new Map();
+  for (const c of circulations) for (const a of c.arrets) {
+    if (!trains.has(a.cle)) trains.set(a.cle, new Set());
+    trains.get(a.cle).add(c.compagnie.id + "|" + c.id);
+  }
+  const m = new Map();
+  for (const [k, set] of trains) m.set(k, Math.max(1, Math.min(12, Math.round(1 + Math.sqrt(set.size / 2)))));
+  voiesEstimees = m;
+}
+
 const COMPAGNIE_DEMO = { id: "arverne", nom: "Arverne", cle: "", url: null, couleur: "#C8461C" };
 
 /* Circulation du contrat → circulation avec heures absolues (minutes depuis minuit du jour 0). */
@@ -62,6 +83,12 @@ function fiche(nom) {
     if (!f.quais) f.quais = q.q;
     if (!f.longueur_quai_max) f.longueur_quai_max = q.l;
     if (f.lat == null) { f.lat = q.la; f.lon = q.lo; }
+  }
+  /* gares hors liste SNCF (étranger, petites gares) : valeurs saisies à la main (data/quais-extra.json), sinon estimation */
+  if (!f.voies_quai) {
+    const m = quaisExtra.get(k);
+    if (m) Object.assign(f, m);
+    else if (voiesEstimees.has(k)) { f.voies_quai = voiesEstimees.get(k); f.estime = true; }
   }
   return f;
 }
@@ -166,7 +193,7 @@ function voie(gare, circ) {
 function infosQuais(gare) {
   const f = fiche(gare);
   const p = [];
-  if (f.voies_quai) p.push(`${f.voies_quai} voie${f.voies_quai > 1 ? "s" : ""} à quai`);
+  if (f.voies_quai) p.push(f.estime ? `≈ ${f.voies_quai} voie${f.voies_quai > 1 ? "s" : ""} (estimé)` : `${f.voies_quai} voie${f.voies_quai > 1 ? "s" : ""} à quai`);
   if (f.quais) p.push(`${f.quais} quai${f.quais > 1 ? "s" : ""}`);
   if (f.longueur_quai_max) p.push(`quai max ${f.longueur_quai_max} m`);
   return p.length ? p.join(" · ") : null;
@@ -222,6 +249,7 @@ async function recharger() {
     circulations: resultats.flatMap((r) => r.circ),
     compagnies: resultats.map((r) => r.co),
   };
+  estimerVoies(val.circulations);
   cache = { t: Date.now(), val };
   return val;
 }
@@ -266,4 +294,4 @@ function trouverGare(d, texte) {
   return noms.find((n) => cleGare(n) === k) || noms.find((n) => cleGare(n).startsWith(k)) || noms.find((n) => cleGare(n).includes(k)) || null;
 }
 
-module.exports = { positionConnue, flottes, coordonnees, variantesNom, pointsFond, charger, instantane, nomsDeGares, trouverGare, fiche, voie, infosQuais, correspondanceMin, gares };
+module.exports = { estimerVoies, positionConnue, flottes, coordonnees, variantesNom, pointsFond, charger, instantane, nomsDeGares, trouverGare, fiche, voie, infosQuais, correspondanceMin, gares };

@@ -151,3 +151,19 @@ test("rails : un trajet Périgueux → Lyon suit les voies (par Clermont) et res
   assert.ok(c.some(([la, lo]) => Math.abs(la - 45.78) < 0.15 && Math.abs(lo - 3.1) < 0.2), "passe près de Clermont-Ferrand");
   assert.strictEqual(rails.chemin([0, 0], [1, 1]), null); /* hors réseau */
 });
+
+test("quais : une gare hors liste SNCF reçoit une estimation étiquetée, proportionnelle au trafic", () => {
+  const d = require("../src/data");
+  const circ = [];
+  for (let i = 0; i < 60; i++) circ.push(train("a", String(3000 + i), [["Zzz Hbf", null, H(8)], ["Yyy-Dorf", H(9), null]]));
+  circ.forEach((c, i) => (c.id = "t" + i));
+  d.estimerVoies(circ);
+  const grande = d.fiche("Zzz Hbf"), petite = d.fiche("Yyy-Dorf");
+  assert.strictEqual(grande.estime, true);
+  assert.strictEqual(grande.voies_quai, petite.voies_quai); /* même trafic : mêmes voies */
+  assert.ok(grande.voies_quai >= 5 && grande.voies_quai <= 7); /* 1 + √(60/2) ≈ 6 */
+  assert.match(d.infosQuais("Zzz Hbf"), /estimé/);
+  const n = d.voie("Zzz Hbf", { numero: "3007", axe: null });
+  assert.ok(+n >= 1 && +n <= grande.voies_quai);
+  d.estimerVoies([]); /* ne pas polluer les autres tests */
+});

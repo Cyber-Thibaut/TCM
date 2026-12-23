@@ -1,0 +1,1 @@
+{"_doc":"Voies à quai saisies à la main pour les gares absentes de la liste SNCF (gares étrangères…). Clé = nom de la gare dans le jeu ; valeurs : voies_quai, quais, longueur_quai_max. Elles priment sur l'estimation automatique."}

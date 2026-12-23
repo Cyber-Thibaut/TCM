@@ -60,6 +60,8 @@ Les gares sont rapprochées par nom (sans accents ni ponctuation, « Saint » = 
 ### Cartes
 Les cartes sont dessinées par le bot (pas de fond de carte externe). Les gares du jeu sont placées par leurs coordonnées, dans cet ordre : `data/arverne/gares.json`, liste SNCF, **liste des gares européennes** (`data/gares-europe.json`, 61 500 noms dans toute l'Europe), puis `data/coords-extra.json`. Un nom présent dans plusieurs pays est départagé par une autre gare du même train. Les points de fond dessinent l'Europe. Une gare sans position n'apparaît pas sur la carte ; elle est signalée en bas de l'embed.
 
+**Tracés le long des voies.** Chaque liaison entre deux gares est dessinée le long des vraies voies ferrées (`data/rails.json`, 79 000 points, 1 Mo) : les gares sont accrochées à la voie la plus proche (15 km max) et un A* trouve le chemin. Un direct et un omnibus de la même ligne se superposent donc au lieu de se croiser en droites. Si une gare est hors réseau ou si le détour est déraisonnable (> 1,6 × la distance à vol d'oiseau), la liaison revient au tracé par les liaisons connues, puis à la droite. Les trains de `/en-ligne` et `/direct` roulent sur ce même tracé. Source : [Natural Earth « Railroads »](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/railroads/) (domaine public), simplifiée ; pour la régénérer : `node scripts/build-rails.js [fichier ou URL .geojson]`.
+
 `data/gares-europe.json` est généré à partir du fichier [`train_stations_europe.csv`](https://github.com/KJSDR/EU-trains/blob/main/train_stations_europe.csv), tiré du jeu de données Kaggle « Train stations in Europe » de headsortails (qualité des données non garantie, licence à vérifier avant tout usage hors de ce projet) :
 
 ```bash

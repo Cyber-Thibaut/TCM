@@ -35,13 +35,31 @@ function reseau(d, { compagnie = null } = {}) {
     }
   }
   const liste = [...aretes.values()];
-  return { aretes: liste, gares, sansPosition: [...sansPosition], chemins: tracerChemins(liste) };
+  return { aretes: liste, gares, sansPosition: [...sansPosition], chemins: cheminsReseau(liste) };
 }
 
 /* Un train « direct » (sans arrêt dans l'API) relie deux gares éloignées : le trait droit traverserait la carte
    en ignorant le réseau. On le fait suivre les liaisons connues quand elles offrent un détour raisonnable
    (≤ 1,2 × la distance à vol d'oiseau), comme le ferait la voie ferrée. Clé « a|b » (points « lat,lon »). */
+const rails = require("./rails");
 const cleP = (p) => p.join(",");
+
+/* Tracé de chaque liaison : le long des vraies voies (data/rails.json) quand c'est possible, sinon, pour les
+   longues liaisons, le long des liaisons connues (tracerChemins), sinon en ligne droite. */
+function cheminsReseau(aretes) {
+  const out = tracerChemins(aretes);
+  if (!rails.disponible()) return out;
+  for (const e of aretes) {
+    const u = cleP(e.a), v = cleP(e.b);
+    if (out.has(u + "|" + v) && out.get(u + "|" + v).__rails) continue;
+    const c = rails.chemin(e.a, e.b);
+    if (!c) continue;
+    c.__rails = true;
+    out.set(u + "|" + v, c);
+    out.set(v + "|" + u, Object.assign([...c].reverse(), { __rails: true }));
+  }
+  return out;
+}
 const km = (a, b) => Math.hypot((a[0] - b[0]) * 111, (a[1] - b[1]) * 111 * Math.cos((((a[0] + b[0]) / 2) * Math.PI) / 180));
 function tracerChemins(aretes, { mini = 40, tolerance = 1.2 } = {}) {
   const adj = new Map(), pts = new Map();

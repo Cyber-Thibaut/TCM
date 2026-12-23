@@ -157,7 +157,17 @@ function chemin(p, q, { grandeVitesse = false } = {}) {
       const pts = [p, ...ids.map((n) => [g.lat[n] / 1000, g.lon[n] / 1000]), q];
       let L = 0;
       for (let i = 1; i < pts.length; i++) L += km(pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1]);
-      if (L <= direct * DETOUR_MAX + 3) res = pts;
+      if (L <= direct * DETOUR_MAX + 3) {
+        res = pts;
+        /* part du trajet qui roule réellement sur une LGV (arêtes marquées) */
+        let lg = 0, tot = 0;
+        for (let i = 1; i < ids.length; i++) {
+          const a = ids[i - 1], b = ids[i], e = g.adj[a].find((x) => x[0] === b);
+          const l = km(g.lat[a] / 1000, g.lon[a] / 1000, g.lat[b] / 1000, g.lon[b] / 1000);
+          tot += l; if (e && e[2]) lg += l;
+        }
+        res.partLgv = tot ? lg / tot : 0;
+      }
     }
   }
   g.cache.set(ck, res);

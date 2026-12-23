@@ -11,10 +11,14 @@ const W = 1100;
 
 /* Un tronçon de plus de 60 km parcouru à plus de 140 km/h (à vol d'oiseau) roule sur une ligne à grande vitesse :
    mode « g » ; sinon « » (ligne classique). */
+const SEUIL_LGV_KM = Number(process.env.SEUIL_LGV_KM) || 250;
 function modeTroncon(p1, p2, t1, t2) {
   if (!p1 || !p2 || t1 == null || t2 == null || t2 <= t1) return "";
   const d = rails.km(p1[0], p1[1], p2[0], p2[1]);
-  return d >= 60 && d / ((t2 - t1) / 60) >= 140 ? "g" : "";
+  if (!(d >= SEUIL_LGV_KM && d / ((t2 - t1) / 60) >= 140)) return "";
+  /* il faut aussi que le tracé calculé emprunte réellement des LGV (sinon Nevers–Clermont serait « LGV ») */
+  const c = rails.chemin(p1, p2, { grandeVitesse: true });
+  return c && c.partLgv >= 0.3 ? "g" : "";
 }
 const suffixe = (mode) => (mode === "g" ? "|g" : "");
 

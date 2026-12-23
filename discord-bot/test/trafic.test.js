@@ -176,15 +176,16 @@ test("rails : Paris-Est → Strasbourg est plus court par la LGV que par la lign
   assert.ok(lgv < classique - 20, `LGV ${Math.round(lgv)} km, classique ${Math.round(classique)} km`);
 });
 
-test("carte : modeTroncon repère un tronçon rapide de plus de 250 km comme LGV", () => {
+test("carte : modeTroncon suit la liste LGV du jeu et la vitesse", () => {
   const { modeTroncon } = require("../src/carte");
-  const PE = [48.8788, 2.3592], SXB = [48.5853, 7.7339];
-  assert.strictEqual(modeTroncon(PE, SXB, 480, 590), "g"); /* 1 h 50 */
-  assert.strictEqual(modeTroncon(PE, SXB, 480, 780), ""); /* 5 h */
-  assert.strictEqual(modeTroncon([48.0, 2.0], [49.5, 2.0], 0, 60), ""); /* < 250 km */
+  const { cleGare } = require("../src/temps");
+  const PE = cleGare("Paris Est"), SXB = cleGare("Strasbourg-Ville");
+  assert.strictEqual(modeTroncon(null, null, 480, 590, PE, SXB), "g"); /* 502 km classique en 1 h 50 : impossible */
+  assert.strictEqual(modeTroncon(null, null, 480, 780, PE, SXB), ""); /* 5 h : ligne classique */
+  assert.strictEqual(modeTroncon([46.9885, 3.1527], [45.7786, 3.1006], 0, 60, "nevers", "clermont ferrand"), ""); /* pas de LGV */
 });
 
 test("carte : pas de LGV sans tracé LGV (Nevers → Clermont-Ferrand)", () => {
   const { modeTroncon } = require("../src/carte");
-  assert.strictEqual(modeTroncon([46.9885, 3.1527], [45.7786, 3.1006], 0, 60), "");
+  assert.strictEqual(modeTroncon([46.9885, 3.1527], [45.7786, 3.1006], 0, 40), "");
 });

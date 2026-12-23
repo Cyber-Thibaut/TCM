@@ -9,14 +9,23 @@ const { capture } = require("./browser");
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const W = 1100;
 
-/* Un tronçon de plus de 60 km parcouru à plus de 140 km/h (à vol d'oiseau) roule sur une ligne à grande vitesse :
-   mode « g » ; sinon « » (ligne classique). */
-const SEUIL_LGV_KM = Number(process.env.SEUIL_LGV_KM) || 250;
-function modeTroncon(p1, p2, t1, t2) {
-  if (!p1 || !p2 || t1 == null || t2 == null || t2 <= t1) return "";
+/* Mode d'un tronçon : « g » (ligne à grande vitesse) ou « » (ligne classique).
+   Le jeu donne les liaisons LGV (data/lignes-lgv.json, tiré de lines.csv : « (Par LGV) » et distance par LGV / par ligne
+   classique). Pour une paire connue : seule LGV → « g » ; LGV et classique → « g » si le temps de parcours est
+   impossible par la ligne classique (vitesse moyenne sur la distance classique > SEUIL_CLASSIQUE_KMH).
+   Paire absente du jeu (arrêt intermédiaire) : « g » si la vitesse moyenne à vol d'oiseau dépasse SEUIL_LGV_KMH,
+   que le tronçon fait plus de 60 km et que le tracé calculé roule réellement sur des LGV. */
+const SEUIL_LGV_KMH = Number(process.env.SEUIL_LGV_KMH) || 250;
+const SEUIL_CLASSIQUE_KMH = Number(process.env.SEUIL_CLASSIQUE_KMH) || 200;
+const LGV_JEU = (() => { try { return require("../data/lignes-lgv.json").paires; } catch { return {}; } })();
+function modeTroncon(p1, p2, t1, t2, c1, c2) {
+  if (t1 == null || t2 == null || t2 <= t1) return "";
+  const h = (t2 - t1) / 60;
+  const e = c1 && c2 ? LGV_JEU[[c1, c2].sort().join("|")] : null;
+  if (e) return !e.classique || e.classique / h > SEUIL_CLASSIQUE_KMH ? "g" : "";
+  if (!p1 || !p2) return "";
   const d = rails.km(p1[0], p1[1], p2[0], p2[1]);
-  if (!(d >= SEUIL_LGV_KM && d / ((t2 - t1) / 60) >= 140)) return "";
-  /* il faut aussi que le tracé calculé emprunte réellement des LGV (sinon Nevers–Clermont serait « LGV ») */
+  if (!(d >= 60 && d / h >= SEUIL_LGV_KMH)) return "";
   const c = rails.chemin(p1, p2, { grandeVitesse: true });
   return c && c.partLgv >= 0.3 ? "g" : "";
 }
@@ -39,7 +48,7 @@ function reseau(d, { compagnie = null } = {}) {
       const g = gares.get(a.cle) || { nom: a.gare, p, n: 0, cies: new Set() };
       g.n++; g.cies.add(c.compagnie.id); gares.set(a.cle, g);
       if (prec && prec.cle !== a.cle) {
-        const mode = modeTroncon(prec.p, p, prec.t, a.arr ?? a.dep);
+        const mode = modeTroncon(prec.p, p, prec.t, a.arr ?? a.dep, prec.cle, a.cle);
         const [x, y] = prec.cle < a.cle ? [prec, { cle: a.cle, p }] : [{ cle: a.cle, p }, prec];
         const key = x.cle + "|" + y.cle + "|" + c.compagnie.id + "|" + mode;
         if (!aretes.has(key)) aretes.set(key, { a: x.p, b: y.p, cie: c.compagnie, n: 0, mode });
@@ -180,7 +189,7 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false }) {
     const pa = gp(t.precedent, null), ps = gp(t.suivant, pa);
     const base = pa || ps, cible = ps || pa;
     if (!base) return;
-    const sf = suffixe(modeTroncon(pa, ps, t.precedent.d, t.suivant.a));
+    const sf = suffixe(modeTroncon(pa, ps, t.precedent.d, t.suivant.a, t.precedent.cle, t.suivant.cle));
     const chemin = (pa && ps && (r.chemins.get(cleP(pa) + "|" + cleP(ps) + sf) || r.chemins.get(cleP(pa) + "|" + cleP(ps)))) || [base, cible];
     const pp = chemin.map((p) => f(p));
     const long = [];
@@ -273,7 +282,7 @@ function parcours(c) {
     const p = coordonnees(a.gare, prec ? prec.p : null);
     if (!p) return null;
     if (prec && prec.cle !== a.cle) {
-      const mode = modeTroncon(prec.p, p, prec.t, a.arr ?? a.dep);
+      const mode = modeTroncon(prec.p, p, prec.t, a.arr ?? a.dep, prec.cle, a.cle);
       const droit = rails.km(prec.p[0], prec.p[1], p[0], p[1]);
       const long = (m) => { const ch = rails.chemin(prec.p, p, { grandeVitesse: m === "g" }); return ch ? rails.longueur(ch) : droit * 1.15; };
       const l = long(mode);

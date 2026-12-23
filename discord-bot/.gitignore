@@ -3,3 +3,4 @@ node_modules/
 
 # direct.json (salons suivis par /direct)
 direct.json
+exports-osm/

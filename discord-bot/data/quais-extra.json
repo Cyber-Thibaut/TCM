@@ -1,1 +1,4563 @@
-{"_doc":"Voies à quai saisies à la main pour les gares absentes de la liste SNCF (gares étrangères…). Clé = nom de la gare dans le jeu ; valeurs : voies_quai, quais, longueur_quai_max. Elles priment sur l'estimation automatique."}
+{
+ "_doc": "Voies à quai saisies à la main pour les gares absentes de la liste SNCF (gares étrangères…). Clé = nom de la gare dans le jeu ; valeurs : voies_quai, quais, longueur_quai_max. Elles priment sur l'estimation automatique.",
+ "Antwerpen-Linkeroever": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Braine-Alliance": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Anderlecht": {
+  "voies_quai": 4,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Ougree": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Tour Et Taxis": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Thurn En Taxis": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Germoir": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Mouterij": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Arcades": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Arcaden": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Evergem": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Messancy": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Aubange": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Noorderkempen": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Simonis": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Bockstael": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Delta": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "La Louviere-Sud": {
+  "voies_quai": 5,
+  "quais": 5,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Sint-Gillis(dendermonde)": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Zeebrugge-Strand": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Genk": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Overpelt": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Haren": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Hamont": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Zonhoven": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Beringen": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Zwijndrecht": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Zottegem": {
+  "voies_quai": 7,
+  "quais": 7,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Zingem": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Zichem": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Zellik": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Zele": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Zeebrugge-Dorp": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Zedelgem": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Zaventem": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Zandbergen": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Yvoir": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Yves-Gomezee": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Wichelen": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Wondelgem": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Willebroek": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Wildert": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Wijgmaal": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Wezemaal": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Wevelgem": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Wetteren": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Wolfstee": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Zolder": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Wespelaar-Tildonk": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Wervik": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Welle": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Welkenraedt": {
+  "voies_quai": 6,
+  "quais": 5,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Weerde": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Wavre": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Watermael": {
+  "voies_quai": 4,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Watermaal": {
+  "voies_quai": 4,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Waterloo": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Waremme": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Waregem": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Walcourt": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Waarschoot": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Voroux": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Viville": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Vise": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Virton": {
+  "voies_quai": 4,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Vilvoorde": {
+  "voies_quai": 6,
+  "quais": 6,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Villers-La-Ville": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Ville-Pommeroeul": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Vijfhuizen": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Vielsalm": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Vichte": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Viane-Moerbeke": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Veurne": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Verviers-Palais": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Verviers-Central": {
+  "voies_quai": 5,
+  "quais": 5,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Vertrijk": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Veltem": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Uccle-Stalle": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Ukkel-Stalle": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Uccle-Calevoet": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Ukkel-Kalevoet": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Turnhout": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Tubize": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Trooz": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Trois-Ponts": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Tournai": {
+  "voies_quai": 5,
+  "quais": 5,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Torhout": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Tongeren": {
+  "voies_quai": 5,
+  "quais": 5,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Tollembeek": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Tilly": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Tilff": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Tienen": {
+  "voies_quai": 4,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Tielt": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Tielen": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Thulin": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Thuin": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Thieu": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Theux": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Testelt": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Ternat": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Terhagen": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Temse": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Tamines": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Sy": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Stockem": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Statte": {
+  "voies_quai": 8,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Spa": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Solre-Sur-Sambre": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Soignies": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Sleidinge": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Sint-Truiden": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Sint-Niklaas": {
+  "voies_quai": 5,
+  "quais": 5,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Sint-Martens-Bodegem": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Lierde": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Sint-Mariaburg": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Sint-Katelijne-Waver": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Sint-Joris-Weert": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Saint-Job": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Sint-Job": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Rhode-Saint-Genese": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Sint-Genesius-Rode": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Sint-Denijs-Boekel": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Sinaai": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Serskamp": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Seraing": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Schelle": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Sclessin": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Sclaigneaux": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Schulen": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Schoonaarde": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Schendelbeke": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Schellebelle": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Scheldewindeke": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Schaerbeek": {
+  "voies_quai": 15,
+  "quais": 13,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Schaarbeek": {
+  "voies_quai": 15,
+  "quais": 13,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Sart-Bernard": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Saint-Ghislain": {
+  "voies_quai": 5,
+  "quais": 5,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Saint-Denis-Bovesse": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Ruisbroek": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Roux": {
+  "voies_quai": 5,
+  "quais": 5,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Ruisbroek-Sauvegarde": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Renaix": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Ronse": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Ronet": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Roeselare": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Rixensart": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Rivage": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Rhisnes": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Coo": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Remicourt": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Rebaix": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Quievrain": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Quaregnon": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Puurs": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Pry": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Profondsart": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Poulseur": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Poperinge": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Pont-De-Seraing": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Pont-A-Celles": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Poix-Saint-Hubert": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Pieton": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Philippeville": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Peruwelz": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Pepinster-Cite": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Pepinster": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Pecrot": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Papignies": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Paliseul": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Oud-Heverlee": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Oudenaarde": {
+  "voies_quai": 5,
+  "quais": 5,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Oudegem": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Ottignies": {
+  "voies_quai": 11,
+  "quais": 8,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Opwijk": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Oostkamp": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Oostende": {
+  "voies_quai": 10,
+  "quais": 8,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Olen": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Okegem": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Obourg": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Obaix-Buzet": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Nossegem": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Nivelles": {
+  "voies_quai": 6,
+  "quais": 6,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Ninove": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Nimy": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Nijlen": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Nieuwkerken-Waas": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Niel": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Neufvilles": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Nessonvaux": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Neerwinden": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Neerpelt": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Natoye": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Naninne": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Namur": {
+  "voies_quai": 11,
+  "quais": 11,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Nameche": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Mortsel-Liersesteenweg": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Munkzwalm": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Muizen": {
+  "voies_quai": 5,
+  "quais": 5,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Moustier": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Mouscron": {
+  "voies_quai": 5,
+  "quais": 5,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Moeskroen": {
+  "voies_quai": 5,
+  "quais": 5,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Mortsel-Oude God": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Mortsel": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Morlanwelz": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Moortsele": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Mont-Saint-Guibert": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Mons": {
+  "voies_quai": 7,
+  "quais": 7,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Momalle": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Mollem": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Mol": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Moensberg": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Milmort": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Mevergnies-Attre": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Mery": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Merode": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Hergenrath": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Vivier D'Oie": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Diesdelle": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Merelbeke": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Merchtem": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Menen": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Melsele": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Melreux-Hotton": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Melle": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Melkouwen": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Meiser": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Mechelen-Nekkerspoel": {
+  "voies_quai": 6,
+  "quais": 6,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Mechelen": {
+  "voies_quai": 12,
+  "quais": 12,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Mazy": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Maubray": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Masnuy-Saint-Pierre": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Marloie": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Mariembourg": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Maria-Aalter": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Marchienne-Zone": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Marchienne-Au-Pont": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Marche-Lez-Ecaussinnes": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Marche-Les-Dames": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Marche-En-Famenne": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Marbehan": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Manage": {
+  "voies_quai": 5,
+  "quais": 5,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Maffle": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Malderen": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Luttre": {
+  "voies_quai": 5,
+  "quais": 5,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Lustin": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Antwerpen-Luchtbal": {
+  "voies_quai": 6,
+  "quais": 6,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Louvain-La-Neuve": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Lot": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Lonzee": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Neufchateau": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Londerzeel": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Lommel": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Lokeren": {
+  "voies_quai": 5,
+  "quais": 5,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Lodelinsart": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Lobbes": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Lissewege": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Linkebeek": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Limal": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Lillois": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Ligny": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Liers": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Lier": {
+  "voies_quai": 5,
+  "quais": 5,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Liege-Saint-Lambert": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Liege-Carre": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Liege-Guillemins": {
+  "voies_quai": 9,
+  "quais": 9,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Liedekerke": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Lichtervelde": {
+  "voies_quai": 5,
+  "quais": 5,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Libramont": {
+  "voies_quai": 6,
+  "quais": 6,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Leval": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Leuze": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Leuven": {
+  "voies_quai": 13,
+  "quais": 10,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Lessines": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Leopoldsburg": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Lens": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Lembeek": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Leman": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Leignon": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Lede": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Le Campinaire": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Lebbeke": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "La Roche(brabant)": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Langdorp": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Landskouter": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Landen": {
+  "voies_quai": 5,
+  "quais": 5,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Landelies": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Landegem": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "La Louviere-Centre": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "La Hulpe": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Labuissiere": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Kwatrecht": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Kortrijk-Goederen": {
+  "voies_quai": 8,
+  "quais": 8,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Kortenberg": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Kortemark": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Kontich-Lint": {
+  "voies_quai": 5,
+  "quais": 5,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Koksijde": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Knokke": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Kijkuit": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Kiewit": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Kessel": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Kapelle-Op-Den-Bos": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Kapellen": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Kalmthout": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Juslenville": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Jurbise": {
+  "voies_quai": 5,
+  "quais": 5,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Jette": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Jemeppe-Sur-Sambre": {
+  "voies_quai": 4,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Jemeppe-Sur-Meuse": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Rochefort-Jemelle": {
+  "voies_quai": 7,
+  "quais": 7,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Jemappes": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Jamioulx": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Jambes": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Jambes-Est": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Izegem": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Ingelmunster": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Ieper": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Idegem": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Iddergem": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Huy": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Huizingen": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Hove": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Houyet": {
+  "voies_quai": 4,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Hourpes": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Houraing": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Hony": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Holleken": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Hofstade": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Hoeilaart": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Hoboken-Polder": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Hillegem": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Heverlee": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Hever": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Heusden": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Herzele": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Herstal": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Herseaux": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Herne": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Herentals": {
+  "voies_quai": 5,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Herent": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Hennuyeres": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Hemiksem": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Heizijde": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Heist-Op-Den-Berg": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Heist": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Heide": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Havre": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Haversin": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Haute-Flone": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Hasselt": {
+  "voies_quai": 9,
+  "quais": 9,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Haren-Sud": {
+  "voies_quai": 4,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Haren-Zuid": {
+  "voies_quai": 4,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Harelbeke": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Harchies": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Hansbeke": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Ham-Sur-Heure": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Hamoir": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Hambos": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Halle": {
+  "voies_quai": 5,
+  "quais": 5,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Halanzy": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Hainin": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Habay": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Haaltert": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Haacht": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Grupont": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Groot-Bijgaarden": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Groenendaal": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Graide": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Gouy-Lez-Pieton": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Gouvy": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Gontrode": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Godinne": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Godarville": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Glons": {
+  "voies_quai": 2,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Ghlin": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Spa-Geronstere": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Geraardsbergen": {
+  "voies_quai": 5,
+  "quais": 5,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Genval": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Gent-Sint-Pieters": {
+  "voies_quai": 12,
+  "quais": 9,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Gent-Dampoort": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Gentbrugge": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Genly": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Gendron-Celles": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Gembloux": {
+  "voies_quai": 5,
+  "quais": 5,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Geel": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Gedinne": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Gavere-Asper": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Gastuche": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Galmaarden": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Froyennes": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Franiere": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Franchimont": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Frameries": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Fraipont": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Forrieres": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Forest-Midi": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Vorst-Zuid": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Forest-Est": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Vorst-Oost": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Forchies": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Fontaine-Valmont": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Florival": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Florenville": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Floreffe": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Fleurus": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Flemalle-Haute": {
+  "voies_quai": 5,
+  "quais": 5,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Flemalle-Grande": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Flawinne": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Fexhe-Le-Haut-Clocher": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Faux": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Farciennes": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Familleureux": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Ezemaal": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Evere": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Eupen": {
+  "voies_quai": 3,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Etterbeek": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Essene-Lombeek": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Essen": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Esneux": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Erquelinnes-Village": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Erquelinnes": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Erps-Kwerps": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Erpe-Mere": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Ernage": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Erembodegem": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Erbisoeul": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Eppegem": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Engis": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Enghien": {
+  "voies_quai": 5,
+  "quais": 5,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Edingen": {
+  "voies_quai": 5,
+  "quais": 5,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Ekeren": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Eke-Nazareth": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Eine": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Eichem": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Eeklo": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Ede": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Ecaussinnes": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Duinbergen": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Duffel": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Drongen": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Dolhain-Gileppe": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Dinant": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Dilbeek": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Diksmuide": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Diest": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Diegem": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Diepenbeek": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "De Pinte": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Dendermonde": {
+  "voies_quai": 9,
+  "quais": 9,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Denderleeuw": {
+  "voies_quai": 7,
+  "quais": 7,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Deinze": {
+  "voies_quai": 5,
+  "quais": 5,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "De Hoek": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Dave-Saint-Martin": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Couvin": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Court-Saint-Etienne": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Cour-Sur-Heure": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Courriere": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Courcelles-Motte": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Couillet": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Comines": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Komen": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Comblain-La-Tour": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Ciney": {
+  "voies_quai": 5,
+  "quais": 5,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Chaudfontaine": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Chenee": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Chatelet": {
+  "voies_quai": 5,
+  "quais": 5,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Chateau-De-Seilles": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Chastre": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Charleroi-Central": {
+  "voies_quai": 12,
+  "quais": 11,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Charleroi-Ouest": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Chapois": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Chapelle-Dieu": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Ceroux-Mousty": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Carnieres": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Carlsbourg": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Cambron-Casteau": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Callenelle": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Berchem-Sainte-Agathe": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Sint-Agatha-Berchem": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Burst": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Buizingen": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Buggenhout": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Buda": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Bruxelles-Schuman": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Brussel-Schuman": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Bruxelles-Ouest": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Brussel-West": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Bruxelles-Nord": {
+  "voies_quai": 12,
+  "quais": 12,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Brussel-Noord": {
+  "voies_quai": 12,
+  "quais": 12,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Bruxelles-Midi": {
+  "voies_quai": 22,
+  "quais": 22,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Brussel-Zuid": {
+  "voies_quai": 22,
+  "quais": 22,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Brussels Airport - Zaventem": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Bruxelles-Luxembourg": {
+  "voies_quai": 6,
+  "quais": 6,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Brussel-Luxemburg": {
+  "voies_quai": 6,
+  "quais": 6,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Bruxelles-Chapelle": {
+  "voies_quai": 6,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Brussel-Kapellekerk": {
+  "voies_quai": 6,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Bruxelles-Congres": {
+  "voies_quai": 6,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Brussel-Congres": {
+  "voies_quai": 6,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Bruxelles-Central": {
+  "voies_quai": 6,
+  "quais": 6,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Brussel-Centraal": {
+  "voies_quai": 6,
+  "quais": 6,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Brugge-Sint-Pieters": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Brugge": {
+  "voies_quai": 10,
+  "quais": 10,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Brugelette": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Bressoux": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Braine-Le-Comte": {
+  "voies_quai": 9,
+  "quais": 9,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Braine-L'Alleud": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Bracquegnies": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Bouwel": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Boussu": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Bornem": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Bordet": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Boortmeerbeek": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Boondael": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Boondaal": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Boom": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Booischot": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Bomal": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Bokrijk": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Boitsfort": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Bosvoorde": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Boechout": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Bleret": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Blaton": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Blanmont": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Blankenberge": {
+  "voies_quai": 7,
+  "quais": 7,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Bissegem": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Binche": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Bilzen": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Bierset-Awans": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Bierges-Walibi": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Beveren(waas)": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Beuzet": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Berzee": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Bertrix": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Beverlo": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Berlaar": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Antwerpen-Berchem": {
+  "voies_quai": 10,
+  "quais": 10,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Belsele": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Bellem": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Beignee": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Begijnendijk": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Beervelde": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Beersel": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Beernem": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Beauraing": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Silly": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Basse-Wavre": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Bas-Oha": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Barvaux": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Bambrugge": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Balen": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Balegem-Zuid": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Balegem-Dorp": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Aalst-Kerrebroek": {
+  "voies_quai": 1,
+  "quais": 1,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Baasrode-Zuid": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Aye": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Aywaille": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Auvelais": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Athus": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Ath": {
+  "voies_quai": 5,
+  "quais": 5,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Assesse": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Asse": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Arlon": {
+  "voies_quai": 5,
+  "quais": 5,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Archennes": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Appelterre": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Anzegem": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Antwerpen-Zuid": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Antwerpen-Noorderdokken": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Antwerpen-Centraal": {
+  "voies_quai": 24,
+  "quais": 14,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Antoing": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Anseremme": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Ans": {
+  "voies_quai": 5,
+  "quais": 5,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Angleur": {
+  "voies_quai": 6,
+  "quais": 5,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Andenne": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Ampsin": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Amay": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Alken": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Aiseau": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "De Panne": {
+  "voies_quai": 3,
+  "quais": 3,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Acren": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Aarsele": {
+  "voies_quai": 2,
+  "quais": 2,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Aarschot": {
+  "voies_quai": 5,
+  "quais": 5,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Aalter": {
+  "voies_quai": 4,
+  "quais": 4,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Aalst": {
+  "voies_quai": 7,
+  "quais": 7,
+  "_osm": true,
+  "_src": "infrabel"
+ },
+ "Wörgl Hauptbahnhof": {
+  "voies_quai": 10,
+  "_osm": true
+ },
+ "Kitzbühel": {
+  "voies_quai": 5,
+  "_osm": true
+ },
+ "Telfs-Pfaffenhofen": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Salzburg Hauptbahnhof": {
+  "voies_quai": 11,
+  "_osm": true
+ },
+ "Innsbruck Hauptbahnhof": {
+  "voies_quai": 12,
+  "_osm": true
+ },
+ "Kufstein": {
+  "voies_quai": 1,
+  "_osm": true
+ },
+ "Bludenz": {
+  "voies_quai": 7,
+  "_osm": true
+ },
+ "Salzburg Gnigl": {
+  "voies_quai": 11,
+  "_osm": true
+ },
+ "Hallein": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Golling-Abtenau": {
+  "voies_quai": 3,
+  "_osm": true
+ },
+ "Ötztal": {
+  "voies_quai": 1,
+  "_osm": true
+ },
+ "Bischofshofen": {
+  "voies_quai": 7,
+  "_osm": true
+ },
+ "Saalfelden": {
+  "voies_quai": 3,
+  "_osm": true
+ },
+ "Zell am See": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Vallorbe": {
+  "voies_quai": 8,
+  "_osm": true
+ },
+ "Romont": {
+  "voies_quai": 11,
+  "_osm": true
+ },
+ "Nyon": {
+  "voies_quai": 11,
+  "_osm": true
+ },
+ "Olten": {
+  "voies_quai": 16,
+  "_osm": true
+ },
+ "Zürich Wiedikon": {
+  "voies_quai": 3,
+  "_osm": true
+ },
+ "Sargans": {
+  "voies_quai": 9,
+  "_osm": true
+ },
+ "Ziegelbrücke": {
+  "voies_quai": 12,
+  "_osm": true
+ },
+ "Siebnen-Wangen": {
+  "voies_quai": 5,
+  "_osm": true
+ },
+ "Lausanne": {
+  "voies_quai": 9,
+  "_osm": true
+ },
+ "Unterterzen": {
+  "voies_quai": 5,
+  "_osm": true
+ },
+ "Landquart": {
+  "voies_quai": 8,
+  "_osm": true
+ },
+ "Chur": {
+  "voies_quai": 13,
+  "_osm": true
+ },
+ "Palézieux": {
+  "voies_quai": 8,
+  "_osm": true
+ },
+ "Coppet": {
+  "voies_quai": 6,
+  "_osm": true
+ },
+ "La Plaine": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Pfäffikon SZ": {
+  "voies_quai": 8,
+  "_osm": true
+ },
+ "Thalwil": {
+  "voies_quai": 15,
+  "_osm": true
+ },
+ "Wädenswil": {
+  "voies_quai": 8,
+  "_osm": true
+ },
+ "Killwangen-Spreitenbach": {
+  "voies_quai": 8,
+  "_osm": true
+ },
+ "Lenzburg": {
+  "voies_quai": 7,
+  "_osm": true
+ },
+ "Othmarsingen": {
+  "voies_quai": 5,
+  "_osm": true
+ },
+ "Rupperswil": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Aarau": {
+  "voies_quai": 11,
+  "_osm": true
+ },
+ "Bern": {
+  "voies_quai": 19,
+  "_osm": true
+ },
+ "Morges": {
+  "voies_quai": 7,
+  "_osm": true
+ },
+ "Buchs": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Genève": {
+  "voies_quai": 8,
+  "_osm": true
+ },
+ "Esslingen (Neckar)": {
+  "voies_quai": 8,
+  "_osm": true
+ },
+ "Mannheim Hauptbahnhof": {
+  "voies_quai": 16,
+  "_osm": true
+ },
+ "Biblis": {
+  "voies_quai": 5,
+  "_osm": true
+ },
+ "Berlin Zoologischer Garten": {
+  "voies_quai": 6,
+  "_osm": true
+ },
+ "Berlin Alexanderplatz": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Golm": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Saarmund": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Aschaffenburg Hbf": {
+  "voies_quai": 8,
+  "_osm": true
+ },
+ "Hufschlag": {
+  "voies_quai": 1,
+  "_osm": true
+ },
+ "Mannheim-Waldhof": {
+  "voies_quai": 5,
+  "_osm": true
+ },
+ "Köln Messe/Deutz": {
+  "voies_quai": 12,
+  "_osm": true
+ },
+ "Pratau": {
+  "voies_quai": 1,
+  "_osm": true
+ },
+ "Filderstadt": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Frankfurt (Main) Hauptbahnhof": {
+  "voies_quai": 24,
+  "_osm": true
+ },
+ "Echterdingen": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Merseburg Hauptbahnhof": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Jüterbog": {
+  "voies_quai": 3,
+  "_osm": true
+ },
+ "Halle (Saale) Hauptbahnhof": {
+  "voies_quai": 13,
+  "_osm": true
+ },
+ "Berlin Südkreuz": {
+  "voies_quai": 10,
+  "_osm": true
+ },
+ "Lutherstadt Wittenberg Hbf": {
+  "voies_quai": 6,
+  "_osm": true
+ },
+ "Langenprozelten": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Priort": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Leipzig Hauptbahnhof": {
+  "voies_quai": 23,
+  "_osm": true
+ },
+ "Elstal": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Berlin Gesundbrunnen": {
+  "voies_quai": 10,
+  "_osm": true
+ },
+ "Bebra": {
+  "voies_quai": 9,
+  "_osm": true
+ },
+ "Boppard Hbf": {
+  "voies_quai": 3,
+  "_osm": true
+ },
+ "Neu-Ulm": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Karlshorst": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Berlin Friedrichstraße": {
+  "voies_quai": 8,
+  "_osm": true
+ },
+ "Berlin Jungfernheide": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Augsburg-Oberhausen": {
+  "voies_quai": 7,
+  "_osm": true
+ },
+ "Konstanz": {
+  "voies_quai": 6,
+  "_osm": true
+ },
+ "Waßmannsdorf": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Mering": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Gessertshausen": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Immendingen": {
+  "voies_quai": 7,
+  "_osm": true
+ },
+ "Augsburg Hauptbahnhof": {
+  "voies_quai": 18,
+  "_osm": true
+ },
+ "Engen": {
+  "voies_quai": 3,
+  "_osm": true
+ },
+ "Augsburg-Hochzoll": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Herrenberg": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Hünfeld": {
+  "voies_quai": 3,
+  "_osm": true
+ },
+ "Fulda": {
+  "voies_quai": 14,
+  "_osm": true
+ },
+ "Großheringen": {
+  "voies_quai": 5,
+  "_osm": true
+ },
+ "Bad Hersfeld": {
+  "voies_quai": 5,
+  "_osm": true
+ },
+ "Fröttstädt": {
+  "voies_quai": 3,
+  "_osm": true
+ },
+ "Gotha": {
+  "voies_quai": 5,
+  "_osm": true
+ },
+ "Wutha": {
+  "voies_quai": 3,
+  "_osm": true
+ },
+ "Großkorbetha": {
+  "voies_quai": 8,
+  "_osm": true
+ },
+ "Ludwigsfelde": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Langerwehe": {
+  "voies_quai": 5,
+  "_osm": true
+ },
+ "Weißenfels": {
+  "voies_quai": 5,
+  "_osm": true
+ },
+ "Köln Hauptbahnhof": {
+  "voies_quai": 11,
+  "_osm": true
+ },
+ "Montabaur": {
+  "voies_quai": 3,
+  "_osm": true
+ },
+ "Seebergen": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "München Ost": {
+  "voies_quai": 14,
+  "_osm": true
+ },
+ "Mammendorf": {
+  "voies_quai": 5,
+  "_osm": true
+ },
+ "München-Pasing": {
+  "voies_quai": 9,
+  "_osm": true
+ },
+ "Bitterfeld": {
+  "voies_quai": 7,
+  "_osm": true
+ },
+ "Trudering": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Ismaning": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Leipzig-Leutzsch": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Frankfurt (Main) Süd": {
+  "voies_quai": 9,
+  "_osm": true
+ },
+ "Achern": {
+  "voies_quai": 5,
+  "_osm": true
+ },
+ "Karlsruhe Hauptbahnhof": {
+  "voies_quai": 14,
+  "_osm": true
+ },
+ "Gröbers": {
+  "voies_quai": 3,
+  "_osm": true
+ },
+ "Berlin-Lichterfelde Ost": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Erfurt Hauptbahnhof": {
+  "voies_quai": 12,
+  "_osm": true
+ },
+ "Böblingen": {
+  "voies_quai": 5,
+  "_osm": true
+ },
+ "Bonn Hauptbahnhof": {
+  "voies_quai": 5,
+  "_osm": true
+ },
+ "Teltow": {
+  "voies_quai": 3,
+  "_osm": true
+ },
+ "Weimar": {
+  "voies_quai": 5,
+  "_osm": true
+ },
+ "Heidelberg Hauptbahnhof": {
+  "voies_quai": 10,
+  "_osm": true
+ },
+ "Kehl": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Kahl (Main)": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Berg am Laim": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Aachen Hauptbahnhof": {
+  "voies_quai": 11,
+  "_osm": true
+ },
+ "Naumburg (Saale) Hauptbahnhof": {
+  "voies_quai": 5,
+  "_osm": true
+ },
+ "Gerstungen": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Hausach": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Berlin-Spandau": {
+  "voies_quai": 6,
+  "_osm": true
+ },
+ "Andernach": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Düren": {
+  "voies_quai": 20,
+  "_osm": true
+ },
+ "Berlin Ostbahnhof": {
+  "voies_quai": 9,
+  "_osm": true
+ },
+ "Potsdam Pirschheide": {
+  "voies_quai": 3,
+  "_osm": true
+ },
+ "Leipzig Nord": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Berlin Potsdamer Platz": {
+  "voies_quai": 8,
+  "_osm": true
+ },
+ "Laufach": {
+  "voies_quai": 5,
+  "_osm": true
+ },
+ "Freilassing": {
+  "voies_quai": 8,
+  "_osm": true
+ },
+ "Koblenz Hbf": {
+  "voies_quai": 11,
+  "_osm": true
+ },
+ "Halle-Ammendorf": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Leipzig Messe": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Donaueschingen": {
+  "voies_quai": 6,
+  "_osm": true
+ },
+ "Großbeeren": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Mannheim-Neckarstadt": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Lichterfelde Ost": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Lichterfelde Süd": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Eschweiler Hbf": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Spandau": {
+  "voies_quai": 6,
+  "_osm": true
+ },
+ "Günzburg": {
+  "voies_quai": 7,
+  "_osm": true
+ },
+ "Göppingen": {
+  "voies_quai": 10,
+  "_osm": true
+ },
+ "Horrem": {
+  "voies_quai": 5,
+  "_osm": true
+ },
+ "Gemünden (Main)": {
+  "voies_quai": 8,
+  "_osm": true
+ },
+ "Leipzig-Gohlis": {
+  "voies_quai": 3,
+  "_osm": true
+ },
+ "Flieden": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Geislingen (Steige)": {
+  "voies_quai": 5,
+  "_osm": true
+ },
+ "Zschortau": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Mainz Hauptbahnhof": {
+  "voies_quai": 12,
+  "_osm": true
+ },
+ "Neudietendorf": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Berlin-Staaken": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Gelnhausen": {
+  "voies_quai": 3,
+  "_osm": true
+ },
+ "Würzburg Hauptbahnhof": {
+  "voies_quai": 11,
+  "_osm": true
+ },
+ "Süßen": {
+  "voies_quai": 3,
+  "_osm": true
+ },
+ "Riedstadt-Goddelau": {
+  "voies_quai": 6,
+  "_osm": true
+ },
+ "Zeppelinheim": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Remagen": {
+  "voies_quai": 9,
+  "_osm": true
+ },
+ "Siegburg/Bonn": {
+  "voies_quai": 6,
+  "_osm": true
+ },
+ "Saarbrücken Hauptbahnhof": {
+  "voies_quai": 20,
+  "_osm": true
+ },
+ "Stolberg (Rheinl) Hbf": {
+  "voies_quai": 6,
+  "_osm": true
+ },
+ "Plochingen": {
+  "voies_quai": 11,
+  "_osm": true
+ },
+ "Wiesbaden Ost": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Prien am Chiemsee": {
+  "voies_quai": 3,
+  "_osm": true
+ },
+ "Radolfzell": {
+  "voies_quai": 6,
+  "_osm": true
+ },
+ "Ulm Hauptbahnhof": {
+  "voies_quai": 11,
+  "_osm": true
+ },
+ "Wächtersbach": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Stuttgart Hauptbahnhof": {
+  "voies_quai": 16,
+  "_osm": true
+ },
+ "Obing": {
+  "voies_quai": 3,
+  "_osm": true
+ },
+ "Offenbach (Main) Hauptbahnhof": {
+  "voies_quai": 6,
+  "_osm": true
+ },
+ "Olching": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Rosenheim": {
+  "voies_quai": 7,
+  "_osm": true
+ },
+ "Offenburg": {
+  "voies_quai": 13,
+  "_osm": true
+ },
+ "Troisdorf": {
+  "voies_quai": 10,
+  "_osm": true
+ },
+ "Stuttgart-Rohr": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Stuttgart Neckarpark": {
+  "voies_quai": 3,
+  "_osm": true
+ },
+ "Ronshausen": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Traunstein": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Schlüchtern": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Wiesbaden Hauptbahnhof": {
+  "voies_quai": 11,
+  "_osm": true
+ },
+ "Girona": {
+  "voies_quai": 9,
+  "_osm": true
+ },
+ "Canfranc": {
+  "voies_quai": 6,
+  "_osm": true
+ },
+ "Gatwick Airport": {
+  "voies_quai": 7,
+  "_osm": true
+ },
+ "Wimbledon": {
+  "voies_quai": 9,
+  "_osm": true
+ },
+ "Shawford": {
+  "voies_quai": 3,
+  "_osm": true
+ },
+ "Faversham": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Surbiton": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Eastleigh": {
+  "voies_quai": 3,
+  "_osm": true
+ },
+ "East Croydon": {
+  "voies_quai": 6,
+  "_osm": true
+ },
+ "Basingstoke": {
+  "voies_quai": 5,
+  "_osm": true
+ },
+ "Southampton Central": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Harringay": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Bank": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Hatfield": {
+  "voies_quai": 3,
+  "_osm": true
+ },
+ "Huntingdon": {
+  "voies_quai": 3,
+  "_osm": true
+ },
+ "Welwyn Garden City": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Earlswood": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Peterborough": {
+  "voies_quai": 7,
+  "_osm": true
+ },
+ "Queenstown Road": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "New Malden": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "London Waterloo": {
+  "voies_quai": 26,
+  "_osm": true
+ },
+ "London Euston": {
+  "voies_quai": 17,
+  "_osm": true
+ },
+ "Woking": {
+  "voies_quai": 5,
+  "_osm": true
+ },
+ "London Victoria": {
+  "voies_quai": 19,
+  "_osm": true
+ },
+ "Redhill": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Weybridge": {
+  "voies_quai": 3,
+  "_osm": true
+ },
+ "Hitchin": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Sydenham": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "London Bridge": {
+  "voies_quai": 15,
+  "_osm": true
+ },
+ "Purley": {
+  "voies_quai": 6,
+  "_osm": true
+ },
+ "Clapham Junction": {
+  "voies_quai": 17,
+  "_osm": true
+ },
+ "York": {
+  "voies_quai": 11,
+  "_osm": true
+ },
+ "Crystal Palace": {
+  "voies_quai": 6,
+  "_osm": true
+ },
+ "Brookwood": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Raynes Park": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Horsham": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Three Bridges": {
+  "voies_quai": 5,
+  "_osm": true
+ },
+ "New Cross Gate": {
+  "voies_quai": 5,
+  "_osm": true
+ },
+ "Norwood Junction": {
+  "voies_quai": 7,
+  "_osm": true
+ },
+ "South Croydon": {
+  "voies_quai": 5,
+  "_osm": true
+ },
+ "St Denys": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Retford": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "West Hampstead": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Grantham": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Camden Road": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Brockley": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Winchester": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Ebbsfleet International": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Stevenage": {
+  "voies_quai": 5,
+  "_osm": true
+ },
+ "South Hampstead": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Doncaster": {
+  "voies_quai": 8,
+  "_osm": true
+ },
+ "London King's Cross": {
+  "voies_quai": 14,
+  "_osm": true
+ },
+ "Coulsdon South": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Ashford": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "London Blackfriars": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Sandy": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Alexandra Palace": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "New Southgate": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Rho": {
+  "voies_quai": 5,
+  "_osm": true
+ },
+ "Genova Brignole": {
+  "voies_quai": 14,
+  "_osm": true
+ },
+ "Genova Sampierdarena": {
+  "voies_quai": 6,
+  "_osm": true
+ },
+ "Milano Lambrate": {
+  "voies_quai": 12,
+  "_osm": true
+ },
+ "Voghera": {
+  "voies_quai": 7,
+  "_osm": true
+ },
+ "Pavia": {
+  "voies_quai": 6,
+  "_osm": true
+ },
+ "Genova Voltri": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Rovato": {
+  "voies_quai": 5,
+  "_osm": true
+ },
+ "Milano Certosa": {
+  "voies_quai": 7,
+  "_osm": true
+ },
+ "Rho Fiera": {
+  "voies_quai": 6,
+  "_osm": true
+ },
+ "Cogoleto": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Genova Piazza Principe": {
+  "voies_quai": 10,
+  "_osm": true
+ },
+ "Chivasso": {
+  "voies_quai": 6,
+  "_osm": true
+ },
+ "Torino Stura": {
+  "voies_quai": 9,
+  "_osm": true
+ },
+ "Ventimiglia": {
+  "voies_quai": 7,
+  "_osm": true
+ },
+ "Peschiera del Garda": {
+  "voies_quai": 3,
+  "_osm": true
+ },
+ "Desenzano del Garda-Sirmione": {
+  "voies_quai": 3,
+  "_osm": true
+ },
+ "Melzo": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Torino Porta Nuova": {
+  "voies_quai": 20,
+  "_osm": true
+ },
+ "Finale Ligure Marina": {
+  "voies_quai": 4,
+  "_osm": true
+ },
+ "Verona Porta Nuova": {
+  "voies_quai": 12,
+  "_osm": true
+ },
+ "Brescia": {
+  "voies_quai": 13,
+  "_osm": true
+ },
+ "Milano Centrale": {
+  "voies_quai": 24,
+  "_osm": true
+ },
+ "Arquata Scrivia": {
+  "voies_quai": 5,
+  "_osm": true
+ },
+ "Vercelli": {
+  "voies_quai": 5,
+  "_osm": true
+ },
+ "Milano Rogoredo": {
+  "voies_quai": 8,
+  "_osm": true
+ },
+ "Segrate": {
+  "voies_quai": 2,
+  "_osm": true
+ },
+ "Torino Porta Susa": {
+  "voies_quai": 6,
+  "_osm": true
+ },
+ "Novara": {
+  "voies_quai": 11,
+  "_osm": true
+ },
+ "Schaan-Vaduz": {
+  "voies_quai": 1,
+  "_osm": true
+ }
+}

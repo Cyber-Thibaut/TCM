@@ -11,10 +11,12 @@ const path = require("path");
 const SORTIE = path.join(__dirname, "../data/quais-extra.json");
 const km = (a, b) => Math.hypot((a[0] - b[0]) * 111.2, (a[1] - b[1]) * 111.2 * Math.cos((a[0] * Math.PI) / 180));
 const centre = (e) => (e.center ? [e.center.lat, e.center.lon] : e.lat != null ? [e.lat, e.lon] : null);
-const numeros = (v) => String(v || "").split(/[;,\/]/).map((x) => x.trim()).filter((x) => /^[0-9]{1,2}[a-z]?$/i.test(x)).map((x) => x.toLowerCase());
+/* « 3a », « 3b » = secteurs d'une même voie : on ne garde que le numéro */
+const numeros = (v) => String(v || "").split(/[;,\/]/).map((x) => x.trim()).filter((x) => /^[0-9]{1,2}[a-z]?$/i.test(x)).map((x) => String(parseInt(x, 10)));
 
 const existant = JSON.parse(fs.readFileSync(SORTIE, "utf8"));
 const out = { ...existant };
+for (const [n, v] of Object.entries(out)) if (v && v._osm && v._src !== "infrabel") delete out[n]; /* anciennes valeurs OSM : recalculées */
 let ajoutees = 0, sansDonnee = 0;
 for (const f of process.argv.slice(2)) {
   const els = JSON.parse(fs.readFileSync(f, "utf8")).elements || [];
@@ -25,18 +27,20 @@ for (const f of process.argv.slice(2)) {
   for (const [nom, gs] of parNom) {
     if (existant[nom] && !existant[nom]._osm) continue; /* saisie manuelle prioritaire */
     const pts = gs.map(centre);
-    const proches = autres.filter((e) => pts.some((p) => km(p, centre(e)) <= 0.4));
+    const proches = autres.filter((e) => pts.some((p) => km(p, centre(e)) <= 0.25));
     const voies = new Set(), quais = new Set();
     for (const e of proches) {
       const t = e.tags;
-      const refs = [...numeros(t["railway:track_ref"]), ...numeros(t.ref), ...numeros(t.local_ref)];
+      /* sur une voie (railway=rail) seul railway:track_ref est fiable : `ref` y désigne souvent la ligne */
+      const autre = (t.bus === "yes" || t.tram === "yes" || t.trolleybus === "yes" || t.highway === "bus_stop") && t.train !== "yes";
+      if (autre) continue; /* quai de bus ou de tram voisin de la gare */
       if (t.railway === "platform" || t.public_transport === "platform") {
         quais.add(e.type + e.id);
-        refs.forEach((r) => voies.add(r));
-      } else if (t.railway === "rail") refs.forEach((r) => voies.add(r));
+        [...numeros(t.ref), ...numeros(t.local_ref), ...numeros(t["railway:track_ref"])].forEach((r) => voies.add(r));
+      } else if (t.railway === "rail") numeros(t["railway:track_ref"]).forEach((r) => voies.add(r));
     }
-    if (!voies.size) { sansDonnee++; continue; }
-    out[nom] = { voies_quai: voies.size, ...(quais.size ? { quais: quais.size } : {}), _osm: true };
+    if (!voies.size || voies.size > 30) { sansDonnee++; continue; } /* rien, ou aberrant (gares voisines mélangées) */
+    out[nom] = { voies_quai: voies.size, _osm: true };
     ajoutees++;
   }
 }

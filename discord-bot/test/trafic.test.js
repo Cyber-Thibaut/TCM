@@ -142,3 +142,12 @@ test("carte : un direct longue distance suit les liaisons connues si le détour 
   assert.deepStrictEqual(p, [P, L, C, Y]); /* Périgueux → Limoges → Clermont → Lyon */
   assert.ok(!ch.has(N.join(",") + "|" + Y.join(","))); /* Paris–Lyon : pas de détour raisonnable, reste droit */
 });
+
+test("rails : un trajet Périgueux → Lyon suit les voies (par Clermont) et reste raisonnable", () => {
+  const rails = require("../src/rails");
+  assert.ok(rails.disponible());
+  const c = rails.chemin([45.1835, 0.7218], [45.7606, 4.8597]);
+  assert.ok(c && c.length > 20);
+  assert.ok(c.some(([la, lo]) => Math.abs(la - 45.78) < 0.15 && Math.abs(lo - 3.1) < 0.2), "passe près de Clermont-Ferrand");
+  assert.strictEqual(rails.chemin([0, 0], [1, 1]), null); /* hors réseau */
+});

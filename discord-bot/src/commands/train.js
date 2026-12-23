@@ -2,6 +2,7 @@
 const { SlashCommandBuilder, EmbedBuilder } = require("discord.js");
 const data = require("../data");
 const { hhmm, maintenant } = require("../temps");
+const carte = require("../carte");
 
 module.exports = {
   data: new SlashCommandBuilder()
@@ -27,6 +28,10 @@ module.exports = {
     if (c.materiel) infos.push("Matériel : " + c.materiel);
     if (c.prix && c.prix.seconde) infos.push(`2de ${c.prix.seconde.toFixed(2)} € · 1re ${c.prix.premiere.toFixed(2)} €`);
     if (c.retard > 0) infos.push(`Retard ${c.retard} min`);
+    try {
+      const pc = carte.parcours(c);
+      if (pc) e.addFields({ name: "Parcours", value: pc.lgv ? `≈ ${pc.km} km, par la ligne à grande vitesse (${pc.kmClassique} km par la ligne classique, soit ${pc.kmClassique - pc.km} km de plus)` : `≈ ${pc.km} km par la ligne classique` });
+    } catch { /* distance facultative */ }
     if (infos.length) e.setFooter({ text: infos.join(" · ") });
     await i.editReply({ embeds: [e] });
   },

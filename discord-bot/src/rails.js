@@ -15,6 +15,8 @@ const km = (la1, lo1, la2, lo2) => Math.hypot((la1 - la2) * 111.2, (lo1 - lo2) *
 function construire() {
   let j;
   try { j = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/rails.json"), "utf8")); } catch { return { vide: true }; }
+  let lgvLignes = [];
+  try { lgvLignes = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/lgv.json"), "utf8")).lignes || []; } catch { /* lignes à grande vitesse facultatives */ }
   const lat = [], lon = [], adj = [];
   const exact = new Map(), cellules = new Map(); /* cellules : extrémités, pour fusionner les raccords */
   const cle = (a, o) => a + "," + o;
@@ -39,15 +41,37 @@ function construire() {
     }
     return id;
   };
-  for (const l of j.lignes) {
-    let prec = null;
-    for (let i = 0; i < l.length; i += 2) {
-      const n = noeud(l[i], l[i + 1], i === 0 || i === l.length - 2);
-      if (prec != null && prec !== n) {
-        const w = km(lat[prec] / 1000, lon[prec] / 1000, lat[n] / 1000, lon[n] / 1000);
-        adj[prec].push([n, w]); adj[n].push([prec, w]);
+  const nLgv = new Map(); /* nœud → nombre d'arêtes LGV */
+  const classiques = new Set();
+  const tracer = (lignes, lgv) => {
+    for (const l of lignes) {
+      let prec = null;
+      for (let i = 0; i < l.length; i += 2) {
+        const n = noeud(l[i], l[i + 1], i === 0 || i === l.length - 2);
+        if (prec != null && prec !== n) {
+          const w = km(lat[prec] / 1000, lon[prec] / 1000, lat[n] / 1000, lon[n] / 1000);
+          adj[prec].push([n, w, lgv]); adj[n].push([prec, w, lgv]);
+          if (lgv) { nLgv.set(prec, (nLgv.get(prec) || 0) + 1); nLgv.set(n, (nLgv.get(n) || 0) + 1); } else { classiques.add(prec); classiques.add(n); }
+        }
+        prec = n;
       }
-      prec = n;
+    }
+  };
+  tracer(j.lignes, false);
+  tracer(lgvLignes, true);
+  /* les LGV rejoignent le réseau classique à leurs extrémités (raccords à moins de 8 km) */
+  if (nLgv.size) {
+    const cl = new Map();
+    for (const n of classiques) { const k = Math.floor(lat[n] / 50) + "," + Math.floor(lon[n] / 50); if (!cl.has(k)) cl.set(k, []); cl.get(k).push(n); }
+    for (const [n, deg] of nLgv) {
+      if (deg !== 1 || classiques.has(n)) continue;
+      let best = null;
+      const ca = Math.floor(lat[n] / 50), co = Math.floor(lon[n] / 50);
+      for (let da = -2; da <= 2; da++) for (let dc = -2; dc <= 2; dc++) for (const m of cl.get((ca + da) + "," + (co + dc)) || []) {
+        const d = km(lat[n] / 1000, lon[n] / 1000, lat[m] / 1000, lon[m] / 1000);
+        if (d < 8 && (!best || d < best.d)) best = { m, d };
+      }
+      if (best) { adj[n].push([best.m, best.d, false]); adj[best.m].push([n, best.d, false]); }
     }
   }
   /* composantes connexes : on ne s'accroche qu'aux grandes */
@@ -94,8 +118,11 @@ function accrocher(la, lo) {
 }
 
 /* A* entre deux nœuds → liste d'ids ou null */
-function astar(g, a, b) {
-  const h = (n) => km(g.lat[n] / 1000, g.lon[n] / 1000, g.lat[b] / 1000, g.lon[b] / 1000);
+function astar(g, a, b, gv) {
+  /* coût : en mode grande vitesse les LGV comptent 0,7 ; sinon elles sont pénalisées (×2,5) pour que omnibus et
+     intercités restent sur la ligne classique */
+  const cLgv = gv ? 0.7 : 2.5, h0 = gv ? 0.7 : 1;
+  const h = (n) => h0 * km(g.lat[n] / 1000, g.lon[n] / 1000, g.lat[b] / 1000, g.lon[b] / 1000);
   const dist = new Map([[a, 0]]), prec = new Map(), fait = new Set();
   const tas = [[h(a), a]];
   const push = (x) => { tas.push(x); let i = tas.length - 1; while (i) { const p = (i - 1) >> 1; if (tas[p][0] <= tas[i][0]) break; [tas[p], tas[i]] = [tas[i], tas[p]]; i = p; } };
@@ -106,8 +133,8 @@ function astar(g, a, b) {
     if (u === b) { const out = []; for (let n = b; n != null; n = prec.get(n)) out.unshift(n); return out; }
     if (fait.has(u)) continue;
     fait.add(u);
-    for (const [v, w] of g.adj[u]) {
-      const nd = dist.get(u) + w;
+    for (const [v, w, lgv] of g.adj[u]) {
+      const nd = dist.get(u) + (lgv ? w * cLgv : w);
       if (nd < (dist.has(v) ? dist.get(v) : Infinity)) { dist.set(v, nd); prec.set(v, u); push([nd + h(v), v]); }
     }
   }
@@ -116,16 +143,16 @@ function astar(g, a, b) {
 
 /* Tracé d'une gare à l'autre le long des voies : [[lat, lon], …] (gares comprises), ou null si impossible
    (gare hors réseau, voies non connectées, détour déraisonnable). */
-function chemin(p, q) {
+function chemin(p, q, { grandeVitesse = false } = {}) {
   if (!disponible()) return null;
   const g = graphe();
-  const ck = p.join(",") + "|" + q.join(",");
+  const ck = p.join(",") + "|" + q.join(",") + (grandeVitesse ? "|g" : "");
   if (g.cache.has(ck)) return g.cache.get(ck);
   let res = null;
   const direct = km(p[0], p[1], q[0], q[1]);
   const sa = accrocher(p[0], p[1]), sb = accrocher(q[0], q[1]);
   if (sa && sb && direct > 0.5) {
-    const ids = sa.n === sb.n ? [sa.n] : astar(g, sa.n, sb.n);
+    const ids = sa.n === sb.n ? [sa.n] : astar(g, sa.n, sb.n, grandeVitesse);
     if (ids) {
       const pts = [p, ...ids.map((n) => [g.lat[n] / 1000, g.lon[n] / 1000]), q];
       let L = 0;
@@ -134,9 +161,12 @@ function chemin(p, q) {
     }
   }
   g.cache.set(ck, res);
-  const inv = q.join(",") + "|" + p.join(",");
+  const inv = q.join(",") + "|" + p.join(",") + (grandeVitesse ? "|g" : "");
   g.cache.set(inv, res && [...res].reverse());
   return res;
 }
 
-module.exports = { chemin, disponible, accrocher };
+/* longueur d'un tracé en km */
+const longueur = (pts) => pts.reduce((s, p, i) => (i ? s + km(pts[i - 1][0], pts[i - 1][1], p[0], p[1]) : 0), 0);
+
+module.exports = { chemin, disponible, accrocher, longueur, km };

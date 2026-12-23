@@ -9,6 +9,15 @@ const { capture } = require("./browser");
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const W = 1100;
 
+/* Un tronçon de plus de 60 km parcouru à plus de 140 km/h (à vol d'oiseau) roule sur une ligne à grande vitesse :
+   mode « g » ; sinon « » (ligne classique). */
+function modeTroncon(p1, p2, t1, t2) {
+  if (!p1 || !p2 || t1 == null || t2 == null || t2 <= t1) return "";
+  const d = rails.km(p1[0], p1[1], p2[0], p2[1]);
+  return d >= 60 && d / ((t2 - t1) / 60) >= 140 ? "g" : "";
+}
+const suffixe = (mode) => (mode === "g" ? "|g" : "");
+
 /* Réseau : arêtes (paire de gares, par compagnie) et gares (nombre de circulations). */
 function reseau(d, { compagnie = null } = {}) {
   const aretes = new Map();
@@ -26,12 +35,13 @@ function reseau(d, { compagnie = null } = {}) {
       const g = gares.get(a.cle) || { nom: a.gare, p, n: 0, cies: new Set() };
       g.n++; g.cies.add(c.compagnie.id); gares.set(a.cle, g);
       if (prec && prec.cle !== a.cle) {
+        const mode = modeTroncon(prec.p, p, prec.t, a.arr ?? a.dep);
         const [x, y] = prec.cle < a.cle ? [prec, { cle: a.cle, p }] : [{ cle: a.cle, p }, prec];
-        const key = x.cle + "|" + y.cle + "|" + c.compagnie.id;
-        if (!aretes.has(key)) aretes.set(key, { a: x.p, b: y.p, cie: c.compagnie, n: 0 });
+        const key = x.cle + "|" + y.cle + "|" + c.compagnie.id + "|" + mode;
+        if (!aretes.has(key)) aretes.set(key, { a: x.p, b: y.p, cie: c.compagnie, n: 0, mode });
         aretes.get(key).n++;
       }
-      prec = { cle: a.cle, p };
+      prec = { cle: a.cle, p, t: a.dep ?? a.arr };
     }
   }
   const liste = [...aretes.values()];
@@ -50,13 +60,13 @@ function cheminsReseau(aretes) {
   const out = tracerChemins(aretes);
   if (!rails.disponible()) return out;
   for (const e of aretes) {
-    const u = cleP(e.a), v = cleP(e.b);
-    if (out.has(u + "|" + v) && out.get(u + "|" + v).__rails) continue;
-    const c = rails.chemin(e.a, e.b);
+    const u = cleP(e.a), v = cleP(e.b), sf = suffixe(e.mode);
+    if (out.has(u + "|" + v + sf) && out.get(u + "|" + v + sf).__rails) continue;
+    const c = rails.chemin(e.a, e.b, { grandeVitesse: e.mode === "g" });
     if (!c) continue;
     c.__rails = true;
-    out.set(u + "|" + v, c);
-    out.set(v + "|" + u, Object.assign([...c].reverse(), { __rails: true }));
+    out.set(u + "|" + v + sf, c);
+    out.set(v + "|" + u + sf, Object.assign([...c].reverse(), { __rails: true }));
   }
   return out;
 }
@@ -128,21 +138,21 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false }) {
   /* décalage parallèle quand plusieurs compagnies partagent une arête */
   const parPaire = new Map();
   for (const a of r.aretes) {
-    const k = [a.a, a.b].map((p) => p.join(",")).join("|");
+    const k = [a.a, a.b].map((p) => p.join(",")).join("|") + suffixe(a.mode);
     if (!parPaire.has(k)) parPaire.set(k, []);
     parPaire.get(k).push(a);
   }
   let lignes = "";
   for (const liste of parPaire.values())
     liste.forEach((a, i) => {
-      const chemin = r.chemins.get(cleP(a.a) + "|" + cleP(a.b)) || [a.a, a.b];
+      const chemin = r.chemins.get(cleP(a.a) + "|" + cleP(a.b) + suffixe(a.mode)) || r.chemins.get(cleP(a.a) + "|" + cleP(a.b)) || [a.a, a.b];
       const pp = chemin.map((p) => f(p));
       const [x1, y1] = pp[0], [x2, y2] = pp[pp.length - 1];
       const dx = x2 - x1, dy = y2 - y1, l = Math.hypot(dx, dy) || 1;
       const o = (i - (liste.length - 1) / 2) * 4;
       const nx = (-dy / l) * o, ny = (dx / l) * o;
       const d = pp.map(([x, y], j) => (j ? "L" : "M") + (x + nx).toFixed(1) + " " + (y + ny).toFixed(1)).join("");
-      lignes += `<path d="${d}" fill="none" stroke="${esc(a.cie.couleur)}" stroke-width="${Math.min(5, 2 + Math.log2(1 + a.n) * 0.5)}" stroke-linecap="round" stroke-linejoin="round" opacity="${tamise ? 0.28 : 0.9}"/>`;
+      lignes += `<path d="${d}" fill="none" stroke="${esc(a.cie.couleur)}" stroke-width="${Math.min(5, 2 + Math.log2(1 + a.n) * 0.5)}" stroke-linecap="round" stroke-linejoin="round"${a.mode === "g" ? ' stroke-dasharray="14 7"' : ""} opacity="${tamise ? 0.28 : 0.9}"/>`;
     });
   /* gares, étiquettes des principales sans chevauchement */
   const gs = [...r.gares.values()].sort((a, b) => b.n - a.n);
@@ -166,7 +176,8 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false }) {
     const pa = gp(t.precedent, null), ps = gp(t.suivant, pa);
     const base = pa || ps, cible = ps || pa;
     if (!base) return;
-    const chemin = (pa && ps && r.chemins.get(cleP(pa) + "|" + cleP(ps))) || [base, cible];
+    const sf = suffixe(modeTroncon(pa, ps, t.precedent.d, t.suivant.a));
+    const chemin = (pa && ps && (r.chemins.get(cleP(pa) + "|" + cleP(ps) + sf) || r.chemins.get(cleP(pa) + "|" + cleP(ps)))) || [base, cible];
     const pp = chemin.map((p) => f(p));
     const long = [];
     let total = 0;
@@ -199,6 +210,7 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false }) {
     }
   }
   marqueurs = cercles + `<g fill="#F2B544" font-size="11" font-weight="800" stroke="#14171c" stroke-width="3" paint-order="stroke">${textes}</g>`;
+  if (r.aretes.some((a) => a.mode === "g")) legende = legende.concat([{ couleur: "#8A8F98", texte: "tireté : ligne à grande vitesse (LGV)" }]);
   const lg = legende
     .map((l, i) => `<g transform="translate(36,${H - 30 - (legende.length - 1 - i) * 22})"><rect width="22" height="8" rx="4" fill="${esc(l.couleur)}" y="-8"/><text x="32" y="0">${esc(l.texte)}</text></g>`)
     .join("");
@@ -249,4 +261,24 @@ async function rendreEnLigne(d, trains, { compagnie = null, now } = {}) {
   return { png: await png(s), sansPosition: r.sansPosition };
 }
 
-module.exports = { reseau, rendreReseau, rendreEnLigne, projection, tracerChemins };
+/* Parcours d'un train : distance le long des voies, avec les tronçons LGV repérés, et la distance qu'ils auraient
+   par la ligne classique → { km, kmClassique, lgv } ou null si une gare est inconnue. */
+function parcours(c) {
+  let km = 0, kmClassique = 0, lgv = false, prec = null;
+  for (const a of c.arrets) {
+    const p = coordonnees(a.gare, prec ? prec.p : null);
+    if (!p) return null;
+    if (prec && prec.cle !== a.cle) {
+      const mode = modeTroncon(prec.p, p, prec.t, a.arr ?? a.dep);
+      const droit = rails.km(prec.p[0], prec.p[1], p[0], p[1]);
+      const long = (m) => { const ch = rails.chemin(prec.p, p, { grandeVitesse: m === "g" }); return ch ? rails.longueur(ch) : droit * 1.15; };
+      const l = long(mode);
+      km += l;
+      if (mode === "g") { lgv = true; kmClassique += long(""); } else kmClassique += l;
+    }
+    prec = { cle: a.cle, p, t: a.dep ?? a.arr };
+  }
+  return km ? { km: Math.round(km), kmClassique: Math.round(kmClassique), lgv } : null;
+}
+
+module.exports = { reseau, rendreReseau, rendreEnLigne, projection, tracerChemins, parcours, modeTroncon };

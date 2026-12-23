@@ -167,3 +167,19 @@ test("quais : une gare hors liste SNCF reçoit une estimation étiquetée, propo
   assert.ok(+n >= 1 && +n <= grande.voies_quai);
   d.estimerVoies([]); /* ne pas polluer les autres tests */
 });
+
+test("rails : Paris-Est → Strasbourg est plus court par la LGV que par la ligne classique", () => {
+  const rails = require("../src/rails");
+  const PE = [48.8788, 2.3592], SXB = [48.5853, 7.7339];
+  const lgv = rails.longueur(rails.chemin(PE, SXB, { grandeVitesse: true }));
+  const classique = rails.longueur(rails.chemin(PE, SXB, { grandeVitesse: false }));
+  assert.ok(lgv < classique - 20, `LGV ${Math.round(lgv)} km, classique ${Math.round(classique)} km`);
+});
+
+test("carte : modeTroncon repère un tronçon rapide de plus de 60 km comme LGV", () => {
+  const { modeTroncon } = require("../src/carte");
+  const PE = [48.8788, 2.3592], SXB = [48.5853, 7.7339];
+  assert.strictEqual(modeTroncon(PE, SXB, 480, 590), "g"); /* 1 h 50 */
+  assert.strictEqual(modeTroncon(PE, SXB, 480, 780), ""); /* 5 h */
+  assert.strictEqual(modeTroncon([48.0, 2.0], [48.2, 2.0], 0, 5), ""); /* < 60 km */
+});

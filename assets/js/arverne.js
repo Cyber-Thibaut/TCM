@@ -205,9 +205,8 @@
   ARV.chargerVoies = () =>
     (cache.voies =
       cache.voies ||
-      json("/data/arverne/voies.json")
-        .then((v) => (V = v.voies || {}))
-        .catch(() => V));
+      /* voies.json (OSM, prioritaire) complété par voies-ne.json (Natural Earth, paires sans tracé OSM) */
+      Promise.all([json("/data/arverne/voies.json").catch(() => ({})), json("/data/arverne/voies-ne.json").catch(() => ({}))]).then(([osm, ne]) => (V = Object.assign({}, ne.voies || {}, osm.voies || {}))));
   const mesure = (a, b) => {
     const k = Math.PI / 180;
     return 6371000 * Math.hypot((b[1] - a[1]) * k * Math.cos(((a[0] + b[0]) / 2) * k), (b[0] - a[0]) * k);

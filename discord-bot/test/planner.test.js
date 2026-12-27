@@ -65,7 +65,7 @@ test("voies à quai : voie configurée gardée si elle existe, sinon voie plausi
   process.env.DEMO = "1";
   const data = require("../src/data");
   /* voie configurée et existante : conservée */
-  assert.strictEqual(data.voie("Brioude", { axe: 3, sens: "vers_clermont", numero: "2302" }), "1");
+  assert.strictEqual(data.voie("Brioude", { axe: 3, sens: "vers_clermont", numero: "2302", compagnie: { nom: "Arverne" } }), "1");
   const v = data.voie("Clermont-Ferrand", { axe: 1, sens: "depuis_clermont", numero: "1101" });
   assert.ok(+v >= 1 && +v <= 8);
   assert.match(data.infosQuais("Clermont-Ferrand"), /8 voies à quai · 4 quais · quai max 498 m/);

@@ -44,7 +44,7 @@ module.exports = {
         value: r.correspondances
           .slice(0, 4)
           .map((x) => {
-            const v = data.voie(gare, x.c);
+            const v = data.voie(gare, x.c, d);
             return `➜ **${hhmm(x.heure)}** ${lib(x.c)} vers ${x.contre.gare} · ${x.attente} min${v ? ` · voie ${v}` : ""}`;
           })
           .join("\n")

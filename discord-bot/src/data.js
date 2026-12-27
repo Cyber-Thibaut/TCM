@@ -126,6 +126,7 @@ function variantesNom(nom) {
   ajouter(base);
   ajouter(base.replace(/\bhbf\b/g, "hauptbahnhof"));
   ajouter(base.replace(/\b(main|am main)\b/g, "").trim());
+  ajouter(base.replace(/\b(am|im|an der|an|bei) /g, "").trim()); /* « Freiburg am Breisgau Hbf » → « freiburg breisgau hbf » (OSM : « Freiburg (Breisgau) Hbf ») */
   const sans = mots.filter((m) => m !== "aeroport");
   for (let n = mots.length - 1; n >= 1; n--) ajouter(mots.slice(0, n).join(" ")); /* préfixes : « berlin hbf lehrter » → « berlin hbf » */
   for (let d = 1; d < mots.length; d++) ajouter(mots.slice(d).join(" ")); /* suffixes : « bruxelles aeroport zaventem » → « zaventem » */
@@ -157,7 +158,31 @@ function coordonnees(nom, ref = null) {
     if (liste && liste.length) { const r = choisir(liste, pays, ref); if (r) return r; }
   }
   for (const c of cles) if (coordsExtra.has(c)) return coordsExtra.get(c);
+  /* dernier recours (avec une gare voisine du même train) : nom OSM suivi d'un complément (« Müllheim (Baden) », « Lahr (Schwarzw) »,
+     « Biberach (Baden) »), on prend le plus proche de la gare voisine, à moins de 3° */
+  if (ref) {
+    const suf = prefixesEurope();
+    for (const c of cles.slice(0, 3)) {
+      const liste = (suf.get(c) || []).filter((x) => distance2(x, ref) < 9);
+      if (liste.length) { const r = choisir(liste, pays, ref); if (r) return r; }
+    }
+  }
   return null;
+}
+let prefixes = null;
+function prefixesEurope() {
+  if (prefixes) return prefixes;
+  const eu = lireEurope().gares;
+  prefixes = new Map();
+  for (const [k, liste] of eu) {
+    const m = k.lastIndexOf(" ");
+    if (m < 4) continue;
+    const base = k.slice(0, m);
+    if (eu.has(base)) continue;
+    if (!prefixes.has(base)) prefixes.set(base, []);
+    prefixes.get(base).push(...liste);
+  }
+  return prefixes;
 }
 
 /* « sûre » = position du jeu (manuelle ou OSM) ou de gares.json / liste SNCF ; sinon approximative (liste européenne, variantes) */

@@ -29,14 +29,23 @@ module.exports = {
         return i.editReply({ embeds: [e.setDescription(`**${saisie.trim().toUpperCase()}** : ${noms.join(" · ")}`)] });
       }
     }
+    if (/^[A-Za-z]{3}$/.test(saisie.trim())) {
+      const tg = iata.parTrigramme(saisie);
+      if (tg.length) {
+        const noms = tg.map((k) => data.nomsDeGares(d).find((n) => cleGare(n) === k) || k);
+        return i.editReply({ embeds: [e.setDescription(`Trigramme SNCF **${saisie.trim().toUpperCase()}** : ${noms.join(" · ")}`)] });
+      }
+    }
     const gare = data.trouverGare(d, saisie);
     if (!gare) return i.editReply("Gare introuvable. Commencez à taper son nom pour voir les suggestions.");
     const r = iata.code(gare);
-    if (!r) return i.editReply({ embeds: [e.setDescription(`**${gare}** : **aucun code AITA connu** (ni dans OpenStreetMap ni dans Wikidata ; beaucoup de gares n'en ont pas).`)] });
+    const t = iata.trigramme(gare);
+    const ligneT = t ? `\nTrigramme SNCF : **${t}** (code interne SNCF, pas un code AITA)` : "";
+    if (!r) return i.editReply({ embeds: [e.setDescription(`**${gare}** : **aucun code AITA connu** (ni dans OpenStreetMap ni dans Wikidata ; beaucoup de gares n'en ont pas).${ligneT}`).setFooter({ text: t ? "Trigramme : open data SNCF Gares & Connexions" : "Sources : OpenStreetMap, Wikidata" })] });
     let txt = `**${gare}** : **${r.code}**`;
     if (r.aeroport) txt += `\n⚠️ Ce code est celui de l'aéroport voisin, pas un code de gare.`;
     if (r.autre) txt += `\n⚠️ Désaccord : ${r.source} donne **${r.code}**, ${r.autre.source} donne **${r.autre.code}**.`;
-    e.setDescription(txt).setFooter({ text: r.source === "OpenStreetMap" ? "Source : © contributeurs OpenStreetMap (ODbL)" : r.source === "Wikidata" ? "Source : Wikidata (CC0)" : "Source : saisie manuelle" });
+    e.setDescription(txt + ligneT).setFooter({ text: (r.source === "OpenStreetMap" ? "Code AITA : © contributeurs OpenStreetMap (ODbL)" : r.source === "Wikidata" ? "Code AITA : Wikidata (CC0)" : "Code AITA : saisie manuelle") + (t ? " · trigramme : open data SNCF" : "") });
     return i.editReply({ embeds: [e] });
   },
 };

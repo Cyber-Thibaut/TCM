@@ -10,6 +10,7 @@ const iata = lire("iata.json") || {};
 const parUic = iata.uic || {};
 const parNom = { ...(iata.noms || {}) };
 /* codes saisis à la main (data/iata-extra.json : nom de gare → code), prioritaires */
+const tri = lire("trigrammes-sncf.json") || {};
 const osm = lire("iata-osm.json") || {};
 const aeroports = new Set(osm.aeroports || []);
 const extra = lire("iata-extra.json") || {};
@@ -40,6 +41,14 @@ function code(nom) {
   return r;
 }
 
+/* Trigramme SNCF (code interne à 3 lettres, pas un code AITA) ; noms du jeu écrits autrement par la SNCF */
+const ALIAS_TRI = { "paris nord": "paris gare du nord" };
+function trigramme(nom) {
+  const k0 = cleGare(nom), k = ALIAS_TRI[k0] || k0;
+  const j = jeu[k0];
+  return (j && j[3] && (tri.uic || {})[j[3]]) || (tri.noms || {})[k] || null;
+}
+
 /* Gares dont le code commence par / contient le texte (ex. recherche inverse « XPG ») */
 function parCode(texte) {
   const c = String(texte || "").trim().toUpperCase();
@@ -51,4 +60,15 @@ function parCode(texte) {
 }
 
 const nombre = () => new Set([...Object.values(parUic), ...Object.values(parNom), ...Object.values(parExtra), ...Object.values(osm.uic || {}), ...Object.values(osm.noms || {})]).size;
-module.exports = { code, parCode, nombre };
+/* recherche inverse d'un trigramme → clés de gares du jeu */
+function parTrigramme(texte) {
+  const c = String(texte || "").trim().toUpperCase();
+  if (!/^[A-Z]{3}$/.test(c)) return [];
+  const out = [];
+  for (const [u, v] of Object.entries(tri.uic || {})) if (v === c) for (const [k, g] of Object.entries(jeu)) if (g[3] === u && !out.includes(k)) out.push(k);
+  const inverse = Object.fromEntries(Object.entries(ALIAS_TRI).map(([a, b]) => [b, a]));
+  for (const [k, v] of Object.entries(tri.noms || {})) { const n = inverse[k] || k; if (v === c && !out.includes(n)) out.push(n); }
+  return out;
+}
+
+module.exports = { code, trigramme, parTrigramme, parCode, nombre };

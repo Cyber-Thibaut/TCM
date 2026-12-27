@@ -201,3 +201,11 @@ test("iata : OpenStreetMap, désaccord Wikidata, aéroport et gare sans code", (
   assert.strictEqual(iata.code("Gare qui n'existe pas"), null);
   assert.ok(require("../data/iata-osm.json").aeroports.includes("FCO")); /* codes d'aéroports signalés */
 });
+
+test("iata : trigramme SNCF (code interne) et recherche inverse", () => {
+  const iata = require("../src/iata");
+  assert.strictEqual(iata.trigramme("Paris Nord"), "PNO");
+  assert.strictEqual(iata.trigramme("Lyon Part-Dieu"), "LYD");
+  assert.ok(iata.parTrigramme("pno").includes("paris nord"));
+  assert.strictEqual(iata.trigramme("Bruxelles-Midi"), null); /* gare étrangère : pas de trigramme SNCF */
+});

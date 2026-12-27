@@ -1,0 +1,22 @@
+{
+  "_doc": "Petites piques que le bot ajoute de temps en temps au-dessus de sa réponse (probabilité : PIQUES_PROBA dans .env, 0,1 par défaut, 0 pour couper). « generales » : pour tout le monde. « pour » : clé = identifiant Discord, nom d'utilisateur ou pseudo sur le serveur (minuscules, sans accent) → liste de piques réservées à cette personne. Modifiable sans toucher au code.",
+  "generales": [
+    "Tu sais que l'horaire est affiché sur le quai aussi, hein ?",
+    "Encore une recherche d'itinéraire ? Tu n'as pas un train à prendre ?",
+    "Je cherche, je cherche… contrairement à certains qui regardent juste la carte.",
+    "Les trains sont à l'heure, c'est ta ponctualité qui m'inquiète.",
+    "Toujours à demander au bot plutôt qu'à ouvrir le jeu, je vois.",
+    "Un jour tu liras l'affichage tout seul, j'y crois.",
+    "Rassure-toi, ce n'est pas le bot qui a raté ta correspondance.",
+    "Gare à toi : le prochain retard sera de ta faute.",
+    "Tu as vérifié le numéro de voie ? Non ? Typique.",
+    "Je suis un bot, pas un guichetier, mais je commence à compter tes visites."
+  ],
+  "pour": {
+    "feignasse": [
+      "Feignasse, comme son nom l'indique : même pas foutu d'ouvrir le jeu.",
+      "Le bot travaille pendant que Feignasse regarde, tout est normal.",
+      "Allez, un peu d'effort, Feignasse, la gare est à deux clics."
+    ]
+  }
+}

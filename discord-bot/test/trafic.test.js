@@ -189,3 +189,31 @@ test("carte : pas de LGV sans tracé LGV (Nevers → Clermont-Ferrand)", () => {
   const { modeTroncon } = require("../src/carte");
   assert.strictEqual(modeTroncon([46.9885, 3.1527], [45.7786, 3.1006], 0, 40), "");
 });
+
+test("iata : OpenStreetMap, désaccord Wikidata, aéroport et gare sans code", () => {
+  const iata = require("../src/iata");
+  assert.strictEqual(iata.code("Bruxelles-Midi").code, "ZYR");
+  assert.strictEqual(iata.code("Lyon Part-Dieu").code, "XYD");
+  assert.strictEqual(iata.code("Zürich HB").code, "ZLP"); /* Hauptbahnhof = HB */
+  const m = iata.code("Mannheim Hbf");
+  assert.ok(m.source === "OpenStreetMap" && m.autre && m.autre.source === "Wikidata" && m.autre.code !== m.code);
+  assert.ok(iata.parCode("zyr").length >= 1);
+  assert.strictEqual(iata.code("Gare qui n'existe pas"), null);
+  assert.ok(require("../data/iata-osm.json").aeroports.includes("FCO")); /* codes d'aéroports signalés */
+});
+
+test("iata : trigramme SNCF (code interne) et recherche inverse", () => {
+  const iata = require("../src/iata");
+  assert.strictEqual(iata.trigramme("Paris Nord"), "PNO");
+  assert.strictEqual(iata.trigramme("Lyon Part-Dieu"), "LYD");
+  assert.ok(iata.parTrigramme("pno").includes("paris nord"));
+  assert.strictEqual(iata.trigramme("Bruxelles-Midi"), null); /* gare étrangère : pas de trigramme SNCF */
+});
+
+test("iata : code national d'une gare étrangère (OpenStreetMap)", () => {
+  const iata = require("../src/iata");
+  assert.deepStrictEqual(iata.codeNational("Bruxelles-Midi"), { code: "FBMZ", pays: "BE" }); /* railway:ref, pas le CRS BXS */
+  assert.strictEqual(iata.codeNational("Lyon Part-Dieu"), null); /* France : trigramme SNCF */
+  assert.strictEqual(iata.codeNational("Mannheim Hbf").code, "RM");
+  assert.strictEqual(iata.codeNational("Gare qui n'existe pas"), null);
+});

@@ -1,0 +1,4 @@
+[out:csv(::lat, ::lon, name, "name:fr", "name:nl", "name:de", alt_name, official_name, uic_ref, "railway:ref", "ref:crs", railway; true)][timeout:180];
+area["ISO3166-1"="IT"]["admin_level"="2"]->.z;
+nwr(area.z)[railway~"^(station|halt)$"][name~"^(Arquata Scrivia|Avigliana|Bardonecchia|Bianzè|Bordighera|Brescia|Bressana-Bottarone|Bressana|Bottarone|Bussoleno|Castelrosso|Chivasso|Cogoleto|Desenzano del Garda-Sirmione|Desenzano del Garda|Sirmione|Finale Ligure Marina|Genova Brignole|Genova Piazza Principe|Genova Pra|Genova Sampierdarena|Genova Sestri Ponente Aeroporto|Genova Voltri|Laigueglia|Melzo|Milano Centrale|Milano Certosa|Milano Lambrate|Milano Porta Garibaldi|Milano Rogoredo|Novara|Pavia|Peschiera del Garda|Rezzato|Rho|Rho Fiera|Ronco Scrivia|Rovato|Santhià|Savona|Segrate|Settimo|Sommacampagna-Sona|Sommacampagna|Sona|Torino Porta Nuova|Torino Porta Susa|Torino Stura|Tortona|Treviglio Centrale|Ventimiglia|Vercelli|Verona Porta Nuova|Voghera)$",i];
+out center;

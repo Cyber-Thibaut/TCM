@@ -209,3 +209,11 @@ test("iata : trigramme SNCF (code interne) et recherche inverse", () => {
   assert.ok(iata.parTrigramme("pno").includes("paris nord"));
   assert.strictEqual(iata.trigramme("Bruxelles-Midi"), null); /* gare étrangère : pas de trigramme SNCF */
 });
+
+test("iata : code national d'une gare étrangère (OpenStreetMap)", () => {
+  const iata = require("../src/iata");
+  assert.deepStrictEqual(iata.codeNational("Bruxelles-Midi"), { code: "FBMZ", pays: "BE" }); /* railway:ref, pas le CRS BXS */
+  assert.strictEqual(iata.codeNational("Lyon Part-Dieu"), null); /* France : trigramme SNCF */
+  assert.strictEqual(iata.codeNational("Mannheim Hbf").code, "RM");
+  assert.strictEqual(iata.codeNational("Gare qui n'existe pas"), null);
+});

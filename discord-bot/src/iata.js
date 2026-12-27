@@ -11,6 +11,7 @@ const parUic = iata.uic || {};
 const parNom = { ...(iata.noms || {}) };
 /* codes saisis à la main (data/iata-extra.json : nom de gare → code), prioritaires */
 const tri = lire("trigrammes-sncf.json") || {};
+const nat = lire("codes-nationaux.json") || {};
 const osm = lire("iata-osm.json") || {};
 const aeroports = new Set(osm.aeroports || []);
 const extra = lire("iata-extra.json") || {};
@@ -49,6 +50,13 @@ function trigramme(nom) {
   return (j && j[3] && (tri.uic || {})[j[3]]) || (tri.noms || {})[k] || null;
 }
 
+/* Code national d'une gare étrangère (OpenStreetMap : DS100, NS, Infrabel, CRS…) → { code, pays } ou null */
+function codeNational(nom) {
+  const k0 = cleGare(nom), j = jeu[k0];
+  const v = (j && j[3] && (nat.uic || {})[j[3]]) || (nat.noms || {})[ALIAS[k0] || k0];
+  return v ? { code: v[0], pays: v[1] } : null;
+}
+
 /* Gares dont le code commence par / contient le texte (ex. recherche inverse « XPG ») */
 function parCode(texte) {
   const c = String(texte || "").trim().toUpperCase();
@@ -71,4 +79,4 @@ function parTrigramme(texte) {
   return out;
 }
 
-module.exports = { code, trigramme, parTrigramme, parCode, nombre };
+module.exports = { code, trigramme, codeNational, parTrigramme, parCode, nombre };

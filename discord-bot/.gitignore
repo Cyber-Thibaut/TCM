@@ -4,3 +4,6 @@ node_modules/
 # direct.json (salons suivis par /direct)
 direct.json
 exports-osm/
+
+# codes nationaux récupérés en local (scripts/lancer-codes.js)
+data/codes-nationaux.local.json

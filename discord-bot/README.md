@@ -8,8 +8,8 @@ Bot Discord (Node.js, discord.js v14, commandes slash) qui rassemble les compagn
 | `/itineraire depart:… arrivee:… [heure]` | Recherche de trajet **mêlant toutes les compagnies**, avec correspondances (temps mini par gare, liaisons à pied). Jusqu'à 3 propositions. Affiche aussi le **prix** du trajet (2de et 1re), calculé comme sur le site : prorata du temps de trajet par tronçon, minimum 2,50 €, somme des tronçons. |
 | `/correspondances gare:… [attente] [meme_compagnie]` | Pour chaque arrivée à une gare, les départs atteignables d'une **autre compagnie** (temps mini de correspondance respecté), avec voie. |
 | `/retards [compagnie] [minutes]` | Trains en retard en ce moment, avec ponctualité par compagnie. |
-| `/en-ligne [compagnie]` | Trains en circulation, **placés sur une carte** (position interpolée entre deux gares, contour rouge si retard). |
-| `/carte [compagnie]` | Carte du réseau : liaisons par compagnie, gares principales nommées. |
+| `/en-ligne [compagnie] [region]` | Trains en circulation, **placés sur une carte** (position interpolée entre deux gares, contour rouge si retard). `region` zoome sur une région (voir `/carte`). |
+| `/carte [compagnie] [region]` | Carte du réseau : liaisons par compagnie, gares principales nommées. `region` (liste de choix : régions françaises, Belgique, Pays-Bas, Luxembourg, Allemagne, Suisse, Autriche, Italie du nord, Espagne, Royaume-Uni) ne garde que les gares de la région et recadre dessus ; les liaisons qui en sortent sont coupées au cadre. Les régions sont des rectangles approximatifs (`REGIONS` dans `src/carte.js`). |
 | `/flotte [compagnie]` | Matériel roulant (`getCompanyEngines`) : modèles, quantités et **galerie d'images**. L'image est celle que l'API renvoie pour la compagnie : la **livrée personnalisée** (`…/matos/co<id>/<n>.png`) quand elle existe, sinon l'image du jeu (`…/matos/<n>.png`) ; les livrées perso sont repérées par un badge. |
 | `/train numero:1101` | Fiche d'un train : arrêts, matériel, prix. |
 | `/compagnie [compagnie]` | Fiche d'une compagnie : trains au programme, en ligne, retards, gares desservies, terminus fréquents, flotte. |

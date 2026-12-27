@@ -231,3 +231,16 @@ test("voies : deux trains simultanés n'ont pas la même voie, la voie configur�
   assert.strictEqual(new Set(simultanes).size, 4, simultanes.join(","));
   assert.ok(/^\d+$/.test(v("r1"))); /* autre compagnie : voie numérotée */
 });
+
+test("carte : une région ne garde que ses gares et les liaisons qui y entrent", () => {
+  const { reseau, REGIONS } = require("../src/carte");
+  const { cleGare } = require("../src/temps");
+  const mk = (id, gares) => ({ id, numero: id, compagnie: { id: "a", nom: "A", couleur: "#c8461c" }, arrets: gares.map(([g, t]) => ({ gare: g, cle: cleGare(g), arr: t, dep: t })) });
+  const d = { circulations: [mk("1", [["Rennes", 0], ["Paris Montparnasse", 120]]), mk("2", [["Lyon Part-Dieu", 0], ["Marseille St Charles", 100]])], compagnies: [] };
+  const tout = reseau(d, {});
+  const bretagne = reseau(d, { region: "bretagne" });
+  assert.ok(tout.gares.size >= 4 && tout.aretes.length === 2);
+  assert.deepStrictEqual([...bretagne.gares.values()].map((g) => g.nom), ["Rennes"]);
+  assert.strictEqual(bretagne.aretes.length, 1); /* Rennes → Paris entre dans la région, Lyon → Marseille non */
+  assert.ok(Object.keys(REGIONS).length <= 25); /* limite des choix Discord */
+});

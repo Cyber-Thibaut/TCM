@@ -16,6 +16,11 @@ module.exports = {
       o.setName("compagnie").setDescription("Limiter à une compagnie");
       for (const c of config.compagnies) o.addChoices({ name: c.nom, value: c.id });
       return o;
+    })
+    .addStringOption((o) => {
+      o.setName("region").setDescription("Limiter à une région ou un pays (carte zoomée)");
+      for (const [id, r] of Object.entries(carte.REGIONS)) o.addChoices({ name: r.nom, value: id });
+      return o;
     }),
 
   async execute(i) {
@@ -23,9 +28,10 @@ module.exports = {
     const d = await data.charger();
     const now = maintenant();
     const cie = i.options.getString("compagnie");
-    const trains = trafic.enLigne(d, now, { compagnie: cie });
-    if (!trains.length) return i.editReply("Aucun train en circulation pour le moment.");
-    const { png, sansPosition } = await carte.rendreEnLigne(d, trains, { compagnie: cie, now });
+    const region = i.options.getString("region");
+    const trains = carte.trainsDeRegion(trafic.enLigne(d, now, { compagnie: cie }), region);
+    if (!trains.length) return i.editReply(region ? `Aucun train en circulation dans cette région (${carte.REGIONS[region].nom}).` : "Aucun train en circulation pour le moment.");
+    const { png, sansPosition } = await carte.rendreEnLigne(d, trains, { compagnie: cie, region, now });
     const e = new EmbedBuilder().setColor(0xc8461c).setTitle("Trains en ligne").setImage("attachment://en-ligne.png");
     const nGare = trains.filter((t) => t.aQuai).length;
     e.setDescription(

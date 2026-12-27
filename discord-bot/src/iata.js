@@ -10,18 +10,34 @@ const iata = lire("iata.json") || {};
 const parUic = iata.uic || {};
 const parNom = { ...(iata.noms || {}) };
 /* codes saisis à la main (data/iata-extra.json : nom de gare → code), prioritaires */
+const osm = lire("iata-osm.json") || {};
+const aeroports = new Set(osm.aeroports || []);
 const extra = lire("iata-extra.json") || {};
 const parExtra = Object.fromEntries(Object.entries(extra).filter(([k]) => k[0] !== "_").map(([k, v]) => [cleGare(k), String(v).toUpperCase()]));
 const jeu = (lire("gares-jeu.json") || {}).gares || {};
 
-/* → { code, source } ou null */
+/* Cherche dans une source (index par UIC puis par nom) */
+function chercher(k, j, uic, noms) {
+  if (j && j[3] && uic[j[3]]) return uic[j[3]];
+  return noms[k] || null;
+}
+
+/* → { code, source, aeroport?, autre? } ou null. Ordre : saisie manuelle, OpenStreetMap, Wikidata ;
+   `autre` = code différent donné par l'autre source (désaccord à signaler). */
+/* noms du jeu qui désignent une gare écrite autrement dans OpenStreetMap */
+const ALIAS = { "bale cff sncf": "basel sbb", "berlin hbf lehrter": "berlin hbf" };
 function code(nom) {
-  const k = cleGare(nom);
-  if (parExtra[k]) return { code: parExtra[k], via: "manuel" };
-  const j = jeu[k];
-  if (j && j[3] && parUic[j[3]]) return { code: parUic[j[3]], via: "uic" };
-  if (parNom[k]) return { code: parNom[k], via: "nom" };
-  return null;
+  const k0 = cleGare(nom);
+  const k = ALIAS[k0] || k0;
+  if (parExtra[k]) return { code: parExtra[k], source: "manuel", aeroport: aeroports.has(parExtra[k]) };
+  const j = jeu[k0];
+  const o = chercher(k, j, osm.uic || {}, osm.noms || {});
+  const w = chercher(k, j, parUic, parNom);
+  const c = o || w;
+  if (!c) return null;
+  const r = { code: c, source: o ? "OpenStreetMap" : "Wikidata", aeroport: aeroports.has(c) };
+  if (o && w && o !== w) r.autre = { code: w, source: "Wikidata" };
+  return r;
 }
 
 /* Gares dont le code commence par / contient le texte (ex. recherche inverse « XPG ») */
@@ -29,10 +45,10 @@ function parCode(texte) {
   const c = String(texte || "").trim().toUpperCase();
   if (!/^[A-Z]{3}$/.test(c)) return [];
   const out = [];
-  for (const [u, v] of Object.entries(parUic)) if (v === c) for (const [k, g] of Object.entries(jeu)) if (g[3] === u) out.push(k);
-  for (const [k, v] of Object.entries({ ...parNom, ...parExtra })) if (v === c && !out.includes(k)) out.push(k);
+  for (const [u, v] of Object.entries({ ...parUic, ...(osm.uic || {}) })) if (v === c) for (const [k, g] of Object.entries(jeu)) if (g[3] === u && !out.includes(k)) out.push(k);
+  for (const [k, v] of Object.entries({ ...parNom, ...(osm.noms || {}), ...parExtra })) if (v === c && !out.includes(k)) out.push(k);
   return out;
 }
 
-const nombre = () => new Set([...Object.values(parUic), ...Object.values(parNom), ...Object.values(parExtra)]).size;
+const nombre = () => new Set([...Object.values(parUic), ...Object.values(parNom), ...Object.values(parExtra), ...Object.values(osm.uic || {}), ...Object.values(osm.noms || {})]).size;
 module.exports = { code, parCode, nombre };

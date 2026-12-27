@@ -32,8 +32,11 @@ module.exports = {
     const gare = data.trouverGare(d, saisie);
     if (!gare) return i.editReply("Gare introuvable. Commencez à taper son nom pour voir les suggestions.");
     const r = iata.code(gare);
-    if (!r) return i.editReply({ embeds: [e.setDescription(`**${gare}** : pas de code AITA connu (beaucoup de petites gares n'en ont pas).`)] });
-    e.setDescription(`**${gare}** : **${r.code}**`).setFooter({ text: "Source : Wikidata" });
+    if (!r) return i.editReply({ embeds: [e.setDescription(`**${gare}** : **aucun code AITA connu** (ni dans OpenStreetMap ni dans Wikidata ; beaucoup de gares n'en ont pas).`)] });
+    let txt = `**${gare}** : **${r.code}**`;
+    if (r.aeroport) txt += `\n⚠️ Ce code est celui de l'aéroport voisin, pas un code de gare.`;
+    if (r.autre) txt += `\n⚠️ Désaccord : ${r.source} donne **${r.code}**, ${r.autre.source} donne **${r.autre.code}**.`;
+    e.setDescription(txt).setFooter({ text: r.source === "OpenStreetMap" ? "Source : © contributeurs OpenStreetMap (ODbL)" : r.source === "Wikidata" ? "Source : Wikidata (CC0)" : "Source : saisie manuelle" });
     return i.editReply({ embeds: [e] });
   },
 };

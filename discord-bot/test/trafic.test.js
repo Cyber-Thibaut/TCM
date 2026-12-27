@@ -190,9 +190,14 @@ test("carte : pas de LGV sans tracé LGV (Nevers → Clermont-Ferrand)", () => {
   assert.strictEqual(modeTroncon([46.9885, 3.1527], [45.7786, 3.1006], 0, 40), "");
 });
 
-test("iata : code par UIC (Bruxelles-Midi) et recherche inverse", () => {
+test("iata : OpenStreetMap, désaccord Wikidata, aéroport et gare sans code", () => {
   const iata = require("../src/iata");
   assert.strictEqual(iata.code("Bruxelles-Midi").code, "ZYR");
+  assert.strictEqual(iata.code("Lyon Part-Dieu").code, "XYD");
+  assert.strictEqual(iata.code("Zürich HB").code, "ZLP"); /* Hauptbahnhof = HB */
+  const m = iata.code("Mannheim Hbf");
+  assert.ok(m.source === "OpenStreetMap" && m.autre && m.autre.source === "Wikidata" && m.autre.code !== m.code);
   assert.ok(iata.parCode("zyr").length >= 1);
   assert.strictEqual(iata.code("Gare qui n'existe pas"), null);
+  assert.ok(require("../data/iata-osm.json").aeroports.includes("FCO")); /* codes d'aéroports signalés */
 });

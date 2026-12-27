@@ -16,8 +16,8 @@ function position(c, t) {
   const premier = st[0].d, dernier = st[st.length - 1].a;
   const enHoraire = x >= premier && x <= dernier;
   if (!enHoraire && !c.en_circulation) return null;
-  if (x < premier) return { precedent: st[0], suivant: st[0], avance: 0, aQuai: true, theorique: false };
-  if (x >= dernier) return { precedent: st[st.length - 1], suivant: st[st.length - 1], avance: 1, aQuai: true, theorique: false };
+  if (x < premier) return { precedent: st[0], suivant: st[0], avance: 0, aQuai: true, theorique: false, attente: "depart", heure: st[0].d };
+  if (x >= dernier) return { precedent: st[st.length - 1], suivant: st[st.length - 1], avance: 1, aQuai: true, theorique: false, attente: "arrive", heure: dernier };
   for (let k = 0; k < st.length; k++) {
     const s = st[k];
     if (x >= s.a && x <= s.d) return { precedent: s, suivant: st[k + 1] || s, avance: 0, aQuai: true, theorique: !c.en_circulation };

@@ -4,6 +4,7 @@ const { hhmm, maintenant } = require("./temps");
 const { cleGare } = require("./temps");
 const { voie, fiche, infosQuais } = require("./data");
 const { capture } = require("./browser");
+const { position } = require("./trafic");
 
 const GAMMES = { express: "Express", regio: "Régio", navette: "Navette", nuit: "Nuit", autre: "Train" };
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -29,7 +30,15 @@ function lignes(d, gare, mode, { n = 8, compagnie = null, depuis = maintenant() 
     out.push({ heure, reelle, retard, circ: c, arret: a, voie: voie(a.gare, c, d), contre: contre.gare, via: via.map((x) => x.gare), n: c.numero });
   }
   out.sort((x, y) => x.reelle - y.reelle);
-  return panacher(out, n);
+  /* un même train (compagnie + numéro + heure) peut exister aujourd'hui et demain : on ne garde que le premier */
+  const vus = new Set();
+  const uniques = out.filter((r) => {
+    const cle = `${r.circ.compagnie.id}|${r.n}|${Math.round(r.heure) % 1440}`;
+    if (vus.has(cle)) return false;
+    vus.add(cle);
+    return true;
+  });
+  return panacher(uniques, n);
 }
 
 /* Prend les n premiers trains, mais garantit à chaque compagnie présente à la gare au moins 2 lignes
@@ -57,11 +66,14 @@ function panacher(tous, n) {
 function html(gare, mode, rows, now) {
   const f = fiche(gare);
   const titre = mode === "departs" ? "Départs" : "Arrivées";
-  const corps = rows.length
+  const bientot = rows.length && rows[0].reelle > now + 60
+    ? `<div class="vide bientot">Aucun ${mode === "departs" ? "départ" : "arrivée"} dans l'heure · prochain${mode === "departs" ? "" : "e"} à ${hhmm(rows[0].reelle)}${rows[0].reelle >= 1440 ? " (demain)" : ""}</div>`
+    : "";
+  const corps = bientot + (rows.length
     ? rows
         .map((r) => {
           const via = r.via.length > 4 ? [...r.via.slice(0, 3), "…"] : r.via;
-          const etat = r.retard > 0 ? `<span class="retard">Retard ${r.retard} min</span>` : r.circ.en_circulation ? `<span class="ok">En route</span>` : "";
+          const etat = r.retard > 0 ? `<span class="retard">Retard ${r.retard} min</span>` : (() => { const p = r.circ.en_circulation && position(r.circ, now); return p && !p.attente ? `<span class="ok">En route</span>` : ""; })();
           return `<div class="ligne">
   <div class="heure">${r.arret.estime ? "≈" : ""}${hhmm(r.heure)}${r.retard > 0 ? `<small>${hhmm(r.reelle)}</small>` : r.heure >= 1440 ? "<small class=\"dem\">demain</small>" : ""}</div>
   <div class="dest"><b>${esc(r.contre)}</b><span>${esc(via.join(" · ")) || (mode === "departs" ? "Direct" : "")}</span></div>
@@ -71,7 +83,7 @@ function html(gare, mode, rows, now) {
 </div>`;
         })
         .join("")
-    : `<div class="vide">Aucun train prévu pour le moment</div>`;
+    : `<div class="vide">Aucun train prévu pour le moment</div>`);
   return `<!doctype html><html><head><meta charset="utf-8"><style>
 *{box-sizing:border-box;margin:0}
 body{width:1100px;background:#14171c;color:#E9E6E1;font-family:"Helvetica Neue",Arial,sans-serif}
@@ -93,6 +105,7 @@ body{width:1100px;background:#14171c;color:#E9E6E1;font-family:"Helvetica Neue",
 .voie{text-align:center}.voie small{display:block;font-size:11px;color:#8A8F98;text-transform:uppercase;letter-spacing:.14em}
 .voie b{display:inline-block;min-width:46px;padding:4px 10px;background:#E9E6E1;color:#14171c;font-size:28px;border-radius:6px 0 6px 0}
 .vide{padding:60px;text-align:center;font-size:24px;color:#8A8F98}
+.vide.bientot{padding:16px;font-size:20px;color:#e0a030;border-bottom:1px solid #2a2f38}
 .pied{padding:12px 32px;font-size:12px;color:#5d636d;letter-spacing:.06em}
 </style></head><body>
 <div class="tete"><h1>${esc(f.nom)}${[f.ville && f.ville !== f.nom ? f.ville : null, infosQuais(gare)].filter(Boolean).length ? `<small>${esc([f.ville && f.ville !== f.nom ? f.ville : null, infosQuais(gare)].filter(Boolean).join(" · "))}</small>` : ""}</h1><div style="display:flex;align-items:center"><div class="mode">${titre}</div><div class="horloge">${hhmm(now)}</div></div></div>

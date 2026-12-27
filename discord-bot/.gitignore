@@ -7,3 +7,6 @@ exports-osm/
 
 # codes nationaux récupérés en local (scripts/lancer-codes.js)
 data/codes-nationaux.local.json
+
+# piques personnalisées (voir README)
+data/piques.local.json

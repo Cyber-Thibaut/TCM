@@ -4,8 +4,17 @@ const fs = require("fs");
 const path = require("path");
 const { cleGare } = require("./temps");
 
+function lire(f) {
+  try { return JSON.parse(fs.readFileSync(path.join(__dirname, "../data", f), "utf8")); } catch { return {}; }
+}
+/* data/piques.json (dépôt) + data/piques.local.json (local, ignoré par Git) : les listes s'additionnent ;
+   "remplacer": true dans le fichier local ne garde que ses phrases. */
 function charger() {
-  try { return JSON.parse(fs.readFileSync(path.join(__dirname, "../data/piques.json"), "utf8")); } catch { return {}; }
+  const base = lire("piques.json"), loc = lire("piques.local.json");
+  if (loc.remplacer) return loc;
+  const pour = { ...(base.pour || {}) };
+  for (const [k, l] of Object.entries(loc.pour || {})) pour[k] = [...(pour[k] || []), ...l];
+  return { generales: [...(base.generales || []), ...(loc.generales || [])], pour };
 }
 const choisir = (l) => (Array.isArray(l) && l.length ? l[Math.floor(Math.random() * l.length)] : null);
 

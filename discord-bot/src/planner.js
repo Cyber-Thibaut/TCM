@@ -28,7 +28,7 @@ function creerPlanificateur(circulations, opts = {}) {
     if (!h.length) return [0];
     const debut = Math.min(...h), fin = Math.max(...h);
     const out = [];
-    for (let j = -3; j <= 3; j++) if (fin + j * 1440 >= depuis && debut + j * 1440 <= jusqua) out.push(j * 1440);
+    for (let j = -3; j <= 6; j++) if (fin + j * 1440 >= depuis && debut + j * 1440 <= jusqua) out.push(j * 1440);
     return out;
   };
   const decale = (c, d) => d ? { ...c, arrets: c.arrets.map((a) => ({ ...a, arr: a.arr == null ? a.arr : a.arr + d, dep: a.dep == null ? a.dep : a.dep + d })) } : c;

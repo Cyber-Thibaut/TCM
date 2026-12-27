@@ -1,5 +1,5 @@
 {
-  "_doc": "Petites piques que le bot ajoute de temps en temps au-dessus de sa réponse (probabilité : PIQUES_PROBA dans .env, 0,1 par défaut, 0 pour couper). « generales » : pour tout le monde. « pour » : clé = identifiant Discord, nom d'utilisateur ou pseudo sur le serveur (minuscules, sans accent) → liste de piques réservées à cette personne. Modifiable sans toucher au code.",
+  "_doc": "Petites piques que le bot ajoute au hasard à ses réponses, ou qu'il envoie seules à la place de la commande demandée (probabilités dans .env : PIQUES_PROBA, PIQUES_SEUL ; 0 pour couper). « generales » : pour tout le monde. « pour » : clé = identifiant Discord, nom d'utilisateur ou pseudo sur le serveur (minuscules, sans accent) → piques réservées à cette personne. Pour ajouter les tiennes sans conflit au git pull : data/piques.local.json (même format, ignoré par Git).",
   "generales": [
     "Tu sais que l'horaire est affiché sur le quai aussi, hein ?",
     "Encore une recherche d'itinéraire ? Tu n'as pas un train à prendre ?",
@@ -10,13 +10,74 @@
     "Rassure-toi, ce n'est pas le bot qui a raté ta correspondance.",
     "Gare à toi : le prochain retard sera de ta faute.",
     "Tu as vérifié le numéro de voie ? Non ? Typique.",
-    "Je suis un bot, pas un guichetier, mais je commence à compter tes visites."
+    "Je suis un bot, pas un guichetier, mais je commence à compter tes visites.",
+    "Ta mère t'a jamais dit de regarder avant de traverser les voies ?",
+    "Ce bot tourne sur un Raspberry Pi. Respecte-le, il travaille plus que toi.",
+    "Je ne dis pas que tu es nul en géographie, mais Nevers n'est pas en LGV.",
+    "Franchement, avec ta façon de planifier, même la SNCF te trouverait désorganisé.",
+    "Prochain arrêt : ta responsabilité.",
+    "Si tu m'appelles encore une fois, je fais grève.",
+    "Il paraît qu'il y a des gens qui lisent les panneaux. Des fous.",
+    "Tu veux pas plutôt aller poser un train sur la carte, au lieu de me déranger ?",
+    "Départ imminent de ma patience.",
+    "J'ai déjà répondu à cette question hier. Ou c'était toi ? Je ne sais plus, vous vous ressemblez tous.",
+    "Fun fact : le train n'attend pas, mais moi si. Alors dépêche-toi.",
+    "Un conseil : le quai, c'est là où on attend, pas là où on râle.",
+    "Je ne suis pas payé pour ça, mais je le fais quand même, par amour du rail.",
+    "Tu aurais dû partir plus tôt.",
+    "Voie 1, voie 2… tu as le choix, et tu choisis toujours la mauvaise.",
+    "Ton train est parti, mais ta question est restée.",
+    "Et si tu lisais la doc plutôt que de me spammer ?",
+    "Ça va, je ne juge pas tes horaires. Enfin, un peu.",
+    "C'est beau de voir quelqu'un d'aussi confiant face à une correspondance de 4 minutes.",
+    "À la prochaine gare, descendez. Ou pas. Je m'en fiche, je suis un bot.",
+    "Tu crois que les trains se conduisent tout seuls ? Ah, non, c'est vrai, dans le jeu si.",
+    "On m'a dit que tu avais une belle collection de retards.",
+    "Attention, un voyageur sans billet vient d'utiliser une commande.",
+    "Pas de panique, c'est juste un retard de 3 h 40.",
+    "Mes circuits sont chauds, mais ta patience est plus courte que la ligne Nevers–Clermont.",
+    "Si tu continues je t'envoie sur la ligne de la Cerdagne, en aller simple.",
+    "Je ne suis pas ton guichet, je suis ton destin.",
+    "Le prochain train pour tes excuses part dans… jamais.",
+    "T'as déjà essayé d'éteindre et rallumer le réseau ?",
+    "Un bon conseil : change de métier, conducteur te va mal."
   ],
   "pour": {
-    "feignasse": [
+    "cyrihack21": [
       "Feignasse, comme son nom l'indique : même pas foutu d'ouvrir le jeu.",
       "Le bot travaille pendant que Feignasse regarde, tout est normal.",
-      "Allez, un peu d'effort, Feignasse, la gare est à deux clics."
+      "Allez, un peu d'effort, Feignasse, la gare est à deux clics.",
+      "Feignasse a encore demandé au bot de faire son boulot. Quelle surprise.",
+      "Même les trains de nuit dorment moins que toi, Feignasse.",
+      "Feignasse, il existe une fonction « chercher soi-même », tu devrais l'essayer."
+    ],
+    "mrrinbod": [
+      "Mrrinbod, toujours en retard sauf pour poser des questions au bot.",
+      "Tu as un quai dédié pour toutes tes questions, mrrinbod ?",
+      "Mrrinbod, ton train arrive en voie « jamais ».",
+      "Encore toi, mrrinbod ? On dirait ta troisième correspondance de la journée.",
+      "Mrrinbod a trouvé la touche entrée, c'est un grand jour."
+    ],
+    "lapatatemortelle": [
+      "La Knaki mortelle : croustillante dehors, dépassée dedans.",
+      "Une patate qui demande un itinéraire, on aura tout vu.",
+      "La patate mortelle ne roule pas vite, mais elle roule quand même, c'est déjà ça.",
+      "Dis-moi la Knaki, tu mijotes encore ou tu es déjà cuite ?",
+      "Même un TER à vapeur arrive plus vite que toi, la patate."
+    ],
+    "ti_beau63": [
+      "Poker avec la faucheuse : tu mises tout sur une correspondance de 4 minutes, évidemment.",
+      "Ti_beau63 a encore perdu à la loterie des retards.",
+      "Tu bluffes bien, mais la voie, elle, ne ment pas.",
+      "La faucheuse t'attend, mais ton train aussi, et lui est en retard.",
+      "Ti_beau63 joue à quitte ou double sur le dernier RER."
+    ],
+    "grobert63": [
+      "Grobert : toujours en voie M, toujours dans le mur.",
+      "Grobert, tu es le seul à demander l'heure d'un train qui est déjà parti.",
+      "Grobert a dû confondre Clermont-Ferrand avec Vichy. Encore.",
+      "Grobert63, le Puy-de-Dôme te manque, ça se voit sur tes trajets.",
+      "Pour Grobert : le train n'a pas besoin de toi, mais toi si."
     ]
   }
 }

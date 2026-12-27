@@ -18,8 +18,8 @@ function charger() {
 }
 const choisir = (l) => (Array.isArray(l) && l.length ? l[Math.floor(Math.random() * l.length)] : null);
 
-/* → texte ou null. `proba` : 0..1 (défaut PIQUES_PROBA ou 0,1). Les piques ciblées ont deux fois plus de chances. */
-function pique(i, proba = process.env.PIQUES_PROBA === undefined || process.env.PIQUES_PROBA === "" ? 0.1 : +process.env.PIQUES_PROBA) {
+/* → texte ou null. `proba` : 0..1 (défaut PIQUES_PROBA ou 0,1). Les piques ciblées ont deux fois plus de chances (60 % pour la personne visée). */
+function pique(i, proba = process.env.PIQUES_PROBA === undefined || process.env.PIQUES_PROBA === "" ? 0.35 : +process.env.PIQUES_PROBA) {
   if (!(proba > 0)) return null;
   const d = charger();
   const noms = [i.user && i.user.id, i.user && i.user.username, i.user && i.user.globalName, i.member && i.member.displayName]
@@ -27,6 +27,16 @@ function pique(i, proba = process.env.PIQUES_PROBA === undefined || process.env.
   const pour = Object.entries(d.pour || {}).find(([k]) => noms.includes(cleGare(k)));
   if (pour && Math.random() < Math.min(1, proba * 2)) return choisir(pour[1]);
   return Math.random() < proba ? choisir(d.generales) : null;
+}
+
+/* Commandes jamais remplacées par une pique seule (administration) */
+const PROTEGEES = new Set(["direct"]);
+
+/* Parfois (PIQUES_SEUL, 0,08 par défaut) le bot ne fait pas la commande et répond seulement par une pique.
+   → texte ou null. */
+function seule(i, proba = process.env.PIQUES_SEUL === undefined || process.env.PIQUES_SEUL === "" ? 0.08 : +process.env.PIQUES_SEUL) {
+  if (!(proba > 0) || PROTEGEES.has(i.commandName) || Math.random() >= proba) return null;
+  return pique(i, 1);
 }
 
 /* Ajoute une pique au premier editReply d'une commande (si la réponse n'a pas déjà de texte). */
@@ -43,4 +53,4 @@ function brancher(i) {
   };
 }
 
-module.exports = { pique, brancher };
+module.exports = { pique, seule, brancher };

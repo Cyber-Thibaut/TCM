@@ -31,8 +31,36 @@ function modeTroncon(p1, p2, t1, t2, c1, c2) {
 }
 const suffixe = (mode) => (mode === "g" ? "|g" : "");
 
+/* Régions pour limiter une carte : rectangle [lat min, lat max, lon min, lon max] (approximatif : les rectangles de régions voisines se
+   recouvrent un peu). Les gares du rectangle sont affichées, ainsi que les liaisons qui y entrent ou en sortent (coupées au cadre). */
+const REGIONS = {
+  "ile-de-france": { nom: "Île-de-France", b: [48.1, 49.25, 1.4, 3.6] },
+  "hauts-de-france": { nom: "Hauts-de-France", b: [48.8, 51.1, 1.4, 4.3] },
+  normandie: { nom: "Normandie", b: [48.1, 50.1, -1.95, 1.8] },
+  bretagne: { nom: "Bretagne", b: [47.25, 48.9, -5.2, -1.0] },
+  "pays-de-la-loire": { nom: "Pays de la Loire", b: [46.25, 48.6, -2.6, 0.95] },
+  "centre-val-de-loire": { nom: "Centre-Val de Loire", b: [46.35, 48.95, 0.05, 3.15] },
+  "grand-est": { nom: "Grand Est", b: [47.4, 50.2, 3.4, 8.25] },
+  "bourgogne-franche-comte": { nom: "Bourgogne-Franche-Comté", b: [46.15, 48.4, 2.8, 7.2] },
+  "nouvelle-aquitaine": { nom: "Nouvelle-Aquitaine", b: [42.75, 47.2, -1.8, 2.6] },
+  occitanie: { nom: "Occitanie", b: [42.3, 45.05, -0.35, 4.85] },
+  "auvergne-rhone-alpes": { nom: "Auvergne-Rhône-Alpes", b: [44.1, 46.8, 2.05, 7.2] },
+  paca: { nom: "Provence-Alpes-Côte d'Azur", b: [43.0, 45.15, 4.2, 7.75] },
+  corse: { nom: "Corse", b: [41.3, 43.05, 8.5, 9.6] },
+  belgique: { nom: "Belgique", b: [49.45, 51.55, 2.5, 6.45] },
+  "pays-bas": { nom: "Pays-Bas", b: [50.7, 53.6, 3.3, 7.25] },
+  luxembourg: { nom: "Luxembourg", b: [49.4, 50.2, 5.7, 6.55] },
+  allemagne: { nom: "Allemagne", b: [47.2, 55.1, 5.8, 15.1] },
+  suisse: { nom: "Suisse", b: [45.8, 47.85, 5.9, 10.55] },
+  autriche: { nom: "Autriche", b: [46.3, 49.1, 9.5, 17.2] },
+  italie: { nom: "Italie du Nord", b: [43.7, 46.7, 6.5, 13.0] },
+  espagne: { nom: "Espagne", b: [40.5, 43.5, -2.0, 3.4] },
+  "royaume-uni": { nom: "Royaume-Uni", b: [49.8, 55.9, -6.4, 1.8] },
+};
+const dans = (b, p) => p[0] >= b[0] && p[0] <= b[1] && p[1] >= b[2] && p[1] <= b[3];
+
 /* Réseau : arêtes (paire de gares, par compagnie) et gares (nombre de circulations). */
-function reseau(d, { compagnie = null } = {}) {
+function reseau(d, { compagnie = null, region = null } = {}) {
   const aretes = new Map();
   const gares = new Map();
   let sansPosition = new Set();
@@ -57,8 +85,13 @@ function reseau(d, { compagnie = null } = {}) {
       prec = { cle: a.cle, p, t: a.dep ?? a.arr };
     }
   }
-  const liste = [...aretes.values()];
-  return { aretes: liste, gares, sansPosition: [...sansPosition], chemins: cheminsReseau(liste) };
+  let liste = [...aretes.values()];
+  const R = region && REGIONS[region];
+  if (R) {
+    liste = liste.filter((a) => dans(R.b, a.a) || dans(R.b, a.b));
+    for (const [k, g] of gares) if (!dans(R.b, g.p)) gares.delete(k);
+  }
+  return { aretes: liste, gares, sansPosition: [...sansPosition], chemins: cheminsReseau(liste), cadre: R ? R.b : null, region: R ? R.nom : null };
 }
 
 /* Un train « direct » (sans arrêt dans l'API) relie deux gares éloignées : le trait droit traverserait la carte
@@ -123,12 +156,13 @@ function tracerChemins(aretes, { mini = 40, tolerance = 1.2 } = {}) {
 }
 
 /* Projection équirectangulaire ajustée au cadre. */
-function projection(points, haut) {
+function projection(points, haut, cadre = null) {
   const pad = 70;
   let [la0, la1, lo0, lo1] = [90, -90, 180, -180];
   for (const [la, lo] of points) { la0 = Math.min(la0, la); la1 = Math.max(la1, la); lo0 = Math.min(lo0, lo); lo1 = Math.max(lo1, lo); }
   if (!points.length) [la0, la1, lo0, lo1] = [41, 51.5, -5, 9.5];
-  const marge = 0.8;
+  const marge = cadre ? 0.05 : 0.8;
+  if (cadre) [la0, la1, lo0, lo1] = cadre;
   la0 -= marge; la1 += marge; lo0 -= marge; lo1 += marge;
   const k = Math.cos((((la0 + la1) / 2) * Math.PI) / 180);
   const larg = (lo1 - lo0) * k, hauteur = la1 - la0;
@@ -141,7 +175,7 @@ function projection(points, haut) {
 
 function svg({ titre, sous, r, trains = [], legende, tamise = false }) {
   const pts = [...r.gares.values()].map((g) => g.p);
-  const { f, H, bornes } = projection(pts, 0);
+  const { f, H, bornes } = projection(pts, 0, r.cadre);
   const [la0, la1, lo0, lo1] = bornes;
   const fond = pointsFond()
     .filter(([la, lo]) => la >= la0 && la <= la1 && lo >= lo0 && lo <= lo1)
@@ -229,9 +263,10 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false }) {
     .join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Helvetica Neue,Arial,sans-serif">
 <rect width="${W}" height="${H}" fill="#14171c"/><g fill="#323843">${fond}</g>
-${lignes}${points}
+<clipPath id="carte"><rect y="67" width="${W}" height="${H - 67}"/></clipPath>
+<g clip-path="url(#carte)">${lignes}${points}
 <g fill="#E9E6E1" font-size="12" font-weight="600" stroke="#14171c" stroke-width="3" paint-order="stroke">${etiquettes}</g>
-<g>${marqueurs}</g>
+<g>${marqueurs}</g></g>
 <rect width="${W}" height="64" fill="#1E2229"/><rect y="64" width="${W}" height="3" fill="#C8461C"/>
 <text x="36" y="40" fill="#E9E6E1" font-size="26" font-weight="800" letter-spacing="1.5">${esc(titre.toUpperCase())}</text>
 <text x="${W - 36}" y="40" fill="#8A8F98" font-size="15" text-anchor="end">${esc(sous)}</text>
@@ -248,12 +283,12 @@ function legendeCies(d, compagnie, compte) {
   return d.compagnies.filter((c) => !compagnie || c.id === compagnie).map((c) => ({ couleur: c.couleur, texte: `${c.nom}${compte && compte[c.id] != null ? " · " + compte[c.id] : ""}` }));
 }
 
-async function rendreReseau(d, { compagnie = null, now } = {}) {
-  const r = reseau(d, { compagnie });
+async function rendreReseau(d, { compagnie = null, region = null, now } = {}) {
+  const r = reseau(d, { compagnie, region });
   const parCie = {};
   for (const a of r.aretes) parCie[a.cie.id] = (parCie[a.cie.id] || 0) + 1;
   const s = svg({
-    titre: "Réseau des compagnies",
+    titre: "Réseau des compagnies" + (r.region ? " · " + r.region : ""),
     sous: `${r.gares.size} gares · ${r.aretes.length} liaisons · ${hhmm(now)}`,
     r,
     legende: legendeCies(d, compagnie, Object.fromEntries(d.compagnies.map((c) => [c.id, d.circulations.filter((x) => x.compagnie.id === c.id).length + " trains"]).map(([k, v]) => [k, v]))).map((l) => l),
@@ -261,10 +296,18 @@ async function rendreReseau(d, { compagnie = null, now } = {}) {
   return { png: await png(s), gares: r.gares.size, liaisons: r.aretes.length, sansPosition: r.sansPosition };
 }
 
-async function rendreEnLigne(d, trains, { compagnie = null, now } = {}) {
-  const r = reseau(d, { compagnie });
+/* Trains dont la gare précédente ou suivante est dans la région (tous si pas de région) */
+function trainsDeRegion(trains, region) {
+  const R = region && REGIONS[region];
+  if (!R) return trains;
+  return trains.filter((t) => [t.precedent, t.suivant].some((a) => { const p = coordonnees(a.gare, null); return p && dans(R.b, p); }));
+}
+
+async function rendreEnLigne(d, trains, { compagnie = null, region = null, now } = {}) {
+  const r = reseau(d, { compagnie, region });
+  trains = trainsDeRegion(trains, region);
   const s = svg({
-    titre: "Trains en ligne",
+    titre: "Trains en ligne" + (r.region ? " · " + r.region : ""),
     sous: `${trains.length} train${trains.length > 1 ? "s" : ""} · ${hhmm(now)}`,
     r,
     trains,
@@ -294,4 +337,4 @@ function parcours(c) {
   return km ? { km: Math.round(km), kmClassique: Math.round(kmClassique), lgv } : null;
 }
 
-module.exports = { reseau, rendreReseau, rendreEnLigne, projection, tracerChemins, parcours, modeTroncon };
+module.exports = { REGIONS, trainsDeRegion, reseau, rendreReseau, rendreEnLigne, projection, tracerChemins, parcours, modeTroncon };

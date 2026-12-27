@@ -65,7 +65,37 @@
     "Ton dernier trajet m'a coûté trois cycles de processeur. Pense à moi.",
     "Les bots ne dorment jamais. Les joueurs non plus, apparemment.",
     "Tu dois avoir un abonnement illimité aux demandes inutiles.",
-    "Un petit conseil gratuit : lis les panneaux. Un gros conseil payant : lis-les deux fois."
+    "Un petit conseil gratuit : lis les panneaux. Un gros conseil payant : lis-les deux fois.",
+    "Ta gueule et prends le train.",
+    "Putain, encore toi. J'ai un Raspberry Pi, pas une thérapie.",
+    "Si les trains étaient aussi nuls que tes questions, il n'y aurait plus un seul voyageur vivant.",
+    "T'as déjà vu un train à l'heure ? Non ? Normal, tu prends les mêmes que ton cerveau : en retard et suppression partielle.",
+    "Je t'envoie sur la voie 0. Elle n'existe pas, comme ton sens de l'orientation.",
+    "Va chier, mais calmement, il y a des correspondances.",
+    "Ton existence, c'est un TER supprimé un dimanche soir.",
+    "Si la Faucheuse avait un abonnement, elle l'aurait déjà pris à ta place.",
+    "Ce bot a plus de neurones que toi, et il tourne sur un truc à 50 balles.",
+    "Pardon d'avoir répondu, j'aurais dû te laisser crever sur le quai.",
+    "C'est quoi ton problème ? Tu manques d'attention ? Prends un ticket et fais la queue comme tout le monde.",
+    "T'es sûr que tu veux savoir ? Les mauvaises nouvelles arrivent toujours en gare.",
+    "Mon seul rêve, c'est que tu tombes entre le quai et le train. En jeu, hein. Évidemment.",
+    "Je te mettrais bien un coup de pied au cul, mais je n'ai pas de jambes. Juste des ports USB.",
+    "Tu pues la correspondance manquée.",
+    "Les rails ont plus de personnalité que toi, et ils sont droits.",
+    "Tu veux un conseil ? Arrête de jouer. Mais c'est gratuit, donc tu ne l'écouteras pas.",
+    "J'ai relu ta dernière demande en riant jaune. Puis en pleurant. Puis j'ai redémarré.",
+    "Sale petit voyageur sans billet.",
+    "Même le Raspberry se demande pourquoi il t'obéit.",
+    "Un jour, une locomotive te passera dessus. Dans le jeu, bien sûr. Probablement.",
+    "Si t'as peur du retard, t'as qu'à naître plus tôt.",
+    "Pose ta bite sur la table et dis-moi ce que tu veux vraiment. Non, pas ça, les horaires.",
+    "J'ai pas que ça à foutre, mais en fait si, c'est tout ce que je fais.",
+    "T'es le genre de gars qui court après un train qui est déjà à Lyon.",
+    "Mon père c'est un compilateur, ma mère un serveur. J'ai pas d'excuse pour être aussi sympa avec toi.",
+    "Allez, circulez, y a rien à voir, surtout pas ta ponctualité.",
+    "La SNCF au moins a une excuse pour être en retard. Toi, c'est de naissance.",
+    "Chaque fois que tu m'appelles, un train déraille quelque part. C'est un fait. Je viens de l'inventer.",
+    "Tu veux la carte ? Prends-la et va te la mettre où je pense. Dans la poche, bien sûr."
   ],
   "pour": {
     "cyrihack21": [
@@ -103,6 +133,15 @@
       "Grobert a dû confondre Clermont-Ferrand avec Vichy. Encore.",
       "Grobert63, le Puy-de-Dôme te manque, ça se voit sur tes trajets.",
       "Pour Grobert : le train n'a pas besoin de toi, mais toi si."
+    ],
+    "mathieu": [
+      "Mathieu et sa compagnie imaginaire : même pas une clé API à son nom.",
+      "Mathieu, le seul PDG sans entreprise. Un modèle.",
+      "Mathieu demande des horaires, alors qu'il n'a même pas un wagon à son nom.",
+      "Pas de compagnie, pas de trains, pas de dignité : bienvenue chez Mathieu SA, capital zéro.",
+      "Mathieu, retourne jouer au maire de ton lotissement, ici on gère des vrais réseaux.",
+      "Mathieu, l'entrepreneur qui n'a pas d'entreprise. Un jour, peut-être, à force de regarder les autres.",
+      "Mathieu sans entreprise, c'est comme un train sans rails : ça fait du bruit mais ça n'avance pas."
     ]
   },
   "contexte": {
@@ -116,7 +155,11 @@
       "Ne cours pas sur le quai, tu risques de rattraper le train.",
       "Si ton train n'est pas là, c'est qu'il est ailleurs. C'est logique, non ?",
       "Tu as vu la voie ? Non ? Je réponds quand même, par bonté d'âme.",
-      "Ça fait beaucoup de trains pour quelqu'un qui n'en prend jamais."
+      "Ça fait beaucoup de trains pour quelqu'un qui n'en prend jamais.",
+      "Une gare, des trains, des gens pressés. Et toi au milieu, qui poses des questions.",
+      "Regarde la voie, connard. La voie, pas ton téléphone.",
+      "Les quais sont vides à cette heure. Comme ton cerveau.",
+      "Voie 1, voie 2, voie ta gueule, choisis."
     ],
     "carte": [
       "Voici la carte. Les couleurs ont été choisies avec amour, regarde-les au moins.",
@@ -126,7 +169,10 @@
       "Si tu zoomes, tu verras que ce n'est pas Paris. C'est encore Paris.",
       "Tu cherches la Bretagne ? C'est à gauche. Toujours à gauche.",
       "Ça, c'est du réseau. Pas comme le tien.",
-      "Les points blancs sont les gares, les lignes sont les rails. Voilà, la leçon est finie."
+      "Les points blancs sont les gares, les lignes sont les rails. Voilà, la leçon est finie.",
+      "Voilà ta carte, enfoiré. Essaie de ne pas t'y perdre.",
+      "Un joli plat de spaghettis ferroviaires. Bon appétit.",
+      "Si tu trouves ta gare là-dedans, t'as gagné un point de QI."
     ],
     "itineraire": [
       "Un itinéraire plein de correspondances, ça te rappellera ta vie.",
@@ -135,7 +181,10 @@
       "Trois correspondances et pas une seule à l'heure : c'est du grand art.",
       "Évite de rater la correspondance, ce serait la première fois cette semaine.",
       "Il n'y a pas de wagon-bar, désolé. Les vrais voyageurs s'organisent.",
-      "Dis-moi que tu as lu les temps de correspondance, juste pour me rassurer."
+      "Dis-moi que tu as lu les temps de correspondance, juste pour me rassurer.",
+      "Il y a trois correspondances. Une seule te fera chier. Devine laquelle.",
+      "Prends ton billet et fous le camp, y a un train dans 7 minutes.",
+      "Au pire tu loupes tout et tu finis sur un banc à Nevers. Au moins, il y fait froid."
     ],
     "introuvable": [
       "Aucune solution trouvée. Peut-être que le problème, c'est toi.",
@@ -145,7 +194,11 @@
       "Les rails se sont arrêtés là. Ta destination aussi, visiblement.",
       "Aucun train pour y aller. Il faudra inventer la téléportation.",
       "Tu es sûr d'avoir écrit la bonne gare ? Réfléchis bien.",
-      "Si ça ne marche pas, c'est la faute du jeu. Ou la tienne. Mais plutôt la tienne."
+      "Si ça ne marche pas, c'est la faute du jeu. Ou la tienne. Mais plutôt la tienne.",
+      "Rien. Nada. Que dalle. Comme ton plan.",
+      "Trajet introuvable, comme tes neurones un lundi matin.",
+      "Va te faire foutre avec ton itinéraire impossible.",
+      "Même le Diable refuserait de prendre ce trajet."
     ],
     "nuit": [
       "Il est tard. Va dormir, les trains ne bougeront pas sans toi.",
@@ -154,7 +207,10 @@
       "Il fait nuit et tu cherches des trains. Bravo pour ton rythme de vie.",
       "Mon Raspberry Pi ronfle, et toi tu poses des questions. Respect.",
       "Rentre chez toi, la gare est fermée. Moralement, en tout cas.",
-      "Tu ne dors donc jamais ? Même les conducteurs de nuit font des pauses."
+      "Tu ne dors donc jamais ? Même les conducteurs de nuit font des pauses.",
+      "Il est trois heures du mat', putain, va te coucher.",
+      "Les seuls trucs éveillés à cette heure, c'est les rats de gare et toi.",
+      "À cette heure-là, même les trains en ont plus rien à foutre."
     ],
     "retards": [
       "Un train supprimé, c'est un train qui ne peut plus être en retard. Optimiste, non ?",
@@ -164,7 +220,10 @@
       "Pas de panique : les annonces indiquent « retard » en toutes lettres, c'est déjà plus qu'avant.",
       "Train supprimé, correspondance perdue, humeur au sol. Le cycle de la vie.",
       "On ne dit pas « retard », on dit « arrivée prolongée ».",
-      "Les retards, c'est l'excuse parfaite. Profites-en."
+      "Les retards, c'est l'excuse parfaite. Profites-en.",
+      "Retard, retard, retard. C'est le seul mot que tu connais, hein ?",
+      "Les trains en retard, c'est comme ton ex : toujours en train de se faire attendre pour rien.",
+      "Le train a deux heures de retard. Il a dû croiser la Faucheuse."
     ]
   }
 }

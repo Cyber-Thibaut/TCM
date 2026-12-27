@@ -349,6 +349,12 @@
         const base = jourZero(f);
         const G = f.source === "demo" ? null : grille.circulations;
         let C = f.circulations.map((c) => convertir(completer(c, G), base));
+        /* axe fixé dans MyTCM pour les numéros hors convention (ex. IT 0001 → axe 10) : la grille publiée le donne */
+        if (G) {
+          const axeGrille = {};
+          for (const r of G) if (r.axe != null && r.numero != null) axeGrille[r.numero] = r.axe;
+          for (const c of C) if (c.axe == null && axeGrille[c.numero] != null) c.axe = axeGrille[c.numero];
+        }
         if (typeof ARV.appliquerIncidents === "function") C = (await ARV.appliquerIncidents(C, inc.incidents || [])) || C;
         C.forEach(ARV.reelles);
         /* trains de travaux (type « i » de Train Empire) : à part, jamais mêlés aux voyageurs */

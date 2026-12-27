@@ -1,6 +1,7 @@
 "use strict";
 const { SlashCommandBuilder, EmbedBuilder } = require("discord.js");
 const data = require("../data");
+const piques = require("../piques");
 const { creerPlanificateur } = require("../planner");
 const { prixTrajet, euros } = require("../prix");
 const { hhmm, duree, parseHeure, maintenant, cleGare } = require("../temps");
@@ -69,7 +70,7 @@ module.exports = {
       const part = d.circulations.filter((c) => c.arrets.some((a, n) => a.cle === kd && n < c.arrets.length - 1)).length;
       const arrive = d.circulations.filter((c) => c.arrets.some((a, n) => a.cle === kv && n > 0)).length;
       const indice = !part ? `\nAucun train ne part de **${de}** dans les horaires connus.` : !arrive ? `\nAucun train n'arrive à **${vers}** dans les horaires connus.` : `\n${part} train(s) partent de **${de}** et ${arrive} arrivent à **${vers}**, mais aucune combinaison ne les relie (correspondances impossibles ou trop longues).`;
-      return i.editReply(`Aucun trajet trouvé de **${de}** à **${vers}** dans les prochaines ${HORIZON_H} heures.${indice}`);
+      return i.editReply(`Aucun trajet trouvé de **${de}** à **${vers}** dans les prochaines ${HORIZON_H} heures.${indice}${(() => { const p = piques.pique(i, 0.6, "introuvable"); return p ? `\n*${p}*` : ""; })()}`);
     }
     const e = new EmbedBuilder().setColor(0xc8461c).setTitle(`${de} → ${vers}`);
     if (res.some((j) => j.legs.some((l) => l.type === "train" && (l.de.estime || l.vers.estime))))

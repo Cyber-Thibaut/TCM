@@ -40,7 +40,32 @@
     "Je ne suis pas ton guichet, je suis ton destin.",
     "Le prochain train pour tes excuses part dans… jamais.",
     "T'as déjà essayé d'éteindre et rallumer le réseau ?",
-    "Un bon conseil : change de métier, conducteur te va mal."
+    "Un bon conseil : change de métier, conducteur te va mal.",
+    "Tu sais que « urgent » n'est pas une destination, non ?",
+    "Je ne dis pas que tu perds du temps, mais l'horloge de la gare a pris ta retraite.",
+    "Si l'on avait un euro à chaque fois que tu demandes, on pourrait acheter un TGV. Un petit.",
+    "Vous êtes tous là à me spammer pendant que le conducteur, lui, fait son travail.",
+    "Je suis le seul de ce serveur à être toujours à l'heure, et c'est parce que je n'ai pas de vie.",
+    "Rappel : les trains virtuels n'ont pas de WC. Toi non plus, vu ton temps passé ici.",
+    "Un grand pouvoir implique de grandes correspondances manquées.",
+    "Ta curiosité est touchante. Ta ponctualité, moins.",
+    "Je ne suis pas contrôleur, mais ton billet me paraît suspect.",
+    "On m'a dit de rester poli. J'essaie.",
+    "Quel bel entêtement, tu ferais un excellent chef de gare.",
+    "Le savais-tu ? Les voies ne sont pas là pour décorer.",
+    "Tu m'appelles, je viens. Contrairement au train de 8 h 12.",
+    "Bip boup, calcul en cours. Ou pas, j'ai juste envie de te faire patienter.",
+    "Je te réponds, mais sache que je note tout.",
+    "À ce rythme, tu vas finir par connaître tous les horaires par cœur. Ce serait inquiétant.",
+    "Une question de plus et je te facture le supplément réseau.",
+    "Il y a des gens qui lisent un plan. Toi, tu fais confiance à un Raspberry Pi. Respect.",
+    "C'est toi qui conduis, ou c'est le jeu qui conduit pour toi ?",
+    "Je n'ai pas d'avis sur ta façon de jouer. J'ai juste des statistiques.",
+    "Interdit de se pencher au-dehors, mais ça ne t'a jamais arrêté.",
+    "Ton dernier trajet m'a coûté trois cycles de processeur. Pense à moi.",
+    "Les bots ne dorment jamais. Les joueurs non plus, apparemment.",
+    "Tu dois avoir un abonnement illimité aux demandes inutiles.",
+    "Un petit conseil gratuit : lis les panneaux. Un gros conseil payant : lis-les deux fois."
   ],
   "pour": {
     "cyrihack21": [
@@ -78,6 +103,68 @@
       "Grobert a dû confondre Clermont-Ferrand avec Vichy. Encore.",
       "Grobert63, le Puy-de-Dôme te manque, ça se voit sur tes trajets.",
       "Pour Grobert : le train n'a pas besoin de toi, mais toi si."
+    ]
+  },
+  "contexte": {
+    "gare": [
+      "Le panneau est là pour qu'on le lise, pas pour qu'on le commente.",
+      "Ces horaires sont exacts, contrairement à tes prévisions.",
+      "Regarde bien la voie. Non, l'autre.",
+      "Une gare de cette taille et tu trouves encore le moyen de te perdre.",
+      "Le quai est long, ta patience est courte.",
+      "Ça roule, ça roule… pour les autres.",
+      "Ne cours pas sur le quai, tu risques de rattraper le train.",
+      "Si ton train n'est pas là, c'est qu'il est ailleurs. C'est logique, non ?",
+      "Tu as vu la voie ? Non ? Je réponds quand même, par bonté d'âme.",
+      "Ça fait beaucoup de trains pour quelqu'un qui n'en prend jamais."
+    ],
+    "carte": [
+      "Voici la carte. Les couleurs ont été choisies avec amour, regarde-les au moins.",
+      "Je dessine le réseau et toi tu ne dessines que des plans foireux.",
+      "Jolie carte, dommage que tu ne saches pas la lire.",
+      "Chaque trait coloré, c'est du travail. Remercie le Raspberry.",
+      "Si tu zoomes, tu verras que ce n'est pas Paris. C'est encore Paris.",
+      "Tu cherches la Bretagne ? C'est à gauche. Toujours à gauche.",
+      "Ça, c'est du réseau. Pas comme le tien.",
+      "Les points blancs sont les gares, les lignes sont les rails. Voilà, la leçon est finie."
+    ],
+    "itineraire": [
+      "Un itinéraire plein de correspondances, ça te rappellera ta vie.",
+      "Je te propose le plus rapide, mais je doute que tu le suives.",
+      "Prends tes billets maintenant, pas dans trois jours.",
+      "Trois correspondances et pas une seule à l'heure : c'est du grand art.",
+      "Évite de rater la correspondance, ce serait la première fois cette semaine.",
+      "Il n'y a pas de wagon-bar, désolé. Les vrais voyageurs s'organisent.",
+      "Dis-moi que tu as lu les temps de correspondance, juste pour me rassurer."
+    ],
+    "introuvable": [
+      "Aucune solution trouvée. Peut-être que le problème, c'est toi.",
+      "Pas de trajet. Essaie la marche à pied, ça forge le caractère.",
+      "Même moi je n'ai pas de baguette magique pour ça.",
+      "Désolé, ce chemin n'existe que dans ton imagination.",
+      "Les rails se sont arrêtés là. Ta destination aussi, visiblement.",
+      "Aucun train pour y aller. Il faudra inventer la téléportation.",
+      "Tu es sûr d'avoir écrit la bonne gare ? Réfléchis bien.",
+      "Si ça ne marche pas, c'est la faute du jeu. Ou la tienne. Mais plutôt la tienne."
+    ],
+    "nuit": [
+      "Il est tard. Va dormir, les trains ne bougeront pas sans toi.",
+      "À cette heure-ci, seuls les bots et les insomniaques demandent des horaires.",
+      "Les trains de nuit existent, mais toi tu devrais prendre le train du lit.",
+      "Il fait nuit et tu cherches des trains. Bravo pour ton rythme de vie.",
+      "Mon Raspberry Pi ronfle, et toi tu poses des questions. Respect.",
+      "Rentre chez toi, la gare est fermée. Moralement, en tout cas.",
+      "Tu ne dors donc jamais ? Même les conducteurs de nuit font des pauses."
+    ],
+    "retards": [
+      "Un train supprimé, c'est un train qui ne peut plus être en retard. Optimiste, non ?",
+      "Des retards ? Quelle surprise. Le contraire m'aurait étonné.",
+      "Le train a du retard, mais toi tu es toujours là. Tant mieux.",
+      "Un retard, c'est juste une arrivée avec une autre idée de l'horaire.",
+      "Pas de panique : les annonces indiquent « retard » en toutes lettres, c'est déjà plus qu'avant.",
+      "Train supprimé, correspondance perdue, humeur au sol. Le cycle de la vie.",
+      "On ne dit pas « retard », on dit « arrivée prolongée ».",
+      "Les retards, c'est l'excuse parfaite. Profites-en."
     ]
   }
 }

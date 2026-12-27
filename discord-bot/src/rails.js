@@ -41,7 +41,7 @@ function construire() {
     }
     return id;
   };
-  const nLgv = new Map(); /* nœud → nombre d'arêtes LGV */
+  const nLgv = new Map(); /* nœud → voisins LGV distincts (les doubles voies comptent une fois) */
   const classiques = new Set();
   const tracer = (lignes, lgv) => {
     for (const l of lignes) {
@@ -51,7 +51,7 @@ function construire() {
         if (prec != null && prec !== n) {
           const w = km(lat[prec] / 1000, lon[prec] / 1000, lat[n] / 1000, lon[n] / 1000);
           adj[prec].push([n, w, lgv]); adj[n].push([prec, w, lgv]);
-          if (lgv) { nLgv.set(prec, (nLgv.get(prec) || 0) + 1); nLgv.set(n, (nLgv.get(n) || 0) + 1); } else { classiques.add(prec); classiques.add(n); }
+          if (lgv) { if (!nLgv.has(prec)) nLgv.set(prec, new Set()); if (!nLgv.has(n)) nLgv.set(n, new Set()); nLgv.get(prec).add(n); nLgv.get(n).add(prec); } else { classiques.add(prec); classiques.add(n); }
         }
         prec = n;
       }
@@ -68,8 +68,8 @@ function construire() {
   if (nLgv.size) {
     const cl = new Map();
     for (const n of classiques) { const k = Math.floor(lat[n] / 50) + "," + Math.floor(lon[n] / 50); if (!cl.has(k)) cl.set(k, []); cl.get(k).push(n); }
-    for (const [n, deg] of nLgv) {
-      if (deg !== 1 || classiques.has(n)) continue;
+    for (const [n, voisins] of nLgv) {
+      if (voisins.size !== 1 || classiques.has(n)) continue;
       let best = null;
       const ca = Math.floor(lat[n] / 50), co = Math.floor(lon[n] / 50);
       for (let da = -2; da <= 2; da++) for (let dc = -2; dc <= 2; dc++) for (const m of cl.get((ca + da) + "," + (co + dc)) || []) {

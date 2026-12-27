@@ -235,24 +235,46 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false }) {
       usagers.get(k).add(t.a.cie.nom);
     }
   const PAS = 4.2;
-  /* vecteur de décalage d'un tronçon pour une compagnie */
-  const decalage = (p1, p2, cie) => {
-    const u = [...usagers.get(cleSeg(p1, p2))].sort((x, y) => nomsCie.indexOf(x) - nomsCie.indexOf(y));
-    if (u.length < 2) return [0, 0];
-    const o = (u.indexOf(cie) - (u.length - 1) / 2) * PAS;
-    let [x1, y1] = p1, [x2, y2] = p2;
-    if (q(p1) > q(p2)) { [x1, y1, x2, y2] = [x2, y2, x1, y1]; } /* direction canonique */
-    const dx = x2 - x1, dy = y2 - y1, l = Math.hypot(dx, dy) || 1;
-    return [(-dy / l) * o, (dx / l) * o];
-  };
+  /* Orientation de référence de chaque tronçon (la même pour toutes les compagnies qui le partagent) : fixée par le premier tracé
+     qui l'emprunte, puis prolongée sans à-coup le long de chaque tracé (une orientation « canonique » recalculée tronçon par tronçon
+     changeait de signe d'un tronçon à l'autre et renvoyait la ligne de l'autre côté : les zigzags). */
+  const orient = new Map();
+  const R_LISSAGE = 45; /* px : le décalage est moyenné sur cette distance pour que les changements de nombre de lignes soient progressifs */
   let lignes = "";
   for (const { a, pp } of traces) {
-    const seg = [];
-    for (let j = 1; j < pp.length; j++) seg.push(decalage(pp[j - 1], pp[j], a.cie.nom));
+    const n = pp.length;
+    const vec = [], lon = [], mil = [];
+    let s = 1, cumul = 0;
+    for (let j = 1; j < n; j++) {
+      const [x1, y1] = pp[j - 1], [x2, y2] = pp[j];
+      const dx = x2 - x1, dy = y2 - y1, l = Math.hypot(dx, dy);
+      const k = cleSeg(pp[j - 1], pp[j]);
+      const u = [...usagers.get(k)].sort((x, y) => nomsCie.indexOf(x) - nomsCie.indexOf(y));
+      let off = [0, 0];
+      if (l > 0.01) {
+        const ux = dx / l, uy = dy / l;
+        if (orient.has(k)) { const o = orient.get(k); s = ux * o[0] + uy * o[1] >= 0 ? 1 : -1; }
+        else orient.set(k, [ux * s, uy * s]);
+        if (u.length > 1) {
+          const o = (u.indexOf(a.cie.nom) - (u.length - 1) / 2) * PAS;
+          const ref = orient.get(k);
+          off = [-ref[1] * o, ref[0] * o];
+        }
+      }
+      vec.push(off); lon.push(l); mil.push(cumul + l / 2); cumul += l;
+    }
+    /* position curviligne de chaque sommet, puis moyenne pondérée des décalages voisins */
+    const sv = [0];
+    for (let j = 0; j < lon.length; j++) sv.push(sv[j] + lon[j]);
     const decale = pp.map(([x, y], j) => {
-      const g = seg[j - 1] || seg[j], h = seg[j] || seg[j - 1];
-      const ox = ((g ? g[0] : 0) + (h ? h[0] : 0)) / 2, oy = ((g ? g[1] : 0) + (h ? h[1] : 0)) / 2;
-      return [x + ox, y + oy];
+      let sx = 0, sy = 0, sw = 0;
+      for (let k = 0; k < vec.length; k++) {
+        const dd = Math.abs(mil[k] - sv[j]);
+        if (dd >= R_LISSAGE) { if (mil[k] > sv[j]) break; continue; }
+        const w = (1 - dd / R_LISSAGE) * (lon[k] + 0.5);
+        sx += vec[k][0] * w; sy += vec[k][1] * w; sw += w;
+      }
+      return sw ? [x + sx / sw, y + sy / sw] : [x, y];
     });
     const d = courbe(simplifier(decale, a.mode === "g" ? 4 : 2));
     lignes += `<path d="${d}" fill="none" stroke="${esc(a.cie.couleur)}" stroke-width="${Math.min(4, 1.8 + Math.log2(1 + a.n) * 0.4)}" stroke-linecap="round" stroke-linejoin="round"${a.mode === "g" ? ' stroke-dasharray="14 7"' : ""} opacity="${tamise ? 0.28 : 0.9}"/>`;

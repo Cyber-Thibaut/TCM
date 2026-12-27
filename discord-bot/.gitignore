@@ -10,3 +10,6 @@ data/codes-nationaux.local.json
 
 # piques personnalisées (voir README)
 data/piques.local.json
+
+# voies du Royaume-Uni récupérées en local (scripts/build-rails-gb.js)
+data/rails-gb.local.json

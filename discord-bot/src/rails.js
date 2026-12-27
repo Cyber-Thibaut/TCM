@@ -58,6 +58,11 @@ function construire() {
     }
   };
   tracer(j.lignes, false);
+  /* Royaume-Uni et tunnel sous la Manche (absents de Natural Earth) : data/rails-gb.json (dépôt) ou data/rails-gb.local.json
+     (écrit par scripts/build-rails-gb.js, ignoré par Git) */
+  for (const f of ["rails-gb.json", "rails-gb.local.json"]) {
+    try { tracer(JSON.parse(fs.readFileSync(path.join(__dirname, "../data", f), "utf8")).lignes || [], false); } catch { /* facultatif */ }
+  }
   tracer(lgvLignes, true);
   /* les LGV rejoignent le réseau classique à leurs extrémités (raccords à moins de 8 km) */
   if (nLgv.size) {

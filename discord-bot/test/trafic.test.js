@@ -217,3 +217,17 @@ test("iata : code national d'une gare étrangère (OpenStreetMap)", () => {
   assert.strictEqual(iata.codeNational("Mannheim Hbf").code, "RM");
   assert.strictEqual(iata.codeNational("Gare qui n'existe pas"), null);
 });
+
+test("voies : deux trains simultanés n'ont pas la même voie, la voie configurée ne vaut que pour Arverne", () => {
+  const data = require("../src/data");
+  const { cleGare } = require("../src/temps");
+  const G = "Paris Gare de Lyon";
+  const mk = (id, cie, dep) => ({ id, numero: id, axe: 1, compagnie: { id: cie, nom: cie }, arrets: [{ gare: G, cle: cleGare(G), arr: null, dep }, { gare: "Lyon Part-Dieu", cle: cleGare("Lyon Part-Dieu"), arr: dep + 120, dep: null }] });
+  const d = { circulations: [mk("a1", "Arverne", 240), mk("r1", "R'Mobilité", 240), mk("r2", "R'Mobilité", 240), mk("r3", "R'Mobilité", 242), mk("a2", "Arverne", 270)] };
+  const v = (id) => data.voie(G, d.circulations.find((c) => c.id === id), d);
+  assert.strictEqual(v("a1"), "M"); /* Arverne : voie configurée */
+  assert.strictEqual(v("a2"), "M"); /* 30 min plus tard : libre */
+  const simultanes = ["a1", "r1", "r2", "r3"].map(v);
+  assert.strictEqual(new Set(simultanes).size, 4, simultanes.join(","));
+  assert.ok(/^\d+$/.test(v("r1"))); /* autre compagnie : voie numérotée */
+});

@@ -26,7 +26,7 @@ function lignes(d, gare, mode, { n = 8, compagnie = null, depuis = maintenant() 
     if (reelle < depuis - 1) continue;
     const contre = mode === "departs" ? c.arrets[c.arrets.length - 1] : c.arrets[0];
     const via = mode === "departs" ? c.arrets.slice(i + 1, -1) : c.arrets.slice(1, i);
-    out.push({ heure, reelle, retard, circ: c, arret: a, voie: voie(a.gare, c), contre: contre.gare, via: via.map((x) => x.gare), n: c.numero });
+    out.push({ heure, reelle, retard, circ: c, arret: a, voie: voie(a.gare, c, d), contre: contre.gare, via: via.map((x) => x.gare), n: c.numero });
   }
   out.sort((x, y) => x.reelle - y.reelle);
   return panacher(out, n);

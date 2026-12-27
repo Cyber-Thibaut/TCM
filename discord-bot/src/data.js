@@ -174,19 +174,63 @@ const pointsFond = () => {
   return e.length ? e : [...quaisSncf.values()].map((q) => [q.la, q.lo]);
 };
 
-/* Voie d'un train en gare. La voie configurée (par axe) est gardée si elle existe réellement à quai ;
-   sinon, ou si la gare n'a pas de voie configurée, on en choisit une plausible parmi les voies à quai :
-   gare à 2 voies = une voie par sens, sinon répartition stable selon le numéro du train. */
-function voie(gare, circ) {
+/* Voie préférée d'un train en gare. La voie configurée (data/gares.json, gares du réseau Arverne : par axe) ne vaut que
+   pour la compagnie du fichier (GARES_JSON_COMPAGNIE, « arverne » par défaut) et est gardée si elle existe réellement à quai ;
+   sinon on en choisit une plausible parmi les voies à quai : gare à 2 voies = une voie par sens, sinon répartition stable
+   selon le numéro du train. */
+const CIE_GARES_JSON = new RegExp(process.env.GARES_JSON_COMPAGNIE || "arverne", "i");
+function voiePreferee(gare, circ) {
   const f = fiche(gare);
   const n = f.voies_quai;
-  const cfg = f.voies ? f.voies[String(circ.axe)] || f.voies["*"] || null : null;
+  const cfg = f.voies && CIE_GARES_JSON.test((circ.compagnie && circ.compagnie.nom) || "") ? f.voies[String(circ.axe)] || f.voies["*"] || null : null;
   if (cfg && (!n || !/^\d+$/.test(String(cfg)) || +cfg <= n)) return String(cfg);
   if (!n) return cfg ? String(cfg) : null;
   if (n === 1) return "1";
   const num = parseInt(circ.numero, 10) || 0;
   if (n === 2) return circ.sens === "vers_clermont" ? "2" : circ.sens === "depuis_clermont" ? "1" : String((num % 2) + 1);
   return String(((num * 7 + (circ.axe || 0)) % n) + 1);
+}
+
+/* Occupation des voies d'une gare sur toute la journée des horaires chargés : chaque train garde sa voie préférée si elle
+   est libre pendant son arrêt (arrivée → départ, + 3 min de marge), sinon prend la voie à quai suivante qui l'est.
+   → Map(id de circulation → voie). Mis en cache par horaires chargés. */
+const planVoies = new WeakMap();
+function attribuerVoies(d, gare) {
+  if (!d || !d.circulations) return new Map();
+  const k = cleGare(gare);
+  if (!planVoies.has(d)) planVoies.set(d, new Map());
+  const cache = planVoies.get(d);
+  if (cache.has(k)) return cache.get(k);
+  const n = fiche(gare).voies_quai || 0;
+  const pool = Array.from({ length: n }, (_, i) => String(i + 1));
+  const evts = [];
+  for (const c of d.circulations) {
+    const a = c.arrets.find((x) => x.cle === k);
+    if (!a) continue;
+    const debut = a.arr != null ? a.arr : a.dep - 5;
+    const fin = (a.dep != null ? a.dep : a.arr + 5) + 3;
+    evts.push({ c, debut, fin, pref: voiePreferee(gare, c) });
+  }
+  evts.sort((x, y) => x.debut - y.debut || x.fin - y.fin || String(x.c.id).localeCompare(String(y.c.id)));
+  const libreA = new Map(); /* voie → fin du dernier occupant */
+  const out = new Map();
+  for (const e of evts) {
+    const i = pool.indexOf(e.pref);
+    const suite = i >= 0 ? pool.slice(i + 1).concat(pool.slice(0, i)) : pool;
+    const candidats = [e.pref, ...suite].filter((v, j, t) => v != null && t.indexOf(v) === j);
+    let choix = candidats.find((v) => (libreA.get(v) ?? -Infinity) <= e.debut);
+    if (choix == null) choix = candidats.sort((x, y) => (libreA.get(x) ?? -Infinity) - (libreA.get(y) ?? -Infinity))[0] ?? null; /* gare saturée : la moins occupée */
+    if (choix != null) libreA.set(choix, e.fin);
+    out.set(e.c.id, choix);
+  }
+  cache.set(k, out);
+  return out;
+}
+
+/* Voie d'un train en gare : celle du plan d'occupation si les horaires `d` sont donnés, sinon la voie préférée. */
+function voie(gare, circ, d) {
+  if (d) { const v = attribuerVoies(d, gare).get(circ.id); if (v !== undefined) return v; }
+  return voiePreferee(gare, circ);
 }
 
 /* « 8 voies à quai · 4 quais · quai max 498 m » (null si inconnu) */
@@ -294,4 +338,4 @@ function trouverGare(d, texte) {
   return noms.find((n) => cleGare(n) === k) || noms.find((n) => cleGare(n).startsWith(k)) || noms.find((n) => cleGare(n).includes(k)) || null;
 }
 
-module.exports = { estimerVoies, positionConnue, flottes, coordonnees, variantesNom, pointsFond, charger, instantane, nomsDeGares, trouverGare, fiche, voie, infosQuais, correspondanceMin, gares };
+module.exports = { attribuerVoies, estimerVoies, positionConnue, flottes, coordonnees, variantesNom, pointsFond, charger, instantane, nomsDeGares, trouverGare, fiche, voie, infosQuais, correspondanceMin, gares };

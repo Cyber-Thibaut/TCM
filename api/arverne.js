@@ -95,9 +95,10 @@ function regrouper(troncons, infra = false) {
 
     /* tronçon principal : celui qui part de l'origine et va le plus loin */
     const principal = ts.find((t) => net(t.from) === ordre[0] && net(t.to) === ordre[ordre.length - 1]) || ts[0];
-    const numero = (/(?:^|\D)([1-49]\d{3})(?!\d)/.exec(g.nom) || [])[1] || null; /* numéro GADD (gamme 1 à 4) */
-    const axe = numero && GAMMES[numero[0]] ? +numero[1] : null;
-    const sens = numero && GAMMES[numero[0]] ? (+numero[3] % 2 ? "depuis_clermont" : "vers_clermont") : null;
+    /* numéro GADD (4 chiffres : gamme, axe 1 à 9, course) ou GAADD (5 chiffres : gamme, axe 10 à 99 d'une nouvelle région, course) */
+    const numero = (/(?<!\d)([1-4][1-9]\d{3}|[1-49]\d{3})(?!\d)/.exec(g.nom) || [])[1] || null;
+    const axe = numero && GAMMES[numero[0]] ? (numero.length === 5 ? +numero.slice(1, 3) : +numero[1]) : null;
+    const sens = numero && GAMMES[numero[0]] ? (+numero[numero.length - 1] % 2 ? "depuis_clermont" : "vers_clermont") : null;
     const term = ts.find((t) => net(t.to) === ordre[ordre.length - 1] && t.arrivalR);
     let retard = null;
     if (term && term.arrival) {

@@ -1,0 +1,7786 @@
+{
+ "_outil": "arverne-atelier-grilles",
+ "version": 1,
+ "exporte": "2026-12-21T20:20:09.865Z",
+ "projet": {
+  "v": 1,
+  "nom": "Réseau Arverne",
+  "next": 179,
+  "params": {
+   "facteur": 0.8,
+   "date": "2026-12-04",
+   "arret": {
+    "express": 2,
+    "regio": 2,
+    "navette": 2,
+    "nuit": 3,
+    "travaux": 2
+   },
+   "ret": {
+    "express": 20,
+    "regio": 12,
+    "navette": 8,
+    "nuit": 20,
+    "travaux": 10
+   },
+   "headway": 2,
+   "voiesGare": 4,
+   "voiesLigne": 2,
+   "nJours": 2
+  },
+  "lignes": [
+   {
+    "a": "Clermont-Ferrand",
+    "b": "Nevers",
+    "vmax": 160
+   },
+   {
+    "a": "Clermont-Ferrand",
+    "b": "St-Étienne-Châteaucreux",
+    "vmax": 110
+   },
+   {
+    "a": "St-Étienne-Châteaucreux",
+    "b": "Roanne",
+    "vmax": 120
+   },
+   {
+    "a": "Lyon Perrache",
+    "b": "St-Étienne-Châteaucreux",
+    "vmax": 140
+   },
+   {
+    "a": "Lyon Part-Dieu",
+    "b": "Lyon Perrache",
+    "vmax": 60
+   },
+   {
+    "a": "Ambérieu",
+    "b": "Lyon Part-Dieu",
+    "vmax": 160
+   },
+   {
+    "a": "Ambérieu",
+    "b": "Culoz",
+    "vmax": 140
+   },
+   {
+    "a": "Culoz",
+    "b": "Bellegarde",
+    "vmax": 120
+   },
+   {
+    "a": "Genève-Cornavin",
+    "b": "Bellegarde",
+    "vmax": 140
+   },
+   {
+    "a": "Brioude",
+    "b": "St-Georges-d'Aurac",
+    "vmax": 100
+   },
+   {
+    "a": "St-Georges-d'Aurac",
+    "b": "Langogne",
+    "vmax": 100
+   },
+   {
+    "a": "Langogne",
+    "b": "La Bastide-St-Laurent-les-Bains",
+    "vmax": 100
+   },
+   {
+    "a": "La Bastide-St-Laurent-les-Bains",
+    "b": "Génolhac",
+    "vmax": 100
+   },
+   {
+    "a": "Génolhac",
+    "b": "Ste-Cécile-d'Andorge",
+    "vmax": 100
+   },
+   {
+    "a": "Ste-Cécile-d'Andorge",
+    "b": "Alès",
+    "vmax": 100
+   },
+   {
+    "a": "Arvant",
+    "b": "Massiac",
+    "vmax": 100
+   },
+   {
+    "a": "Massiac",
+    "b": "Neussargues",
+    "vmax": 100
+   },
+   {
+    "a": "Arvant",
+    "b": "Neussargues",
+    "vmax": 100
+   },
+   {
+    "a": "Neussargues",
+    "b": "St Flour-Chaudes-Aigues",
+    "vmax": 100
+   },
+   {
+    "a": "St Flour-Chaudes-Aigues",
+    "b": "St-Chély-d'Apcher",
+    "vmax": 100
+   },
+   {
+    "a": "St-Chély-d'Apcher",
+    "b": "Millau",
+    "vmax": 100
+   },
+   {
+    "a": "Millau",
+    "b": "Béziers",
+    "vmax": 100
+   },
+   {
+    "a": "Clermont-Ferrand",
+    "b": "Ussel",
+    "vmax": 100
+   },
+   {
+    "a": "Ussel",
+    "b": "Meymac",
+    "vmax": 100
+   },
+   {
+    "a": "Meymac",
+    "b": "Limoges-Bénédictins",
+    "vmax": 100
+   },
+   {
+    "a": "Ussel",
+    "b": "Brive-la-Gaillarde",
+    "vmax": 100
+   },
+   {
+    "a": "Volvic",
+    "b": "Laqueuille",
+    "vmax": 100
+   },
+   {
+    "a": "Laqueuille",
+    "b": "Eygurande-Merlines",
+    "vmax": 100
+   },
+   {
+    "a": "Eygurande-Merlines",
+    "b": "Ussel",
+    "vmax": 100
+   }
+  ],
+  "gares": {
+   "Clermont-Ferrand": {
+    "code": "CFD",
+    "voies": 6
+   },
+   "Riom-Châtel-Guyon": {
+    "code": "RIO",
+    "voies": 1
+   },
+   "Volvic": {
+    "code": "VOL",
+    "voies": 1
+   },
+   "Issoire": {
+    "code": "ISS",
+    "voies": 1
+   },
+   "Brioude": {
+    "code": "BRI",
+    "voies": 1
+   },
+   "Arvant": {
+    "code": "ARV",
+    "voies": 1
+   },
+   "Nevers": {
+    "code": "NEV",
+    "voies": 1
+   },
+   "Roanne": {
+    "code": "ROA",
+    "voies": 1
+   },
+   "Paris Gare de Lyon": {
+    "code": "PLY",
+    "voies": 1
+   },
+   "Paris Nord": {
+    "code": "PNO",
+    "voies": 1
+   },
+   "Gannat": {
+    "code": "GAN",
+    "voies": 1
+   },
+   "St-Germain des Fossés": {
+    "code": "SGF",
+    "voies": 1
+   },
+   "Laqueuille": {
+    "code": "LQL",
+    "voies": 1
+   },
+   "Eygurande-Merlines": {
+    "code": "EYG",
+    "voies": 1
+   },
+   "Ussel": {
+    "code": "USS",
+    "voies": 1
+   },
+   "Meymac": {
+    "code": "MEY",
+    "voies": 1
+   },
+   "Limoges-Bénédictins": {
+    "code": "LIM",
+    "voies": 1
+   },
+   "Brive-la-Gaillarde": {
+    "code": "BRV",
+    "voies": 1
+   },
+   "Vic-le-Comte": {
+    "code": "VLC",
+    "voies": 1
+   },
+   "St-Georges-d'Aurac": {
+    "code": "SGA",
+    "voies": 1
+   },
+   "Langogne": {
+    "code": "LGN",
+    "voies": 1
+   },
+   "La Bastide-St-Laurent-les-Bains": {
+    "code": "LBS",
+    "voies": 1
+   },
+   "Génolhac": {
+    "code": "GNL",
+    "voies": 1
+   },
+   "Alès": {
+    "code": "ALS",
+    "voies": 1
+   },
+   "Nîmes": {
+    "code": "NIM",
+    "voies": 1
+   },
+   "Massiac": {
+    "code": "MSC",
+    "voies": 1
+   },
+   "Neussargues": {
+    "code": "NSG",
+    "voies": 1
+   },
+   "St Flour-Chaudes-Aigues": {
+    "code": "SFL",
+    "voies": 1
+   },
+   "St-Chély-d'Apcher": {
+    "code": "SCA",
+    "voies": 1
+   },
+   "Millau": {
+    "code": "MLA",
+    "voies": 1
+   },
+   "Béziers": {
+    "code": "BEZ",
+    "voies": 1
+   },
+   "St-Étienne-Châteaucreux": {
+    "code": "SEC",
+    "voies": 1
+   },
+   "Lyon Perrache": {
+    "code": "LPR",
+    "voies": 1
+   },
+   "Lyon Part-Dieu": {
+    "code": "LPD",
+    "voies": 1
+   },
+   "Ambérieu": {
+    "code": "AMB",
+    "voies": 1
+   },
+   "Culoz": {
+    "code": "CUL",
+    "voies": 1
+   },
+   "Bellegarde": {
+    "code": "BGD",
+    "voies": 1
+   },
+   "Genève-Cornavin": {
+    "code": "GVA",
+    "voies": 1
+   },
+   "Ste-Cécile-d'Andorge": {
+    "code": "SCD",
+    "voies": 1
+   },
+   "Périgueux": {
+    "code": "PGX",
+    "voies": 1
+   },
+   "Bordeaux St-Jean": {
+    "code": "BDX",
+    "voies": 1
+   },
+   "Bardonecchia": {},
+   "Chambéry-Challes les Eaux": {},
+   "Milano Centrale": {},
+   "Modane": {},
+   "Novara": {},
+   "Rho": {},
+   "St Jean de Maurienne": {},
+   "Torino Porta Susa": {},
+   "Vercelli": {},
+   "Verona Porta Nuova": {}
+  },
+  "series": {
+   "intercites": {
+    "nom": "Intercités Basalte",
+    "vmax": 200,
+    "prefixe": "IC",
+    "gammes": [
+     "express"
+    ],
+    "engin": "SNCF BB 26000"
+   },
+   "prestige": {
+    "nom": "L'Arverne",
+    "vmax": 200,
+    "prefixe": "ARVERNE",
+    "gammes": [
+     "express"
+    ],
+    "engin": "SNCF BB 26000 Carmillon"
+   },
+   "bimode": {
+    "nom": "Bimode Basalte",
+    "vmax": 160,
+    "prefixe": "BIMODE",
+    "gammes": [
+     "express"
+    ],
+    "engin": "BB+BB 99000 (f)"
+   },
+   "transversale": {
+    "nom": "La Transversale",
+    "vmax": 160,
+    "prefixe": "TRANSV",
+    "gammes": [
+     "express"
+    ],
+    "engin": "BB+BB 99000 (f)"
+   },
+   "lunea": {
+    "nom": "Lunéa Arverne",
+    "vmax": 160,
+    "prefixe": "LUNEA",
+    "gammes": [
+     "nuit"
+    ],
+    "engin": "BB+BB 99000 (f)"
+   },
+   "regiolis": {
+    "nom": "Régiolis",
+    "vmax": 160,
+    "prefixe": "RGL",
+    "gammes": [
+     "regio"
+    ],
+    "engin": "SNCF B 84500 TER Auvergne-Rhône Alpes"
+   },
+   "cevenol": {
+    "nom": "Régiolis Cévenol",
+    "vmax": 160,
+    "prefixe": "CEV",
+    "gammes": [
+     "express"
+    ],
+    "engin": "SNCF B 84500 liO Cévenol"
+   },
+   "bgc": {
+    "nom": "BGC",
+    "vmax": 160,
+    "prefixe": "BGC",
+    "gammes": [
+     "navette"
+    ],
+    "engin": "SNCF B 82500 (BiBi)"
+   },
+   "x73500": {
+    "nom": "X 73500",
+    "vmax": 140,
+    "prefixe": "X",
+    "gammes": [
+     "navette"
+    ],
+    "engin": "SNCF X 73500 TER Auvergne-Rhône Alpes"
+   },
+   "euroduplex": {
+    "nom": "TGV Euroduplex Dôme",
+    "vmax": 320,
+    "prefixe": "TGV",
+    "gammes": [
+     "express"
+    ],
+    "engin": "SNCF TGV Euroduplex"
+   }
+  },
+  "filiales": {
+   "dome": {
+    "nom": "Arverne Dôme",
+    "court": "Dôme",
+    "noms": [
+     "Arverne Dôme",
+     "Arverne Dome",
+     "Dôme",
+     "Dome"
+    ],
+    "couleur": "#C8461C",
+    "texte": "#FFFFFF",
+    "gammes": [
+     "express"
+    ],
+    "type": "voyageurs",
+    "tarif": {
+     "premiere_km": 0.2,
+     "seconde_km": 0.15,
+     "minimum": 12
+    }
+   },
+   "sancy": {
+    "nom": "Arverne Sancy",
+    "court": "Sancy",
+    "noms": [
+     "Arverne Sancy",
+     "Sancy"
+    ],
+    "couleur": "#1E2229",
+    "texte": "#FFFFFF",
+    "gammes": [
+     "express"
+    ],
+    "type": "voyageurs",
+    "tarif": {
+     "premiere_km": 0.14,
+     "seconde_km": 0.1,
+     "minimum": 8
+    }
+   },
+   "limagne": {
+    "nom": "Arverne Limagne",
+    "court": "Limagne",
+    "noms": [
+     "Arverne Limagne",
+     "Limagne"
+    ],
+    "couleur": "#8A8F98",
+    "texte": "#FFFFFF",
+    "gammes": [
+     "regio",
+     "navette"
+    ],
+    "type": "voyageurs",
+    "tarif": {
+     "premiere_km": 0.1,
+     "seconde_km": 0.07,
+     "minimum": 2
+    }
+   },
+   "obsidienne": {
+    "nom": "Arverne Obsidienne",
+    "court": "Obsidienne",
+    "noms": [
+     "Arverne Obsidienne",
+     "Obsidienne"
+    ],
+    "couleur": "#2B2F5C",
+    "texte": "#FFFFFF",
+    "gammes": [
+     "nuit"
+    ],
+    "type": "voyageurs",
+    "tarif": {
+     "premiere_km": 0.16,
+     "seconde_km": 0.11,
+     "minimum": 15
+    }
+   },
+   "forge": {
+    "nom": "Arverne Forge",
+    "court": "Forge",
+    "noms": [
+     "Arverne Forge",
+     "Forge"
+    ],
+    "couleur": "#E0A800",
+    "texte": "#1E2229",
+    "gammes": [
+     "travaux"
+    ],
+    "type": "infra",
+    "tarif": null
+   }
+  },
+  "trains": [
+   {
+    "id": 1,
+    "numero": "8501",
+    "gamme": "express",
+    "serie": "euroduplex",
+    "filiale": "dome",
+    "rame": "TGV 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Paris Gare de Lyon",
+      "a": null,
+      "d": 240
+     },
+     {
+      "g": "Lyon Part-Dieu",
+      "a": 352,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 2,
+    "numero": "1101",
+    "gamme": "express",
+    "serie": "intercites",
+    "filiale": "dome",
+    "rame": "IC 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 360
+     },
+     {
+      "g": "Nevers",
+      "a": 440,
+      "d": 440
+     },
+     {
+      "g": "Paris Gare de Lyon",
+      "a": 557,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 3,
+    "numero": "2301",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 365
+     },
+     {
+      "g": "Issoire",
+      "a": 391,
+      "d": 391
+     },
+     {
+      "g": "Arvant",
+      "a": 408,
+      "d": 408
+     },
+     {
+      "g": "Brioude",
+      "a": 414,
+      "d": 416
+     },
+     {
+      "g": "St-Georges-d'Aurac",
+      "a": 432,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 4,
+    "numero": "8502",
+    "gamme": "express",
+    "serie": "euroduplex",
+    "filiale": "dome",
+    "rame": "TGV 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Lyon Part-Dieu",
+      "a": null,
+      "d": 372
+     },
+     {
+      "g": "Paris Gare de Lyon",
+      "a": 484,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 5,
+    "numero": "1202",
+    "gamme": "express",
+    "serie": "bimode",
+    "filiale": "sancy",
+    "rame": "BIMODE 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Lyon Part-Dieu",
+      "a": null,
+      "d": 375
+     },
+     {
+      "g": "Lyon Perrache",
+      "a": 382,
+      "d": 384
+     },
+     {
+      "g": "St-Étienne-Châteaucreux",
+      "a": 424,
+      "d": 426
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 525,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 6,
+    "numero": "2201",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 02",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 375
+     },
+     {
+      "g": "St-Étienne-Châteaucreux",
+      "a": 495,
+      "d": 495
+     },
+     {
+      "g": "Roanne",
+      "a": 550,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 7,
+    "numero": "3502",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "St-Germain des Fossés",
+      "a": null,
+      "d": 375
+     },
+     {
+      "g": "Gannat",
+      "a": 388,
+      "d": 389
+     },
+     {
+      "g": "Riom-Châtel-Guyon",
+      "a": 404,
+      "d": 405
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 412,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 8,
+    "numero": "3801",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 02",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 380
+     },
+     {
+      "g": "Vic-le-Comte",
+      "a": 390,
+      "d": 391
+     },
+     {
+      "g": "Issoire",
+      "a": 401,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 9,
+    "numero": "2402",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 03",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "St Flour-Chaudes-Aigues",
+      "a": null,
+      "d": 383
+     },
+     {
+      "g": "Neussargues",
+      "a": 404,
+      "d": 404
+     },
+     {
+      "g": "Massiac",
+      "a": 425,
+      "d": 425
+     },
+     {
+      "g": "Arvant",
+      "a": 444,
+      "d": 444
+     },
+     {
+      "g": "Issoire",
+      "a": 461,
+      "d": 461
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 485,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 10,
+    "numero": "3802",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 03",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Issoire",
+      "a": null,
+      "d": 383
+     },
+     {
+      "g": "Vic-le-Comte",
+      "a": 393,
+      "d": 394
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 404,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 11,
+    "numero": "1151",
+    "gamme": "express",
+    "serie": "prestige",
+    "filiale": "dome",
+    "rame": "ARVERNE",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 390
+     },
+     {
+      "g": "Paris Gare de Lyon",
+      "a": 566,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 12,
+    "numero": "3501",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 04",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 390
+     },
+     {
+      "g": "Riom-Châtel-Guyon",
+      "a": 397,
+      "d": 398
+     },
+     {
+      "g": "Gannat",
+      "a": 413,
+      "d": 414
+     },
+     {
+      "g": "St-Germain des Fossés",
+      "a": 427,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 13,
+    "numero": "2401",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 04",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 395
+     },
+     {
+      "g": "Issoire",
+      "a": 416,
+      "d": 416
+     },
+     {
+      "g": "Arvant",
+      "a": 431,
+      "d": 431
+     },
+     {
+      "g": "Massiac",
+      "a": 451,
+      "d": 451
+     },
+     {
+      "g": "Neussargues",
+      "a": 472,
+      "d": 472
+     },
+     {
+      "g": "St Flour-Chaudes-Aigues",
+      "a": 491,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 14,
+    "numero": "1691",
+    "gamme": "express",
+    "serie": "transversale",
+    "filiale": "sancy",
+    "rame": "TRANSV 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Lyon Part-Dieu",
+      "a": null,
+      "d": 400
+     },
+     {
+      "g": "Lyon Perrache",
+      "a": 407,
+      "d": 410
+     },
+     {
+      "g": "St-Étienne-Châteaucreux",
+      "a": 450,
+      "d": 453
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 552,
+      "d": 557
+     },
+     {
+      "g": "Ussel",
+      "a": 635,
+      "d": 638
+     },
+     {
+      "g": "Meymac",
+      "a": 648,
+      "d": 651
+     },
+     {
+      "g": "Limoges-Bénédictins",
+      "a": 726,
+      "d": 729
+     },
+     {
+      "g": "Périgueux",
+      "a": 783,
+      "d": 786
+     },
+     {
+      "g": "Bordeaux St-Jean",
+      "a": 855,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 15,
+    "numero": "2701",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 05",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 400
+     },
+     {
+      "g": "Volvic",
+      "a": 411,
+      "d": 413
+     },
+     {
+      "g": "Laqueuille",
+      "a": 446,
+      "d": 448
+     },
+     {
+      "g": "Eygurande-Merlines",
+      "a": 465,
+      "d": 467
+     },
+     {
+      "g": "Ussel",
+      "a": 481,
+      "d": 483
+     },
+     {
+      "g": "Brive-la-Gaillarde",
+      "a": 553,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 16,
+    "numero": "2302",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 06",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "St-Georges-d'Aurac",
+      "a": null,
+      "d": 408
+     },
+     {
+      "g": "Brioude",
+      "a": 426,
+      "d": 428
+     },
+     {
+      "g": "Arvant",
+      "a": 434,
+      "d": 436
+     },
+     {
+      "g": "Issoire",
+      "a": 449,
+      "d": 451
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 470,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 17,
+    "numero": "3701",
+    "gamme": "navette",
+    "serie": "x73500",
+    "filiale": "limagne",
+    "rame": "X 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 410
+     },
+     {
+      "g": "Volvic",
+      "a": 421,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 18,
+    "numero": "1102",
+    "gamme": "express",
+    "serie": "intercites",
+    "filiale": "dome",
+    "rame": "IC 02",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Paris Gare de Lyon",
+      "a": null,
+      "d": 422
+     },
+     {
+      "g": "Nevers",
+      "a": 512,
+      "d": 512
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 595,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 19,
+    "numero": "1201",
+    "gamme": "express",
+    "serie": "bimode",
+    "filiale": "sancy",
+    "rame": "BIMODE 02",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 430
+     },
+     {
+      "g": "St-Étienne-Châteaucreux",
+      "a": 529,
+      "d": 531
+     },
+     {
+      "g": "Lyon Perrache",
+      "a": 571,
+      "d": 573
+     },
+     {
+      "g": "Lyon Part-Dieu",
+      "a": 580,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 20,
+    "numero": "1481",
+    "gamme": "express",
+    "serie": "cevenol",
+    "filiale": "sancy",
+    "rame": "CEV 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 430
+     },
+     {
+      "g": "Issoire",
+      "a": 456,
+      "d": 456
+     },
+     {
+      "g": "Arvant",
+      "a": 473,
+      "d": 473
+     },
+     {
+      "g": "Neussargues",
+      "a": 511,
+      "d": 511
+     },
+     {
+      "g": "St Flour-Chaudes-Aigues",
+      "a": 532,
+      "d": 532
+     },
+     {
+      "g": "St-Chély-d'Apcher",
+      "a": 564,
+      "d": 564
+     },
+     {
+      "g": "Millau",
+      "a": 666,
+      "d": 668
+     },
+     {
+      "g": "Béziers",
+      "a": 760,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 21,
+    "numero": "3504",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 04",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "St-Germain des Fossés",
+      "a": null,
+      "d": 435
+     },
+     {
+      "g": "Gannat",
+      "a": 448,
+      "d": 449
+     },
+     {
+      "g": "Riom-Châtel-Guyon",
+      "a": 464,
+      "d": 465
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 472,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 22,
+    "numero": "2202",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 07",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Roanne",
+      "a": null,
+      "d": 437
+     },
+     {
+      "g": "St-Étienne-Châteaucreux",
+      "a": 489,
+      "d": 491
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 590,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 23,
+    "numero": "3803",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 440
+     },
+     {
+      "g": "Vic-le-Comte",
+      "a": 450,
+      "d": 451
+     },
+     {
+      "g": "Issoire",
+      "a": 461,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 24,
+    "numero": "3804",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 02",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Issoire",
+      "a": null,
+      "d": 443
+     },
+     {
+      "g": "Vic-le-Comte",
+      "a": 453,
+      "d": 454
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 464,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 25,
+    "numero": "3702",
+    "gamme": "navette",
+    "serie": "x73500",
+    "filiale": "limagne",
+    "rame": "X 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Volvic",
+      "a": null,
+      "d": 449
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 460,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 26,
+    "numero": "3503",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 03",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 450
+     },
+     {
+      "g": "Riom-Châtel-Guyon",
+      "a": 457,
+      "d": 458
+     },
+     {
+      "g": "Gannat",
+      "a": 473,
+      "d": 474
+     },
+     {
+      "g": "St-Germain des Fossés",
+      "a": 487,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 27,
+    "numero": "2601",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 08",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 460
+     },
+     {
+      "g": "Ussel",
+      "a": 538,
+      "d": 540
+     },
+     {
+      "g": "Meymac",
+      "a": 550,
+      "d": 552
+     },
+     {
+      "g": "Limoges-Bénédictins",
+      "a": 627,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 28,
+    "numero": "3703",
+    "gamme": "navette",
+    "serie": "x73500",
+    "filiale": "limagne",
+    "rame": "X 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 470
+     },
+     {
+      "g": "Volvic",
+      "a": 481,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 29,
+    "numero": "3805",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 05",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 470
+     },
+     {
+      "g": "Vic-le-Comte",
+      "a": 480,
+      "d": 481
+     },
+     {
+      "g": "Issoire",
+      "a": 491,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 30,
+    "numero": "3806",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Issoire",
+      "a": null,
+      "d": 473
+     },
+     {
+      "g": "Vic-le-Comte",
+      "a": 483,
+      "d": 484
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 494,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 31,
+    "numero": "1103",
+    "gamme": "express",
+    "serie": "intercites",
+    "filiale": "dome",
+    "rame": "IC 03",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 480
+     },
+     {
+      "g": "Nevers",
+      "a": 558,
+      "d": 560
+     },
+     {
+      "g": "Paris Gare de Lyon",
+      "a": 677,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 32,
+    "numero": "2602",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 09",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Limoges-Bénédictins",
+      "a": null,
+      "d": 483
+     },
+     {
+      "g": "Meymac",
+      "a": 558,
+      "d": 560
+     },
+     {
+      "g": "Ussel",
+      "a": 570,
+      "d": 572
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 650,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 33,
+    "numero": "2303",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 06",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 485
+     },
+     {
+      "g": "Issoire",
+      "a": 504,
+      "d": 506
+     },
+     {
+      "g": "Arvant",
+      "a": 519,
+      "d": 521
+     },
+     {
+      "g": "Brioude",
+      "a": 527,
+      "d": 529
+     },
+     {
+      "g": "St-Georges-d'Aurac",
+      "a": 547,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 34,
+    "numero": "1382",
+    "gamme": "express",
+    "serie": "cevenol",
+    "filiale": "sancy",
+    "rame": "CEV 02",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Nîmes",
+      "a": null,
+      "d": 487
+     },
+     {
+      "g": "Alès",
+      "a": 513,
+      "d": 515
+     },
+     {
+      "g": "Ste-Cécile-d'Andorge",
+      "a": 532,
+      "d": 534
+     },
+     {
+      "g": "Génolhac",
+      "a": 544,
+      "d": 546
+     },
+     {
+      "g": "La Bastide-St-Laurent-les-Bains",
+      "a": 571,
+      "d": 573
+     },
+     {
+      "g": "Langogne",
+      "a": 588,
+      "d": 590
+     },
+     {
+      "g": "St-Georges-d'Aurac",
+      "a": 646,
+      "d": 648
+     },
+     {
+      "g": "Brioude",
+      "a": 666,
+      "d": 668
+     },
+     {
+      "g": "Arvant",
+      "a": 674,
+      "d": 676
+     },
+     {
+      "g": "Issoire",
+      "a": 689,
+      "d": 691
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 710,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 35,
+    "numero": "1381",
+    "gamme": "express",
+    "serie": "cevenol",
+    "filiale": "sancy",
+    "rame": "CEV 03",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 490
+     },
+     {
+      "g": "Issoire",
+      "a": 509,
+      "d": 511
+     },
+     {
+      "g": "Arvant",
+      "a": 524,
+      "d": 526
+     },
+     {
+      "g": "Brioude",
+      "a": 532,
+      "d": 534
+     },
+     {
+      "g": "St-Georges-d'Aurac",
+      "a": 552,
+      "d": 554
+     },
+     {
+      "g": "Langogne",
+      "a": 610,
+      "d": 612
+     },
+     {
+      "g": "La Bastide-St-Laurent-les-Bains",
+      "a": 627,
+      "d": 629
+     },
+     {
+      "g": "Génolhac",
+      "a": 654,
+      "d": 656
+     },
+     {
+      "g": "Ste-Cécile-d'Andorge",
+      "a": 666,
+      "d": 668
+     },
+     {
+      "g": "Alès",
+      "a": 685,
+      "d": 687
+     },
+     {
+      "g": "Nîmes",
+      "a": 713,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 36,
+    "numero": "1204",
+    "gamme": "express",
+    "serie": "bimode",
+    "filiale": "sancy",
+    "rame": "BIMODE 03",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Lyon Part-Dieu",
+      "a": null,
+      "d": 495
+     },
+     {
+      "g": "Lyon Perrache",
+      "a": 502,
+      "d": 504
+     },
+     {
+      "g": "St-Étienne-Châteaucreux",
+      "a": 544,
+      "d": 546
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 645,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 37,
+    "numero": "3506",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 03",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "St-Germain des Fossés",
+      "a": null,
+      "d": 495
+     },
+     {
+      "g": "Gannat",
+      "a": 508,
+      "d": 509
+     },
+     {
+      "g": "Riom-Châtel-Guyon",
+      "a": 524,
+      "d": 525
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 532,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 38,
+    "numero": "3807",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 04",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 500
+     },
+     {
+      "g": "Vic-le-Comte",
+      "a": 510,
+      "d": 511
+     },
+     {
+      "g": "Issoire",
+      "a": 521,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 39,
+    "numero": "3808",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 05",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Issoire",
+      "a": null,
+      "d": 503
+     },
+     {
+      "g": "Vic-le-Comte",
+      "a": 513,
+      "d": 514
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 524,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 40,
+    "numero": "3704",
+    "gamme": "navette",
+    "serie": "x73500",
+    "filiale": "limagne",
+    "rame": "X 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Volvic",
+      "a": null,
+      "d": 509
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 520,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 41,
+    "numero": "3505",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 510
+     },
+     {
+      "g": "Riom-Châtel-Guyon",
+      "a": 517,
+      "d": 518
+     },
+     {
+      "g": "Gannat",
+      "a": 533,
+      "d": 534
+     },
+     {
+      "g": "St-Germain des Fossés",
+      "a": 547,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 42,
+    "numero": "2304",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "St-Georges-d'Aurac",
+      "a": null,
+      "d": 528
+     },
+     {
+      "g": "Brioude",
+      "a": 544,
+      "d": 546
+     },
+     {
+      "g": "Arvant",
+      "a": 554,
+      "d": 554
+     },
+     {
+      "g": "Issoire",
+      "a": 571,
+      "d": 571
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 595,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 43,
+    "numero": "3705",
+    "gamme": "navette",
+    "serie": "x73500",
+    "filiale": "limagne",
+    "rame": "X 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 530
+     },
+     {
+      "g": "Volvic",
+      "a": 541,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 44,
+    "numero": "1104",
+    "gamme": "express",
+    "serie": "intercites",
+    "filiale": "dome",
+    "rame": "IC 04",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Paris Gare de Lyon",
+      "a": null,
+      "d": 542
+     },
+     {
+      "g": "Nevers",
+      "a": 630,
+      "d": 632
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 710,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 45,
+    "numero": "1281",
+    "gamme": "express",
+    "serie": "bimode",
+    "filiale": "sancy",
+    "rame": "BIMODE 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 550
+     },
+     {
+      "g": "St-Étienne-Châteaucreux",
+      "a": 649,
+      "d": 652
+     },
+     {
+      "g": "Lyon Perrache",
+      "a": 692,
+      "d": 695
+     },
+     {
+      "g": "Lyon Part-Dieu",
+      "a": 702,
+      "d": 705
+     },
+     {
+      "g": "Ambérieu",
+      "a": 727,
+      "d": 730
+     },
+     {
+      "g": "Culoz",
+      "a": 757,
+      "d": 760
+     },
+     {
+      "g": "Bellegarde",
+      "a": 781,
+      "d": 784
+     },
+     {
+      "g": "Genève-Cornavin",
+      "a": 802,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 46,
+    "numero": "3508",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "St-Germain des Fossés",
+      "a": null,
+      "d": 555
+     },
+     {
+      "g": "Gannat",
+      "a": 568,
+      "d": 569
+     },
+     {
+      "g": "Riom-Châtel-Guyon",
+      "a": 584,
+      "d": 585
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 592,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 47,
+    "numero": "3809",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 03",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 560
+     },
+     {
+      "g": "Vic-le-Comte",
+      "a": 570,
+      "d": 571
+     },
+     {
+      "g": "Issoire",
+      "a": 581,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 48,
+    "numero": "2404",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 04",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "St Flour-Chaudes-Aigues",
+      "a": null,
+      "d": 563
+     },
+     {
+      "g": "Neussargues",
+      "a": 580,
+      "d": 580
+     },
+     {
+      "g": "Massiac",
+      "a": 601,
+      "d": 601
+     },
+     {
+      "g": "Arvant",
+      "a": 621,
+      "d": 621
+     },
+     {
+      "g": "Issoire",
+      "a": 636,
+      "d": 636
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 660,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 49,
+    "numero": "3810",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 04",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Issoire",
+      "a": null,
+      "d": 563
+     },
+     {
+      "g": "Vic-le-Comte",
+      "a": 573,
+      "d": 574
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 584,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 50,
+    "numero": "8503",
+    "gamme": "express",
+    "serie": "euroduplex",
+    "filiale": "dome",
+    "rame": "TGV 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Paris Gare de Lyon",
+      "a": null,
+      "d": 568
+     },
+     {
+      "g": "Lyon Part-Dieu",
+      "a": 680,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 51,
+    "numero": "3706",
+    "gamme": "navette",
+    "serie": "x73500",
+    "filiale": "limagne",
+    "rame": "X 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Volvic",
+      "a": null,
+      "d": 569
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 580,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 52,
+    "numero": "3507",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 05",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 570
+     },
+     {
+      "g": "Riom-Châtel-Guyon",
+      "a": 577,
+      "d": 578
+     },
+     {
+      "g": "Gannat",
+      "a": 593,
+      "d": 594
+     },
+     {
+      "g": "St-Germain des Fossés",
+      "a": 607,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 53,
+    "numero": "2403",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 03",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 575
+     },
+     {
+      "g": "Issoire",
+      "a": 601,
+      "d": 601
+     },
+     {
+      "g": "Arvant",
+      "a": 618,
+      "d": 618
+     },
+     {
+      "g": "Massiac",
+      "a": 637,
+      "d": 637
+     },
+     {
+      "g": "Neussargues",
+      "a": 658,
+      "d": 658
+     },
+     {
+      "g": "St Flour-Chaudes-Aigues",
+      "a": 677,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 54,
+    "numero": "1105",
+    "gamme": "express",
+    "serie": "intercites",
+    "filiale": "dome",
+    "rame": "IC 05",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 600
+     },
+     {
+      "g": "Nevers",
+      "a": 680,
+      "d": 680
+     },
+     {
+      "g": "Paris Gare de Lyon",
+      "a": 797,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 55,
+    "numero": "1206",
+    "gamme": "express",
+    "serie": "bimode",
+    "filiale": "sancy",
+    "rame": "BIMODE 02",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Lyon Part-Dieu",
+      "a": null,
+      "d": 615
+     },
+     {
+      "g": "Lyon Perrache",
+      "a": 622,
+      "d": 624
+     },
+     {
+      "g": "St-Étienne-Châteaucreux",
+      "a": 664,
+      "d": 666
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 765,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 56,
+    "numero": "2702",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 05",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Brive-la-Gaillarde",
+      "a": null,
+      "d": 615
+     },
+     {
+      "g": "Ussel",
+      "a": 685,
+      "d": 687
+     },
+     {
+      "g": "Eygurande-Merlines",
+      "a": 701,
+      "d": 703
+     },
+     {
+      "g": "Laqueuille",
+      "a": 720,
+      "d": 722
+     },
+     {
+      "g": "Volvic",
+      "a": 755,
+      "d": 757
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 768,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 57,
+    "numero": "3510",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 05",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "St-Germain des Fossés",
+      "a": null,
+      "d": 615
+     },
+     {
+      "g": "Gannat",
+      "a": 628,
+      "d": 629
+     },
+     {
+      "g": "Riom-Châtel-Guyon",
+      "a": 644,
+      "d": 645
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 652,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 58,
+    "numero": "3811",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 620
+     },
+     {
+      "g": "Vic-le-Comte",
+      "a": 630,
+      "d": 631
+     },
+     {
+      "g": "Issoire",
+      "a": 641,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 59,
+    "numero": "3812",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 03",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Issoire",
+      "a": null,
+      "d": 623
+     },
+     {
+      "g": "Vic-le-Comte",
+      "a": 633,
+      "d": 634
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 644,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 60,
+    "numero": "3509",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 04",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 630
+     },
+     {
+      "g": "Riom-Châtel-Guyon",
+      "a": 637,
+      "d": 638
+     },
+     {
+      "g": "Gannat",
+      "a": 653,
+      "d": 654
+     },
+     {
+      "g": "St-Germain des Fossés",
+      "a": 667,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 61,
+    "numero": "1106",
+    "gamme": "express",
+    "serie": "intercites",
+    "filiale": "dome",
+    "rame": "IC 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Paris Gare de Lyon",
+      "a": null,
+      "d": 662
+     },
+     {
+      "g": "Nevers",
+      "a": 781,
+      "d": 781
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 859,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 62,
+    "numero": "1152",
+    "gamme": "express",
+    "serie": "prestige",
+    "filiale": "dome",
+    "rame": "ARVERNE",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Paris Gare de Lyon",
+      "a": null,
+      "d": 670
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 846,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 63,
+    "numero": "1203",
+    "gamme": "express",
+    "serie": "bimode",
+    "filiale": "sancy",
+    "rame": "BIMODE 03",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 670
+     },
+     {
+      "g": "St-Étienne-Châteaucreux",
+      "a": 769,
+      "d": 771
+     },
+     {
+      "g": "Lyon Perrache",
+      "a": 811,
+      "d": 813
+     },
+     {
+      "g": "Lyon Part-Dieu",
+      "a": 820,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 64,
+    "numero": "1692",
+    "gamme": "express",
+    "serie": "transversale",
+    "filiale": "sancy",
+    "rame": "TRANSV 02",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Bordeaux St-Jean",
+      "a": null,
+      "d": 670
+     },
+     {
+      "g": "Périgueux",
+      "a": 739,
+      "d": 742
+     },
+     {
+      "g": "Limoges-Bénédictins",
+      "a": 796,
+      "d": 799
+     },
+     {
+      "g": "Meymac",
+      "a": 874,
+      "d": 877
+     },
+     {
+      "g": "Ussel",
+      "a": 887,
+      "d": 890
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 968,
+      "d": 973
+     },
+     {
+      "g": "St-Étienne-Châteaucreux",
+      "a": 1072,
+      "d": 1075
+     },
+     {
+      "g": "Lyon Perrache",
+      "a": 1115,
+      "d": 1118
+     },
+     {
+      "g": "Lyon Part-Dieu",
+      "a": 1125,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 65,
+    "numero": "3512",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 04",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "St-Germain des Fossés",
+      "a": null,
+      "d": 675
+     },
+     {
+      "g": "Gannat",
+      "a": 688,
+      "d": 689
+     },
+     {
+      "g": "Riom-Châtel-Guyon",
+      "a": 704,
+      "d": 705
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 712,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 66,
+    "numero": "3813",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 05",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 680
+     },
+     {
+      "g": "Vic-le-Comte",
+      "a": 690,
+      "d": 691
+     },
+     {
+      "g": "Issoire",
+      "a": 701,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 67,
+    "numero": "3814",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Issoire",
+      "a": null,
+      "d": 683
+     },
+     {
+      "g": "Vic-le-Comte",
+      "a": 693,
+      "d": 694
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 704,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 68,
+    "numero": "3511",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 03",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 690
+     },
+     {
+      "g": "Riom-Châtel-Guyon",
+      "a": 697,
+      "d": 698
+     },
+     {
+      "g": "Gannat",
+      "a": 713,
+      "d": 714
+     },
+     {
+      "g": "St-Germain des Fossés",
+      "a": 727,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 69,
+    "numero": "2703",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 04",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 700
+     },
+     {
+      "g": "Volvic",
+      "a": 713,
+      "d": 713
+     },
+     {
+      "g": "Laqueuille",
+      "a": 748,
+      "d": 748
+     },
+     {
+      "g": "Eygurande-Merlines",
+      "a": 767,
+      "d": 767
+     },
+     {
+      "g": "Ussel",
+      "a": 783,
+      "d": 783
+     },
+     {
+      "g": "Brive-la-Gaillarde",
+      "a": 875,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 70,
+    "numero": "8504",
+    "gamme": "express",
+    "serie": "euroduplex",
+    "filiale": "dome",
+    "rame": "TGV 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Lyon Part-Dieu",
+      "a": null,
+      "d": 708
+     },
+     {
+      "g": "Paris Gare de Lyon",
+      "a": 820,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 71,
+    "numero": "1107",
+    "gamme": "express",
+    "serie": "intercites",
+    "filiale": "dome",
+    "rame": "IC 02",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 720
+     },
+     {
+      "g": "Nevers",
+      "a": 805,
+      "d": 805
+     },
+     {
+      "g": "Paris Gare de Lyon",
+      "a": 922,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 72,
+    "numero": "2305",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 09",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 725
+     },
+     {
+      "g": "Issoire",
+      "a": 744,
+      "d": 746
+     },
+     {
+      "g": "Arvant",
+      "a": 759,
+      "d": 761
+     },
+     {
+      "g": "Brioude",
+      "a": 767,
+      "d": 769
+     },
+     {
+      "g": "St-Georges-d'Aurac",
+      "a": 787,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 73,
+    "numero": "1208",
+    "gamme": "express",
+    "serie": "bimode",
+    "filiale": "sancy",
+    "rame": "BIMODE 04",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Lyon Part-Dieu",
+      "a": null,
+      "d": 735
+     },
+     {
+      "g": "Lyon Perrache",
+      "a": 742,
+      "d": 744
+     },
+     {
+      "g": "St-Étienne-Châteaucreux",
+      "a": 784,
+      "d": 786
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 885,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 74,
+    "numero": "2203",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 735
+     },
+     {
+      "g": "St-Étienne-Châteaucreux",
+      "a": 855,
+      "d": 855
+     },
+     {
+      "g": "Roanne",
+      "a": 910,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 75,
+    "numero": "3514",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 03",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "St-Germain des Fossés",
+      "a": null,
+      "d": 735
+     },
+     {
+      "g": "Gannat",
+      "a": 748,
+      "d": 749
+     },
+     {
+      "g": "Riom-Châtel-Guyon",
+      "a": 764,
+      "d": 765
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 772,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 76,
+    "numero": "3815",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 04",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 740
+     },
+     {
+      "g": "Vic-le-Comte",
+      "a": 750,
+      "d": 751
+     },
+     {
+      "g": "Issoire",
+      "a": 761,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 77,
+    "numero": "3816",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 05",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Issoire",
+      "a": null,
+      "d": 743
+     },
+     {
+      "g": "Vic-le-Comte",
+      "a": 753,
+      "d": 754
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 764,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 78,
+    "numero": "3513",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 750
+     },
+     {
+      "g": "Riom-Châtel-Guyon",
+      "a": 757,
+      "d": 758
+     },
+     {
+      "g": "Gannat",
+      "a": 773,
+      "d": 774
+     },
+     {
+      "g": "St-Germain des Fossés",
+      "a": 787,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 79,
+    "numero": "2405",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 07",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 755
+     },
+     {
+      "g": "Issoire",
+      "a": 774,
+      "d": 776
+     },
+     {
+      "g": "Arvant",
+      "a": 789,
+      "d": 791
+     },
+     {
+      "g": "Massiac",
+      "a": 809,
+      "d": 811
+     },
+     {
+      "g": "Neussargues",
+      "a": 830,
+      "d": 832
+     },
+     {
+      "g": "St Flour-Chaudes-Aigues",
+      "a": 847,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 80,
+    "numero": "2603",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 10",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 760
+     },
+     {
+      "g": "Ussel",
+      "a": 838,
+      "d": 840
+     },
+     {
+      "g": "Meymac",
+      "a": 850,
+      "d": 852
+     },
+     {
+      "g": "Limoges-Bénédictins",
+      "a": 927,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 81,
+    "numero": "2306",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 06",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "St-Georges-d'Aurac",
+      "a": null,
+      "d": 768
+     },
+     {
+      "g": "Brioude",
+      "a": 786,
+      "d": 788
+     },
+     {
+      "g": "Arvant",
+      "a": 794,
+      "d": 796
+     },
+     {
+      "g": "Issoire",
+      "a": 809,
+      "d": 811
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 830,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 82,
+    "numero": "3707",
+    "gamme": "navette",
+    "serie": "x73500",
+    "filiale": "limagne",
+    "rame": "X 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 770
+     },
+     {
+      "g": "Volvic",
+      "a": 781,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 83,
+    "numero": "1108",
+    "gamme": "express",
+    "serie": "intercites",
+    "filiale": "dome",
+    "rame": "IC 03",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Paris Gare de Lyon",
+      "a": null,
+      "d": 782
+     },
+     {
+      "g": "Nevers",
+      "a": 899,
+      "d": 901
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 979,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 84,
+    "numero": "2604",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 08",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Limoges-Bénédictins",
+      "a": null,
+      "d": 783
+     },
+     {
+      "g": "Meymac",
+      "a": 858,
+      "d": 860
+     },
+     {
+      "g": "Ussel",
+      "a": 870,
+      "d": 872
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 950,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 85,
+    "numero": "1205",
+    "gamme": "express",
+    "serie": "bimode",
+    "filiale": "sancy",
+    "rame": "BIMODE 02",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 790
+     },
+     {
+      "g": "St-Étienne-Châteaucreux",
+      "a": 889,
+      "d": 891
+     },
+     {
+      "g": "Lyon Perrache",
+      "a": 931,
+      "d": 933
+     },
+     {
+      "g": "Lyon Part-Dieu",
+      "a": 940,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 86,
+    "numero": "3516",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "St-Germain des Fossés",
+      "a": null,
+      "d": 795
+     },
+     {
+      "g": "Gannat",
+      "a": 808,
+      "d": 809
+     },
+     {
+      "g": "Riom-Châtel-Guyon",
+      "a": 824,
+      "d": 825
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 832,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 87,
+    "numero": "2204",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 02",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Roanne",
+      "a": null,
+      "d": 570
+     },
+     {
+      "g": "St-Étienne-Châteaucreux",
+      "a": 627,
+      "d": 627
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 745,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 88,
+    "numero": "3817",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 03",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 800
+     },
+     {
+      "g": "Vic-le-Comte",
+      "a": 810,
+      "d": 811
+     },
+     {
+      "g": "Issoire",
+      "a": 821,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 89,
+    "numero": "2406",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 03",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "St Flour-Chaudes-Aigues",
+      "a": null,
+      "d": 803
+     },
+     {
+      "g": "Neussargues",
+      "a": 824,
+      "d": 824
+     },
+     {
+      "g": "Massiac",
+      "a": 845,
+      "d": 845
+     },
+     {
+      "g": "Arvant",
+      "a": 864,
+      "d": 864
+     },
+     {
+      "g": "Issoire",
+      "a": 881,
+      "d": 881
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 905,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 90,
+    "numero": "3818",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 04",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Issoire",
+      "a": null,
+      "d": 803
+     },
+     {
+      "g": "Vic-le-Comte",
+      "a": 813,
+      "d": 814
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 824,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 91,
+    "numero": "3708",
+    "gamme": "navette",
+    "serie": "x73500",
+    "filiale": "limagne",
+    "rame": "X 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Volvic",
+      "a": null,
+      "d": 809
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 820,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 92,
+    "numero": "3515",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 05",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 810
+     },
+     {
+      "g": "Riom-Châtel-Guyon",
+      "a": 817,
+      "d": 818
+     },
+     {
+      "g": "Gannat",
+      "a": 833,
+      "d": 834
+     },
+     {
+      "g": "St-Germain des Fossés",
+      "a": 847,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 93,
+    "numero": "1109",
+    "gamme": "express",
+    "serie": "intercites",
+    "filiale": "dome",
+    "rame": "IC 04",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 840
+     },
+     {
+      "g": "Nevers",
+      "a": 920,
+      "d": 920
+     },
+     {
+      "g": "Paris Gare de Lyon",
+      "a": 1037,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 94,
+    "numero": "8505",
+    "gamme": "express",
+    "serie": "euroduplex",
+    "filiale": "dome",
+    "rame": "TGV 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Paris Gare de Lyon",
+      "a": null,
+      "d": 840
+     },
+     {
+      "g": "Lyon Part-Dieu",
+      "a": 952,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 95,
+    "numero": "1383",
+    "gamme": "express",
+    "serie": "cevenol",
+    "filiale": "sancy",
+    "rame": "CEV 02",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 850
+     },
+     {
+      "g": "Issoire",
+      "a": 869,
+      "d": 871
+     },
+     {
+      "g": "Arvant",
+      "a": 884,
+      "d": 886
+     },
+     {
+      "g": "Brioude",
+      "a": 892,
+      "d": 894
+     },
+     {
+      "g": "St-Georges-d'Aurac",
+      "a": 912,
+      "d": 914
+     },
+     {
+      "g": "Langogne",
+      "a": 970,
+      "d": 972
+     },
+     {
+      "g": "La Bastide-St-Laurent-les-Bains",
+      "a": 987,
+      "d": 989
+     },
+     {
+      "g": "Génolhac",
+      "a": 1014,
+      "d": 1016
+     },
+     {
+      "g": "Ste-Cécile-d'Andorge",
+      "a": 1026,
+      "d": 1028
+     },
+     {
+      "g": "Alès",
+      "a": 1045,
+      "d": 1047
+     },
+     {
+      "g": "Nîmes",
+      "a": 1073,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 96,
+    "numero": "1210",
+    "gamme": "express",
+    "serie": "bimode",
+    "filiale": "sancy",
+    "rame": "BIMODE 03",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Lyon Part-Dieu",
+      "a": null,
+      "d": 855
+     },
+     {
+      "g": "Lyon Perrache",
+      "a": 862,
+      "d": 864
+     },
+     {
+      "g": "St-Étienne-Châteaucreux",
+      "a": 904,
+      "d": 906
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1005,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 97,
+    "numero": "3518",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 05",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "St-Germain des Fossés",
+      "a": null,
+      "d": 855
+     },
+     {
+      "g": "Gannat",
+      "a": 868,
+      "d": 869
+     },
+     {
+      "g": "Riom-Châtel-Guyon",
+      "a": 884,
+      "d": 885
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 892,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 98,
+    "numero": "3819",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 860
+     },
+     {
+      "g": "Vic-le-Comte",
+      "a": 870,
+      "d": 871
+     },
+     {
+      "g": "Issoire",
+      "a": 881,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 99,
+    "numero": "3820",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 03",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Issoire",
+      "a": null,
+      "d": 863
+     },
+     {
+      "g": "Vic-le-Comte",
+      "a": 873,
+      "d": 874
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 884,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 100,
+    "numero": "3517",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 04",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 870
+     },
+     {
+      "g": "Riom-Châtel-Guyon",
+      "a": 877,
+      "d": 878
+     },
+     {
+      "g": "Gannat",
+      "a": 893,
+      "d": 894
+     },
+     {
+      "g": "St-Germain des Fossés",
+      "a": 907,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 101,
+    "numero": "1282",
+    "gamme": "express",
+    "serie": "bimode",
+    "filiale": "sancy",
+    "rame": "BIMODE 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Genève-Cornavin",
+      "a": null,
+      "d": 873
+     },
+     {
+      "g": "Bellegarde",
+      "a": 891,
+      "d": 894
+     },
+     {
+      "g": "Culoz",
+      "a": 915,
+      "d": 918
+     },
+     {
+      "g": "Ambérieu",
+      "a": 945,
+      "d": 948
+     },
+     {
+      "g": "Lyon Part-Dieu",
+      "a": 970,
+      "d": 973
+     },
+     {
+      "g": "Lyon Perrache",
+      "a": 980,
+      "d": 983
+     },
+     {
+      "g": "St-Étienne-Châteaucreux",
+      "a": 1023,
+      "d": 1026
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1125,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 102,
+    "numero": "1110",
+    "gamme": "express",
+    "serie": "intercites",
+    "filiale": "dome",
+    "rame": "IC 05",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Paris Gare de Lyon",
+      "a": null,
+      "d": 902
+     },
+     {
+      "g": "Nevers",
+      "a": 990,
+      "d": 992
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1070,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 103,
+    "numero": "1384",
+    "gamme": "express",
+    "serie": "cevenol",
+    "filiale": "sancy",
+    "rame": "CEV 03",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Nîmes",
+      "a": null,
+      "d": 907
+     },
+     {
+      "g": "Alès",
+      "a": 933,
+      "d": 935
+     },
+     {
+      "g": "Ste-Cécile-d'Andorge",
+      "a": 952,
+      "d": 954
+     },
+     {
+      "g": "Génolhac",
+      "a": 964,
+      "d": 966
+     },
+     {
+      "g": "La Bastide-St-Laurent-les-Bains",
+      "a": 991,
+      "d": 993
+     },
+     {
+      "g": "Langogne",
+      "a": 1008,
+      "d": 1010
+     },
+     {
+      "g": "St-Georges-d'Aurac",
+      "a": 1066,
+      "d": 1068
+     },
+     {
+      "g": "Brioude",
+      "a": 1086,
+      "d": 1088
+     },
+     {
+      "g": "Arvant",
+      "a": 1094,
+      "d": 1096
+     },
+     {
+      "g": "Issoire",
+      "a": 1109,
+      "d": 1111
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1130,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 104,
+    "numero": "1207",
+    "gamme": "express",
+    "serie": "bimode",
+    "filiale": "sancy",
+    "rame": "BIMODE 04",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 910
+     },
+     {
+      "g": "St-Étienne-Châteaucreux",
+      "a": 1009,
+      "d": 1011
+     },
+     {
+      "g": "Lyon Perrache",
+      "a": 1051,
+      "d": 1053
+     },
+     {
+      "g": "Lyon Part-Dieu",
+      "a": 1060,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 105,
+    "numero": "2704",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 04",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Brive-la-Gaillarde",
+      "a": null,
+      "d": 915
+     },
+     {
+      "g": "Ussel",
+      "a": 987,
+      "d": 987
+     },
+     {
+      "g": "Eygurande-Merlines",
+      "a": 1003,
+      "d": 1003
+     },
+     {
+      "g": "Laqueuille",
+      "a": 1022,
+      "d": 1022
+     },
+     {
+      "g": "Volvic",
+      "a": 1057,
+      "d": 1057
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1079,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 106,
+    "numero": "3520",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 04",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "St-Germain des Fossés",
+      "a": null,
+      "d": 915
+     },
+     {
+      "g": "Gannat",
+      "a": 928,
+      "d": 929
+     },
+     {
+      "g": "Riom-Châtel-Guyon",
+      "a": 944,
+      "d": 945
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 952,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 107,
+    "numero": "3821",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 05",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 920
+     },
+     {
+      "g": "Vic-le-Comte",
+      "a": 930,
+      "d": 931
+     },
+     {
+      "g": "Issoire",
+      "a": 941,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 108,
+    "numero": "3822",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Issoire",
+      "a": null,
+      "d": 923
+     },
+     {
+      "g": "Vic-le-Comte",
+      "a": 933,
+      "d": 934
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 944,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 109,
+    "numero": "1153",
+    "gamme": "express",
+    "serie": "prestige",
+    "filiale": "dome",
+    "rame": "ARVERNE",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 930
+     },
+     {
+      "g": "Paris Gare de Lyon",
+      "a": 1106,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 110,
+    "numero": "3519",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 03",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 930
+     },
+     {
+      "g": "Riom-Châtel-Guyon",
+      "a": 937,
+      "d": 938
+     },
+     {
+      "g": "Gannat",
+      "a": 953,
+      "d": 954
+     },
+     {
+      "g": "St-Germain des Fossés",
+      "a": 967,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 111,
+    "numero": "1482",
+    "gamme": "express",
+    "serie": "cevenol",
+    "filiale": "sancy",
+    "rame": "CEV 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Béziers",
+      "a": null,
+      "d": 958
+     },
+     {
+      "g": "Millau",
+      "a": 1052,
+      "d": 1052
+     },
+     {
+      "g": "St-Chély-d'Apcher",
+      "a": 1156,
+      "d": 1156
+     },
+     {
+      "g": "St Flour-Chaudes-Aigues",
+      "a": 1186,
+      "d": 1188
+     },
+     {
+      "g": "Neussargues",
+      "a": 1213,
+      "d": 1213
+     },
+     {
+      "g": "Arvant",
+      "a": 1238,
+      "d": 1238
+     },
+     {
+      "g": "Issoire",
+      "a": 1263,
+      "d": 1263
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1288,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 112,
+    "numero": "1111",
+    "gamme": "express",
+    "serie": "intercites",
+    "filiale": "dome",
+    "rame": "IC 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 960
+     },
+     {
+      "g": "Nevers",
+      "a": 1040,
+      "d": 1040
+     },
+     {
+      "g": "Paris Gare de Lyon",
+      "a": 1157,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 113,
+    "numero": "3522",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 03",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "St-Germain des Fossés",
+      "a": null,
+      "d": 975
+     },
+     {
+      "g": "Gannat",
+      "a": 988,
+      "d": 989
+     },
+     {
+      "g": "Riom-Châtel-Guyon",
+      "a": 1004,
+      "d": 1005
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1012,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 114,
+    "numero": "8506",
+    "gamme": "express",
+    "serie": "euroduplex",
+    "filiale": "dome",
+    "rame": "TGV 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Lyon Part-Dieu",
+      "a": null,
+      "d": 976
+     },
+     {
+      "g": "Paris Gare de Lyon",
+      "a": 1088,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 115,
+    "numero": "3823",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 04",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 980
+     },
+     {
+      "g": "Vic-le-Comte",
+      "a": 990,
+      "d": 991
+     },
+     {
+      "g": "Issoire",
+      "a": 1001,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 116,
+    "numero": "2408",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 07",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "St Flour-Chaudes-Aigues",
+      "a": null,
+      "d": 983
+     },
+     {
+      "g": "Neussargues",
+      "a": 998,
+      "d": 1000
+     },
+     {
+      "g": "Massiac",
+      "a": 1019,
+      "d": 1021
+     },
+     {
+      "g": "Arvant",
+      "a": 1039,
+      "d": 1041
+     },
+     {
+      "g": "Issoire",
+      "a": 1054,
+      "d": 1056
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1075,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 117,
+    "numero": "3824",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 05",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Issoire",
+      "a": null,
+      "d": 983
+     },
+     {
+      "g": "Vic-le-Comte",
+      "a": 993,
+      "d": 994
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1004,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 118,
+    "numero": "3521",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 990
+     },
+     {
+      "g": "Riom-Châtel-Guyon",
+      "a": 997,
+      "d": 998
+     },
+     {
+      "g": "Gannat",
+      "a": 1013,
+      "d": 1014
+     },
+     {
+      "g": "St-Germain des Fossés",
+      "a": 1027,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 119,
+    "numero": "2407",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 02",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 995
+     },
+     {
+      "g": "Issoire",
+      "a": 1021,
+      "d": 1021
+     },
+     {
+      "g": "Arvant",
+      "a": 1038,
+      "d": 1038
+     },
+     {
+      "g": "Massiac",
+      "a": 1057,
+      "d": 1057
+     },
+     {
+      "g": "Neussargues",
+      "a": 1078,
+      "d": 1078
+     },
+     {
+      "g": "St Flour-Chaudes-Aigues",
+      "a": 1097,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 120,
+    "numero": "2705",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 08",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 1000
+     },
+     {
+      "g": "Volvic",
+      "a": 1011,
+      "d": 1013
+     },
+     {
+      "g": "Laqueuille",
+      "a": 1046,
+      "d": 1048
+     },
+     {
+      "g": "Eygurande-Merlines",
+      "a": 1065,
+      "d": 1067
+     },
+     {
+      "g": "Ussel",
+      "a": 1081,
+      "d": 1083
+     },
+     {
+      "g": "Brive-la-Gaillarde",
+      "a": 1153,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 121,
+    "numero": "2308",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 09",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "St-Georges-d'Aurac",
+      "a": null,
+      "d": 1008
+     },
+     {
+      "g": "Brioude",
+      "a": 1026,
+      "d": 1028
+     },
+     {
+      "g": "Arvant",
+      "a": 1034,
+      "d": 1036
+     },
+     {
+      "g": "Issoire",
+      "a": 1049,
+      "d": 1051
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1070,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 122,
+    "numero": "3709",
+    "gamme": "navette",
+    "serie": "x73500",
+    "filiale": "limagne",
+    "rame": "X 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 1010
+     },
+     {
+      "g": "Volvic",
+      "a": 1021,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 123,
+    "numero": "1112",
+    "gamme": "express",
+    "serie": "intercites",
+    "filiale": "dome",
+    "rame": "IC 02",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Paris Gare de Lyon",
+      "a": null,
+      "d": 1022
+     },
+     {
+      "g": "Nevers",
+      "a": 1139,
+      "d": 1141
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1224,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 124,
+    "numero": "2307",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 03",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 1025
+     },
+     {
+      "g": "Issoire",
+      "a": 1051,
+      "d": 1051
+     },
+     {
+      "g": "Arvant",
+      "a": 1068,
+      "d": 1068
+     },
+     {
+      "g": "Brioude",
+      "a": 1074,
+      "d": 1076
+     },
+     {
+      "g": "St-Georges-d'Aurac",
+      "a": 1092,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 125,
+    "numero": "1209",
+    "gamme": "express",
+    "serie": "bimode",
+    "filiale": "sancy",
+    "rame": "BIMODE 03",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 1030
+     },
+     {
+      "g": "St-Étienne-Châteaucreux",
+      "a": 1129,
+      "d": 1131
+     },
+     {
+      "g": "Lyon Perrache",
+      "a": 1171,
+      "d": 1173
+     },
+     {
+      "g": "Lyon Part-Dieu",
+      "a": 1180,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 126,
+    "numero": "2205",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 06",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 1035
+     },
+     {
+      "g": "St-Étienne-Châteaucreux",
+      "a": 1134,
+      "d": 1136
+     },
+     {
+      "g": "Roanne",
+      "a": 1188,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 127,
+    "numero": "3524",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "St-Germain des Fossés",
+      "a": null,
+      "d": 1035
+     },
+     {
+      "g": "Gannat",
+      "a": 1048,
+      "d": 1049
+     },
+     {
+      "g": "Riom-Châtel-Guyon",
+      "a": 1064,
+      "d": 1065
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1072,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 128,
+    "numero": "3825",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 03",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 1040
+     },
+     {
+      "g": "Vic-le-Comte",
+      "a": 1050,
+      "d": 1051
+     },
+     {
+      "g": "Issoire",
+      "a": 1061,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 129,
+    "numero": "3826",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 04",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Issoire",
+      "a": null,
+      "d": 1043
+     },
+     {
+      "g": "Vic-le-Comte",
+      "a": 1053,
+      "d": 1054
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1064,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 130,
+    "numero": "3710",
+    "gamme": "navette",
+    "serie": "x73500",
+    "filiale": "limagne",
+    "rame": "X 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Volvic",
+      "a": null,
+      "d": 1049
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1060,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 131,
+    "numero": "3523",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 05",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 1050
+     },
+     {
+      "g": "Riom-Châtel-Guyon",
+      "a": 1057,
+      "d": 1058
+     },
+     {
+      "g": "Gannat",
+      "a": 1073,
+      "d": 1074
+     },
+     {
+      "g": "St-Germain des Fossés",
+      "a": 1087,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 132,
+    "numero": "2605",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 05",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 1060
+     },
+     {
+      "g": "Ussel",
+      "a": 1138,
+      "d": 1140
+     },
+     {
+      "g": "Meymac",
+      "a": 1150,
+      "d": 1152
+     },
+     {
+      "g": "Limoges-Bénédictins",
+      "a": 1227,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 133,
+    "numero": "3711",
+    "gamme": "navette",
+    "serie": "x73500",
+    "filiale": "limagne",
+    "rame": "X 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 1070
+     },
+     {
+      "g": "Volvic",
+      "a": 1081,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 134,
+    "numero": "3827",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 02",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 1070
+     },
+     {
+      "g": "Vic-le-Comte",
+      "a": 1080,
+      "d": 1081
+     },
+     {
+      "g": "Issoire",
+      "a": 1091,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 135,
+    "numero": "3828",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 03",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Issoire",
+      "a": null,
+      "d": 1073
+     },
+     {
+      "g": "Vic-le-Comte",
+      "a": 1083,
+      "d": 1084
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1094,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 136,
+    "numero": "1113",
+    "gamme": "express",
+    "serie": "intercites",
+    "filiale": "dome",
+    "rame": "IC 03",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 1080
+     },
+     {
+      "g": "Nevers",
+      "a": 1158,
+      "d": 1160
+     },
+     {
+      "g": "Paris Gare de Lyon",
+      "a": 1277,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 137,
+    "numero": "2606",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 10",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Limoges-Bénédictins",
+      "a": null,
+      "d": 1083
+     },
+     {
+      "g": "Meymac",
+      "a": 1158,
+      "d": 1160
+     },
+     {
+      "g": "Ussel",
+      "a": 1170,
+      "d": 1172
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1250,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 138,
+    "numero": "1212",
+    "gamme": "express",
+    "serie": "bimode",
+    "filiale": "sancy",
+    "rame": "BIMODE 04",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Lyon Part-Dieu",
+      "a": null,
+      "d": 1095
+     },
+     {
+      "g": "Lyon Perrache",
+      "a": 1102,
+      "d": 1104
+     },
+     {
+      "g": "St-Étienne-Châteaucreux",
+      "a": 1144,
+      "d": 1146
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1245,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 139,
+    "numero": "3526",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 05",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "St-Germain des Fossés",
+      "a": null,
+      "d": 1095
+     },
+     {
+      "g": "Gannat",
+      "a": 1108,
+      "d": 1109
+     },
+     {
+      "g": "Riom-Châtel-Guyon",
+      "a": 1124,
+      "d": 1125
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1132,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 140,
+    "numero": "2206",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Roanne",
+      "a": null,
+      "d": 1097
+     },
+     {
+      "g": "St-Étienne-Châteaucreux",
+      "a": 1152,
+      "d": 1154
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1272,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 141,
+    "numero": "3829",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 1100
+     },
+     {
+      "g": "Vic-le-Comte",
+      "a": 1110,
+      "d": 1111
+     },
+     {
+      "g": "Issoire",
+      "a": 1121,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 142,
+    "numero": "2410",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 02",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "St Flour-Chaudes-Aigues",
+      "a": null,
+      "d": 1110
+     },
+     {
+      "g": "Neussargues",
+      "a": 1131,
+      "d": 1131
+     },
+     {
+      "g": "Massiac",
+      "a": 1152,
+      "d": 1152
+     },
+     {
+      "g": "Arvant",
+      "a": 1171,
+      "d": 1171
+     },
+     {
+      "g": "Issoire",
+      "a": 1188,
+      "d": 1188
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1212,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 143,
+    "numero": "3830",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 02",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Issoire",
+      "a": null,
+      "d": 1103
+     },
+     {
+      "g": "Vic-le-Comte",
+      "a": 1113,
+      "d": 1114
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1124,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 144,
+    "numero": "8507",
+    "gamme": "express",
+    "serie": "euroduplex",
+    "filiale": "dome",
+    "rame": "TGV 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Paris Gare de Lyon",
+      "a": null,
+      "d": 1108
+     },
+     {
+      "g": "Lyon Part-Dieu",
+      "a": 1220,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 145,
+    "numero": "3712",
+    "gamme": "navette",
+    "serie": "x73500",
+    "filiale": "limagne",
+    "rame": "X 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Volvic",
+      "a": null,
+      "d": 1109
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1120,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 146,
+    "numero": "3525",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 03",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 1110
+     },
+     {
+      "g": "Riom-Châtel-Guyon",
+      "a": 1117,
+      "d": 1118
+     },
+     {
+      "g": "Gannat",
+      "a": 1133,
+      "d": 1134
+     },
+     {
+      "g": "St-Germain des Fossés",
+      "a": 1147,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 147,
+    "numero": "2409",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 07",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 1115
+     },
+     {
+      "g": "Issoire",
+      "a": 1134,
+      "d": 1136
+     },
+     {
+      "g": "Arvant",
+      "a": 1149,
+      "d": 1151
+     },
+     {
+      "g": "Massiac",
+      "a": 1169,
+      "d": 1171
+     },
+     {
+      "g": "Neussargues",
+      "a": 1190,
+      "d": 1192
+     },
+     {
+      "g": "St Flour-Chaudes-Aigues",
+      "a": 1207,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 148,
+    "numero": "2310",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 03",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "St-Georges-d'Aurac",
+      "a": null,
+      "d": 1128
+     },
+     {
+      "g": "Brioude",
+      "a": 1146,
+      "d": 1146
+     },
+     {
+      "g": "Arvant",
+      "a": 1154,
+      "d": 1154
+     },
+     {
+      "g": "Issoire",
+      "a": 1169,
+      "d": 1171
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1195,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 149,
+    "numero": "3713",
+    "gamme": "navette",
+    "serie": "x73500",
+    "filiale": "limagne",
+    "rame": "X 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 1130
+     },
+     {
+      "g": "Volvic",
+      "a": 1141,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 150,
+    "numero": "1114",
+    "gamme": "express",
+    "serie": "intercites",
+    "filiale": "dome",
+    "rame": "IC 04",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Paris Gare de Lyon",
+      "a": null,
+      "d": 1142
+     },
+     {
+      "g": "Nevers",
+      "a": 1259,
+      "d": 1261
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1339,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 151,
+    "numero": "2309",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 09",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 1145
+     },
+     {
+      "g": "Issoire",
+      "a": 1164,
+      "d": 1166
+     },
+     {
+      "g": "Arvant",
+      "a": 1179,
+      "d": 1181
+     },
+     {
+      "g": "Brioude",
+      "a": 1187,
+      "d": 1189
+     },
+     {
+      "g": "St-Georges-d'Aurac",
+      "a": 1207,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 152,
+    "numero": "1154",
+    "gamme": "express",
+    "serie": "prestige",
+    "filiale": "dome",
+    "rame": "ARVERNE",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Paris Gare de Lyon",
+      "a": null,
+      "d": 1150
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1326,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 153,
+    "numero": "1211",
+    "gamme": "express",
+    "serie": "bimode",
+    "filiale": "sancy",
+    "rame": "BIMODE 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 1150
+     },
+     {
+      "g": "St-Étienne-Châteaucreux",
+      "a": 1249,
+      "d": 1251
+     },
+     {
+      "g": "Lyon Perrache",
+      "a": 1291,
+      "d": 1293
+     },
+     {
+      "g": "Lyon Part-Dieu",
+      "a": 1300,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 154,
+    "numero": "2706",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 11",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Brive-la-Gaillarde",
+      "a": null,
+      "d": 1155
+     },
+     {
+      "g": "Ussel",
+      "a": 1225,
+      "d": 1227
+     },
+     {
+      "g": "Eygurande-Merlines",
+      "a": 1241,
+      "d": 1243
+     },
+     {
+      "g": "Laqueuille",
+      "a": 1260,
+      "d": 1262
+     },
+     {
+      "g": "Volvic",
+      "a": 1295,
+      "d": 1297
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1308,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 155,
+    "numero": "3528",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 03",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "St-Germain des Fossés",
+      "a": null,
+      "d": 1155
+     },
+     {
+      "g": "Gannat",
+      "a": 1168,
+      "d": 1169
+     },
+     {
+      "g": "Riom-Châtel-Guyon",
+      "a": 1184,
+      "d": 1185
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1192,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 156,
+    "numero": "3831",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 05",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 1160
+     },
+     {
+      "g": "Vic-le-Comte",
+      "a": 1170,
+      "d": 1171
+     },
+     {
+      "g": "Issoire",
+      "a": 1181,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 157,
+    "numero": "3832",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Issoire",
+      "a": null,
+      "d": 1163
+     },
+     {
+      "g": "Vic-le-Comte",
+      "a": 1173,
+      "d": 1174
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1184,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 158,
+    "numero": "3714",
+    "gamme": "navette",
+    "serie": "x73500",
+    "filiale": "limagne",
+    "rame": "X 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Volvic",
+      "a": null,
+      "d": 1169
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1180,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 159,
+    "numero": "3527",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 02",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 1170
+     },
+     {
+      "g": "Riom-Châtel-Guyon",
+      "a": 1177,
+      "d": 1178
+     },
+     {
+      "g": "Gannat",
+      "a": 1193,
+      "d": 1194
+     },
+     {
+      "g": "St-Germain des Fossés",
+      "a": 1207,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 160,
+    "numero": "1115",
+    "gamme": "express",
+    "serie": "intercites",
+    "filiale": "dome",
+    "rame": "IC 05",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Nevers",
+      "a": null,
+      "d": 1280
+     },
+     {
+      "g": "Paris Gare de Lyon",
+      "a": 1397,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 161,
+    "numero": "3530",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 02",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "St-Germain des Fossés",
+      "a": null,
+      "d": 1215
+     },
+     {
+      "g": "Gannat",
+      "a": 1228,
+      "d": 1229
+     },
+     {
+      "g": "Riom-Châtel-Guyon",
+      "a": 1244,
+      "d": 1245
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1252,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 162,
+    "numero": "3833",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 03",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 1220
+     },
+     {
+      "g": "Vic-le-Comte",
+      "a": 1230,
+      "d": 1231
+     },
+     {
+      "g": "Issoire",
+      "a": 1241,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 163,
+    "numero": "3834",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 05",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Issoire",
+      "a": null,
+      "d": 1223
+     },
+     {
+      "g": "Vic-le-Comte",
+      "a": 1233,
+      "d": 1234
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1244,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 164,
+    "numero": "3529",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 1230
+     },
+     {
+      "g": "Riom-Châtel-Guyon",
+      "a": 1237,
+      "d": 1238
+     },
+     {
+      "g": "Gannat",
+      "a": 1253,
+      "d": 1254
+     },
+     {
+      "g": "St-Germain des Fossés",
+      "a": 1267,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 165,
+    "numero": "4492",
+    "gamme": "nuit",
+    "serie": "lunea",
+    "filiale": "obsidienne",
+    "rame": "LUNEA 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Béziers",
+      "a": null,
+      "d": 1230
+     },
+     {
+      "g": "Millau",
+      "a": 1319,
+      "d": 1322
+     },
+     {
+      "g": "St-Chély-d'Apcher",
+      "a": 1401,
+      "d": 1404
+     },
+     {
+      "g": "St Flour-Chaudes-Aigues",
+      "a": 1432,
+      "d": 1435
+     },
+     {
+      "g": "Neussargues",
+      "a": 1450,
+      "d": 1453
+     },
+     {
+      "g": "Arvant",
+      "a": 1490,
+      "d": 1493
+     },
+     {
+      "g": "Issoire",
+      "a": 1506,
+      "d": 1509
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1528,
+      "d": 1678
+     },
+     {
+      "g": "Nevers",
+      "a": 1756,
+      "d": 1759
+     },
+     {
+      "g": "Paris Gare de Lyon",
+      "a": 1869,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 166,
+    "numero": "1116",
+    "gamme": "express",
+    "serie": "intercites",
+    "filiale": "dome",
+    "rame": "IC 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Nevers",
+      "a": null,
+      "d": 1368
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1473,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 167,
+    "numero": "3532",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "St-Germain des Fossés",
+      "a": null,
+      "d": 1275
+     },
+     {
+      "g": "Gannat",
+      "a": 1288,
+      "d": 1289
+     },
+     {
+      "g": "Riom-Châtel-Guyon",
+      "a": 1304,
+      "d": 1305
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1312,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 168,
+    "numero": "3835",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 02",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 1280
+     },
+     {
+      "g": "Vic-le-Comte",
+      "a": 1290,
+      "d": 1291
+     },
+     {
+      "g": "Issoire",
+      "a": 1301,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 169,
+    "numero": "3836",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 03",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Issoire",
+      "a": null,
+      "d": 1283
+     },
+     {
+      "g": "Vic-le-Comte",
+      "a": 1293,
+      "d": 1294
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1304,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 170,
+    "numero": "3531",
+    "gamme": "navette",
+    "serie": "bgc",
+    "filiale": "limagne",
+    "rame": "BGC 05",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 1290
+     },
+     {
+      "g": "Riom-Châtel-Guyon",
+      "a": 1297,
+      "d": 1298
+     },
+     {
+      "g": "Gannat",
+      "a": 1313,
+      "d": 1314
+     },
+     {
+      "g": "St-Germain des Fossés",
+      "a": 1327,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 171,
+    "numero": "8508",
+    "gamme": "express",
+    "serie": "euroduplex",
+    "filiale": "dome",
+    "rame": "TGV 01",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Lyon Part-Dieu",
+      "a": null,
+      "d": 1306
+     },
+     {
+      "g": "Paris Gare de Lyon",
+      "a": 1418,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 172,
+    "numero": "4491",
+    "gamme": "nuit",
+    "serie": "lunea",
+    "filiale": "obsidienne",
+    "rame": "LUNEA 02",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Paris Gare de Lyon",
+      "a": null,
+      "d": 1330
+     },
+     {
+      "g": "Nevers",
+      "a": 1440,
+      "d": 1443
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1521,
+      "d": 1671
+     },
+     {
+      "g": "Issoire",
+      "a": 1690,
+      "d": 1693
+     },
+     {
+      "g": "Arvant",
+      "a": 1706,
+      "d": 1709
+     },
+     {
+      "g": "Neussargues",
+      "a": 1746,
+      "d": 1749
+     },
+     {
+      "g": "St Flour-Chaudes-Aigues",
+      "a": 1764,
+      "d": 1767
+     },
+     {
+      "g": "St-Chély-d'Apcher",
+      "a": 1795,
+      "d": 1798
+     },
+     {
+      "g": "Millau",
+      "a": 1877,
+      "d": 1880
+     },
+     {
+      "g": "Béziers",
+      "a": 1969,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 173,
+    "numero": "2411",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "RGL 03",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Neussargues",
+      "a": null,
+      "d": 1292
+     },
+     {
+      "g": "St Flour-Chaudes-Aigues",
+      "a": 1310,
+      "d": null
+     }
+    ],
+    "note": "",
+    "lock": true
+   },
+   {
+    "id": 174,
+    "numero": "1117",
+    "gamme": "express",
+    "serie": "intercites",
+    "filiale": "dome",
+    "rame": "IC 03",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Paris Gare de Lyon",
+      "a": null,
+      "d": 1710
+     },
+     {
+      "g": "Nevers",
+      "a": 1827,
+      "d": 1829
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1907,
+      "d": null
+     }
+    ],
+    "note": ""
+   },
+   {
+    "id": 175,
+    "numero": "IT 0001",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "Transalpine",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Torino Porta Susa",
+      "a": null,
+      "d": 1296
+     },
+     {
+      "g": "Vercelli",
+      "a": 1330,
+      "d": 1330
+     },
+     {
+      "g": "Novara",
+      "a": 1365,
+      "d": 1365
+     },
+     {
+      "g": "Rho",
+      "a": 1399,
+      "d": 1399
+     },
+     {
+      "g": "Milano Centrale",
+      "a": 1434,
+      "d": 1434
+     },
+     {
+      "g": "Verona Porta Nuova",
+      "a": 1468,
+      "d": null
+     }
+    ],
+    "note": "importé du jeu"
+   },
+   {
+    "id": 176,
+    "numero": "IT 0002",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "Transalpine",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Verona Porta Nuova",
+      "a": null,
+      "d": 243
+     },
+     {
+      "g": "Milano Centrale",
+      "a": 323,
+      "d": 323
+     },
+     {
+      "g": "Rho",
+      "a": 335,
+      "d": 335
+     },
+     {
+      "g": "Novara",
+      "a": 355,
+      "d": 355
+     },
+     {
+      "g": "Vercelli",
+      "a": 367,
+      "d": 367
+     },
+     {
+      "g": "Torino Porta Susa",
+      "a": 413,
+      "d": 413
+     },
+     {
+      "g": "Bardonecchia",
+      "a": 473,
+      "d": 473
+     },
+     {
+      "g": "Modane",
+      "a": 493,
+      "d": 493
+     },
+     {
+      "g": "St Jean de Maurienne",
+      "a": 523,
+      "d": 523
+     },
+     {
+      "g": "Chambéry-Challes les Eaux",
+      "a": 573,
+      "d": 573
+     },
+     {
+      "g": "Lyon Perrache",
+      "a": 663,
+      "d": 663
+     },
+     {
+      "g": "St-Étienne-Châteaucreux",
+      "a": 713,
+      "d": 713
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 831,
+      "d": null
+     }
+    ],
+    "note": "importé du jeu"
+   },
+   {
+    "id": 177,
+    "numero": "test",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "Ma première rame",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Clermont-Ferrand",
+      "a": null,
+      "d": 780
+     },
+     {
+      "g": "Paris Gare de Lyon",
+      "a": 967,
+      "d": 967
+     },
+     {
+      "g": "Paris Nord",
+      "a": 984,
+      "d": null
+     }
+    ],
+    "note": "importé du jeu"
+   },
+   {
+    "id": 178,
+    "numero": "test 0002",
+    "gamme": "regio",
+    "serie": "regiolis",
+    "filiale": "limagne",
+    "rame": "Ma première rame",
+    "jours": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "arrets": [
+     {
+      "g": "Paris Nord",
+      "a": null,
+      "d": 1012
+     },
+     {
+      "g": "Paris Gare de Lyon",
+      "a": 1016,
+      "d": 1025
+     },
+     {
+      "g": "Clermont-Ferrand",
+      "a": 1206,
+      "d": null
+     }
+    ],
+    "note": "importé du jeu"
+   }
+  ],
+  "cad": {
+   "gares": [
+    "Clermont-Ferrand",
+    "Riom-Châtel-Guyon",
+    "Gannat",
+    "St-Germain des Fossés"
+   ],
+   "gamme": "navette",
+   "axe": 5,
+   "serie": "bgc",
+   "filiale": "limagne",
+   "jours": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "arret": null,
+   "a": {
+    "on": 1,
+    "from": "06:30",
+    "to": "21:30",
+    "step": 60,
+    "c0": 1
+   },
+   "r": {
+    "on": 1,
+    "from": "06:52",
+    "to": "21:52",
+    "step": 60,
+    "c0": 2
+   },
+   "rames": 1
+  },
+  "suivi": {
+   "trains": {
+    "1101": true,
+    "1102": true,
+    "1103": true,
+    "1104": true,
+    "1105": true,
+    "1106": true,
+    "1107": true,
+    "1108": true,
+    "1109": true,
+    "1110": true,
+    "1111": true,
+    "1112": true,
+    "1113": true,
+    "1114": true,
+    "1115": true,
+    "1116": true,
+    "1117": true,
+    "1151": true,
+    "1152": true,
+    "1153": true,
+    "1154": true,
+    "1481": true,
+    "1482": true,
+    "2201": true,
+    "2203": true,
+    "2204": true,
+    "2206": true,
+    "2301": true,
+    "2304": true,
+    "2307": true,
+    "2310": true,
+    "2401": true,
+    "2402": true,
+    "2403": true,
+    "2404": true,
+    "2406": true,
+    "2407": true,
+    "2410": true,
+    "2411": true,
+    "2703": true,
+    "2704": true,
+    "8501": true,
+    "8502": true,
+    "8503": true,
+    "8504": true,
+    "8505": true,
+    "8506": true,
+    "8507": true,
+    "8508": true,
+    "IT 0001": true,
+    "IT 0002": true,
+    "test": true,
+    "test 0002": true
+   },
+   "rames": {
+    "TGV 01": true,
+    "IC 01": true,
+    "RGL 01": true,
+    "RGL 02": true,
+    "RGL 03": true,
+    "IC 03": true,
+    "CEV 01": true,
+    "ARVERNE": true,
+    "Transalpine": true,
+    "Ma première rame": true,
+    "RGL 04": true,
+    "IC 02": true,
+    "IC 05": true,
+    "IC 04": true
+   }
+  }
+ }
+}

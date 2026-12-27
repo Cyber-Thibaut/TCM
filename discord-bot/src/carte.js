@@ -173,6 +173,41 @@ function projection(points, haut, cadre = null) {
   return { f, H, bornes: [la0, la1, lo0, lo1] };
 }
 
+/* Simplification (Douglas-Peucker) puis tracé arrondi : les tracés issus des voies ont des petits crans qui, une fois
+   décalés, donnaient des lignes en dents de scie (surtout les LGV, tracées en tireté). */
+function simplifier(pts, eps) {
+  if (pts.length < 3) return pts;
+  const garde = new Uint8Array(pts.length);
+  garde[0] = garde[pts.length - 1] = 1;
+  const pile = [[0, pts.length - 1]];
+  while (pile.length) {
+    const [a, b] = pile.pop();
+    let dmax = 0, im = -1;
+    const [ax, ay] = pts[a], [bx, by] = pts[b];
+    const dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy;
+    for (let i = a + 1; i < b; i++) {
+      const [px, py] = pts[i];
+      const t = L ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / L)) : 0;
+      const d = Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+      if (d > dmax) { dmax = d; im = i; }
+    }
+    if (dmax > eps && im > 0) { garde[im] = 1; pile.push([a, im], [im, b]); }
+  }
+  return pts.filter((_, i) => garde[i]);
+}
+/* courbe quadratique passant par le milieu de chaque segment, les sommets servant de points de contrôle */
+function courbe(pts) {
+  const f = (n) => n.toFixed(1);
+  if (pts.length < 3) return pts.map(([x, y], j) => (j ? "L" : "M") + f(x) + " " + f(y)).join("");
+  let d = "M" + f(pts[0][0]) + " " + f(pts[0][1]);
+  for (let i = 1; i < pts.length - 1; i++) {
+    const mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2;
+    d += (i === 1 ? "L" + f((pts[0][0] + pts[1][0]) / 2) + " " + f((pts[0][1] + pts[1][1]) / 2) : "") + "Q" + f(pts[i][0]) + " " + f(pts[i][1]) + " " + f(mx) + " " + f(my);
+  }
+  const l = pts[pts.length - 1];
+  return d + "L" + f(l[0]) + " " + f(l[1]);
+}
+
 function svg({ titre, sous, r, trains = [], legende, tamise = false }) {
   const pts = [...r.gares.values()].map((g) => g.p);
   const { f, H, bornes } = projection(pts, 0, r.cadre);
@@ -214,11 +249,12 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false }) {
   for (const { a, pp } of traces) {
     const seg = [];
     for (let j = 1; j < pp.length; j++) seg.push(decalage(pp[j - 1], pp[j], a.cie.nom));
-    const d = pp.map(([x, y], j) => {
+    const decale = pp.map(([x, y], j) => {
       const g = seg[j - 1] || seg[j], h = seg[j] || seg[j - 1];
       const ox = ((g ? g[0] : 0) + (h ? h[0] : 0)) / 2, oy = ((g ? g[1] : 0) + (h ? h[1] : 0)) / 2;
-      return (j ? "L" : "M") + (x + ox).toFixed(1) + " " + (y + oy).toFixed(1);
-    }).join("");
+      return [x + ox, y + oy];
+    });
+    const d = courbe(simplifier(decale, a.mode === "g" ? 4 : 2));
     lignes += `<path d="${d}" fill="none" stroke="${esc(a.cie.couleur)}" stroke-width="${Math.min(4, 1.8 + Math.log2(1 + a.n) * 0.4)}" stroke-linecap="round" stroke-linejoin="round"${a.mode === "g" ? ' stroke-dasharray="14 7"' : ""} opacity="${tamise ? 0.28 : 0.9}"/>`;
   }
   /* gares, étiquettes des principales sans chevauchement */

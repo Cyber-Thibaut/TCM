@@ -1,6 +1,6 @@
 "use strict";
 /* Tout-en-un : envoie à Overpass les requêtes de data/overpass-codes/*-codes.overpassql (générées par scripts/overpass-codes.js)
-   puis remplit data/codes-nationaux.json (scripts/build-codes-nationaux.js).
+   puis remplit data/codes-nationaux.local.json (scripts/build-codes-nationaux.js).
      node scripts/lancer-codes.js [--refaire]
    Exports CSV gardés dans exports-osm/codes/ (relance sans retélécharger ceux qui existent ; --refaire pour tout refaire). */
 const fs = require("fs");

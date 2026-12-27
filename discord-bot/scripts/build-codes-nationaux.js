@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Génère data/codes-nationaux.json : codes de gares propres à chaque pays (OpenStreetMap : railway:ref, ref:crs au Royaume-Uni),
+/* Génère data/codes-nationaux.local.json (ignoré par Git, prioritaire sur data/codes-nationaux.json) : codes de gares propres à chaque pays (OpenStreetMap : railway:ref, ref:crs au Royaume-Uni),
    ex. Bruxelles-Midi FBMZ (Infrabel), Mannheim RM (DS100), Breda Bd (NS), Manchester Piccadilly MAN (CRS).
      node scripts/build-codes-nationaux.js exports/*.csv  export-overpass.json …
    Entrées : exports CSV d'Overpass (requêtes de scripts/overpass-codes.js, séparateur tabulation) ou JSON (nwr … out tags).
@@ -8,7 +8,8 @@ const fs = require("fs");
 const path = require("path");
 const { cleGare } = require("../src/temps");
 
-const SORTIE = path.join(__dirname, "../data/codes-nationaux.json");
+/* fichier local, ignoré par Git : le bot le lit en priorité sur data/codes-nationaux.json (celui du dépôt) */
+const SORTIE = path.join(__dirname, "../data/codes-nationaux.local.json");
 /* pays d'après les 2 premiers chiffres du code UIC */
 const PAYS_UIC = { 70: "GB", 71: "ES", 80: "DE", 81: "AT", 82: "LU", 83: "IT", 84: "NL", 85: "CH", 86: "DK", 87: "FR", 88: "BE" };
 

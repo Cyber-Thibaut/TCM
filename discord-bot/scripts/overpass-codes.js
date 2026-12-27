@@ -2,7 +2,7 @@
 /* Génère les requêtes Overpass des codes nationaux de gares (tags railway:ref et ref:crs) à partir des requêtes de positions
    des gares du jeu (arverne/overpass/XX-n.overpassql) : même liste de noms, deux colonnes de plus.
      node scripts/overpass-codes.js <requêtes>.overpassql … [--out dossier]      (défaut : data/overpass-codes)
-   Puis : node scripts/lancer-codes.js   (envoie les requêtes et remplit data/codes-nationaux.json) */
+   Puis : node scripts/lancer-codes.js   (envoie les requêtes et remplit data/codes-nationaux.local.json) */
 const fs = require("fs");
 const path = require("path");
 const args = process.argv.slice(2);

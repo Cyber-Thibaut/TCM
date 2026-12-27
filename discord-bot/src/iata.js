@@ -11,7 +11,10 @@ const parUic = iata.uic || {};
 const parNom = { ...(iata.noms || {}) };
 /* codes saisis à la main (data/iata-extra.json : nom de gare → code), prioritaires */
 const tri = lire("trigrammes-sncf.json") || {};
-const nat = lire("codes-nationaux.json") || {};
+/* codes nationaux : fichier du dépôt, complété (et surchargé) par le fichier local écrit par scripts/lancer-codes.js, ignoré par Git */
+const natDepot = lire("codes-nationaux.json") || {};
+const natLocal = lire("codes-nationaux.local.json") || {};
+const nat = { uic: { ...(natDepot.uic || {}), ...(natLocal.uic || {}) }, noms: { ...(natDepot.noms || {}), ...(natLocal.noms || {}) } };
 const osm = lire("iata-osm.json") || {};
 const aeroports = new Set(osm.aeroports || []);
 const extra = lire("iata-extra.json") || {};

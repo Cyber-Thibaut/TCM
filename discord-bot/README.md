@@ -120,3 +120,7 @@ Pour toutes les gares d'un export du jeu : `node scripts/gares-jeu-requete.js da
 
 ### Purger d'anciennes commandes
 Si le token vient d'un ancien projet dont les commandes slash traînent encore : `npm run purge` supprime toutes les commandes du bot (globales et celles du serveur `DISCORD_GUILD_ID`), puis `npm run deploy` enregistre les bonnes. `deploy` ne remplace que la portée (serveur ou globale) qu'il utilise : les commandes de l'autre portée restent, d'où les fantômes.
+
+## Codes AITA (IATA) des gares
+
+`/iata gare:<nom>` donne le code AITA d'une gare (ex. Bruxelles-Midi → ZYR) ; `/iata gare:ZYR` fait la recherche inverse. Les codes viennent de Wikidata (`data/iata.json`, généré par `scripts/build-iata.js`, données CC0) : Wikidata n'en connaît que ~110, soit une vingtaine de gares du jeu. Pour en ajouter ou corriger, éditer `data/iata-extra.json` (`"Nom de la gare": "XXX"`, prioritaire).

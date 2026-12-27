@@ -189,3 +189,10 @@ test("carte : pas de LGV sans tracé LGV (Nevers → Clermont-Ferrand)", () => {
   const { modeTroncon } = require("../src/carte");
   assert.strictEqual(modeTroncon([46.9885, 3.1527], [45.7786, 3.1006], 0, 40), "");
 });
+
+test("iata : code par UIC (Bruxelles-Midi) et recherche inverse", () => {
+  const iata = require("../src/iata");
+  assert.strictEqual(iata.code("Bruxelles-Midi").code, "ZYR");
+  assert.ok(iata.parCode("zyr").length >= 1);
+  assert.strictEqual(iata.code("Gare qui n'existe pas"), null);
+});

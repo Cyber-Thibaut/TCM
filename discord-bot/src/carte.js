@@ -156,19 +156,25 @@ function tracerChemins(aretes, { mini = 40, tolerance = 1.2 } = {}) {
 }
 
 /* Projection équirectangulaire ajustée au cadre. */
-function projection(points, haut, cadre = null) {
+function projection(points, haut, cadre = null, bas = 0) {
   const pad = 70;
   let [la0, la1, lo0, lo1] = [90, -90, 180, -180];
   for (const [la, lo] of points) { la0 = Math.min(la0, la); la1 = Math.max(la1, la); lo0 = Math.min(lo0, lo); lo1 = Math.max(lo1, lo); }
   if (!points.length) [la0, la1, lo0, lo1] = [41, 51.5, -5, 9.5];
   const marge = cadre ? 0.05 : 0.8;
-  if (cadre) [la0, la1, lo0, lo1] = cadre;
+  if (cadre) {
+    /* région : on se resserre sur les gares affichées (sans sortir du cadre de la région) */
+    if (points.length) {
+      const m = 0.35, [c0, c1, d0, d1] = cadre;
+      [la0, la1, lo0, lo1] = [Math.max(c0, la0 - m), Math.min(c1, la1 + m), Math.max(d0, lo0 - m), Math.min(d1, lo1 + m)];
+    } else [la0, la1, lo0, lo1] = cadre;
+  }
   la0 -= marge; la1 += marge; lo0 -= marge; lo1 += marge;
   const k = Math.cos((((la0 + la1) / 2) * Math.PI) / 180);
   const larg = (lo1 - lo0) * k, hauteur = la1 - la0;
-  const H = Math.round(Math.min(950, Math.max(520, ((W - 2 * pad) * hauteur) / larg + 2 * pad + (haut || 0))));
-  const echelle = Math.min((W - 2 * pad) / larg, (H - 2 * pad - (haut || 0)) / hauteur);
-  const ox = (W - larg * echelle) / 2, oy = pad + (haut || 0) + (H - 2 * pad - (haut || 0) - hauteur * echelle) / 2;
+  const H = Math.round(Math.min(950, Math.max(520, ((W - 2 * pad) * hauteur) / larg + 2 * pad + (haut || 0) + bas)));
+  const echelle = Math.min((W - 2 * pad) / larg, (H - 2 * pad - (haut || 0) - bas) / hauteur);
+  const ox = (W - larg * echelle) / 2, oy = pad + (haut || 0) + (H - 2 * pad - (haut || 0) - bas - hauteur * echelle) / 2;
   const f = ([la, lo]) => [ox + (lo - lo0) * k * echelle, oy + (la1 - la) * echelle];
   return { f, H, bornes: [la0, la1, lo0, lo1] };
 }
@@ -208,9 +214,20 @@ function courbe(pts) {
   return d + "L" + f(l[0]) + " " + f(l[1]);
 }
 
+/* supprime les « crochets » : le tracé qui va au bout d'une voie sans issue et revient sur ses pas */
+function sansRebroussement(pp) {
+  const out = [];
+  for (const p of pp) {
+    if (out.length >= 2 && Math.hypot(out[out.length - 2][0] - p[0], out[out.length - 2][1] - p[1]) < 2) out.pop();
+    else out.push(p);
+  }
+  return out.length >= 2 ? out : pp;
+}
+
 function svg({ titre, sous, r, trains = [], legende, tamise = false }) {
   const pts = [...r.gares.values()].map((g) => g.p);
-  const { f, H, bornes } = projection(pts, 0, r.cadre);
+  const nLeg = legende.length + (r.aretes.some((a) => a.mode === "g") ? 1 : 0);
+  const { f, H, bornes } = projection(pts, 0, r.cadre, Math.max(0, nLeg * 22 - 30));
   const [la0, la1, lo0, lo1] = bornes;
   const fond = pointsFond()
     .filter(([la, lo]) => la >= la0 && la <= la1 && lo >= lo0 && lo <= lo1)
@@ -224,7 +241,7 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false }) {
   const cleSeg = (p1, p2) => { const k1 = q(p1), k2 = q(p2); return k1 < k2 ? k1 + "|" + k2 : k2 + "|" + k1; };
   const traces = r.aretes.map((a) => {
     const chemin = r.chemins.get(cleP(a.a) + "|" + cleP(a.b) + suffixe(a.mode)) || r.chemins.get(cleP(a.a) + "|" + cleP(a.b)) || [a.a, a.b];
-    return { a, pp: chemin.map((p) => f(p)) };
+    return { a, pp: sansRebroussement(chemin.map((p) => f(p))) };
   });
   const usagers = new Map(); /* tronçon → compagnies qui l'empruntent */
   const nomsCie = [...new Set(r.aretes.map((a) => a.cie.nom))].sort();
@@ -287,7 +304,7 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false }) {
     const [x, y] = f(g.p);
     const rayon = Math.min(7, 2.5 + Math.sqrt(g.n) * 0.6);
     points += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rayon.toFixed(1)}" fill="${tamise ? "#3a404a" : "#14171c"}" stroke="${tamise ? "#5d636d" : "#E9E6E1"}" stroke-width="1.6"/>`;
-    if (posees.length < 28 && !posees.some(([px, py]) => Math.hypot(px - x, py - y) < 46)) {
+    if (posees.length < (r.cadre ? 45 : 28) && !posees.some(([px, py]) => Math.hypot(px - x, py - y) < (r.cadre ? 30 : 46))) {
       posees.push([x, y]);
       const droite = x < W - 190;
       etiquettes += `<text x="${(x + (droite ? 10 : -10)).toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="${droite ? "start" : "end"}">${esc(g.nom)}</text>`;

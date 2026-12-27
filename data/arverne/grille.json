@@ -1,6 +1,6 @@
 {
  "_doc": "Grille horaire « Réseau Arverne » générée depuis MyTCM (atelier de grilles). Même format que demo.json (docs/arverne/CONTRAT.md, §5) ; jour 0 = 2026-12-04. materiel = nom de la rame ; jours = jours de circulation (L M M J V S D, - = pas de service).",
- "genere": "2026-12-22T03:01:18",
+ "genere": "2026-12-27T01:26:41",
  "source": "grille",
  "date": "2026-12-04",
  "roulements": {
@@ -388,8 +388,8 @@
    "nom": "8501",
    "gamme": "express",
    "service": "Express",
-   "axe": 5,
-   "sens": "depuis_clermont",
+   "axe": null,
+   "sens": null,
    "jour": 0,
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
@@ -628,8 +628,8 @@
    "nom": "8502",
    "gamme": "express",
    "service": "Express",
-   "axe": 5,
-   "sens": "vers_clermont",
+   "axe": null,
+   "sens": null,
    "jour": 0,
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
@@ -1003,26 +1003,26 @@
     {
      "gare": "Issoire",
      "arrivee": "06:59",
-     "depart": "06:59"
+     "depart": "07:00"
     },
     {
      "gare": "Arvant",
-     "arrivee": "07:11",
-     "depart": "07:11"
+     "arrivee": "07:15",
+     "depart": "07:15"
     },
     {
      "gare": "Massiac",
-     "arrivee": "07:28",
-     "depart": "07:31"
+     "arrivee": "07:35",
+     "depart": "07:35"
     },
     {
      "gare": "Neussargues",
-     "arrivee": "07:50",
-     "depart": "07:52"
+     "arrivee": "07:56",
+     "depart": "07:56"
     },
     {
      "gare": "St Flour-Chaudes-Aigues",
-     "arrivee": "08:11",
+     "arrivee": "08:15",
      "depart": null
     }
    ]
@@ -2605,8 +2605,8 @@
    "nom": "8503",
    "gamme": "express",
    "service": "Express",
-   "axe": 5,
-   "sens": "depuis_clermont",
+   "axe": null,
+   "sens": null,
    "jour": 0,
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
@@ -3447,26 +3447,26 @@
     {
      "gare": "Volvic",
      "arrivee": "12:02",
-     "depart": "12:02"
+     "depart": "12:03"
     },
     {
      "gare": "Laqueuille",
-     "arrivee": "12:42",
-     "depart": "12:42"
+     "arrivee": "12:38",
+     "depart": "12:38"
     },
     {
      "gare": "Eygurande-Merlines",
-     "arrivee": "12:52",
-     "depart": "12:52"
+     "arrivee": "12:57",
+     "depart": "12:57"
     },
     {
      "gare": "Ussel",
-     "arrivee": "13:07",
-     "depart": "13:07"
+     "arrivee": "13:13",
+     "depart": "13:13"
     },
     {
      "gare": "Brive-la-Gaillarde",
-     "arrivee": "14:35",
+     "arrivee": "14:45",
      "depart": null
     }
    ]
@@ -3477,8 +3477,8 @@
    "nom": "8504",
    "gamme": "express",
    "service": "Express",
-   "axe": 5,
-   "sens": "vers_clermont",
+   "axe": null,
+   "sens": null,
    "jour": 0,
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
@@ -4440,8 +4440,8 @@
    "nom": "8505",
    "gamme": "express",
    "service": "Express",
-   "axe": 5,
-   "sens": "depuis_clermont",
+   "axe": null,
+   "sens": null,
    "jour": 0,
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
@@ -4863,31 +4863,31 @@
     {
      "gare": "Torino Porta Susa",
      "arrivee": "21:55",
-     "depart": "21:55"
+     "depart": "21:56"
     },
     {
      "gare": "Vercelli",
-     "arrivee": "22:17",
-     "depart": "22:17"
+     "arrivee": "22:30",
+     "depart": "22:30"
     },
     {
      "gare": "Novara",
-     "arrivee": "22:33",
-     "depart": "22:45"
+     "arrivee": "23:05",
+     "depart": "23:05"
     },
     {
      "gare": "Rho",
-     "arrivee": "22:52",
-     "depart": "23:19"
+     "arrivee": "23:39",
+     "depart": "23:39"
     },
     {
      "gare": "Milano Centrale",
-     "arrivee": "23:19",
-     "depart": "23:54"
+     "arrivee": "00:14",
+     "depart": "00:14"
     },
     {
      "gare": "Verona Porta Nuova",
-     "arrivee": "00:28",
+     "arrivee": "00:48",
      "depart": null
     }
    ]
@@ -4920,11 +4920,11 @@
     {
      "gare": "Nevers",
      "arrivee": "16:59",
-     "depart": "16:59"
+     "depart": "17:00"
     },
     {
      "gare": "Clermont-Ferrand",
-     "arrivee": "17:50",
+     "arrivee": "18:18",
      "depart": null
     }
    ]
@@ -5437,8 +5437,8 @@
    "nom": "8506",
    "gamme": "express",
    "service": "Express",
-   "axe": 5,
-   "sens": "vers_clermont",
+   "axe": null,
+   "sens": null,
    "jour": 0,
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
@@ -6632,8 +6632,8 @@
    "nom": "8507",
    "gamme": "express",
    "service": "Express",
-   "axe": 5,
-   "sens": "depuis_clermont",
+   "axe": null,
+   "sens": null,
    "jour": 0,
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
@@ -7394,7 +7394,7 @@
     },
     {
      "gare": "St Flour-Chaudes-Aigues",
-     "arrivee": "21:50",
+     "arrivee": "21:51",
      "depart": null
     }
    ]
@@ -7657,11 +7657,11 @@
     {
      "gare": "Nevers",
      "arrivee": "22:59",
-     "depart": "22:59"
+     "depart": "23:00"
     },
     {
      "gare": "Clermont-Ferrand",
-     "arrivee": "00:33",
+     "arrivee": "00:45",
      "depart": null
     }
    ]
@@ -7830,8 +7830,8 @@
    "nom": "8508",
    "gamme": "express",
    "service": "Express",
-   "axe": 5,
-   "sens": "vers_clermont",
+   "axe": null,
+   "sens": null,
    "jour": 0,
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
@@ -7934,8 +7934,8 @@
    "nom": "8501",
    "gamme": "express",
    "service": "Express",
-   "axe": 5,
-   "sens": "depuis_clermont",
+   "axe": null,
+   "sens": null,
    "jour": 1,
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
@@ -8174,8 +8174,8 @@
    "nom": "8502",
    "gamme": "express",
    "service": "Express",
-   "axe": 5,
-   "sens": "vers_clermont",
+   "axe": null,
+   "sens": null,
    "jour": 1,
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
@@ -8549,26 +8549,26 @@
     {
      "gare": "Issoire",
      "arrivee": "06:59",
-     "depart": "06:59"
+     "depart": "07:00"
     },
     {
      "gare": "Arvant",
-     "arrivee": "07:11",
-     "depart": "07:11"
+     "arrivee": "07:15",
+     "depart": "07:15"
     },
     {
      "gare": "Massiac",
-     "arrivee": "07:28",
-     "depart": "07:31"
+     "arrivee": "07:35",
+     "depart": "07:35"
     },
     {
      "gare": "Neussargues",
-     "arrivee": "07:50",
-     "depart": "07:52"
+     "arrivee": "07:56",
+     "depart": "07:56"
     },
     {
      "gare": "St Flour-Chaudes-Aigues",
-     "arrivee": "08:11",
+     "arrivee": "08:15",
      "depart": null
     }
    ]
@@ -10151,8 +10151,8 @@
    "nom": "8503",
    "gamme": "express",
    "service": "Express",
-   "axe": 5,
-   "sens": "depuis_clermont",
+   "axe": null,
+   "sens": null,
    "jour": 1,
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
@@ -10993,26 +10993,26 @@
     {
      "gare": "Volvic",
      "arrivee": "12:02",
-     "depart": "12:02"
+     "depart": "12:03"
     },
     {
      "gare": "Laqueuille",
-     "arrivee": "12:42",
-     "depart": "12:42"
+     "arrivee": "12:38",
+     "depart": "12:38"
     },
     {
      "gare": "Eygurande-Merlines",
-     "arrivee": "12:52",
-     "depart": "12:52"
+     "arrivee": "12:57",
+     "depart": "12:57"
     },
     {
      "gare": "Ussel",
-     "arrivee": "13:07",
-     "depart": "13:07"
+     "arrivee": "13:13",
+     "depart": "13:13"
     },
     {
      "gare": "Brive-la-Gaillarde",
-     "arrivee": "14:35",
+     "arrivee": "14:45",
      "depart": null
     }
    ]
@@ -11023,8 +11023,8 @@
    "nom": "8504",
    "gamme": "express",
    "service": "Express",
-   "axe": 5,
-   "sens": "vers_clermont",
+   "axe": null,
+   "sens": null,
    "jour": 1,
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
@@ -11986,8 +11986,8 @@
    "nom": "8505",
    "gamme": "express",
    "service": "Express",
-   "axe": 5,
-   "sens": "depuis_clermont",
+   "axe": null,
+   "sens": null,
    "jour": 1,
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
@@ -12409,31 +12409,31 @@
     {
      "gare": "Torino Porta Susa",
      "arrivee": "21:55",
-     "depart": "21:55"
+     "depart": "21:56"
     },
     {
      "gare": "Vercelli",
-     "arrivee": "22:17",
-     "depart": "22:17"
+     "arrivee": "22:30",
+     "depart": "22:30"
     },
     {
      "gare": "Novara",
-     "arrivee": "22:33",
-     "depart": "22:45"
+     "arrivee": "23:05",
+     "depart": "23:05"
     },
     {
      "gare": "Rho",
-     "arrivee": "22:52",
-     "depart": "23:19"
+     "arrivee": "23:39",
+     "depart": "23:39"
     },
     {
      "gare": "Milano Centrale",
-     "arrivee": "23:19",
-     "depart": "23:54"
+     "arrivee": "00:14",
+     "depart": "00:14"
     },
     {
      "gare": "Verona Porta Nuova",
-     "arrivee": "00:28",
+     "arrivee": "00:48",
      "depart": null
     }
    ]
@@ -12466,11 +12466,11 @@
     {
      "gare": "Nevers",
      "arrivee": "16:59",
-     "depart": "16:59"
+     "depart": "17:00"
     },
     {
      "gare": "Clermont-Ferrand",
-     "arrivee": "17:50",
+     "arrivee": "18:18",
      "depart": null
     }
    ]
@@ -12983,8 +12983,8 @@
    "nom": "8506",
    "gamme": "express",
    "service": "Express",
-   "axe": 5,
-   "sens": "vers_clermont",
+   "axe": null,
+   "sens": null,
    "jour": 1,
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
@@ -14178,8 +14178,8 @@
    "nom": "8507",
    "gamme": "express",
    "service": "Express",
-   "axe": 5,
-   "sens": "depuis_clermont",
+   "axe": null,
+   "sens": null,
    "jour": 1,
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",
@@ -14940,7 +14940,7 @@
     },
     {
      "gare": "St Flour-Chaudes-Aigues",
-     "arrivee": "21:50",
+     "arrivee": "21:51",
      "depart": null
     }
    ]
@@ -15203,11 +15203,11 @@
     {
      "gare": "Nevers",
      "arrivee": "22:59",
-     "depart": "22:59"
+     "depart": "23:00"
     },
     {
      "gare": "Clermont-Ferrand",
-     "arrivee": "00:33",
+     "arrivee": "00:45",
      "depart": null
     }
    ]
@@ -15376,8 +15376,8 @@
    "nom": "8508",
    "gamme": "express",
    "service": "Express",
-   "axe": 5,
-   "sens": "vers_clermont",
+   "axe": null,
+   "sens": null,
    "jour": 1,
    "materiel": "TGV 01",
    "filiale": "Arverne Dôme",

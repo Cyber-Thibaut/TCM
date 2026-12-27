@@ -182,25 +182,45 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false }) {
     .map((p) => f(p))
     .map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.4"/>`)
     .join("");
-  /* décalage parallèle quand plusieurs compagnies partagent une arête */
-  const parPaire = new Map();
-  for (const a of r.aretes) {
-    const k = [a.a, a.b].map((p) => p.join(",")).join("|") + suffixe(a.mode);
-    if (!parPaire.has(k)) parPaire.set(k, []);
-    parPaire.get(k).push(a);
-  }
+  /* Décalage parallèle : sur chaque petit tronçon de voie, les compagnies qui le partagent sont dessinées côte à côte
+     (et plus les unes sur les autres). Le décalage est calculé tronçon par tronçon, dans une direction canonique,
+     puis lissé aux sommets : deux lignes qui ne se partagent qu'une partie du trajet ne se superposent que là où elles roulent ensemble. */
+  const q = ([x, y]) => Math.round(x) + "," + Math.round(y);
+  const cleSeg = (p1, p2) => { const k1 = q(p1), k2 = q(p2); return k1 < k2 ? k1 + "|" + k2 : k2 + "|" + k1; };
+  const traces = r.aretes.map((a) => {
+    const chemin = r.chemins.get(cleP(a.a) + "|" + cleP(a.b) + suffixe(a.mode)) || r.chemins.get(cleP(a.a) + "|" + cleP(a.b)) || [a.a, a.b];
+    return { a, pp: chemin.map((p) => f(p)) };
+  });
+  const usagers = new Map(); /* tronçon → compagnies qui l'empruntent */
+  const nomsCie = [...new Set(r.aretes.map((a) => a.cie.nom))].sort();
+  for (const t of traces)
+    for (let j = 1; j < t.pp.length; j++) {
+      const k = cleSeg(t.pp[j - 1], t.pp[j]);
+      if (!usagers.has(k)) usagers.set(k, new Set());
+      usagers.get(k).add(t.a.cie.nom);
+    }
+  const PAS = 4.2;
+  /* vecteur de décalage d'un tronçon pour une compagnie */
+  const decalage = (p1, p2, cie) => {
+    const u = [...usagers.get(cleSeg(p1, p2))].sort((x, y) => nomsCie.indexOf(x) - nomsCie.indexOf(y));
+    if (u.length < 2) return [0, 0];
+    const o = (u.indexOf(cie) - (u.length - 1) / 2) * PAS;
+    let [x1, y1] = p1, [x2, y2] = p2;
+    if (q(p1) > q(p2)) { [x1, y1, x2, y2] = [x2, y2, x1, y1]; } /* direction canonique */
+    const dx = x2 - x1, dy = y2 - y1, l = Math.hypot(dx, dy) || 1;
+    return [(-dy / l) * o, (dx / l) * o];
+  };
   let lignes = "";
-  for (const liste of parPaire.values())
-    liste.forEach((a, i) => {
-      const chemin = r.chemins.get(cleP(a.a) + "|" + cleP(a.b) + suffixe(a.mode)) || r.chemins.get(cleP(a.a) + "|" + cleP(a.b)) || [a.a, a.b];
-      const pp = chemin.map((p) => f(p));
-      const [x1, y1] = pp[0], [x2, y2] = pp[pp.length - 1];
-      const dx = x2 - x1, dy = y2 - y1, l = Math.hypot(dx, dy) || 1;
-      const o = (i - (liste.length - 1) / 2) * 4;
-      const nx = (-dy / l) * o, ny = (dx / l) * o;
-      const d = pp.map(([x, y], j) => (j ? "L" : "M") + (x + nx).toFixed(1) + " " + (y + ny).toFixed(1)).join("");
-      lignes += `<path d="${d}" fill="none" stroke="${esc(a.cie.couleur)}" stroke-width="${Math.min(5, 2 + Math.log2(1 + a.n) * 0.5)}" stroke-linecap="round" stroke-linejoin="round"${a.mode === "g" ? ' stroke-dasharray="14 7"' : ""} opacity="${tamise ? 0.28 : 0.9}"/>`;
-    });
+  for (const { a, pp } of traces) {
+    const seg = [];
+    for (let j = 1; j < pp.length; j++) seg.push(decalage(pp[j - 1], pp[j], a.cie.nom));
+    const d = pp.map(([x, y], j) => {
+      const g = seg[j - 1] || seg[j], h = seg[j] || seg[j - 1];
+      const ox = ((g ? g[0] : 0) + (h ? h[0] : 0)) / 2, oy = ((g ? g[1] : 0) + (h ? h[1] : 0)) / 2;
+      return (j ? "L" : "M") + (x + ox).toFixed(1) + " " + (y + oy).toFixed(1);
+    }).join("");
+    lignes += `<path d="${d}" fill="none" stroke="${esc(a.cie.couleur)}" stroke-width="${Math.min(4, 1.8 + Math.log2(1 + a.n) * 0.4)}" stroke-linecap="round" stroke-linejoin="round"${a.mode === "g" ? ' stroke-dasharray="14 7"' : ""} opacity="${tamise ? 0.28 : 0.9}"/>`;
+  }
   /* gares, étiquettes des principales sans chevauchement */
   const gs = [...r.gares.values()].sort((a, b) => b.n - a.n);
   const posees = [];

@@ -67,7 +67,7 @@ function html(gare, mode, rows, now) {
   const f = fiche(gare);
   const titre = mode === "departs" ? "Départs" : "Arrivées";
   const bientot = rows.length && rows[0].reelle > now + 60
-    ? `<div class="vide bientot">Aucun ${mode === "departs" ? "départ" : "arrivée"} dans l'heure · prochain${mode === "departs" ? "" : "e"} à ${hhmm(rows[0].reelle)}${rows[0].reelle >= 1440 ? " (demain)" : ""}</div>`
+    ? `<div class="vide bientot">${mode === "departs" ? "Aucun départ" : "Aucune arrivée"} dans l'heure · prochain${mode === "departs" ? "" : "e"} à ${hhmm(rows[0].reelle)}${rows[0].reelle >= 1440 ? " (demain)" : ""}</div>`
     : "";
   const corps = bientot + (rows.length
     ? rows

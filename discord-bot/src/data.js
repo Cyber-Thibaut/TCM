@@ -186,9 +186,12 @@ function voiePreferee(gare, circ) {
   if (cfg && (!n || !/^\d+$/.test(String(cfg)) || +cfg <= n)) return String(cfg);
   if (!n) return cfg ? String(cfg) : null;
   if (n === 1) return "1";
-  const num = parseInt(circ.numero, 10) || 0;
+  /* numéros non numériques (« LYD-PLY 2 ») : parseInt donnait 0 et tous les trains tombaient sur la voie 1 → on hache le texte */
+  const texte = String(circ.numero ?? "") + "|" + ((circ.compagnie && circ.compagnie.id) || "");
+  let num = 0;
+  for (let k = 0; k < texte.length; k++) num = (num * 31 + texte.charCodeAt(k)) >>> 0;
   if (n === 2) return circ.sens === "vers_clermont" ? "2" : circ.sens === "depuis_clermont" ? "1" : String((num % 2) + 1);
-  return String(((num * 7 + (circ.axe || 0)) % n) + 1);
+  return String(((num + (circ.axe || 0)) % n) + 1);
 }
 
 /* Occupation des voies d'une gare sur toute la journée des horaires chargés : chaque train garde sa voie préférée si elle

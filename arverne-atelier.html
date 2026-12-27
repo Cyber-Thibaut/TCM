@@ -228,7 +228,7 @@ function analyze(){
  byNum.forEach((l,n)=>{for(let i=0;i<l.length;i++)for(let j=i+1;j<l.length;j++){let sh=false;for(let o=-1;o<=1;o++)if(shareDays(l[i],l[j],o)&&(o===0||true))sh=true;if(sh)add('err','Numéro',`Numéro ${n} utilisé par deux trains qui circulent les mêmes jours.`,[l[i].id,l[j].id])}});
  T.forEach(t=>{
   const n=t.numero||'';
-  if(!/^\d{4}$/.test(n)&&!/^85\d\d$/.test(n))add('i','Numéro',`${n||'(vide)'} : numéro hors convention GADD à 4 chiffres.`,[t.id]);
+  if(!/^\d{4}$/.test(n)&&!/^85\d\d$/.test(n)&&!/^[1-4][1-9]\d{3}$/.test(n))add('i','Numéro',`${n||'(vide)'} : numéro hors convention GADD (4 chiffres) ou GAADD (5 chiffres, axe 10 à 99).`,[t.id]);
   else if(!/^85/.test(n)){const g=+n[0];if(g!==GAMMES[t.gamme]?.g)add('w','Numéro',`${n} : le 1er chiffre (${g}) ne correspond pas à la gamme ${GAMMES[t.gamme]?.nom}.`,[t.id]);
    const odd=+n%2===1,o=t.arrets[0]?.g,e=t.arrets[t.arrets.length-1]?.g;
    if(o===CF&&!odd&&t.gamme!=='travaux')add('w','Numéro',`${n} : part de Clermont mais le numéro est pair (impair attendu).`,[t.id]);
@@ -293,9 +293,9 @@ function parcours(){const m=new Map();S.trains.forEach(t=>{if(t.arrets.length<2)
  return [...m.values()].sort((a,b)=>b.n-a.n||a.k.localeCompare(b.k))}
 
 /* ============================================================ import / export */
-function circulation(t,jour,km){const n=t.numero||'';const conv=/^\d{4}$/.test(n)&&!/^85/.test(n);const f=S.filiales[t.filiale];
+function circulation(t,jour,km){const n=t.numero||'';const conv=/^(\d{4}|[1-4][1-9]\d{3})$/.test(n)&&!/^85/.test(n);const f=S.filiales[t.filiale];
  const pr=t.gamme==='travaux'?{premiere:null,seconde:null}:price(t,km);
- return{id:`${n}-${jour}`,numero:n,nom:n,gamme:t.gamme,service:GAMMES[t.gamme]?.nom||t.gamme,axe:conv?+n[1]:null,sens:conv?(+n%2?'depuis_clermont':'vers_clermont'):null,jour,
+ return{id:`${n}-${jour}`,numero:n,nom:n,gamme:t.gamme,service:GAMMES[t.gamme]?.nom||t.gamme,axe:conv?(n.length==5?+n.slice(1,3):+n[1]):null,sens:conv?(+n%2?'depuis_clermont':'vers_clermont'):null,jour,
   materiel:t.rame||S.series[t.serie]?.nom||null,filiale:f?.nom||null,prix:pr,en_circulation:false,retard:null,jours:jStr(t.jours),svc:t.rame||null,
   arrets:t.arrets.map(a=>({gare:a.g,arrivee:a.a==null?null:fmt(a.a),depart:a.d==null?null:fmt(a.d)}))}}
 function exportGrille(){

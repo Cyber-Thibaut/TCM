@@ -25,6 +25,8 @@ possède quoi. **Une modification de ce contrat se décide dans le fil « socle 
 Numéro `GADD` : **G** gamme (1 Express, 2 Régio, 3 Navette, 4 Nuit) · **A** axe (1 Paris par Nevers, 2 Lyon / St-Étienne, 3 Brioude–Cévennes, 4 Cantal–Aubrac, 5 Riom–St-Germain des Fossés, 6 Ussel–Limousin, 7 Volvic–Laqueuille–Brive, 8 Issoire) · **DD** course, **impaire au
 départ de Clermont, paire vers Clermont**.
 
+**Nouvelles régions (GAADD)** : les lignes créées hors du réseau de Clermont par l'atelier MyTCM ont un numéro à **5 chiffres** : **G** gamme · **AA** axe à deux chiffres (**10 à 99**, un par ligne) · **DD** course. Les numéros de dépannage `G0nnn` (second chiffre 0) n'ont pas d'axe. Les axes 10 à 99 sont décrits dans `data/arverne/axes.json` (`{"axes": {"10": {"nom", "region", "gares"}}}`, généré par MyTCM à la publication) : `ARV.chargerAxes()` les ajoute à `ARV.AXES`, hors Clermont (`ARV.HORS_CLERMONT`).
+
 **Trains qui traversent Clermont** (Paris → Aurillac, Lyon → Bordeaux…) : l'axe est celui de la branche
 qui n'est ni Paris ni Lyon, la parité se lit depuis Clermont (impair quand le train quitte Clermont
 vers cette branche), et les courses **90 à 99** leur sont réservées. Exemples : Paris → Aurillac `1491`,

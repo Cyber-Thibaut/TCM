@@ -14,8 +14,14 @@ function position(c, t) {
   const retard = c.retard > 0 ? c.retard : 0;
   const x = t - retard; /* heure « dans l'horaire » : un train en retard est moins avancé */
   const premier = st[0].d, dernier = st[st.length - 1].a;
-  const enHoraire = x >= premier && x <= dernier;
+  let enHoraire = x >= premier && x <= dernier;
   if (!enHoraire && !c.en_circulation) return null;
+  /* le jeu dit que le train roule mais l'horaire le place un autre jour (ex. circulation du lendemain marquée « en cours ») :
+     on le recale sur le jour où son horaire tombe maintenant, d'après l'heure de la journée */
+  if (!enHoraire && c.en_circulation && x < premier) {
+    const k = Math.ceil((premier - x) / 1440);
+    if (x + k * 1440 <= dernier) { t = t + k * 1440; return position({ ...c, en_circulation: true }, t); }
+  }
   if (x < premier) return { precedent: st[0], suivant: st[0], avance: 0, aQuai: true, theorique: false, attente: "depart", heure: st[0].d };
   if (x >= dernier) return { precedent: st[st.length - 1], suivant: st[st.length - 1], avance: 1, aQuai: true, theorique: false, attente: "arrive", heure: dernier };
   for (let k = 0; k < st.length; k++) {

@@ -244,3 +244,10 @@ test("carte : une région ne garde que ses gares et les liaisons qui y entrent",
   assert.strictEqual(bretagne.aretes.length, 1); /* Rennes → Paris entre dans la région, Lyon → Marseille non */
   assert.ok(Object.keys(REGIONS).length <= 25); /* limite des choix Discord */
 });
+
+test("un train signalé en cours par le jeu mais dont l'horaire tombe le lendemain est recalé sur aujourd'hui", () => {
+  const mk = (jour, ec) => ({ retard: 0, en_circulation: ec, arrets: [{ arr: null, dep: jour * 1440 + 1215 }, { arr: jour * 1440 + 1455, dep: null }] });
+  const p = require("../src/trafic").position(mk(1, true), 1246);
+  assert.ok(p && !p.attente && p.avance > 0 && p.avance < 1);
+  assert.equal(require("../src/trafic").position(mk(1, false), 1246), null);
+});

@@ -20,6 +20,10 @@ const STYLES = {
     texte: "#d8f4ff", texteSec: "#6fb7d6", halo: "#050b16", entete: "#04101f", accent: "#31d6ff", gare: "#050b16", gareContour: "#31d6ff", police: "'Courier New',Consolas,monospace", maj: true, grille: "#31d6ff", hud: true },
   blueprint: { nom: "Plan technique (bleu)", mer: "#0e3a6b", terre: "#134a85", cote: "#dcebff", front: "#7fa8d8", fleuve: "#6fa6e0", lac: "#0e3a6b", points: "#2a62a3", pays: "#9cc0ea",
     texte: "#eef5ff", texteSec: "#a9c6ea", halo: "#134a85", entete: "#0a2d55", accent: "#ffffff", gare: "#134a85", gareContour: "#ffffff", police: "'Courier New',Consolas,monospace", maj: true, grille: "#ffffff", fin: true },
+  f1: { nom: "Écuries de F1 (grand prix)", mer: "#101014", terre: "#1b1b22", cote: "#ffffff", front: "#3a3a46", fleuve: "#262633", lac: "#101014", points: "#262630", pays: "#555566",
+    texte: "#f4f4f6", texteSec: "#a0a0b0", halo: "#101014", entete: "#0a0a0d", accent: "#e8222a", gare: "#101014", gareContour: "#ffffff", police: "'Arial Narrow','Helvetica Neue',Arial,sans-serif", maj: true, grille: null, bordure: "#e8222a", damier: true, classement: true, italique: true },
+  routiere: { nom: "Carte routière / topo (papier)", mer: "#bddff0", terre: "#f7f0d6", cote: "#3a7ca5", front: "#b0498d", fleuve: "#5ea8d6", lac: "#bddff0", points: "#e6dcb4", pays: "#8a7a4a",
+    texte: "#2a2a22", texteSec: "#6a6240", halo: "#f7f0d6", entete: "#fff6d0", accent: "#d8412f", gare: "#fff6d0", gareContour: "#2a2a22", police: "'Gill Sans','Trebuchet MS',Helvetica,sans-serif", maj: true, grille: "#2f6fb4", fin: true, degres: true },
 };
 const style = (id) => STYLES[id] || STYLES.classique;
 
@@ -37,7 +41,7 @@ function chemin(flat, f, [la0, la1, lo0, lo1], ferme) {
 }
 
 /* SVG du fond : mer (rect), terre, frontières, côtes, lacs, fleuves, grille, noms de pays, décor du style. */
-function fondSvg(th, f, bornes, W, H, points) {
+function fondSvg(th, f, bornes, W, H, points, extra = "") {
   const D = donnees();
   const [la0, la1, lo0, lo1] = bornes;
   const path = (liste, ferme) => liste.map((l) => chemin(l, f, bornes, ferme)).filter(Boolean).join("");
@@ -51,11 +55,19 @@ function fondSvg(th, f, bornes, W, H, points) {
     s += `<path d="${g}" fill="none" stroke="${th.grille}" stroke-width="${th.fin ? 0.8 : 0.7}" opacity="${th.fin ? 0.16 : 0.1}"/>`;
   }
   s += `<path d="${path(D.terre, true)}" fill="${th.terre}" fill-rule="evenodd"/>`;
+  s += extra;
   s += `<path d="${path(D.pays, true)}" fill="none" stroke="${th.front}" stroke-width="${1.1 * fin}" stroke-dasharray="6 4"/>`;
   s += `<path d="${path(D.terre, true)}" fill="none" stroke="${th.cote}" stroke-width="${(th.hud ? 2.2 : 1.7) * fin}" stroke-linejoin="round"${th.hud ? ' opacity="0.9"' : ""}/>`;
   if (th.hud) s += `<path d="${path(D.terre, true)}" fill="none" stroke="${th.cote}" stroke-width="7" opacity="0.1"/>`;
+  if (th.damier) s += `<path d="${path(D.terre, true)}" fill="none" stroke="${th.accent}" stroke-width="${1.7 * fin}" stroke-dasharray="9 9" stroke-linejoin="round"/>`;
   s += `<path d="${path(D.lacs, true)}" fill="${th.lac}" stroke="${th.cote}" stroke-width="1"/>`;
   s += `<path d="${path(D.fleuves, false)}" fill="none" stroke="${th.fleuve}" stroke-width="${1.6 * fin}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  if (th.degres) {
+    let t = "";
+    for (let lo = Math.ceil(lo0); lo <= lo1; lo++) { const [x] = f([la0, lo]); t += `<text x="${f1(x + 4)}" y="84">${Math.abs(lo)}°${lo < 0 ? "O" : "E"}</text>`; }
+    for (let la = Math.ceil(la0); la <= la1; la++) { const [, y] = f([la, lo0]); t += `<text x="6" y="${f1(y - 4)}">${la}°N</text>`; }
+    s += `<g fill="${th.grille}" font-size="12" font-weight="700" opacity="0.85">${t}</g>`;
+  }
   s += `<g fill="${th.points}">${points.map(([x, y]) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="1.3"/>`).join("")}</g>`;
   /* noms de pays, discrets, seulement ceux de taille notable et visibles */
   const grands = new Set(["France", "Allemagne", "Italie", "Espagne", "Royaume-Uni", "Suisse", "Belgique", "Pays-Bas", "Autriche", "Pologne", "Tchéquie", "Portugal", "Danemark", "Hongrie", "Slovénie", "Croatie", "Luxembourg"]);
@@ -106,4 +118,45 @@ function empreintes(pp, couleur, pas = 38) {
   return s ? `<g fill="${couleur}" opacity="0.32">${s}</g>` : "";
 }
 
-module.exports = { STYLES, style, fondSvg, empreintes };
+/* Région (subdivision) qui contient le point, ou null : parité des croisements sur les anneaux */
+let idxRegions = null;
+function regionDe(la, lo) {
+  const R = donnees().regions || [];
+  if (!idxRegions) idxRegions = R.map((g) => { let b = [90, -90, 180, -180]; for (const a of g.anneaux) for (let i = 0; i < a.length; i += 2) { b = [Math.min(b[0], a[i]), Math.max(b[1], a[i]), Math.min(b[2], a[i + 1]), Math.max(b[3], a[i + 1])]; } return b; });
+  for (let k = 0; k < R.length; k++) {
+    const b = idxRegions[k];
+    if (la < b[0] || la > b[1] || lo < b[2] || lo > b[3]) continue;
+    let dedans = false;
+    for (const a of R[k].anneaux) for (let i = 0, j = a.length - 2; i < a.length; j = i, i += 2) {
+      if ((a[i] > la) !== (a[j] > la) && lo < ((a[j + 1] - a[i + 1]) * (la - a[i])) / (a[j] - a[i]) + a[i + 1]) dedans = !dedans;
+    }
+    if (dedans) return k;
+  }
+  return null;
+}
+/* Régions remplies : liste [{k (index région), couleur, nom}] → SVG (fond coloré + nom discret) */
+function regionsRemplies(liste, f, bornes, th) {
+  const R = donnees().regions || [];
+  let fond = "", noms = "";
+  for (const { k, couleur, nom } of liste) {
+    const g = R[k];
+    let d = "", grand = null;
+    for (const a of g.anneaux) {
+      const c = chemin(a, f, bornes, true);
+      if (c) d += c;
+      if (!grand || a.length > grand.length) grand = a;
+    }
+    if (!d) continue;
+    fond += `<path d="${d}" fill="${couleur}" fill-opacity="0.42" stroke="${couleur}" stroke-width="1.2" stroke-opacity="0.8" fill-rule="evenodd"/>`;
+    if (grand) {
+      let [a0, a1, o0, o1] = [90, -90, 180, -180];
+      for (let i = 0; i < grand.length; i += 2) { a0 = Math.min(a0, grand[i]); a1 = Math.max(a1, grand[i]); o0 = Math.min(o0, grand[i + 1]); o1 = Math.max(o1, grand[i + 1]); }
+      const [x, y] = f([(a0 + a1) / 2, (o0 + o1) / 2]);
+      noms += `<text x="${f1(x)}" y="${f1(y)}" text-anchor="middle">${nom.replace(/&/g, "&amp;")}</text>`;
+    }
+  }
+  return `${fond}<g fill="${th.texte}" font-size="15" font-weight="700" letter-spacing="1" opacity="0.55" stroke="${th.mer}" stroke-width="0.8" paint-order="stroke">${noms}</g>`;
+}
+const regions = () => donnees().regions || [];
+
+module.exports = { regionDe, regions, regionsRemplies, STYLES, style, fondSvg, empreintes };

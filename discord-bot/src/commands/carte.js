@@ -24,13 +24,16 @@ module.exports = {
       o.setName("style").setDescription("Style visuel de la carte");
       for (const [id, st] of Object.entries(STYLES)) o.addChoices({ name: st.nom, value: id });
       return o;
-    }),
+    })
+    .addStringOption((o) => o.setName("vue").setDescription("Réseau (défaut) ou compagnie dominante par région").addChoices({ name: "Réseau des compagnies", value: "reseau" }, { name: "Compagnie dominante par région", value: "dominante" }))
+    .addStringOption((o) => o.setName("noms").setDescription("Noms des gares (défaut) ou spécialités et inventions locales").addChoices({ name: "Noms des gares", value: "gares" }, { name: "Spécialités et inventions (gastronomie)", value: "plats" }))
+    .addBooleanOption((o) => o.setName("details").setDescription("Envoyer aussi les vues détaillées (non par défaut)")),
   async execute(i) {
     await i.deferReply();
     const d = await data.charger();
     const cie = i.options.getString("compagnie");
     const region = i.options.getString("region");
-    const r = await carte.rendreReseau(d, { compagnie: cie, region, now: maintenant(), style: i.options.getString("style") || "classique" });
+    const r = await carte.rendreReseau(d, { compagnie: cie, region, now: maintenant(), style: i.options.getString("style") || "classique", noms: i.options.getString("noms") === "plats", dominance: i.options.getString("vue") === "dominante", details: i.options.getBoolean("details") === true });
     if (!r.gares) return i.editReply(region ? `Aucune gare des compagnies dans cette région (${carte.REGIONS[region].nom}).` : "Aucune gare à placer : les compagnies n'ont encore renvoyé aucun train.");
     const e = new EmbedBuilder().setColor(0xc8461c).setTitle("Réseau des compagnies").setImage("attachment://carte.png");
     const det = r.details || [];

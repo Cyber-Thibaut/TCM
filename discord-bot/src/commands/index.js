@@ -6,6 +6,7 @@ module.exports = [
   require("./retards"),
   require("./enligne"),
   require("./carte"),
+  require("./sillons"),
   require("./flotte"),
   require("./train"),
   require("./compagnies"),

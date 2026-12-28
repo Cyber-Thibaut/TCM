@@ -1,0 +1,21 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert");
+const { tracer } = require("../src/sillons");
+const { cleGare } = require("../src/temps");
+
+const arret = (g, arr, dep) => ({ gare: g, cle: cleGare(g), arr, dep });
+test("un train n'est tracé que sur la partie de l'axe qu'il parcourt", () => {
+  const axe = { nom: "t", gares: ["A", "B", "C", "D"] };
+  const d = { circulations: [{ numero: 1, compagnie: { id: "x" }, arrets: [arret("Z", null, 100), arret("B", 110, 112), arret("C", 130, 130), arret("Q", 150, null)] }] };
+  const r = tracer(d, axe, { debut: 0, fin: 1440 });
+  assert.equal(r.trains.length, 1);
+  assert.deepEqual(r.trains[0].pts.map((p) => p.i), [1, 1, 2]);
+});
+test("hors fenêtre ou une seule gare de l'axe : ignoré", () => {
+  const axe = { nom: "t", gares: ["A", "B"] };
+  const d = { circulations: [
+    { numero: 1, compagnie: { id: "x" }, arrets: [arret("A", null, 600), arret("B", 650, null)] },
+    { numero: 2, compagnie: { id: "x" }, arrets: [arret("A", null, 100), arret("Q", 150, null)] }] };
+  assert.equal(tracer(d, axe, { debut: 0, fin: 300 }).trains.length, 0);
+});

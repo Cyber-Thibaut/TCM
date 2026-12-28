@@ -77,7 +77,7 @@ function tracer(d, axe, { debut, fin, compagnie = null }) {
   return { st, trains, vues };
 }
 
-function svg(d, axe, { debut, fin, compagnie = null }) {
+function svg(d, axe, { debut, fin, compagnie = null, jour = null }) {
   const { st, trains, vues } = tracer(d, axe, { debut, fin, compagnie });
   const total = st[st.length - 1].km || 1;
   const gauche = 250, droite = 40, haut = 130, bas = 90;
@@ -124,7 +124,8 @@ function svg(d, axe, { debut, fin, compagnie = null }) {
     .map((c, j) => `<g transform="translate(${gauche + j * 300},${H - 20})"><rect width="22" height="8" rx="4" fill="${esc(c.couleur)}" y="-8"/><text x="30" y="0" class="l">${esc(c.nom)} · ${cies.get(c.id)}</text></g>`)
     .join("");
   const manquantes = st.filter((_, i) => !vues.has(i)).map((s) => s.nom);
-  const sous = `${hhmm(debut)}${debut >= 1440 ? " (+1)" : ""} → ${hhmm(fin)}${fin >= 1440 ? " (+1)" : ""} · ${trains.length} train${trains.length > 1 ? "s" : ""}`;
+  const jourTxt = jour == null ? "" : (jour ? "demain · " : "aujourd'hui · ");
+  const sous = `${jourTxt}${hhmm(debut)}${debut >= 1440 ? " (+1)" : ""} → ${hhmm(fin)}${fin >= 1440 ? " (+1)" : ""} · ${trains.length} train${trains.length > 1 ? "s" : ""}`;
   const s = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Helvetica Neue,Arial,sans-serif">
 <style>text{fill:#8A8F98;font-size:12px}.g{font-size:14px;font-weight:600}.n{font-size:10px;font-weight:700;paint-order:stroke;stroke:#14171c;stroke-width:2.5px}.l{fill:#E9E6E1;font-size:14px;font-weight:600}</style>
 <defs><clipPath id="fen"><rect x="${gauche}" y="${haut - 12}" width="${W - gauche - droite}" height="${H - bas - haut + 24}"/></clipPath></defs>

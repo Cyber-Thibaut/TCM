@@ -24,6 +24,12 @@ const STYLES = {
     texte: "#f4f4f6", texteSec: "#a0a0b0", halo: "#101014", entete: "#0a0a0d", accent: "#e8222a", gare: "#101014", gareContour: "#ffffff", police: "'Arial Narrow','Helvetica Neue',Arial,sans-serif", maj: true, grille: null, bordure: "#e8222a", damier: true, classement: true, italique: true },
   routiere: { nom: "Carte routière / topo (papier)", mer: "#bddff0", terre: "#f7f0d6", cote: "#3a7ca5", front: "#b0498d", fleuve: "#5ea8d6", lac: "#bddff0", points: "#e6dcb4", pays: "#8a7a4a",
     texte: "#2a2a22", texteSec: "#6a6240", halo: "#f7f0d6", entete: "#fff6d0", accent: "#d8412f", gare: "#fff6d0", gareContour: "#2a2a22", police: "'Gill Sans','Trebuchet MS',Helvetica,sans-serif", maj: true, grille: "#2f6fb4", fin: true, degres: true },
+  nuit: { nom: "Vue de nuit depuis l'espace", mer: "#02040c", terre: "#070b18", cote: "#223a66", front: "#13203d", fleuve: "#0b1428", lac: "#02040c", points: "#ffcf6a", pays: "#3a4f7a",
+    texte: "#fff3d0", texteSec: "#9aa9c9", halo: "#02040c", entete: "#02040c", accent: "#ffb347", gare: "#ffe9a8", gareContour: "#ffb347", police: "'Helvetica Neue',Arial,sans-serif", maj: true, grille: null, lueur: true, etoiles: true },
+  retro: { nom: "Jeu vidéo rétro (pixels)", mer: "#1b2f86", terre: "#2c8a3e", cote: "#0d3d1a", front: "#6fd37a", fleuve: "#4a74ff", lac: "#1b2f86", points: "#3da654", pays: "#d8ffd8",
+    texte: "#ffffff", texteSec: "#c9d3ff", halo: "#11174a", entete: "#11174a", accent: "#ffd84a", gare: "#ffd84a", gareContour: "#11174a", police: "'Courier New',Consolas,monospace", maj: true, grille: null, pixel: true, carre: true },
+  fantasy: { nom: "Heroic fantasy (carte au trésor)", mer: "#6f93a8", terre: "#e3d3a0", cote: "#3b2a14", front: "#9a7a3e", fleuve: "#4d7f9a", lac: "#6f93a8", points: "#cdb67a", pays: "#6a4f26",
+    texte: "#2e2010", texteSec: "#5a4222", halo: "#e3d3a0", entete: "#2e2010", enteteTexte: "#f1e4b8", accent: "#a5281c", gare: "#f1e4b8", gareContour: "#2e2010", police: "Palatino,Georgia,'Times New Roman',serif", maj: false, italique: true, grille: null, vignette: "#4a3416", cadre: "#2e2010", fantasy: true },
 };
 const style = (id) => STYLES[id] || STYLES.classique;
 
@@ -41,7 +47,7 @@ function chemin(flat, f, [la0, la1, lo0, lo1], ferme) {
 }
 
 /* SVG du fond : mer (rect), terre, frontières, côtes, lacs, fleuves, grille, noms de pays, décor du style. */
-function fondSvg(th, f, bornes, W, H, points, extra = "") {
+function fondSvg(th, f, bornes, W, H, points, extra = "", gares = []) {
   const D = donnees();
   const [la0, la1, lo0, lo1] = bornes;
   const path = (liste, ferme) => liste.map((l) => chemin(l, f, bornes, ferme)).filter(Boolean).join("");
@@ -68,7 +74,15 @@ function fondSvg(th, f, bornes, W, H, points, extra = "") {
     for (let la = Math.ceil(la0); la <= la1; la++) { const [, y] = f([la, lo0]); t += `<text x="6" y="${f1(y - 4)}">${la}°N</text>`; }
     s += `<g fill="${th.grille}" font-size="12" font-weight="700" opacity="0.85">${t}</g>`;
   }
-  s += `<g fill="${th.points}">${points.map(([x, y]) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="1.3"/>`).join("")}</g>`;
+  s += th.lueur
+    ? `<g fill="${th.points}" opacity="0.6">${points.map(([x, y]) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="1.7"/>`).join("")}</g>`
+    : `<g fill="${th.points}">${points.map(([x, y]) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="1.3"/>`).join("")}</g>`;
+  if (th.etoiles) {
+    let g = 11, e = "";
+    for (let i = 0; i < 260; i++) { g = (g * 16807) % 2147483647; const x = (g % 1000) / 1000 * W; g = (g * 16807) % 2147483647; const y = 70 + (g % 1000) / 1000 * (H - 70); e += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${i % 7 ? 0.9 : 1.6}"/>`; }
+    s += `<g fill="#cfe0ff" opacity="0.35">${e}</g>`;
+  }
+  if (th.fantasy) s += decorFantasy(th, f, bornes, echelleLon, gares, W, H);
   /* noms de pays, discrets, seulement ceux de taille notable et visibles */
   const grands = new Set(["France", "Allemagne", "Italie", "Espagne", "Royaume-Uni", "Suisse", "Belgique", "Pays-Bas", "Autriche", "Pologne", "Tchéquie", "Portugal", "Danemark", "Hongrie", "Slovénie", "Croatie", "Luxembourg"]);
   let noms = "";
@@ -134,11 +148,83 @@ function regionDe(la, lo) {
   }
   return null;
 }
-/* Régions remplies : liste [{k (index région), couleur, nom}] → SVG (fond coloré + nom discret) */
+/* Chaînes de montagnes (lat, lon), approximatives : décor du style fantasy */
+const MONTAGNES = [
+  [[43.8, 7.0], [44.5, 6.8], [45.2, 6.8], [45.9, 7.0], [46.4, 8.0], [46.5, 9.5], [46.7, 11.0], [47.0, 12.5], [47.3, 13.8], [47.5, 15.0]], /* Alpes */
+  [[42.45, -1.8], [42.8, -0.5], [42.75, 0.7], [42.6, 1.8], [42.45, 2.9]], /* Pyrénées */
+  [[44.4, 3.3], [45.0, 2.8], [45.6, 2.7], [45.9, 3.0]], /* Massif central */
+  [[47.9, 7.0], [48.4, 7.1], [48.9, 7.2]], /* Vosges */
+  [[46.2, 5.8], [46.8, 6.3], [47.3, 6.9], [47.5, 7.6]], /* Jura */
+  [[47.6, 7.9], [48.3, 8.2], [48.7, 8.4]], /* Forêt-Noire */
+  [[44.4, 8.9], [43.8, 11.0], [42.9, 13.0], [41.8, 14.3], [40.2, 15.8], [38.3, 16.1]], /* Apennins */
+  [[50.0, 5.0], [50.3, 6.0]], /* Ardennes */
+];
+const FORETS = [[43.9, 44.8, -1.3, -0.7], [48.0, 48.8, 7.9, 8.5], [49.9, 50.4, 4.7, 5.8], [50.5, 51.0, 10.2, 11.4], [48.8, 49.4, 12.7, 13.6], [45.0, 45.6, 2.2, 3.0]];
+const lcg = (g) => (g * 16807) % 2147483647;
+
+function decorFantasy(th, f, bornes, echelleLon, gares, W, H) {
+  const [la0, la1, lo0, lo1] = bornes;
+  const dedans = (la, lo) => la >= la0 && la <= la1 && lo >= lo0 && lo <= lo1;
+  const taille = Math.max(10, Math.min(26, echelleLon * 0.22));
+  let g = 7, m = "", a = "";
+  for (const ch of MONTAGNES) {
+    for (let i = 1; i < ch.length; i++) {
+      const [a0, b0] = ch[i - 1], [a1, b1] = ch[i];
+      const n = Math.max(2, Math.round(Math.hypot(a1 - a0, b1 - b0) / 0.17));
+      for (let k = 0; k < n; k++) {
+        g = lcg(g); const j1 = ((g % 1000) / 1000 - 0.5) * 0.4;
+        g = lcg(g); const j2 = ((g % 1000) / 1000 - 0.5) * 0.4;
+        const la = a0 + ((a1 - a0) * k) / n + j1, lo = b0 + ((b1 - b0) * k) / n + j2;
+        if (!dedans(la, lo)) continue;
+        const [x, y] = f([la, lo]);
+        const t = taille * (0.75 + ((g % 100) / 100) * 0.6);
+        m += `<g transform="translate(${f1(x)},${f1(y)})"><path d="M0 ${-t}L${-t * 0.8} ${t * 0.5}H${t * 0.8}Z" fill="#a9855a" stroke="${th.cote}" stroke-width="1.2"/><path d="M0 ${-t}L${t * 0.8} ${t * 0.5}H${t * 0.05}Z" fill="#7a5a36"/><path d="M0 ${-t}L${-t * 0.22} ${-t * 0.55}L${t * 0.05} ${-t * 0.6}L${t * 0.22} ${-t * 0.55}Z" fill="#fff"/></g>`;
+      }
+    }
+  }
+  for (const [x0, x1, y0, y1] of FORETS) {
+    for (let i = 0; i < 18; i++) {
+      g = lcg(g); const la = x0 + ((g % 1000) / 1000) * (x1 - x0);
+      g = lcg(g); const lo = y0 + ((g % 1000) / 1000) * (y1 - y0);
+      if (!dedans(la, lo)) continue;
+      const [x, y] = f([la, lo]);
+      const t = taille * 0.4;
+      a += `<path d="M${f1(x)} ${f1(y - t)}L${f1(x - t * 0.6)} ${f1(y + t * 0.6)}H${f1(x + t * 0.6)}Z" fill="#4c7a3a" stroke="${th.cote}" stroke-width="0.8"/>`;
+    }
+  }
+  /* mers : noms et serpent de mer */
+  let mers = "";
+  const mer = (la, lo, t) => { if (dedans(la, lo)) { const [x, y] = f([la, lo]); mers += `<text x="${f1(x)}" y="${f1(y)}" text-anchor="middle">${t}</text>`; } };
+  mer(39.5, 5.5, "Mare Nostrum"); mer(46.2, -6.2, "Océan des Tempêtes"); mer(54.6, 3.5, "Mer des Brumes"); mer(43.0, 15.5, "Mer Adriatique");
+  let monstre = "";
+  if (dedans(45.0, -5.0)) {
+    const [x, y] = f([45.0, -5.0]);
+    monstre = `<g transform="translate(${f1(x)},${f1(y)})" fill="none" stroke="${th.cote}" stroke-width="3" stroke-linecap="round"><path d="M-60 10Q-45 -22 -30 10Q-15 -22 0 10Q15 -22 30 10"/><path d="M30 10Q50 -10 48 -28Q58 -34 64 -26" /><circle cx="52" cy="-28" r="2" fill="${th.cote}"/></g>`;
+  }
+  /* « Ici vivent les ploukitos » : la terre la plus éloignée de toute gare desservie */
+  let ploukitos = "";
+  let meilleur = null;
+  for (let la = la0; la <= la1; la += 0.4) for (let lo = lo0; lo <= lo1; lo += 0.4) {
+    if (regionDe(la, lo) == null) continue;
+    const [px0, py0] = f([la, lo]);
+    if (px0 < 120 || px0 > W - 120 || py0 < 120 || py0 > H - 130 || (px0 < 460 && py0 > H - 230)) continue;
+    let mini = Infinity;
+    for (const p of gares) { const d = Math.hypot(la - p[0], (lo - p[1]) * Math.cos((la * Math.PI) / 180)); if (d < mini) mini = d; }
+    if (!meilleur || mini > meilleur.d) meilleur = { la, lo, d: mini };
+  }
+  if (meilleur && meilleur.d > 1.2) {
+    const [x, y] = f([meilleur.la, meilleur.lo]);
+    ploukitos = `<g transform="translate(${f1(x)},${f1(y)})" text-anchor="middle" fill="${th.accent}" font-weight="700" font-style="italic"><text font-size="${Math.round(taille * 0.9)}">Ici vivent</text><text y="${Math.round(taille * 1.0)}" font-size="${Math.round(taille * 0.9)}">les ploukitos</text><path d="M-40 ${Math.round(taille * 1.5)}h80" stroke="${th.accent}" stroke-width="2"/></g>`;
+  }
+  return `<g>${a}${m}</g>${monstre}<g fill="${th.texteSec}" font-size="${Math.round(taille * 0.85)}" font-style="italic" letter-spacing="3" opacity="0.8">${mers}</g>${ploukitos}`;
+}
+
+/* Régions remplies : liste [{k (index région), couleur, fill?, opacite?, nom, pastille?, icone?}] → SVG (fond coloré, nom discret, pastille ou icône au centre) */
 function regionsRemplies(liste, f, bornes, th) {
   const R = donnees().regions || [];
-  let fond = "", noms = "";
-  for (const { k, couleur, nom } of liste) {
+  let fond = "", noms = "", marques = "";
+  const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  for (const { k, couleur, fill, opacite, nom, pastille, icone } of liste) {
     const g = R[k];
     let d = "", grand = null;
     for (const a of g.anneaux) {
@@ -147,15 +233,17 @@ function regionsRemplies(liste, f, bornes, th) {
       if (!grand || a.length > grand.length) grand = a;
     }
     if (!d) continue;
-    fond += `<path d="${d}" fill="${couleur}" fill-opacity="0.42" stroke="${couleur}" stroke-width="1.2" stroke-opacity="0.8" fill-rule="evenodd"/>`;
+    fond += `<path d="${d}" fill="${fill || couleur}" fill-opacity="${opacite ?? 0.42}" stroke="${couleur}" stroke-width="1.2" stroke-opacity="0.8" fill-rule="evenodd"/>`;
     if (grand) {
       let [a0, a1, o0, o1] = [90, -90, 180, -180];
       for (let i = 0; i < grand.length; i += 2) { a0 = Math.min(a0, grand[i]); a1 = Math.max(a1, grand[i]); o0 = Math.min(o0, grand[i + 1]); o1 = Math.max(o1, grand[i + 1]); }
       const [x, y] = f([(a0 + a1) / 2, (o0 + o1) / 2]);
-      noms += `<text x="${f1(x)}" y="${f1(y)}" text-anchor="middle">${nom.replace(/&/g, "&amp;")}</text>`;
+      noms += `<text x="${f1(x)}" y="${f1(y + (pastille || icone ? 34 : 0))}" text-anchor="middle">${esc(nom)}</text>`;
+      if (pastille != null) marques += `<g transform="translate(${f1(x)},${f1(y)})"><circle r="15" fill="${th.mer}" stroke="${couleur}" stroke-width="3"/><text y="5" text-anchor="middle" font-size="14" font-weight="800" fill="${th.texte}" stroke="none">${esc(pastille)}</text></g>`;
+      if (icone) marques += `<g transform="translate(${f1(x)},${f1(y)})">${icone}</g>`;
     }
   }
-  return `${fond}<g fill="${th.texte}" font-size="15" font-weight="700" letter-spacing="1" opacity="0.55" stroke="${th.mer}" stroke-width="0.8" paint-order="stroke">${noms}</g>`;
+  return `${fond}<g fill="${th.texte}" font-size="15" font-weight="700" letter-spacing="1" opacity="0.55" stroke="${th.mer}" stroke-width="0.8" paint-order="stroke">${noms}</g>${marques}`;
 }
 const regions = () => donnees().regions || [];
 

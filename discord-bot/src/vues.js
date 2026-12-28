@@ -1,0 +1,198 @@
+"use strict";
+/* Vues thématiques de /carte : chaque vue reçoit le réseau (r), la projection (f), les bornes, le style (th) et rend :
+   { extra (fond coloré sous les lignes), surcouche (dessus), bilan (légende), tamise, sous (sous-titre), titre, etiquette(g), point(g) } */
+const fond = require("./fond");
+const { cleGare, hhmm } = require("./temps");
+
+const cleP = (p) => p.join(",");
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const kmEntre = (a, b) => {
+  const R = 6371, r = Math.PI / 180, dLa = (b[0] - a[0]) * r, dLo = (b[1] - a[1]) * r;
+  const x = Math.sin(dLa / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLo / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(x));
+};
+
+/* Passages de trains en gare par région et par compagnie (arrivées et départs sur les liaisons affichées) */
+function scores(r) {
+  const parGare = new Map();
+  const ajouter = (p, cie, n) => {
+    const k = cleP(p);
+    if (!parGare.has(k)) parGare.set(k, new Map());
+    const m = parGare.get(k);
+    m.set(cie.nom, { n: (m.has(cie.nom) ? m.get(cie.nom).n : 0) + n, couleur: cie.couleur });
+  };
+  for (const a of r.aretes) { ajouter(a.a, a.cie, a.n); ajouter(a.b, a.cie, a.n); }
+  const parRegion = new Map();
+  for (const g of r.gares.values()) {
+    const k = fond.regionDe(g.p[0], g.p[1]);
+    const m = parGare.get(cleP(g.p));
+    if (k == null || !m) continue;
+    if (!parRegion.has(k)) parRegion.set(k, new Map());
+    const t = parRegion.get(k);
+    for (const [nom, v] of m) t.set(nom, { n: (t.has(nom) ? t.get(nom).n : 0) + v.n, couleur: v.couleur });
+  }
+  return parRegion;
+}
+const classes = (t) => [...t.entries()].sort((a, b) => b[1].n - a[1].n);
+
+function dominante(r, f, bornes, th) {
+  const R = fond.regions();
+  const liste = [], gagnees = new Map();
+  for (const [k, t] of scores(r)) {
+    const [nom, v] = classes(t)[0];
+    liste.push({ k, couleur: v.couleur, nom: R[k].nom });
+    gagnees.set(nom, { n: (gagnees.has(nom) ? gagnees.get(nom).n : 0) + 1, couleur: v.couleur });
+  }
+  const bilan = [...gagnees.entries()].sort((a, b) => b[1].n - a[1].n).map(([nom, v]) => ({ couleur: v.couleur, texte: `${nom} · dominante dans ${v.n} région${v.n > 1 ? "s" : ""}` }));
+  return { extra: fond.regionsRemplies(liste, f, bornes, th), bilan, titre: "Compagnie dominante par région", sous: "mesure : passages de trains en gare" };
+}
+
+/* Risk : territoires, armées = passages de trains, régions disputées (le 2e a au moins 70 % du 1er) hachurées */
+function risk(r, f, bornes, th) {
+  const R = fond.regions();
+  const liste = [], tern = new Map(), dispute = new Map();
+  let defs = "", nDisputes = 0;
+  for (const [k, t] of scores(r)) {
+    const c = classes(t);
+    const [nom, v] = c[0];
+    const second = c[1];
+    const disp = second && second[1].n >= 0.7 * v.n;
+    let remplissage = null;
+    if (disp) {
+      const id = "rk" + k;
+      defs += `<pattern id="${id}" patternUnits="userSpaceOnUse" width="14" height="14" patternTransform="rotate(45)"><rect width="7" height="14" fill="${v.couleur}"/><rect x="7" width="7" height="14" fill="${second[1].couleur}"/></pattern>`;
+      remplissage = `url(#${id})`;
+      nDisputes++;
+      dispute.set(nom, (dispute.get(nom) || 0) + 1);
+    }
+    liste.push({ k, couleur: v.couleur, fill: remplissage, opacite: disp ? 0.6 : 0.5, nom: R[k].nom, pastille: v.n });
+    tern.set(nom, { n: (tern.has(nom) ? tern.get(nom).n : 0) + 1, couleur: v.couleur });
+  }
+  const bilan = [...tern.entries()].sort((a, b) => b[1].n - a[1].n).map(([nom, v]) => ({ couleur: v.couleur, texte: `${nom} · ${v.n} territoire${v.n > 1 ? "s" : ""}${dispute.get(nom) ? ` (dont ${dispute.get(nom)} disputé${dispute.get(nom) > 1 ? "s" : ""})` : ""}` }));
+  return { extra: `<defs>${defs}</defs>` + fond.regionsRemplies(liste, f, bornes, th), bilan, titre: "Conquête des régions", sous: `armées = passages de trains · hachures = région disputée (${nDisputes})` };
+}
+
+/* Carte de chaleur : chaque gare rayonne selon son nombre de passages */
+function chaleur(r, f, bornes, th, W) {
+  const k = W / 1100;
+  const tous = [...r.gares.values()];
+  const max = Math.max(1, ...tous.map((g) => g.n));
+  let halo = "", coeur = "";
+  for (const g of tous) {
+    const [x, y] = f(g.p);
+    const ray = (16 + Math.sqrt(g.n / max) * 70) * k;
+    halo += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${ray.toFixed(1)}"/>`;
+    coeur += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(ray * 0.45).toFixed(1)}"/>`;
+  }
+  const extra = `<defs><filter id="flou" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="${(16 * k).toFixed(1)}"/></filter></defs><g filter="url(#flou)"><g fill="#ff3d00" opacity="0.28">${halo}</g><g fill="#ff9a00" opacity="0.3">${coeur}</g><g fill="#fff2a8" opacity="0.18">${coeur}</g></g>`;
+  return { extra, tamise: true, titre: "Carte de chaleur", sous: "plus c'est chaud, plus il passe de trains",
+    bilan: [{ couleur: "#fff2a8", texte: "très chaud : gares où passent le plus de trains" }, { couleur: "#ff9a00", texte: "tiède" }, { couleur: "#ff3d00", texte: "froid : peu de passages" }] };
+}
+
+/* Jusqu'où en N heures : arrivée au plus tôt depuis une gare (balayage des liaisons dans l'ordre de départ) */
+function atteignables(d, cleDepart, t0, tFin, minCorr) {
+  const liaisons = [];
+  d.circulations.forEach((c, ic) => {
+    const st = c.arrets;
+    for (let i = 0; i + 1 < st.length; i++) {
+      const dep = st[i].dep ?? st[i].arr, arr = st[i + 1].arr ?? st[i + 1].dep;
+      if (dep == null || arr == null || dep > tFin) continue;
+      liaisons.push({ de: st[i].cle, vers: st[i + 1].cle, dep, arr, ic });
+    }
+  });
+  liaisons.sort((a, b) => a.dep - b.dep);
+  const tot = new Map([[cleDepart, t0]]);
+  const abord = new Set();
+  for (const l of liaisons) {
+    const t = tot.get(l.de);
+    if (t == null && !abord.has(l.ic)) continue;
+    const ok = abord.has(l.ic) || (t != null && t + (l.de === cleDepart ? 0 : minCorr(l.de)) <= l.dep);
+    if (!ok) continue;
+    abord.add(l.ic);
+    if (l.arr <= tFin && (!tot.has(l.vers) || l.arr < tot.get(l.vers))) tot.set(l.vers, l.arr);
+  }
+  return tot;
+}
+const duree = (m) => (m >= 60 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}` : `${m} min`);
+
+function atteignable(d, { gare, t0, heures, minCorr }) {
+  return (r, f, bornes, th, W) => {
+    const tFin = t0 + heures * 60;
+    const tot = atteignables(d, cleGare(gare), t0, tFin, minCorr);
+    const bandes = [0.25, 0.5, 0.75, 1].map((p, i) => ({ max: Math.round(heures * 60 * p), couleur: ["#4cd964", "#c6e03a", "#ffb22e", "#ff5a3c"][i] }));
+    const couleurDe = (m) => (bandes.find((b) => m <= b.max) || bandes[3]).couleur;
+    let n = 0, cercles = "";
+    const k = W / 1100;
+    const g0 = [...r.gares.values()].find((g) => g.cle === cleGare(gare));
+    if (g0) {
+      const [x, y] = f(g0.p);
+      cercles += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${24 * k}" fill="none" stroke="${th.accent}" stroke-width="4"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${34 * k}" fill="none" stroke="${th.accent}" stroke-width="1.6" stroke-dasharray="5 5"/>`;
+    }
+    for (const g of r.gares.values()) if (tot.has(g.cle) && g.cle !== cleGare(gare)) n++;
+    return {
+      surcouche: cercles, tamise: true,
+      titre: `Jusqu'où en ${heures} h depuis ${gare} ?`,
+      sous: `départ ${hhmm(t0)} · ${n} gare${n > 1 ? "s" : ""} atteignable${n > 1 ? "s" : ""} · horaires d'aujourd'hui et de demain seulement`,
+      etiquette: (g, nomAff) => (tot.has(g.cle) && g.cle !== cleGare(gare) ? `${nomAff(g)} · ${duree(tot.get(g.cle) - t0)}` : g.cle === cleGare(gare) ? nomAff(g) : null),
+      point: (g) => (tot.has(g.cle) ? { fill: couleurDe(tot.get(g.cle) - t0), stroke: th.gareContour, rayon: g.cle === cleGare(gare) ? 9 : 5.5 } : { fill: "#3a404a", stroke: "#5d636d", rayon: 3 }),
+      bilan: bandes.map((b, i) => ({ couleur: b.couleur, texte: `${i ? "de " + duree(bandes[i - 1].max) + " à " : "moins de "}${duree(b.max)}` })).reverse(),
+    };
+  };
+}
+
+/* Déserts ferroviaires : villes de plus de 150 000 habitants sans gare des compagnies à moins de `seuil` km */
+function deserts(r, f, bornes, th, W, seuil = 30) {
+  let villes = [];
+  try { villes = require("../data/villes-europe.json").villes; } catch { /* données absentes */ }
+  const [la0, la1, lo0, lo1] = bornes;
+  const stations = [...r.gares.values()].map((g) => g.p);
+  const k = W / 1100;
+  const ds = [];
+  for (const v of villes) {
+    if (v.la < la0 || v.la > la1 || v.lo < lo0 || v.lo > lo1) continue;
+    let mini = Infinity;
+    for (const p of stations) { const dd = kmEntre([v.la, v.lo], p); if (dd < mini) mini = dd; }
+    ds.push({ ...v, km: mini });
+  }
+  const seches = ds.filter((v) => v.km > seuil).sort((a, b) => b.pop - a.pop);
+  let s = "";
+  const M = (n) => (n >= 1e6 ? (n / 1e6).toFixed(1).replace(".", ",") + " M" : Math.round(n / 1000) + " k");
+  seches.slice(0, 18).forEach((v) => {
+    const [x, y] = f([v.la, v.lo]);
+    const ray = (7 + Math.sqrt(v.pop / 1e5) * 2.2) * k;
+    s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${ray.toFixed(1)}" fill="#ff3d3d" fill-opacity="0.25" stroke="#ff3d3d" stroke-width="2.4" stroke-dasharray="4 3"/><text x="${(x + ray + 4).toFixed(1)}" y="${(y + 4).toFixed(1)}">${esc(v.nom)} · ${M(v.pop)} hab. · à ${Math.round(v.km)} km</text>`;
+  });
+  const surcouche = `<g fill="${th.texte}" font-size="14" font-weight="700" stroke="${th.halo}" stroke-width="3.4" paint-order="stroke">${s}</g>`;
+  const bilan = [{ couleur: "#ff3d3d", texte: `${seches.length} ville${seches.length > 1 ? "s" : ""} de plus de 150 000 hab. à plus de ${seuil} km d'une gare` }]
+    .concat(seches.slice(0, 5).map((v, i) => ({ couleur: "#ff3d3d", texte: `${i + 1}. ${v.nom} (${M(v.pop)} hab., à ${Math.round(v.km)} km)` })));
+  return { surcouche, tamise: true, titre: "Déserts ferroviaires", sous: `${ds.length} villes examinées · population : agglomération (Natural Earth)`, bilan,
+    etiquette: () => null };
+}
+
+/* Météo du JT : soleil sur les régions bien desservies, nuages au milieu, orages sur les autres */
+function meteo(r, f, bornes, th) {
+  const R = fond.regions();
+  const parRegion = scores(r);
+  const tot = new Map();
+  for (const [k, t] of parRegion) tot.set(k, [...t.values()].reduce((s, v) => s + v.n, 0));
+  const valeurs = [...tot.values()].sort((a, b) => a - b);
+  const q = (p) => valeurs[Math.min(valeurs.length - 1, Math.floor(p * valeurs.length))] ?? 0;
+  const [b1, b2] = [q(0.33), q(0.66)];
+  const soleil = (c) => `<circle r="13" fill="#FFC83D" stroke="#E8A200" stroke-width="2"/>${[0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<path d="M0 -18V-25" stroke="#FFC83D" stroke-width="3.4" stroke-linecap="round" transform="rotate(${a})"/>`).join("")}`;
+  const nuage = (c, fill) => `<g fill="${fill}" stroke="#7c8794" stroke-width="1.6"><circle cx="-10" cy="2" r="9"/><circle cx="2" cy="-5" r="12"/><circle cx="14" cy="3" r="8"/><rect x="-19" y="3" width="42" height="9" rx="4.5" stroke="none"/></g>`;
+  const orage = `${nuage(0, "#5b6475")}<path d="M3 8L-5 22H1L-3 33L9 17H3L8 8Z" fill="#FFE04A" stroke="#C99A00" stroke-width="1.2"/>`;
+  const liste = [];
+  const compte = { s: 0, n: 0, o: 0 };
+  for (const [k, n] of tot) {
+    const cat = n > b2 ? "s" : n > b1 ? "n" : "o";
+    compte[cat]++;
+    liste.push({ k, couleur: cat === "s" ? "#f2b52e" : cat === "n" ? "#9fb0c3" : "#5b4d8c", opacite: 0.32, nom: R[k].nom, icone: cat === "s" ? soleil() : cat === "n" ? nuage(0, "#f4f7fb") : orage });
+  }
+  /* régions du pays sans aucune gare : orage aussi (pays où le réseau passe seulement) */
+  const pays = new Set([...tot.keys()].map((k) => R[k].pays));
+  R.forEach((g, k) => { if (!tot.has(k) && pays.has(g.pays)) { compte.o++; liste.push({ k, couleur: "#5b4d8c", opacite: 0.32, nom: g.nom, icone: orage }); } });
+  return { extra: fond.regionsRemplies(liste, f, bornes, th), titre: "Météo des rails", sous: "soleil = très bien desservi · nuages = moyennement · orages = peu ou pas de trains",
+    bilan: [{ couleur: "#f2b52e", texte: `☀ ensoleillé : ${compte.s} région${compte.s > 1 ? "s" : ""}` }, { couleur: "#9fb0c3", texte: `⛅ nuageux : ${compte.n}` }, { couleur: "#5b4d8c", texte: `⛈ orageux : ${compte.o}` }] };
+}
+
+module.exports = { dominante, risk, chaleur, atteignable, deserts, meteo, atteignables, scores };

@@ -175,9 +175,11 @@ function projection(points, haut, cadre = null, bas = 0, W = 1100) {
   const larg = (lo1 - lo0) * k, hauteur = la1 - la0;
   const H = Math.round(Math.min(Math.round((950 * W) / 1100), Math.max(520, ((W - 2 * pad) * hauteur) / larg + 2 * pad + (haut || 0) + bas)));
   const echelle = Math.min((W - 2 * pad) / larg, (H - 2 * pad - (haut || 0) - bas) / hauteur);
-  const ox = (W - larg * echelle) / 2, oy = pad + (haut || 0) + (H - 2 * pad - (haut || 0) - bas - hauteur * echelle) / 2;
+  /* carte plus haute que large : on resserre le canevas sur le réseau (de la place reste pour les noms) au lieu de laisser des marges vides */
+  const Wn = echelle < (W - 2 * pad) / larg ? Math.max(760, Math.min(W, Math.round(larg * echelle + 2 * pad + 240))) : W;
+  const ox = (Wn - larg * echelle) / 2, oy = pad + (haut || 0) + (H - 2 * pad - (haut || 0) - bas - hauteur * echelle) / 2;
   const f = ([la, lo]) => [ox + (lo - lo0) * k * echelle, oy + (la1 - la) * echelle];
-  return { f, H, bornes: [la0, la1, lo0, lo1] };
+  return { f, H, W: Wn, bornes: [la0, la1, lo0, lo1] };
 }
 
 /* Simplification (Douglas-Peucker) puis tracé arrondi : les tracés issus des voies ont des petits crans qui, une fois
@@ -225,11 +227,11 @@ function sansRebroussement(pp) {
   return out.length >= 2 ? out : pp;
 }
 
-function svg({ titre, sous, r, trains = [], legende, tamise = false, sortie = null }) {
+function svg({ titre, sous, r, trains = [], legende, tamise = false, sortie = null, largeur = 0 }) {
   const pts = [...r.gares.values()].map((g) => g.p);
-  const W = largeurCarte(r.gares.size);
+  const Wmax = largeur || largeurCarte(r.gares.size);
   const nLeg = legende.length + (r.aretes.some((a) => a.mode === "g") ? 1 : 0);
-  const { f, H, bornes } = projection(pts, 0, r.cadre, Math.max(0, nLeg * 24 - 30), W);
+  const { f, H, W, bornes } = projection(pts, 0, r.cadre, Math.max(0, nLeg * 24 - 30), Wmax);
   const [la0, la1, lo0, lo1] = bornes;
   const fond = pointsFond()
     .filter(([la, lo]) => la >= la0 && la <= la1 && lo >= lo0 && lo <= lo1)
@@ -392,7 +394,7 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false, sortie = nu
 async function png(s, { max = 9 * 1024 * 1024 } = {}) {
   const h = +/height="(\d+)"/.exec(s)[1], w = +/width="(\d+)"/.exec(s)[1];
   const html = `<!doctype html><body style="margin:0;background:#14171c">${s}</body>`;
-  let echelle = +process.env.CARTE_ECHELLE || Math.min(3, Math.round((3600 / w) * 10) / 10);
+  let echelle = +process.env.CARTE_ECHELLE || Math.min(3, Math.round((4200 / w) * 10) / 10);
   let buf = await capture({ html, width: w, height: h, echelle });
   /* Discord refuse les fichiers trop lourds : on retombe sur une définition plus petite */
   while (buf.length > max && echelle > 1) { echelle = Math.max(1, echelle - 0.5); buf = await capture({ html, width: w, height: h, echelle }); }
@@ -452,8 +454,14 @@ async function rendreReseau(d, { compagnie = null, region = null, now, details =
   const r = reseau(d, { compagnie, region });
   const legende = () => legendeCies(d, compagnie, Object.fromEntries(d.compagnies.map((c) => [c.id, d.circulations.filter((x) => x.compagnie.id === c.id).length + " trains"])));
   const titre = "Réseau des compagnies" + (r.region ? " · " + r.region : "");
-  const sortie = {};
-  const s = svg({ titre, sous: `${r.gares.size} gares · ${r.aretes.length} liaisons · ${hhmm(now)}`, r, legende: legende(), sortie });
+  /* une seule grande carte : on agrandit le canevas jusqu'à ce que toutes les gares soient nommées (les polices gardent leur taille) */
+  const base = largeurCarte(r.gares.size);
+  let sortie, s;
+  for (const w of [...new Set([base, 2400, 3000, 3600])].filter((w) => w >= base)) {
+    sortie = {};
+    s = svg({ titre, sous: `${r.gares.size} gares · ${r.aretes.length} liaisons · ${hhmm(now)}`, r, legende: legende(), sortie, largeur: w });
+    if (sortie.nommees.size >= r.gares.size) break;
+  }
   const out = { png: null, details: [], vueEnsemble: sortie.nommees.size, gares: r.gares.size, liaisons: r.aretes.length, sansPosition: r.sansPosition, nommees: 0, sansNom: [] };
   const nommees = new Set(sortie.nommees);
   const svgDetail = (sr, so, t) => svg({ titre: titre + (t === "dry" ? "" : " · vue " + t), sous: `${sr.gares.size} gares · ${hhmm(now)}`, r: sr, legende: legende(), sortie: so });

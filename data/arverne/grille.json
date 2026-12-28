@@ -1,6 +1,6 @@
 {
  "_doc": "Grille horaire « Réseau Arverne » générée depuis MyTCM (atelier de grilles). Même format que demo.json (docs/arverne/CONTRAT.md, §5) ; jour 0 = 2026-12-04. materiel = nom de la rame ; jours = jours de circulation (L M M J V S D, - = pas de service).",
- "genere": "2026-12-27T04:51:13",
+ "genere": "2026-12-29T00:02:27",
  "source": "grille",
  "date": "2026-12-04",
  "roulements": {
@@ -1787,66 +1787,66 @@
     {
      "gare": "Verona Porta Nuova",
      "arrivee": null,
-     "depart": "04:03"
+     "depart": "04:07"
     },
     {
      "gare": "Milano Centrale",
-     "arrivee": "05:18",
-     "depart": "05:23"
+     "arrivee": "05:22",
+     "depart": "05:27"
     },
     {
      "gare": "Rho",
-     "arrivee": "05:32",
-     "depart": "05:35"
+     "arrivee": "05:36",
+     "depart": "05:39"
     },
     {
      "gare": "Novara",
-     "arrivee": "05:51",
-     "depart": "05:55"
+     "arrivee": "05:55",
+     "depart": "05:59"
     },
     {
      "gare": "Vercelli",
-     "arrivee": "06:05",
-     "depart": "06:07"
+     "arrivee": "06:09",
+     "depart": "06:11"
     },
     {
      "gare": "Torino Porta Susa",
-     "arrivee": "06:41",
-     "depart": "06:53"
+     "arrivee": "06:45",
+     "depart": "06:57"
     },
     {
      "gare": "Bardonecchia",
-     "arrivee": "07:46",
-     "depart": "07:53"
+     "arrivee": "07:50",
+     "depart": "07:57"
     },
     {
      "gare": "Modane",
-     "arrivee": "08:09",
-     "depart": "08:13"
+     "arrivee": "08:13",
+     "depart": "08:17"
     },
     {
      "gare": "St Jean de Maurienne",
-     "arrivee": "08:36",
-     "depart": "08:43"
+     "arrivee": "08:40",
+     "depart": "08:47"
     },
     {
      "gare": "Chambéry-Challes les Eaux",
-     "arrivee": "09:24",
-     "depart": "09:33"
+     "arrivee": "09:28",
+     "depart": "09:37"
     },
     {
      "gare": "Lyon Perrache",
-     "arrivee": "10:54",
-     "depart": "11:03"
+     "arrivee": "10:58",
+     "depart": "11:07"
     },
     {
      "gare": "St-Étienne-Châteaucreux",
-     "arrivee": "11:45",
-     "depart": "11:53"
+     "arrivee": "11:49",
+     "depart": "11:57"
     },
     {
      "gare": "Clermont-Ferrand",
-     "arrivee": "13:51",
+     "arrivee": "13:55",
      "depart": null
     }
    ]
@@ -1936,6 +1936,43 @@
    ]
   },
   {
+   "id": "1119-0",
+   "numero": "1119",
+   "nom": "1119",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 1,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": null,
+     "depart": "05:30"
+    },
+    {
+     "gare": "Nevers",
+     "arrivee": "06:50",
+     "depart": "06:52"
+    },
+    {
+     "gare": "Paris Gare de Lyon",
+     "arrivee": "08:49",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "19001-0",
    "numero": "19001",
    "nom": "19001",
@@ -1945,7 +1982,7 @@
    "sens": "depuis_clermont",
    "jour": 0,
    "materiel": null,
-   "filiale": "Arverne",
+   "filiale": "L'Helvète",
    "prix": {
     "premiere": null,
     "seconde": null
@@ -2383,6 +2420,38 @@
    ]
   },
   {
+   "id": "8509-0",
+   "numero": "8509",
+   "nom": "8509",
+   "gamme": "express",
+   "service": "Express",
+   "axe": null,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Paris Gare de Lyon",
+     "arrivee": null,
+     "depart": "05:45"
+    },
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": "07:37",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "1220-0",
    "numero": "1220",
    "nom": "1220",
@@ -2452,6 +2521,43 @@
    ]
   },
   {
+   "id": "29401-0",
+   "numero": "29401",
+   "nom": "29401",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": null,
+     "depart": "05:56"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "06:10",
+     "depart": "06:12"
+    },
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": "06:38",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "1101-0",
    "numero": "1101",
    "nom": "1101",
@@ -2484,6 +2590,157 @@
     {
      "gare": "Paris Gare de Lyon",
      "arrivee": "09:17",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "1691-0",
+   "numero": "1691",
+   "nom": "1691",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 6,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": "TRANSV 01",
+   "filiale": "Arverne Sancy",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": "TRANSV 01",
+   "arrets": [
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": null,
+     "depart": "06:00"
+    },
+    {
+     "gare": "Lyon Perrache",
+     "arrivee": "06:08",
+     "depart": "06:11"
+    },
+    {
+     "gare": "St-Étienne-Châteaucreux",
+     "arrivee": "06:54",
+     "depart": "06:57"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "08:57",
+     "depart": "09:02"
+    },
+    {
+     "gare": "Ussel",
+     "arrivee": "11:00",
+     "depart": "11:03"
+    },
+    {
+     "gare": "Meymac",
+     "arrivee": "11:14",
+     "depart": "11:17"
+    },
+    {
+     "gare": "Limoges-Bénédictins",
+     "arrivee": "12:36",
+     "depart": "12:39"
+    },
+    {
+     "gare": "Périgueux",
+     "arrivee": "13:34",
+     "depart": "13:37"
+    },
+    {
+     "gare": "Bordeaux St-Jean",
+     "arrivee": "14:47",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "19201-0",
+   "numero": "19201",
+   "nom": "19201",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 92,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Zürich HB",
+     "arrivee": null,
+     "depart": "06:00"
+    },
+    {
+     "gare": "Bâle-CFF/SNCF",
+     "arrivee": "06:50",
+     "depart": "06:53"
+    },
+    {
+     "gare": "Strasbourg-Ville",
+     "arrivee": "07:55",
+     "depart": "07:58"
+    },
+    {
+     "gare": "Paris Est",
+     "arrivee": "10:12",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "19601-0",
+   "numero": "19601",
+   "nom": "19601",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 96,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": null,
+     "depart": "06:00"
+    },
+    {
+     "gare": "Paris Gare de Lyon",
+     "arrivee": "09:15",
+     "depart": "09:25"
+    },
+    {
+     "gare": "Paris Nord",
+     "arrivee": "09:35",
+     "depart": "09:50"
+    },
+    {
+     "gare": "London St Pancras",
+     "arrivee": "13:50",
      "depart": null
     }
    ]
@@ -2969,6 +3226,43 @@
     {
      "gare": "Moirans",
      "arrivee": "07:22",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "1102-0",
+   "numero": "1102",
+   "nom": "1102",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 1,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": "IC 02",
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": "IC 02",
+   "arrets": [
+    {
+     "gare": "Paris Gare de Lyon",
+     "arrivee": null,
+     "depart": "06:15"
+    },
+    {
+     "gare": "Nevers",
+     "arrivee": "08:13",
+     "depart": "08:15"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "09:35",
      "depart": null
     }
    ]
@@ -4202,21 +4496,21 @@
     {
      "gare": "Arvant",
      "arrivee": "07:15",
-     "depart": "07:15"
+     "depart": "07:17"
     },
     {
      "gare": "Massiac",
-     "arrivee": "07:35",
-     "depart": "07:35"
+     "arrivee": "07:37",
+     "depart": "07:39"
     },
     {
      "gare": "Neussargues",
-     "arrivee": "07:56",
-     "depart": "07:56"
+     "arrivee": "08:00",
+     "depart": "08:02"
     },
     {
      "gare": "St Flour-Chaudes-Aigues",
-     "arrivee": "08:15",
+     "arrivee": "08:21",
      "depart": null
     }
    ]
@@ -4459,73 +4753,6 @@
     {
      "gare": "L'Ardoise",
      "arrivee": "08:27",
-     "depart": null
-    }
-   ]
-  },
-  {
-   "id": "1691-0",
-   "numero": "1691",
-   "nom": "1691",
-   "gamme": "express",
-   "service": "Express",
-   "axe": 6,
-   "sens": "depuis_clermont",
-   "jour": 0,
-   "materiel": "TRANSV 01",
-   "filiale": "Arverne Sancy",
-   "prix": {
-    "premiere": null,
-    "seconde": null
-   },
-   "en_circulation": false,
-   "retard": null,
-   "jours": "LMMJVSD",
-   "svc": "TRANSV 01",
-   "arrets": [
-    {
-     "gare": "Lyon Part-Dieu",
-     "arrivee": null,
-     "depart": "06:40"
-    },
-    {
-     "gare": "Lyon Perrache",
-     "arrivee": "06:45",
-     "depart": "06:50"
-    },
-    {
-     "gare": "St-Étienne-Châteaucreux",
-     "arrivee": "07:32",
-     "depart": "07:33"
-    },
-    {
-     "gare": "Clermont-Ferrand",
-     "arrivee": "09:31",
-     "depart": "09:31"
-    },
-    {
-     "gare": "Ussel",
-     "arrivee": "11:13",
-     "depart": "11:13"
-    },
-    {
-     "gare": "Meymac",
-     "arrivee": "10:48",
-     "depart": "10:51"
-    },
-    {
-     "gare": "Limoges-Bénédictins",
-     "arrivee": "12:08",
-     "depart": "12:09"
-    },
-    {
-     "gare": "Périgueux",
-     "arrivee": "13:03",
-     "depart": "13:06"
-    },
-    {
-     "gare": "Bordeaux St-Jean",
-     "arrivee": "14:09",
      "depart": null
     }
    ]
@@ -4880,6 +5107,58 @@
    ]
   },
   {
+   "id": "29501-0",
+   "numero": "29501",
+   "nom": "29501",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 95,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Bâle-CFF/SNCF",
+     "arrivee": null,
+     "depart": "06:42"
+    },
+    {
+     "gare": "Basel Bad Bf",
+     "arrivee": "06:47",
+     "depart": "06:49"
+    },
+    {
+     "gare": "Müllheim",
+     "arrivee": "07:11",
+     "depart": "07:13"
+    },
+    {
+     "gare": "Freiburg am Breisgau Hbf",
+     "arrivee": "07:28",
+     "depart": "07:31"
+    },
+    {
+     "gare": "Lahr",
+     "arrivee": "07:55",
+     "depart": "07:57"
+    },
+    {
+     "gare": "Offenburg",
+     "arrivee": "08:07",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "21006-0",
    "numero": "21006",
    "nom": "21006",
@@ -4991,6 +5270,43 @@
     {
      "gare": "Modane",
      "arrivee": "06:59",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "29402-0",
+   "numero": "29402",
+   "nom": "29402",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": null,
+     "depart": "06:46"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "07:12",
+     "depart": "07:14"
+    },
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": "07:28",
      "depart": null
     }
    ]
@@ -5196,6 +5512,63 @@
    ]
   },
   {
+   "id": "19301-0",
+   "numero": "19301",
+   "nom": "19301",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 93,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Bern",
+     "arrivee": null,
+     "depart": "06:54"
+    },
+    {
+     "gare": "Fribourg",
+     "arrivee": "07:13",
+     "depart": "07:15"
+    },
+    {
+     "gare": "Lausanne",
+     "arrivee": "07:56",
+     "depart": "07:59"
+    },
+    {
+     "gare": "Vallorbe",
+     "arrivee": "08:37",
+     "depart": "08:39"
+    },
+    {
+     "gare": "Frasne",
+     "arrivee": "08:52",
+     "depart": "08:54"
+    },
+    {
+     "gare": "Dole-Ville",
+     "arrivee": "09:34",
+     "depart": "09:36"
+    },
+    {
+     "gare": "Dijon-Ville",
+     "arrivee": "10:00",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "1214-0",
    "numero": "1214",
    "nom": "1214",
@@ -5369,43 +5742,6 @@
     {
      "gare": "St Jean de Maurienne",
      "arrivee": "08:07",
-     "depart": null
-    }
-   ]
-  },
-  {
-   "id": "1102-0",
-   "numero": "1102",
-   "nom": "1102",
-   "gamme": "express",
-   "service": "Express",
-   "axe": 1,
-   "sens": "vers_clermont",
-   "jour": 0,
-   "materiel": "IC 02",
-   "filiale": "Arverne Dôme",
-   "prix": {
-    "premiere": null,
-    "seconde": null
-   },
-   "en_circulation": false,
-   "retard": null,
-   "jours": "LMMJVSD",
-   "svc": "IC 02",
-   "arrets": [
-    {
-     "gare": "Paris Gare de Lyon",
-     "arrivee": null,
-     "depart": "07:02"
-    },
-    {
-     "gare": "Nevers",
-     "arrivee": "08:59",
-     "depart": "08:59"
-    },
-    {
-     "gare": "Clermont-Ferrand",
-     "arrivee": "09:55",
      "depart": null
     }
    ]
@@ -6374,6 +6710,43 @@
    ]
   },
   {
+   "id": "29403-0",
+   "numero": "29403",
+   "nom": "29403",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": null,
+     "depart": "07:38"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "07:52",
+     "depart": "07:54"
+    },
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": "08:20",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "31309-0",
    "numero": "31309",
    "nom": "31309",
@@ -7043,6 +7416,38 @@
    ]
   },
   {
+   "id": "8510-0",
+   "numero": "8510",
+   "nom": "8510",
+   "gamme": "express",
+   "service": "Express",
+   "axe": null,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": null,
+     "depart": "08:00"
+    },
+    {
+     "gare": "Paris Gare de Lyon",
+     "arrivee": "09:52",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "2602-0",
    "numero": "2602",
    "nom": "2602",
@@ -7292,52 +7697,52 @@
     },
     {
      "gare": "Alès",
-     "arrivee": "08:33",
-     "depart": "08:35"
+     "arrivee": "08:41",
+     "depart": "08:43"
     },
     {
      "gare": "Ste-Cécile-d'Andorge",
-     "arrivee": "08:52",
-     "depart": "08:54"
+     "arrivee": "09:07",
+     "depart": "09:09"
     },
     {
      "gare": "Génolhac",
-     "arrivee": "09:04",
-     "depart": "09:06"
+     "arrivee": "09:26",
+     "depart": "09:28"
     },
     {
      "gare": "La Bastide-St-Laurent-les-Bains",
-     "arrivee": "09:31",
-     "depart": "09:33"
+     "arrivee": "10:00",
+     "depart": "10:02"
     },
     {
      "gare": "Langogne",
-     "arrivee": "09:48",
-     "depart": "09:50"
+     "arrivee": "10:22",
+     "depart": "10:24"
     },
     {
      "gare": "St-Georges-d'Aurac",
-     "arrivee": "10:46",
-     "depart": "10:48"
+     "arrivee": "11:54",
+     "depart": "11:56"
     },
     {
      "gare": "Brioude",
-     "arrivee": "11:06",
-     "depart": "11:08"
+     "arrivee": "12:13",
+     "depart": "12:15"
     },
     {
      "gare": "Arvant",
-     "arrivee": "11:14",
-     "depart": "11:16"
+     "arrivee": "12:22",
+     "depart": "12:24"
     },
     {
      "gare": "Issoire",
-     "arrivee": "11:29",
-     "depart": "11:31"
+     "arrivee": "12:42",
+     "depart": "12:44"
     },
     {
      "gare": "Clermont-Ferrand",
-     "arrivee": "11:50",
+     "arrivee": "13:10",
      "depart": null
     }
    ]
@@ -7369,52 +7774,52 @@
     },
     {
      "gare": "Issoire",
-     "arrivee": "08:29",
-     "depart": "08:31"
+     "arrivee": "08:36",
+     "depart": "08:38"
     },
     {
      "gare": "Arvant",
-     "arrivee": "08:44",
-     "depart": "08:46"
+     "arrivee": "08:56",
+     "depart": "08:58"
     },
     {
      "gare": "Brioude",
-     "arrivee": "08:52",
-     "depart": "08:54"
+     "arrivee": "09:05",
+     "depart": "09:07"
     },
     {
      "gare": "St-Georges-d'Aurac",
-     "arrivee": "09:12",
-     "depart": "09:14"
+     "arrivee": "09:24",
+     "depart": "09:26"
     },
     {
      "gare": "Langogne",
-     "arrivee": "10:10",
-     "depart": "10:12"
+     "arrivee": "10:56",
+     "depart": "10:58"
     },
     {
      "gare": "La Bastide-St-Laurent-les-Bains",
-     "arrivee": "10:27",
-     "depart": "10:29"
+     "arrivee": "11:18",
+     "depart": "11:20"
     },
     {
      "gare": "Génolhac",
-     "arrivee": "10:54",
-     "depart": "10:56"
+     "arrivee": "11:52",
+     "depart": "11:54"
     },
     {
      "gare": "Ste-Cécile-d'Andorge",
-     "arrivee": "11:06",
-     "depart": "11:08"
+     "arrivee": "12:11",
+     "depart": "12:13"
     },
     {
      "gare": "Alès",
-     "arrivee": "11:25",
-     "depart": "11:27"
+     "arrivee": "12:37",
+     "depart": "12:39"
     },
     {
      "gare": "Nîmes",
-     "arrivee": "11:53",
+     "arrivee": "13:13",
      "depart": null
     }
    ]
@@ -7714,6 +8119,58 @@
     {
      "gare": "Clermont-Ferrand",
      "arrivee": "08:52",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "29502-0",
+   "numero": "29502",
+   "nom": "29502",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 95,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Offenburg",
+     "arrivee": null,
+     "depart": "08:17"
+    },
+    {
+     "gare": "Lahr",
+     "arrivee": "08:27",
+     "depart": "08:29"
+    },
+    {
+     "gare": "Freiburg am Breisgau Hbf",
+     "arrivee": "08:53",
+     "depart": "08:56"
+    },
+    {
+     "gare": "Müllheim",
+     "arrivee": "09:11",
+     "depart": "09:13"
+    },
+    {
+     "gare": "Basel Bad Bf",
+     "arrivee": "09:35",
+     "depart": "09:37"
+    },
+    {
+     "gare": "Bâle-CFF/SNCF",
+     "arrivee": "09:42",
      "depart": null
     }
    ]
@@ -8124,6 +8581,43 @@
    ]
   },
   {
+   "id": "29404-0",
+   "numero": "29404",
+   "nom": "29404",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": null,
+     "depart": "08:28"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "08:54",
+     "depart": "08:56"
+    },
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": "09:10",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "31314-0",
    "numero": "31314",
    "nom": "31314",
@@ -8235,6 +8729,73 @@
     {
      "gare": "St Jean de Maurienne",
      "arrivee": "09:49",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "1692-0",
+   "numero": "1692",
+   "nom": "1692",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 6,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": "TRANSV 02",
+   "filiale": "Arverne Sancy",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": "TRANSV 02",
+   "arrets": [
+    {
+     "gare": "Bordeaux St-Jean",
+     "arrivee": null,
+     "depart": "08:30"
+    },
+    {
+     "gare": "Périgueux",
+     "arrivee": "09:40",
+     "depart": "09:43"
+    },
+    {
+     "gare": "Limoges-Bénédictins",
+     "arrivee": "10:38",
+     "depart": "10:41"
+    },
+    {
+     "gare": "Meymac",
+     "arrivee": "12:00",
+     "depart": "12:03"
+    },
+    {
+     "gare": "Ussel",
+     "arrivee": "12:14",
+     "depart": "12:17"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "14:15",
+     "depart": "14:20"
+    },
+    {
+     "gare": "St-Étienne-Châteaucreux",
+     "arrivee": "16:20",
+     "depart": "16:23"
+    },
+    {
+     "gare": "Lyon Perrache",
+     "arrivee": "17:06",
+     "depart": "17:09"
+    },
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": "17:17",
      "depart": null
     }
    ]
@@ -8442,7 +9003,7 @@
    "sens": "vers_clermont",
    "jour": 0,
    "materiel": null,
-   "filiale": "Arverne",
+   "filiale": "L'Helvète",
    "prix": {
     "premiere": null,
     "seconde": null
@@ -9738,11 +10299,11 @@
     {
      "gare": "Nevers",
      "arrivee": "10:59",
-     "depart": "10:59"
+     "depart": "11:01"
     },
     {
      "gare": "Clermont-Ferrand",
-     "arrivee": "11:50",
+     "arrivee": "12:21",
      "depart": null
     }
    ]
@@ -10065,6 +10626,43 @@
    ]
   },
   {
+   "id": "29405-0",
+   "numero": "29405",
+   "nom": "29405",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": null,
+     "depart": "09:20"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "09:34",
+     "depart": "09:36"
+    },
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": "10:02",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "3809-0",
    "numero": "3809",
    "nom": "3809",
@@ -10129,26 +10727,26 @@
     {
      "gare": "Neussargues",
      "arrivee": "09:42",
-     "depart": "09:42"
+     "depart": "09:43"
     },
     {
      "gare": "Massiac",
-     "arrivee": "09:59",
-     "depart": "10:01"
+     "arrivee": "10:00",
+     "depart": "10:04"
     },
     {
      "gare": "Arvant",
-     "arrivee": "10:18",
-     "depart": "10:21"
+     "arrivee": "10:21",
+     "depart": "10:24"
     },
     {
      "gare": "Issoire",
-     "arrivee": "10:36",
-     "depart": "10:36"
+     "arrivee": "10:39",
+     "depart": "10:41"
     },
     {
      "gare": "Clermont-Ferrand",
-     "arrivee": "11:00",
+     "arrivee": "11:06",
      "depart": null
     }
    ]
@@ -11684,6 +12282,58 @@
    ]
   },
   {
+   "id": "29503-0",
+   "numero": "29503",
+   "nom": "29503",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 95,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Bâle-CFF/SNCF",
+     "arrivee": null,
+     "depart": "09:54"
+    },
+    {
+     "gare": "Basel Bad Bf",
+     "arrivee": "09:59",
+     "depart": "10:01"
+    },
+    {
+     "gare": "Müllheim",
+     "arrivee": "10:23",
+     "depart": "10:25"
+    },
+    {
+     "gare": "Freiburg am Breisgau Hbf",
+     "arrivee": "10:40",
+     "depart": "10:43"
+    },
+    {
+     "gare": "Lahr",
+     "arrivee": "11:07",
+     "depart": "11:09"
+    },
+    {
+     "gare": "Offenburg",
+     "arrivee": "11:19",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "31009-0",
    "numero": "31009",
    "nom": "31009",
@@ -11978,6 +12628,43 @@
    ]
   },
   {
+   "id": "29406-0",
+   "numero": "29406",
+   "nom": "29406",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": null,
+     "depart": "10:10"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "10:36",
+     "depart": "10:38"
+    },
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": "10:52",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "3218-0",
    "numero": "3218",
    "nom": "3218",
@@ -12245,6 +12932,63 @@
     {
      "gare": "Clermont-Ferrand",
      "arrivee": "10:52",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "19302-0",
+   "numero": "19302",
+   "nom": "19302",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 93,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Dijon-Ville",
+     "arrivee": null,
+     "depart": "10:20"
+    },
+    {
+     "gare": "Dole-Ville",
+     "arrivee": "10:44",
+     "depart": "10:46"
+    },
+    {
+     "gare": "Frasne",
+     "arrivee": "11:26",
+     "depart": "11:28"
+    },
+    {
+     "gare": "Vallorbe",
+     "arrivee": "11:41",
+     "depart": "11:43"
+    },
+    {
+     "gare": "Lausanne",
+     "arrivee": "12:21",
+     "depart": "12:24"
+    },
+    {
+     "gare": "Fribourg",
+     "arrivee": "13:05",
+     "depart": "13:07"
+    },
+    {
+     "gare": "Bern",
+     "arrivee": "13:26",
      "depart": null
     }
    ]
@@ -12808,6 +13552,80 @@
    ]
   },
   {
+   "id": "8511-0",
+   "numero": "8511",
+   "nom": "8511",
+   "gamme": "express",
+   "service": "Express",
+   "axe": null,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Paris Gare de Lyon",
+     "arrivee": null,
+     "depart": "10:50"
+    },
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": "12:42",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "19202-0",
+   "numero": "19202",
+   "nom": "19202",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 92,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Paris Est",
+     "arrivee": null,
+     "depart": "10:52"
+    },
+    {
+     "gare": "Strasbourg-Ville",
+     "arrivee": "13:06",
+     "depart": "13:09"
+    },
+    {
+     "gare": "Bâle-CFF/SNCF",
+     "arrivee": "14:11",
+     "depart": "14:14"
+    },
+    {
+     "gare": "Zürich HB",
+     "arrivee": "15:04",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "11608-0",
    "numero": "11608",
    "nom": "11608",
@@ -12872,6 +13690,43 @@
     {
      "gare": "Clermont-Ferrand",
      "arrivee": "14:19",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "29407-0",
+   "numero": "29407",
+   "nom": "29407",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": null,
+     "depart": "11:02"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "11:16",
+     "depart": "11:18"
+    },
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": "11:44",
      "depart": null
     }
    ]
@@ -13085,73 +13940,6 @@
     {
      "gare": "Lyon Part-Dieu",
      "arrivee": "13:40",
-     "depart": null
-    }
-   ]
-  },
-  {
-   "id": "1692-0",
-   "numero": "1692",
-   "nom": "1692",
-   "gamme": "express",
-   "service": "Express",
-   "axe": 6,
-   "sens": "vers_clermont",
-   "jour": 0,
-   "materiel": "TRANSV 02",
-   "filiale": "Arverne Sancy",
-   "prix": {
-    "premiere": null,
-    "seconde": null
-   },
-   "en_circulation": false,
-   "retard": null,
-   "jours": "LMMJVSD",
-   "svc": "TRANSV 02",
-   "arrets": [
-    {
-     "gare": "Bordeaux St-Jean",
-     "arrivee": null,
-     "depart": "11:10"
-    },
-    {
-     "gare": "Périgueux",
-     "arrivee": "12:13",
-     "depart": "12:22"
-    },
-    {
-     "gare": "Limoges-Bénédictins",
-     "arrivee": "13:16",
-     "depart": "13:19"
-    },
-    {
-     "gare": "Meymac",
-     "arrivee": "14:36",
-     "depart": "14:37"
-    },
-    {
-     "gare": "Ussel",
-     "arrivee": "14:47",
-     "depart": "14:50"
-    },
-    {
-     "gare": "Clermont-Ferrand",
-     "arrivee": "16:46",
-     "depart": "16:46"
-    },
-    {
-     "gare": "St-Étienne-Châteaucreux",
-     "arrivee": "18:11",
-     "depart": "18:11"
-    },
-    {
-     "gare": "Lyon Perrache",
-     "arrivee": "18:37",
-     "depart": "18:38"
-    },
-    {
-     "gare": "Lyon Part-Dieu",
-     "arrivee": "18:43",
      "depart": null
     }
    ]
@@ -13482,7 +14270,7 @@
    "sens": "depuis_clermont",
    "jour": 0,
    "materiel": null,
-   "filiale": "Arverne",
+   "filiale": "L'Helvète",
    "prix": {
     "premiere": null,
     "seconde": null
@@ -13520,6 +14308,58 @@
     {
      "gare": "Zürich HB",
      "arrivee": "14:11",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "29504-0",
+   "numero": "29504",
+   "nom": "29504",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 95,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Offenburg",
+     "arrivee": null,
+     "depart": "11:29"
+    },
+    {
+     "gare": "Lahr",
+     "arrivee": "11:39",
+     "depart": "11:41"
+    },
+    {
+     "gare": "Freiburg am Breisgau Hbf",
+     "arrivee": "12:05",
+     "depart": "12:08"
+    },
+    {
+     "gare": "Müllheim",
+     "arrivee": "12:23",
+     "depart": "12:25"
+    },
+    {
+     "gare": "Basel Bad Bf",
+     "arrivee": "12:47",
+     "depart": "12:49"
+    },
+    {
+     "gare": "Bâle-CFF/SNCF",
+     "arrivee": "12:54",
      "depart": null
     }
    ]
@@ -14300,22 +15140,22 @@
     },
     {
      "gare": "Laqueuille",
-     "arrivee": "12:38",
-     "depart": "12:38"
+     "arrivee": "12:53",
+     "depart": "12:55"
     },
     {
      "gare": "Eygurande-Merlines",
-     "arrivee": "12:57",
-     "depart": "12:57"
+     "arrivee": "13:21",
+     "depart": "13:23"
     },
     {
      "gare": "Ussel",
-     "arrivee": "13:13",
-     "depart": "13:13"
+     "arrivee": "13:44",
+     "depart": "13:46"
     },
     {
      "gare": "Brive-la-Gaillarde",
-     "arrivee": "14:45",
+     "arrivee": "15:31",
      "depart": null
     }
    ]
@@ -14724,6 +15564,43 @@
     {
      "gare": "Lyon Perrache",
      "arrivee": "13:28",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "29408-0",
+   "numero": "29408",
+   "nom": "29408",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": null,
+     "depart": "11:52"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "12:18",
+     "depart": "12:20"
+    },
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": "12:34",
      "depart": null
     }
    ]
@@ -16036,6 +16913,43 @@
    ]
   },
   {
+   "id": "29409-0",
+   "numero": "29409",
+   "nom": "29409",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": null,
+     "depart": "12:44"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "12:58",
+     "depart": "13:00"
+    },
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": "13:26",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "21708-0",
    "numero": "21708",
    "nom": "21708",
@@ -16300,6 +17214,38 @@
    ]
   },
   {
+   "id": "8512-0",
+   "numero": "8512",
+   "nom": "8512",
+   "gamme": "express",
+   "service": "Express",
+   "axe": null,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": null,
+     "depart": "13:04"
+    },
+    {
+     "gare": "Paris Gare de Lyon",
+     "arrivee": "14:56",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "2220-0",
    "numero": "2220",
    "nom": "2220",
@@ -16481,6 +17427,58 @@
     {
      "gare": "Genève-Cornavin",
      "arrivee": "13:45",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "29505-0",
+   "numero": "29505",
+   "nom": "29505",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 95,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Bâle-CFF/SNCF",
+     "arrivee": null,
+     "depart": "13:06"
+    },
+    {
+     "gare": "Basel Bad Bf",
+     "arrivee": "13:11",
+     "depart": "13:13"
+    },
+    {
+     "gare": "Müllheim",
+     "arrivee": "13:35",
+     "depart": "13:37"
+    },
+    {
+     "gare": "Freiburg am Breisgau Hbf",
+     "arrivee": "13:52",
+     "depart": "13:55"
+    },
+    {
+     "gare": "Lahr",
+     "arrivee": "14:19",
+     "depart": "14:21"
+    },
+    {
+     "gare": "Offenburg",
+     "arrivee": "14:31",
      "depart": null
     }
    ]
@@ -16886,6 +17884,43 @@
     {
      "gare": "Moirans",
      "arrivee": "14:42",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "29410-0",
+   "numero": "29410",
+   "nom": "29410",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": null,
+     "depart": "13:34"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "14:00",
+     "depart": "14:02"
+    },
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": "14:16",
      "depart": null
     }
    ]
@@ -17870,6 +18905,63 @@
    ]
   },
   {
+   "id": "19303-0",
+   "numero": "19303",
+   "nom": "19303",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 93,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Bern",
+     "arrivee": null,
+     "depart": "13:46"
+    },
+    {
+     "gare": "Fribourg",
+     "arrivee": "14:05",
+     "depart": "14:07"
+    },
+    {
+     "gare": "Lausanne",
+     "arrivee": "14:48",
+     "depart": "14:51"
+    },
+    {
+     "gare": "Vallorbe",
+     "arrivee": "15:29",
+     "depart": "15:31"
+    },
+    {
+     "gare": "Frasne",
+     "arrivee": "15:44",
+     "depart": "15:46"
+    },
+    {
+     "gare": "Dole-Ville",
+     "arrivee": "16:26",
+     "depart": "16:28"
+    },
+    {
+     "gare": "Dijon-Ville",
+     "arrivee": "16:52",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "21037-0",
    "numero": "21037",
    "nom": "21037",
@@ -18494,52 +19586,52 @@
     },
     {
      "gare": "Issoire",
-     "arrivee": "14:29",
-     "depart": "14:31"
+     "arrivee": "14:36",
+     "depart": "14:38"
     },
     {
      "gare": "Arvant",
-     "arrivee": "14:44",
-     "depart": "14:46"
+     "arrivee": "14:56",
+     "depart": "14:58"
     },
     {
      "gare": "Brioude",
-     "arrivee": "14:52",
-     "depart": "14:54"
+     "arrivee": "15:05",
+     "depart": "15:07"
     },
     {
      "gare": "St-Georges-d'Aurac",
-     "arrivee": "15:12",
-     "depart": "15:14"
+     "arrivee": "15:24",
+     "depart": "15:26"
     },
     {
      "gare": "Langogne",
-     "arrivee": "16:10",
-     "depart": "16:12"
+     "arrivee": "16:56",
+     "depart": "16:58"
     },
     {
      "gare": "La Bastide-St-Laurent-les-Bains",
-     "arrivee": "16:27",
-     "depart": "16:29"
+     "arrivee": "17:18",
+     "depart": "17:20"
     },
     {
      "gare": "Génolhac",
-     "arrivee": "16:54",
-     "depart": "16:56"
+     "arrivee": "17:52",
+     "depart": "17:54"
     },
     {
      "gare": "Ste-Cécile-d'Andorge",
-     "arrivee": "17:06",
-     "depart": "17:08"
+     "arrivee": "18:11",
+     "depart": "18:13"
     },
     {
      "gare": "Alès",
-     "arrivee": "17:25",
-     "depart": "17:27"
+     "arrivee": "18:37",
+     "depart": "18:39"
     },
     {
      "gare": "Nîmes",
-     "arrivee": "17:53",
+     "arrivee": "19:13",
      "depart": null
     }
    ]
@@ -18997,6 +20089,43 @@
    ]
   },
   {
+   "id": "29411-0",
+   "numero": "29411",
+   "nom": "29411",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": null,
+     "depart": "14:26"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "14:40",
+     "depart": "14:42"
+    },
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": "15:08",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "3517-0",
    "numero": "3517",
    "nom": "3517",
@@ -19048,7 +20177,7 @@
    "sens": "vers_clermont",
    "jour": 0,
    "materiel": null,
-   "filiale": "Arverne",
+   "filiale": "L'Helvète",
    "prix": {
     "premiere": null,
     "seconde": null
@@ -19353,6 +20482,100 @@
    ]
   },
   {
+   "id": "19602-0",
+   "numero": "19602",
+   "nom": "19602",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 96,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "London St Pancras",
+     "arrivee": null,
+     "depart": "14:40"
+    },
+    {
+     "gare": "Paris Nord",
+     "arrivee": "18:40",
+     "depart": "18:55"
+    },
+    {
+     "gare": "Paris Gare de Lyon",
+     "arrivee": "19:05",
+     "depart": "19:15"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "22:30",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "29506-0",
+   "numero": "29506",
+   "nom": "29506",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 95,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Offenburg",
+     "arrivee": null,
+     "depart": "14:41"
+    },
+    {
+     "gare": "Lahr",
+     "arrivee": "14:51",
+     "depart": "14:53"
+    },
+    {
+     "gare": "Freiburg am Breisgau Hbf",
+     "arrivee": "15:17",
+     "depart": "15:20"
+    },
+    {
+     "gare": "Müllheim",
+     "arrivee": "15:35",
+     "depart": "15:37"
+    },
+    {
+     "gare": "Basel Bad Bf",
+     "arrivee": "15:59",
+     "depart": "16:01"
+    },
+    {
+     "gare": "Bâle-CFF/SNCF",
+     "arrivee": "16:06",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "29112-0",
    "numero": "29112",
    "nom": "29112",
@@ -19459,66 +20682,66 @@
     {
      "gare": "Clermont-Ferrand",
      "arrivee": null,
-     "depart": "14:50"
+     "depart": "14:54"
     },
     {
      "gare": "St-Étienne-Châteaucreux",
-     "arrivee": "16:48",
-     "depart": "16:54"
+     "arrivee": "16:52",
+     "depart": "16:58"
     },
     {
      "gare": "Lyon Perrache",
-     "arrivee": "17:36",
-     "depart": "17:42"
+     "arrivee": "17:40",
+     "depart": "17:46"
     },
     {
      "gare": "Chambéry-Challes les Eaux",
-     "arrivee": "19:03",
-     "depart": "19:08"
+     "arrivee": "19:07",
+     "depart": "19:12"
     },
     {
      "gare": "St Jean de Maurienne",
-     "arrivee": "19:49",
-     "depart": "19:53"
+     "arrivee": "19:53",
+     "depart": "19:57"
     },
     {
      "gare": "Modane",
-     "arrivee": "20:16",
-     "depart": "20:27"
+     "arrivee": "20:20",
+     "depart": "20:31"
     },
     {
      "gare": "Bardonecchia",
-     "arrivee": "20:43",
-     "depart": "21:02"
+     "arrivee": "20:47",
+     "depart": "21:06"
     },
     {
      "gare": "Torino Porta Susa",
-     "arrivee": "21:55",
-     "depart": "21:56"
+     "arrivee": "21:59",
+     "depart": "22:00"
     },
     {
      "gare": "Vercelli",
-     "arrivee": "22:30",
-     "depart": "22:30"
+     "arrivee": "22:34",
+     "depart": "22:37"
     },
     {
      "gare": "Novara",
-     "arrivee": "23:05",
-     "depart": "23:05"
+     "arrivee": "22:49",
+     "depart": "22:51"
     },
     {
      "gare": "Rho",
-     "arrivee": "23:39",
-     "depart": "23:39"
+     "arrivee": "23:09",
+     "depart": "23:11"
     },
     {
      "gare": "Milano Centrale",
-     "arrivee": "00:14",
-     "depart": "00:14"
+     "arrivee": "23:21",
+     "depart": "00:02"
     },
     {
      "gare": "Verona Porta Nuova",
-     "arrivee": "00:48",
+     "arrivee": "01:17",
      "depart": null
     }
    ]
@@ -19551,6 +20774,73 @@
     {
      "gare": "Lyon Perrache",
      "arrivee": "15:39",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "1694-0",
+   "numero": "1694",
+   "nom": "1694",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 6,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne Sancy",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Bordeaux St-Jean",
+     "arrivee": null,
+     "depart": "15:00"
+    },
+    {
+     "gare": "Périgueux",
+     "arrivee": "16:10",
+     "depart": "16:13"
+    },
+    {
+     "gare": "Limoges-Bénédictins",
+     "arrivee": "17:08",
+     "depart": "17:11"
+    },
+    {
+     "gare": "Meymac",
+     "arrivee": "18:30",
+     "depart": "18:33"
+    },
+    {
+     "gare": "Ussel",
+     "arrivee": "18:44",
+     "depart": "18:47"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "20:45",
+     "depart": "20:50"
+    },
+    {
+     "gare": "St-Étienne-Châteaucreux",
+     "arrivee": "22:50",
+     "depart": "22:53"
+    },
+    {
+     "gare": "Lyon Perrache",
+     "arrivee": "23:36",
+     "depart": "23:39"
+    },
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": "23:47",
      "depart": null
     }
    ]
@@ -19758,52 +21048,52 @@
     },
     {
      "gare": "Alès",
-     "arrivee": "15:33",
-     "depart": "15:35"
+     "arrivee": "15:41",
+     "depart": "15:43"
     },
     {
      "gare": "Ste-Cécile-d'Andorge",
-     "arrivee": "15:52",
-     "depart": "15:54"
+     "arrivee": "16:07",
+     "depart": "16:09"
     },
     {
      "gare": "Génolhac",
-     "arrivee": "16:04",
-     "depart": "16:06"
+     "arrivee": "16:26",
+     "depart": "16:28"
     },
     {
      "gare": "La Bastide-St-Laurent-les-Bains",
-     "arrivee": "16:31",
-     "depart": "16:33"
+     "arrivee": "17:00",
+     "depart": "17:02"
     },
     {
      "gare": "Langogne",
-     "arrivee": "16:48",
-     "depart": "16:50"
+     "arrivee": "17:22",
+     "depart": "17:24"
     },
     {
      "gare": "St-Georges-d'Aurac",
-     "arrivee": "17:46",
-     "depart": "17:48"
+     "arrivee": "18:54",
+     "depart": "18:56"
     },
     {
      "gare": "Brioude",
-     "arrivee": "18:06",
-     "depart": "18:08"
+     "arrivee": "19:13",
+     "depart": "19:15"
     },
     {
      "gare": "Arvant",
-     "arrivee": "18:14",
-     "depart": "18:16"
+     "arrivee": "19:22",
+     "depart": "19:24"
     },
     {
      "gare": "Issoire",
-     "arrivee": "18:29",
-     "depart": "18:31"
+     "arrivee": "19:42",
+     "depart": "19:44"
     },
     {
      "gare": "Clermont-Ferrand",
-     "arrivee": "18:50",
+     "arrivee": "20:10",
      "depart": null
     }
    ]
@@ -19893,58 +21183,6 @@
    ]
   },
   {
-   "id": "2704-0",
-   "numero": "2704",
-   "nom": "2704",
-   "gamme": "regio",
-   "service": "Régio",
-   "axe": 7,
-   "sens": "vers_clermont",
-   "jour": 0,
-   "materiel": "RGL 04",
-   "filiale": "Arverne Limagne",
-   "prix": {
-    "premiere": null,
-    "seconde": null
-   },
-   "en_circulation": false,
-   "retard": null,
-   "jours": "LMMJVSD",
-   "svc": "RGL 04",
-   "arrets": [
-    {
-     "gare": "Brive-la-Gaillarde",
-     "arrivee": null,
-     "depart": "15:15"
-    },
-    {
-     "gare": "Ussel",
-     "arrivee": "16:47",
-     "depart": "16:47"
-    },
-    {
-     "gare": "Eygurande-Merlines",
-     "arrivee": "16:47",
-     "depart": "16:47"
-    },
-    {
-     "gare": "Laqueuille",
-     "arrivee": "17:07",
-     "depart": "17:07"
-    },
-    {
-     "gare": "Volvic",
-     "arrivee": "17:51",
-     "depart": "17:51"
-    },
-    {
-     "gare": "Clermont-Ferrand",
-     "arrivee": "17:59",
-     "depart": null
-    }
-   ]
-  },
-  {
    "id": "3520-0",
    "numero": "3520",
    "nom": "3520",
@@ -19982,6 +21220,43 @@
     {
      "gare": "Clermont-Ferrand",
      "arrivee": "15:52",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "29412-0",
+   "numero": "29412",
+   "nom": "29412",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": null,
+     "depart": "15:16"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "15:42",
+     "depart": "15:44"
+    },
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": "15:58",
      "depart": null
     }
    ]
@@ -20088,6 +21363,75 @@
     {
      "gare": "Clermont-Ferrand",
      "arrivee": "15:44",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "8513-0",
+   "numero": "8513",
+   "nom": "8513",
+   "gamme": "express",
+   "service": "Express",
+   "axe": null,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Paris Gare de Lyon",
+     "arrivee": null,
+     "depart": "15:24"
+    },
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": "17:16",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "19203-0",
+   "numero": "19203",
+   "nom": "19203",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 92,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Zürich HB",
+     "arrivee": null,
+     "depart": "15:29"
+    },
+    {
+     "gare": "Bâle-CFF/SNCF",
+     "arrivee": "16:19",
+     "depart": "16:22"
+    },
+    {
+     "gare": "Strasbourg-Ville",
+     "arrivee": "17:24",
      "depart": null
     }
    ]
@@ -21198,6 +22542,58 @@
    ]
   },
   {
+   "id": "2704-0",
+   "numero": "2704",
+   "nom": "2704",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 7,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": "RGL 04",
+   "filiale": "Arverne Limagne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": "RGL 04",
+   "arrets": [
+    {
+     "gare": "Brive-la-Gaillarde",
+     "arrivee": null,
+     "depart": "15:45"
+    },
+    {
+     "gare": "Ussel",
+     "arrivee": "17:30",
+     "depart": "17:32"
+    },
+    {
+     "gare": "Eygurande-Merlines",
+     "arrivee": "17:53",
+     "depart": "17:55"
+    },
+    {
+     "gare": "Laqueuille",
+     "arrivee": "18:21",
+     "depart": "18:23"
+    },
+    {
+     "gare": "Volvic",
+     "arrivee": "19:13",
+     "depart": "19:15"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "19:38",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "11113-0",
    "numero": "11113",
    "nom": "11113",
@@ -21543,17 +22939,17 @@
     },
     {
      "gare": "Arvant",
-     "arrivee": "20:45",
-     "depart": "20:45"
+     "arrivee": "20:50",
+     "depart": "20:55"
     },
     {
      "gare": "Issoire",
-     "arrivee": "21:02",
-     "depart": "21:03"
+     "arrivee": "21:20",
+     "depart": "21:22"
     },
     {
      "gare": "Clermont-Ferrand",
-     "arrivee": "21:28",
+     "arrivee": "21:47",
      "depart": null
     }
    ]
@@ -21821,6 +23217,43 @@
    ]
   },
   {
+   "id": "29413-0",
+   "numero": "29413",
+   "nom": "29413",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": null,
+     "depart": "16:08"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "16:22",
+     "depart": "16:24"
+    },
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": "16:50",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "3230-0",
    "numero": "3230",
    "nom": "3230",
@@ -21905,6 +23338,58 @@
     {
      "gare": "St Jean de Maurienne",
      "arrivee": "17:35",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "29507-0",
+   "numero": "29507",
+   "nom": "29507",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 95,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Bâle-CFF/SNCF",
+     "arrivee": null,
+     "depart": "16:12"
+    },
+    {
+     "gare": "Basel Bad Bf",
+     "arrivee": "16:17",
+     "depart": "16:19"
+    },
+    {
+     "gare": "Müllheim",
+     "arrivee": "16:41",
+     "depart": "16:44"
+    },
+    {
+     "gare": "Freiburg am Breisgau Hbf",
+     "arrivee": "16:59",
+     "depart": "17:02"
+    },
+    {
+     "gare": "Lahr",
+     "arrivee": "17:26",
+     "depart": "17:28"
+    },
+    {
+     "gare": "Offenburg",
+     "arrivee": "17:38",
      "depart": null
     }
    ]
@@ -24127,6 +25612,43 @@
    ]
   },
   {
+   "id": "29414-0",
+   "numero": "29414",
+   "nom": "29414",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": null,
+     "depart": "16:58"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "17:24",
+     "depart": "17:26"
+    },
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": "17:40",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "1242-0",
    "numero": "1242",
    "nom": "1242",
@@ -24659,6 +26181,63 @@
    ]
   },
   {
+   "id": "19304-0",
+   "numero": "19304",
+   "nom": "19304",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 93,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Dijon-Ville",
+     "arrivee": null,
+     "depart": "17:12"
+    },
+    {
+     "gare": "Dole-Ville",
+     "arrivee": "17:36",
+     "depart": "17:38"
+    },
+    {
+     "gare": "Frasne",
+     "arrivee": "18:18",
+     "depart": "18:20"
+    },
+    {
+     "gare": "Vallorbe",
+     "arrivee": "18:33",
+     "depart": "18:35"
+    },
+    {
+     "gare": "Lausanne",
+     "arrivee": "19:13",
+     "depart": "19:16"
+    },
+    {
+     "gare": "Fribourg",
+     "arrivee": "19:57",
+     "depart": "19:59"
+    },
+    {
+     "gare": "Bern",
+     "arrivee": "20:18",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "21052-0",
    "numero": "21052",
    "nom": "21052",
@@ -25021,7 +26600,7 @@
    "sens": "depuis_clermont",
    "jour": 0,
    "materiel": null,
-   "filiale": "Arverne",
+   "filiale": "L'Helvète",
    "prix": {
     "premiere": null,
     "seconde": null
@@ -25407,6 +26986,73 @@
    ]
   },
   {
+   "id": "1693-0",
+   "numero": "1693",
+   "nom": "1693",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 6,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne Sancy",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": null,
+     "depart": "17:35"
+    },
+    {
+     "gare": "Lyon Perrache",
+     "arrivee": "17:43",
+     "depart": "17:46"
+    },
+    {
+     "gare": "St-Étienne-Châteaucreux",
+     "arrivee": "18:29",
+     "depart": "18:32"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "20:32",
+     "depart": "20:37"
+    },
+    {
+     "gare": "Ussel",
+     "arrivee": "22:35",
+     "depart": "22:38"
+    },
+    {
+     "gare": "Meymac",
+     "arrivee": "22:49",
+     "depart": "22:52"
+    },
+    {
+     "gare": "Limoges-Bénédictins",
+     "arrivee": "00:11",
+     "depart": "00:14"
+    },
+    {
+     "gare": "Périgueux",
+     "arrivee": "01:09",
+     "depart": "01:12"
+    },
+    {
+     "gare": "Bordeaux St-Jean",
+     "arrivee": "02:22",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "21419-0",
    "numero": "21419",
    "nom": "21419",
@@ -25602,6 +27248,38 @@
     {
      "gare": "Villefranche-sur-Saône",
      "arrivee": "18:03",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "8514-0",
+   "numero": "8514",
+   "nom": "8514",
+   "gamme": "express",
+   "service": "Express",
+   "axe": null,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": null,
+     "depart": "17:38"
+    },
+    {
+     "gare": "Paris Gare de Lyon",
+     "arrivee": "19:30",
      "depart": null
     }
    ]
@@ -26349,6 +28027,58 @@
    ]
   },
   {
+   "id": "29508-0",
+   "numero": "29508",
+   "nom": "29508",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 95,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Offenburg",
+     "arrivee": null,
+     "depart": "17:48"
+    },
+    {
+     "gare": "Lahr",
+     "arrivee": "17:58",
+     "depart": "18:00"
+    },
+    {
+     "gare": "Freiburg am Breisgau Hbf",
+     "arrivee": "18:24",
+     "depart": "18:27"
+    },
+    {
+     "gare": "Müllheim",
+     "arrivee": "18:42",
+     "depart": "18:44"
+    },
+    {
+     "gare": "Basel Bad Bf",
+     "arrivee": "19:06",
+     "depart": "19:08"
+    },
+    {
+     "gare": "Bâle-CFF/SNCF",
+     "arrivee": "19:13",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "11616-0",
    "numero": "11616",
    "nom": "11616",
@@ -26413,6 +28143,43 @@
     {
      "gare": "Lyon Perrache",
      "arrivee": "19:24",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "29415-0",
+   "numero": "29415",
+   "nom": "29415",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": null,
+     "depart": "17:50"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "18:04",
+     "depart": "18:06"
+    },
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": "18:32",
      "depart": null
     }
    ]
@@ -26969,6 +28736,43 @@
     {
      "gare": "Clermont-Ferrand",
      "arrivee": "20:50",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "19204-0",
+   "numero": "19204",
+   "nom": "19204",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 92,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Strasbourg-Ville",
+     "arrivee": null,
+     "depart": "18:04"
+    },
+    {
+     "gare": "Bâle-CFF/SNCF",
+     "arrivee": "19:06",
+     "depart": "19:09"
+    },
+    {
+     "gare": "Zürich HB",
+     "arrivee": "19:59",
      "depart": null
     }
    ]
@@ -28449,6 +30253,43 @@
     {
      "gare": "Bourg-en-Bresse",
      "arrivee": "19:21",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "29416-0",
+   "numero": "29416",
+   "nom": "29416",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": null,
+     "depart": "18:40"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "19:06",
+     "depart": "19:08"
+    },
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": "19:22",
      "depart": null
     }
    ]
@@ -30259,6 +32100,58 @@
    ]
   },
   {
+   "id": "29509-0",
+   "numero": "29509",
+   "nom": "29509",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 95,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Bâle-CFF/SNCF",
+     "arrivee": null,
+     "depart": "19:25"
+    },
+    {
+     "gare": "Basel Bad Bf",
+     "arrivee": "19:30",
+     "depart": "19:32"
+    },
+    {
+     "gare": "Müllheim",
+     "arrivee": "19:54",
+     "depart": "19:56"
+    },
+    {
+     "gare": "Freiburg am Breisgau Hbf",
+     "arrivee": "20:11",
+     "depart": "20:14"
+    },
+    {
+     "gare": "Lahr",
+     "arrivee": "20:38",
+     "depart": "20:40"
+    },
+    {
+     "gare": "Offenburg",
+     "arrivee": "20:50",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "31342-0",
    "numero": "31342",
    "nom": "31342",
@@ -30848,6 +32741,43 @@
    ]
   },
   {
+   "id": "29417-0",
+   "numero": "29417",
+   "nom": "29417",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": null,
+     "depart": "19:32"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "19:46",
+     "depart": "19:48"
+    },
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": "20:14",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "2244-0",
    "numero": "2244",
    "nom": "2244",
@@ -31103,6 +33033,38 @@
     {
      "gare": "St Jean de Maurienne",
      "arrivee": "20:57",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "8515-0",
+   "numero": "8515",
+   "nom": "8515",
+   "gamme": "express",
+   "service": "Express",
+   "axe": null,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Paris Gare de Lyon",
+     "arrivee": null,
+     "depart": "19:50"
+    },
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": "21:42",
      "depart": null
     }
    ]
@@ -31894,6 +33856,43 @@
    ]
   },
   {
+   "id": "29418-0",
+   "numero": "29418",
+   "nom": "29418",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": null,
+     "depart": "20:22"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "20:48",
+     "depart": "20:50"
+    },
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": "21:04",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "3834-0",
    "numero": "3834",
    "nom": "3834",
@@ -31926,6 +33925,43 @@
     {
      "gare": "Clermont-Ferrand",
      "arrivee": "20:44",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "19205-0",
+   "numero": "19205",
+   "nom": "19205",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 92,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Zürich HB",
+     "arrivee": null,
+     "depart": "20:24"
+    },
+    {
+     "gare": "Bâle-CFF/SNCF",
+     "arrivee": "21:14",
+     "depart": "21:17"
+    },
+    {
+     "gare": "Strasbourg-Ville",
+     "arrivee": "22:19",
      "depart": null
     }
    ]
@@ -31987,7 +34023,7 @@
    "sens": "vers_clermont",
    "jour": 0,
    "materiel": null,
-   "filiale": "Arverne",
+   "filiale": "L'Helvète",
    "prix": {
     "premiere": null,
     "seconde": null
@@ -32408,6 +34444,58 @@
    ]
   },
   {
+   "id": "29510-0",
+   "numero": "29510",
+   "nom": "29510",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 95,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Offenburg",
+     "arrivee": null,
+     "depart": "21:00"
+    },
+    {
+     "gare": "Lahr",
+     "arrivee": "21:10",
+     "depart": "21:12"
+    },
+    {
+     "gare": "Freiburg am Breisgau Hbf",
+     "arrivee": "21:36",
+     "depart": "21:39"
+    },
+    {
+     "gare": "Müllheim",
+     "arrivee": "21:54",
+     "depart": "21:56"
+    },
+    {
+     "gare": "Basel Bad Bf",
+     "arrivee": "22:18",
+     "depart": "22:20"
+    },
+    {
+     "gare": "Bâle-CFF/SNCF",
+     "arrivee": "22:25",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "1116-0",
    "numero": "1116",
    "nom": "1116",
@@ -32439,7 +34527,7 @@
     },
     {
      "gare": "Clermont-Ferrand",
-     "arrivee": "00:45",
+     "arrivee": "00:20",
      "depart": null
     }
    ]
@@ -32731,6 +34819,43 @@
     {
      "gare": "Modane",
      "arrivee": "21:24",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "29419-0",
+   "numero": "29419",
+   "nom": "29419",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": null,
+     "depart": "21:14"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "21:28",
+     "depart": "21:30"
+    },
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": "21:56",
      "depart": null
     }
    ]
@@ -33215,6 +35340,38 @@
    ]
   },
   {
+   "id": "8516-0",
+   "numero": "8516",
+   "nom": "8516",
+   "gamme": "express",
+   "service": "Express",
+   "axe": null,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": null,
+     "depart": "22:02"
+    },
+    {
+     "gare": "Paris Gare de Lyon",
+     "arrivee": "23:54",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "31346-0",
    "numero": "31346",
    "nom": "31346",
@@ -33257,6 +35414,43 @@
     {
      "gare": "Lyon Perrache",
      "arrivee": "22:28",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "29420-0",
+   "numero": "29420",
+   "nom": "29420",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": null,
+     "depart": "22:04"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "22:30",
+     "depart": "22:32"
+    },
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": "22:46",
      "depart": null
     }
    ]
@@ -33371,6 +35565,38 @@
     {
      "gare": "Béziers",
      "arrivee": "08:49",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "Régulation-0",
+   "numero": "Régulation",
+   "nom": "Régulation",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": null,
+   "sens": null,
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne Forge",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Issoire",
+     "arrivee": null,
+     "depart": "22:30"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "23:02",
      "depart": null
     }
    ]
@@ -33497,6 +35723,80 @@
    ]
   },
   {
+   "id": "29421-0",
+   "numero": "29421",
+   "nom": "29421",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "depuis_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": null,
+     "depart": "22:56"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "23:10",
+     "depart": "23:12"
+    },
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": "23:38",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "19206-0",
+   "numero": "19206",
+   "nom": "19206",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 92,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Strasbourg-Ville",
+     "arrivee": null,
+     "depart": "22:59"
+    },
+    {
+     "gare": "Bâle-CFF/SNCF",
+     "arrivee": "00:01",
+     "depart": "00:04"
+    },
+    {
+     "gare": "Zürich HB",
+     "arrivee": "00:54",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "31025-0",
    "numero": "31025",
    "nom": "31025",
@@ -33524,6 +35824,43 @@
     {
      "gare": "Modane",
      "arrivee": "23:19",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "29422-0",
+   "numero": "29422",
+   "nom": "29422",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "vers_clermont",
+   "jour": 0,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": null,
+     "depart": "23:46"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "00:12",
+     "depart": "00:14"
+    },
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": "00:28",
      "depart": null
     }
    ]
@@ -33583,66 +35920,66 @@
     {
      "gare": "Verona Porta Nuova",
      "arrivee": null,
-     "depart": "04:03"
+     "depart": "04:07"
     },
     {
      "gare": "Milano Centrale",
-     "arrivee": "05:18",
-     "depart": "05:23"
+     "arrivee": "05:22",
+     "depart": "05:27"
     },
     {
      "gare": "Rho",
-     "arrivee": "05:32",
-     "depart": "05:35"
+     "arrivee": "05:36",
+     "depart": "05:39"
     },
     {
      "gare": "Novara",
-     "arrivee": "05:51",
-     "depart": "05:55"
+     "arrivee": "05:55",
+     "depart": "05:59"
     },
     {
      "gare": "Vercelli",
-     "arrivee": "06:05",
-     "depart": "06:07"
+     "arrivee": "06:09",
+     "depart": "06:11"
     },
     {
      "gare": "Torino Porta Susa",
-     "arrivee": "06:41",
-     "depart": "06:53"
+     "arrivee": "06:45",
+     "depart": "06:57"
     },
     {
      "gare": "Bardonecchia",
-     "arrivee": "07:46",
-     "depart": "07:53"
+     "arrivee": "07:50",
+     "depart": "07:57"
     },
     {
      "gare": "Modane",
-     "arrivee": "08:09",
-     "depart": "08:13"
+     "arrivee": "08:13",
+     "depart": "08:17"
     },
     {
      "gare": "St Jean de Maurienne",
-     "arrivee": "08:36",
-     "depart": "08:43"
+     "arrivee": "08:40",
+     "depart": "08:47"
     },
     {
      "gare": "Chambéry-Challes les Eaux",
-     "arrivee": "09:24",
-     "depart": "09:33"
+     "arrivee": "09:28",
+     "depart": "09:37"
     },
     {
      "gare": "Lyon Perrache",
-     "arrivee": "10:54",
-     "depart": "11:03"
+     "arrivee": "10:58",
+     "depart": "11:07"
     },
     {
      "gare": "St-Étienne-Châteaucreux",
-     "arrivee": "11:45",
-     "depart": "11:53"
+     "arrivee": "11:49",
+     "depart": "11:57"
     },
     {
      "gare": "Clermont-Ferrand",
-     "arrivee": "13:51",
+     "arrivee": "13:55",
      "depart": null
     }
    ]
@@ -33685,6 +36022,43 @@
    ]
   },
   {
+   "id": "1119-1",
+   "numero": "1119",
+   "nom": "1119",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 1,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": null,
+     "depart": "05:30"
+    },
+    {
+     "gare": "Nevers",
+     "arrivee": "06:50",
+     "depart": "06:52"
+    },
+    {
+     "gare": "Paris Gare de Lyon",
+     "arrivee": "08:49",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "19001-1",
    "numero": "19001",
    "nom": "19001",
@@ -33694,7 +36068,7 @@
    "sens": "depuis_clermont",
    "jour": 1,
    "materiel": null,
-   "filiale": "Arverne",
+   "filiale": "L'Helvète",
    "prix": {
     "premiere": null,
     "seconde": null
@@ -34274,6 +36648,38 @@
    ]
   },
   {
+   "id": "8509-1",
+   "numero": "8509",
+   "nom": "8509",
+   "gamme": "express",
+   "service": "Express",
+   "axe": null,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Paris Gare de Lyon",
+     "arrivee": null,
+     "depart": "05:45"
+    },
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": "07:37",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "21121-1",
    "numero": "21121",
    "nom": "21121",
@@ -34326,6 +36732,43 @@
    ]
   },
   {
+   "id": "29401-1",
+   "numero": "29401",
+   "nom": "29401",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": null,
+     "depart": "05:56"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "06:10",
+     "depart": "06:12"
+    },
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": "06:38",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "1101-1",
    "numero": "1101",
    "nom": "1101",
@@ -34358,6 +36801,157 @@
     {
      "gare": "Paris Gare de Lyon",
      "arrivee": "09:17",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "1691-1",
+   "numero": "1691",
+   "nom": "1691",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 6,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": "TRANSV 01",
+   "filiale": "Arverne Sancy",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": "TRANSV 01",
+   "arrets": [
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": null,
+     "depart": "06:00"
+    },
+    {
+     "gare": "Lyon Perrache",
+     "arrivee": "06:08",
+     "depart": "06:11"
+    },
+    {
+     "gare": "St-Étienne-Châteaucreux",
+     "arrivee": "06:54",
+     "depart": "06:57"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "08:57",
+     "depart": "09:02"
+    },
+    {
+     "gare": "Ussel",
+     "arrivee": "11:00",
+     "depart": "11:03"
+    },
+    {
+     "gare": "Meymac",
+     "arrivee": "11:14",
+     "depart": "11:17"
+    },
+    {
+     "gare": "Limoges-Bénédictins",
+     "arrivee": "12:36",
+     "depart": "12:39"
+    },
+    {
+     "gare": "Périgueux",
+     "arrivee": "13:34",
+     "depart": "13:37"
+    },
+    {
+     "gare": "Bordeaux St-Jean",
+     "arrivee": "14:47",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "19201-1",
+   "numero": "19201",
+   "nom": "19201",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 92,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Zürich HB",
+     "arrivee": null,
+     "depart": "06:00"
+    },
+    {
+     "gare": "Bâle-CFF/SNCF",
+     "arrivee": "06:50",
+     "depart": "06:53"
+    },
+    {
+     "gare": "Strasbourg-Ville",
+     "arrivee": "07:55",
+     "depart": "07:58"
+    },
+    {
+     "gare": "Paris Est",
+     "arrivee": "10:12",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "19601-1",
+   "numero": "19601",
+   "nom": "19601",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 96,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": null,
+     "depart": "06:00"
+    },
+    {
+     "gare": "Paris Gare de Lyon",
+     "arrivee": "09:15",
+     "depart": "09:25"
+    },
+    {
+     "gare": "Paris Nord",
+     "arrivee": "09:35",
+     "depart": "09:50"
+    },
+    {
+     "gare": "London St Pancras",
+     "arrivee": "13:50",
      "depart": null
     }
    ]
@@ -34561,6 +37155,43 @@
     {
      "gare": "Paris Gare de Lyon",
      "arrivee": "08:04",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "1102-1",
+   "numero": "1102",
+   "nom": "1102",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 1,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": "IC 02",
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": "IC 02",
+   "arrets": [
+    {
+     "gare": "Paris Gare de Lyon",
+     "arrivee": null,
+     "depart": "06:15"
+    },
+    {
+     "gare": "Nevers",
+     "arrivee": "08:13",
+     "depart": "08:15"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "09:35",
      "depart": null
     }
    ]
@@ -35191,21 +37822,21 @@
     {
      "gare": "Arvant",
      "arrivee": "07:15",
-     "depart": "07:15"
+     "depart": "07:17"
     },
     {
      "gare": "Massiac",
-     "arrivee": "07:35",
-     "depart": "07:35"
+     "arrivee": "07:37",
+     "depart": "07:39"
     },
     {
      "gare": "Neussargues",
-     "arrivee": "07:56",
-     "depart": "07:56"
+     "arrivee": "08:00",
+     "depart": "08:02"
     },
     {
      "gare": "St Flour-Chaudes-Aigues",
-     "arrivee": "08:15",
+     "arrivee": "08:21",
      "depart": null
     }
    ]
@@ -35290,73 +37921,6 @@
    ]
   },
   {
-   "id": "1691-1",
-   "numero": "1691",
-   "nom": "1691",
-   "gamme": "express",
-   "service": "Express",
-   "axe": 6,
-   "sens": "depuis_clermont",
-   "jour": 1,
-   "materiel": "TRANSV 01",
-   "filiale": "Arverne Sancy",
-   "prix": {
-    "premiere": null,
-    "seconde": null
-   },
-   "en_circulation": false,
-   "retard": null,
-   "jours": "LMMJVSD",
-   "svc": "TRANSV 01",
-   "arrets": [
-    {
-     "gare": "Lyon Part-Dieu",
-     "arrivee": null,
-     "depart": "06:40"
-    },
-    {
-     "gare": "Lyon Perrache",
-     "arrivee": "06:45",
-     "depart": "06:50"
-    },
-    {
-     "gare": "St-Étienne-Châteaucreux",
-     "arrivee": "07:32",
-     "depart": "07:33"
-    },
-    {
-     "gare": "Clermont-Ferrand",
-     "arrivee": "09:31",
-     "depart": "09:31"
-    },
-    {
-     "gare": "Ussel",
-     "arrivee": "11:13",
-     "depart": "11:13"
-    },
-    {
-     "gare": "Meymac",
-     "arrivee": "10:48",
-     "depart": "10:51"
-    },
-    {
-     "gare": "Limoges-Bénédictins",
-     "arrivee": "12:08",
-     "depart": "12:09"
-    },
-    {
-     "gare": "Périgueux",
-     "arrivee": "13:03",
-     "depart": "13:06"
-    },
-    {
-     "gare": "Bordeaux St-Jean",
-     "arrivee": "14:09",
-     "depart": null
-    }
-   ]
-  },
-  {
    "id": "20005-1",
    "numero": "20005",
    "nom": "20005",
@@ -35436,6 +38000,58 @@
     {
      "gare": "Brive-la-Gaillarde",
      "arrivee": "09:13",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "29501-1",
+   "numero": "29501",
+   "nom": "29501",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 95,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Bâle-CFF/SNCF",
+     "arrivee": null,
+     "depart": "06:42"
+    },
+    {
+     "gare": "Basel Bad Bf",
+     "arrivee": "06:47",
+     "depart": "06:49"
+    },
+    {
+     "gare": "Müllheim",
+     "arrivee": "07:11",
+     "depart": "07:13"
+    },
+    {
+     "gare": "Freiburg am Breisgau Hbf",
+     "arrivee": "07:28",
+     "depart": "07:31"
+    },
+    {
+     "gare": "Lahr",
+     "arrivee": "07:55",
+     "depart": "07:57"
+    },
+    {
+     "gare": "Offenburg",
+     "arrivee": "08:07",
      "depart": null
     }
    ]
@@ -35552,6 +38168,43 @@
     {
      "gare": "Jarrie-Vizille",
      "arrivee": "07:47",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "29402-1",
+   "numero": "29402",
+   "nom": "29402",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": null,
+     "depart": "06:46"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "07:12",
+     "depart": "07:14"
+    },
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": "07:28",
      "depart": null
     }
    ]
@@ -35876,6 +38529,63 @@
    ]
   },
   {
+   "id": "19301-1",
+   "numero": "19301",
+   "nom": "19301",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 93,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Bern",
+     "arrivee": null,
+     "depart": "06:54"
+    },
+    {
+     "gare": "Fribourg",
+     "arrivee": "07:13",
+     "depart": "07:15"
+    },
+    {
+     "gare": "Lausanne",
+     "arrivee": "07:56",
+     "depart": "07:59"
+    },
+    {
+     "gare": "Vallorbe",
+     "arrivee": "08:37",
+     "depart": "08:39"
+    },
+    {
+     "gare": "Frasne",
+     "arrivee": "08:52",
+     "depart": "08:54"
+    },
+    {
+     "gare": "Dole-Ville",
+     "arrivee": "09:34",
+     "depart": "09:36"
+    },
+    {
+     "gare": "Dijon-Ville",
+     "arrivee": "10:00",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "1258-1",
    "numero": "1258",
    "nom": "1258",
@@ -35918,43 +38628,6 @@
     {
      "gare": "Lyon Perrache",
      "arrivee": "08:47",
-     "depart": null
-    }
-   ]
-  },
-  {
-   "id": "1102-1",
-   "numero": "1102",
-   "nom": "1102",
-   "gamme": "express",
-   "service": "Express",
-   "axe": 1,
-   "sens": "vers_clermont",
-   "jour": 1,
-   "materiel": "IC 02",
-   "filiale": "Arverne Dôme",
-   "prix": {
-    "premiere": null,
-    "seconde": null
-   },
-   "en_circulation": false,
-   "retard": null,
-   "jours": "LMMJVSD",
-   "svc": "IC 02",
-   "arrets": [
-    {
-     "gare": "Paris Gare de Lyon",
-     "arrivee": null,
-     "depart": "07:02"
-    },
-    {
-     "gare": "Nevers",
-     "arrivee": "08:59",
-     "depart": "08:59"
-    },
-    {
-     "gare": "Clermont-Ferrand",
-     "arrivee": "09:55",
      "depart": null
     }
    ]
@@ -36570,6 +39243,43 @@
    ]
   },
   {
+   "id": "29403-1",
+   "numero": "29403",
+   "nom": "29403",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": null,
+     "depart": "07:38"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "07:52",
+     "depart": "07:54"
+    },
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": "08:20",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "21620-1",
    "numero": "21620",
    "nom": "21620",
@@ -36913,6 +39623,38 @@
    ]
   },
   {
+   "id": "8510-1",
+   "numero": "8510",
+   "nom": "8510",
+   "gamme": "express",
+   "service": "Express",
+   "axe": null,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": null,
+     "depart": "08:00"
+    },
+    {
+     "gare": "Paris Gare de Lyon",
+     "arrivee": "09:52",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "2602-1",
    "numero": "2602",
    "nom": "2602",
@@ -37070,52 +39812,52 @@
     },
     {
      "gare": "Alès",
-     "arrivee": "08:33",
-     "depart": "08:35"
+     "arrivee": "08:41",
+     "depart": "08:43"
     },
     {
      "gare": "Ste-Cécile-d'Andorge",
-     "arrivee": "08:52",
-     "depart": "08:54"
+     "arrivee": "09:07",
+     "depart": "09:09"
     },
     {
      "gare": "Génolhac",
-     "arrivee": "09:04",
-     "depart": "09:06"
+     "arrivee": "09:26",
+     "depart": "09:28"
     },
     {
      "gare": "La Bastide-St-Laurent-les-Bains",
-     "arrivee": "09:31",
-     "depart": "09:33"
+     "arrivee": "10:00",
+     "depart": "10:02"
     },
     {
      "gare": "Langogne",
-     "arrivee": "09:48",
-     "depart": "09:50"
+     "arrivee": "10:22",
+     "depart": "10:24"
     },
     {
      "gare": "St-Georges-d'Aurac",
-     "arrivee": "10:46",
-     "depart": "10:48"
+     "arrivee": "11:54",
+     "depart": "11:56"
     },
     {
      "gare": "Brioude",
-     "arrivee": "11:06",
-     "depart": "11:08"
+     "arrivee": "12:13",
+     "depart": "12:15"
     },
     {
      "gare": "Arvant",
-     "arrivee": "11:14",
-     "depart": "11:16"
+     "arrivee": "12:22",
+     "depart": "12:24"
     },
     {
      "gare": "Issoire",
-     "arrivee": "11:29",
-     "depart": "11:31"
+     "arrivee": "12:42",
+     "depart": "12:44"
     },
     {
      "gare": "Clermont-Ferrand",
-     "arrivee": "11:50",
+     "arrivee": "13:10",
      "depart": null
     }
    ]
@@ -37241,52 +39983,52 @@
     },
     {
      "gare": "Issoire",
-     "arrivee": "08:29",
-     "depart": "08:31"
+     "arrivee": "08:36",
+     "depart": "08:38"
     },
     {
      "gare": "Arvant",
-     "arrivee": "08:44",
-     "depart": "08:46"
+     "arrivee": "08:56",
+     "depart": "08:58"
     },
     {
      "gare": "Brioude",
-     "arrivee": "08:52",
-     "depart": "08:54"
+     "arrivee": "09:05",
+     "depart": "09:07"
     },
     {
      "gare": "St-Georges-d'Aurac",
-     "arrivee": "09:12",
-     "depart": "09:14"
+     "arrivee": "09:24",
+     "depart": "09:26"
     },
     {
      "gare": "Langogne",
-     "arrivee": "10:10",
-     "depart": "10:12"
+     "arrivee": "10:56",
+     "depart": "10:58"
     },
     {
      "gare": "La Bastide-St-Laurent-les-Bains",
-     "arrivee": "10:27",
-     "depart": "10:29"
+     "arrivee": "11:18",
+     "depart": "11:20"
     },
     {
      "gare": "Génolhac",
-     "arrivee": "10:54",
-     "depart": "10:56"
+     "arrivee": "11:52",
+     "depart": "11:54"
     },
     {
      "gare": "Ste-Cécile-d'Andorge",
-     "arrivee": "11:06",
-     "depart": "11:08"
+     "arrivee": "12:11",
+     "depart": "12:13"
     },
     {
      "gare": "Alès",
-     "arrivee": "11:25",
-     "depart": "11:27"
+     "arrivee": "12:37",
+     "depart": "12:39"
     },
     {
      "gare": "Nîmes",
-     "arrivee": "11:53",
+     "arrivee": "13:13",
      "depart": null
     }
    ]
@@ -37502,6 +40244,58 @@
    ]
   },
   {
+   "id": "29502-1",
+   "numero": "29502",
+   "nom": "29502",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 95,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Offenburg",
+     "arrivee": null,
+     "depart": "08:17"
+    },
+    {
+     "gare": "Lahr",
+     "arrivee": "08:27",
+     "depart": "08:29"
+    },
+    {
+     "gare": "Freiburg am Breisgau Hbf",
+     "arrivee": "08:53",
+     "depart": "08:56"
+    },
+    {
+     "gare": "Müllheim",
+     "arrivee": "09:11",
+     "depart": "09:13"
+    },
+    {
+     "gare": "Basel Bad Bf",
+     "arrivee": "09:35",
+     "depart": "09:37"
+    },
+    {
+     "gare": "Bâle-CFF/SNCF",
+     "arrivee": "09:42",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "3807-1",
    "numero": "3807",
    "nom": "3807",
@@ -37628,6 +40422,43 @@
    ]
   },
   {
+   "id": "29404-1",
+   "numero": "29404",
+   "nom": "29404",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": null,
+     "depart": "08:28"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "08:54",
+     "depart": "08:56"
+    },
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": "09:10",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "3704-1",
    "numero": "3704",
    "nom": "3704",
@@ -37697,6 +40528,73 @@
    ]
   },
   {
+   "id": "1692-1",
+   "numero": "1692",
+   "nom": "1692",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 6,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": "TRANSV 02",
+   "filiale": "Arverne Sancy",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": "TRANSV 02",
+   "arrets": [
+    {
+     "gare": "Bordeaux St-Jean",
+     "arrivee": null,
+     "depart": "08:30"
+    },
+    {
+     "gare": "Périgueux",
+     "arrivee": "09:40",
+     "depart": "09:43"
+    },
+    {
+     "gare": "Limoges-Bénédictins",
+     "arrivee": "10:38",
+     "depart": "10:41"
+    },
+    {
+     "gare": "Meymac",
+     "arrivee": "12:00",
+     "depart": "12:03"
+    },
+    {
+     "gare": "Ussel",
+     "arrivee": "12:14",
+     "depart": "12:17"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "14:15",
+     "depart": "14:20"
+    },
+    {
+     "gare": "St-Étienne-Châteaucreux",
+     "arrivee": "16:20",
+     "depart": "16:23"
+    },
+    {
+     "gare": "Lyon Perrache",
+     "arrivee": "17:06",
+     "depart": "17:09"
+    },
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": "17:17",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "3505-1",
    "numero": "3505",
    "nom": "3505",
@@ -37748,7 +40646,7 @@
    "sens": "vers_clermont",
    "jour": 1,
    "materiel": null,
-   "filiale": "Arverne",
+   "filiale": "L'Helvète",
    "prix": {
     "premiere": null,
     "seconde": null
@@ -38703,11 +41601,11 @@
     {
      "gare": "Nevers",
      "arrivee": "10:59",
-     "depart": "10:59"
+     "depart": "11:01"
     },
     {
      "gare": "Clermont-Ferrand",
-     "arrivee": "11:50",
+     "arrivee": "12:21",
      "depart": null
     }
    ]
@@ -38941,6 +41839,43 @@
    ]
   },
   {
+   "id": "29405-1",
+   "numero": "29405",
+   "nom": "29405",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": null,
+     "depart": "09:20"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "09:34",
+     "depart": "09:36"
+    },
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": "10:02",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "31028-1",
    "numero": "31028",
    "nom": "31028",
@@ -39074,26 +42009,26 @@
     {
      "gare": "Neussargues",
      "arrivee": "09:42",
-     "depart": "09:42"
+     "depart": "09:43"
     },
     {
      "gare": "Massiac",
-     "arrivee": "09:59",
-     "depart": "10:01"
+     "arrivee": "10:00",
+     "depart": "10:04"
     },
     {
      "gare": "Arvant",
-     "arrivee": "10:18",
-     "depart": "10:21"
+     "arrivee": "10:21",
+     "depart": "10:24"
     },
     {
      "gare": "Issoire",
-     "arrivee": "10:36",
-     "depart": "10:36"
+     "arrivee": "10:39",
+     "depart": "10:41"
     },
     {
      "gare": "Clermont-Ferrand",
-     "arrivee": "11:00",
+     "arrivee": "11:06",
      "depart": null
     }
    ]
@@ -39912,6 +42847,58 @@
    ]
   },
   {
+   "id": "29503-1",
+   "numero": "29503",
+   "nom": "29503",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 95,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Bâle-CFF/SNCF",
+     "arrivee": null,
+     "depart": "09:54"
+    },
+    {
+     "gare": "Basel Bad Bf",
+     "arrivee": "09:59",
+     "depart": "10:01"
+    },
+    {
+     "gare": "Müllheim",
+     "arrivee": "10:23",
+     "depart": "10:25"
+    },
+    {
+     "gare": "Freiburg am Breisgau Hbf",
+     "arrivee": "10:40",
+     "depart": "10:43"
+    },
+    {
+     "gare": "Lahr",
+     "arrivee": "11:07",
+     "depart": "11:09"
+    },
+    {
+     "gare": "Offenburg",
+     "arrivee": "11:19",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "21124-1",
    "numero": "21124",
    "nom": "21124",
@@ -40174,6 +43161,43 @@
    ]
   },
   {
+   "id": "29406-1",
+   "numero": "29406",
+   "nom": "29406",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": null,
+     "depart": "10:10"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "10:36",
+     "depart": "10:38"
+    },
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": "10:52",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "31031-1",
    "numero": "31031",
    "nom": "31031",
@@ -40379,6 +43403,63 @@
     {
      "gare": "Lyon Perrache",
      "arrivee": "11:54",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "19302-1",
+   "numero": "19302",
+   "nom": "19302",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 93,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Dijon-Ville",
+     "arrivee": null,
+     "depart": "10:20"
+    },
+    {
+     "gare": "Dole-Ville",
+     "arrivee": "10:44",
+     "depart": "10:46"
+    },
+    {
+     "gare": "Frasne",
+     "arrivee": "11:26",
+     "depart": "11:28"
+    },
+    {
+     "gare": "Vallorbe",
+     "arrivee": "11:41",
+     "depart": "11:43"
+    },
+    {
+     "gare": "Lausanne",
+     "arrivee": "12:21",
+     "depart": "12:24"
+    },
+    {
+     "gare": "Fribourg",
+     "arrivee": "13:05",
+     "depart": "13:07"
+    },
+    {
+     "gare": "Bern",
+     "arrivee": "13:26",
      "depart": null
     }
    ]
@@ -40695,6 +43776,80 @@
    ]
   },
   {
+   "id": "8511-1",
+   "numero": "8511",
+   "nom": "8511",
+   "gamme": "express",
+   "service": "Express",
+   "axe": null,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Paris Gare de Lyon",
+     "arrivee": null,
+     "depart": "10:50"
+    },
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": "12:42",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "19202-1",
+   "numero": "19202",
+   "nom": "19202",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 92,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Paris Est",
+     "arrivee": null,
+     "depart": "10:52"
+    },
+    {
+     "gare": "Strasbourg-Ville",
+     "arrivee": "13:06",
+     "depart": "13:09"
+    },
+    {
+     "gare": "Bâle-CFF/SNCF",
+     "arrivee": "14:11",
+     "depart": "14:14"
+    },
+    {
+     "gare": "Zürich HB",
+     "arrivee": "15:04",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "11624-1",
    "numero": "11624",
    "nom": "11624",
@@ -40806,6 +43961,43 @@
     {
      "gare": "Clermont-Ferrand",
      "arrivee": "14:19",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "29407-1",
+   "numero": "29407",
+   "nom": "29407",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": null,
+     "depart": "11:02"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "11:16",
+     "depart": "11:18"
+    },
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": "11:44",
      "depart": null
     }
    ]
@@ -41016,73 +44208,6 @@
     {
      "gare": "Lyon Part-Dieu",
      "arrivee": "13:40",
-     "depart": null
-    }
-   ]
-  },
-  {
-   "id": "1692-1",
-   "numero": "1692",
-   "nom": "1692",
-   "gamme": "express",
-   "service": "Express",
-   "axe": 6,
-   "sens": "vers_clermont",
-   "jour": 1,
-   "materiel": "TRANSV 02",
-   "filiale": "Arverne Sancy",
-   "prix": {
-    "premiere": null,
-    "seconde": null
-   },
-   "en_circulation": false,
-   "retard": null,
-   "jours": "LMMJVSD",
-   "svc": "TRANSV 02",
-   "arrets": [
-    {
-     "gare": "Bordeaux St-Jean",
-     "arrivee": null,
-     "depart": "11:10"
-    },
-    {
-     "gare": "Périgueux",
-     "arrivee": "12:13",
-     "depart": "12:22"
-    },
-    {
-     "gare": "Limoges-Bénédictins",
-     "arrivee": "13:16",
-     "depart": "13:19"
-    },
-    {
-     "gare": "Meymac",
-     "arrivee": "14:36",
-     "depart": "14:37"
-    },
-    {
-     "gare": "Ussel",
-     "arrivee": "14:47",
-     "depart": "14:50"
-    },
-    {
-     "gare": "Clermont-Ferrand",
-     "arrivee": "16:46",
-     "depart": "16:46"
-    },
-    {
-     "gare": "St-Étienne-Châteaucreux",
-     "arrivee": "18:11",
-     "depart": "18:11"
-    },
-    {
-     "gare": "Lyon Perrache",
-     "arrivee": "18:37",
-     "depart": "18:38"
-    },
-    {
-     "gare": "Lyon Part-Dieu",
-     "arrivee": "18:43",
      "depart": null
     }
    ]
@@ -41413,7 +44538,7 @@
    "sens": "depuis_clermont",
    "jour": 1,
    "materiel": null,
-   "filiale": "Arverne",
+   "filiale": "L'Helvète",
    "prix": {
     "premiere": null,
     "seconde": null
@@ -41451,6 +44576,58 @@
     {
      "gare": "Zürich HB",
      "arrivee": "14:11",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "29504-1",
+   "numero": "29504",
+   "nom": "29504",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 95,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Offenburg",
+     "arrivee": null,
+     "depart": "11:29"
+    },
+    {
+     "gare": "Lahr",
+     "arrivee": "11:39",
+     "depart": "11:41"
+    },
+    {
+     "gare": "Freiburg am Breisgau Hbf",
+     "arrivee": "12:05",
+     "depart": "12:08"
+    },
+    {
+     "gare": "Müllheim",
+     "arrivee": "12:23",
+     "depart": "12:25"
+    },
+    {
+     "gare": "Basel Bad Bf",
+     "arrivee": "12:47",
+     "depart": "12:49"
+    },
+    {
+     "gare": "Bâle-CFF/SNCF",
+     "arrivee": "12:54",
      "depart": null
     }
    ]
@@ -42167,22 +45344,22 @@
     },
     {
      "gare": "Laqueuille",
-     "arrivee": "12:38",
-     "depart": "12:38"
+     "arrivee": "12:53",
+     "depart": "12:55"
     },
     {
      "gare": "Eygurande-Merlines",
-     "arrivee": "12:57",
-     "depart": "12:57"
+     "arrivee": "13:21",
+     "depart": "13:23"
     },
     {
      "gare": "Ussel",
-     "arrivee": "13:13",
-     "depart": "13:13"
+     "arrivee": "13:44",
+     "depart": "13:46"
     },
     {
      "gare": "Brive-la-Gaillarde",
-     "arrivee": "14:45",
+     "arrivee": "15:31",
      "depart": null
     }
    ]
@@ -42309,6 +45486,43 @@
     {
      "gare": "St Jean de Maurienne",
      "arrivee": "13:35",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "29408-1",
+   "numero": "29408",
+   "nom": "29408",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": null,
+     "depart": "11:52"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "12:18",
+     "depart": "12:20"
+    },
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": "12:34",
      "depart": null
     }
    ]
@@ -43320,6 +46534,43 @@
    ]
   },
   {
+   "id": "29409-1",
+   "numero": "29409",
+   "nom": "29409",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": null,
+     "depart": "12:44"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "12:58",
+     "depart": "13:00"
+    },
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": "13:26",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "11059-1",
    "numero": "11059",
    "nom": "11059",
@@ -43886,6 +47137,38 @@
    ]
   },
   {
+   "id": "8512-1",
+   "numero": "8512",
+   "nom": "8512",
+   "gamme": "express",
+   "service": "Express",
+   "axe": null,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": null,
+     "depart": "13:04"
+    },
+    {
+     "gare": "Paris Gare de Lyon",
+     "arrivee": "14:56",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "1272-1",
    "numero": "1272",
    "nom": "1272",
@@ -44007,6 +47290,58 @@
     {
      "gare": "Genève-Cornavin",
      "arrivee": "13:45",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "29505-1",
+   "numero": "29505",
+   "nom": "29505",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 95,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Bâle-CFF/SNCF",
+     "arrivee": null,
+     "depart": "13:06"
+    },
+    {
+     "gare": "Basel Bad Bf",
+     "arrivee": "13:11",
+     "depart": "13:13"
+    },
+    {
+     "gare": "Müllheim",
+     "arrivee": "13:35",
+     "depart": "13:37"
+    },
+    {
+     "gare": "Freiburg am Breisgau Hbf",
+     "arrivee": "13:52",
+     "depart": "13:55"
+    },
+    {
+     "gare": "Lahr",
+     "arrivee": "14:19",
+     "depart": "14:21"
+    },
+    {
+     "gare": "Offenburg",
+     "arrivee": "14:31",
      "depart": null
     }
    ]
@@ -44407,6 +47742,43 @@
    ]
   },
   {
+   "id": "29410-1",
+   "numero": "29410",
+   "nom": "29410",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": null,
+     "depart": "13:34"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "14:00",
+     "depart": "14:02"
+    },
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": "14:16",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "21524-1",
    "numero": "21524",
    "nom": "21524",
@@ -44513,6 +47885,63 @@
     {
      "gare": "Lyon Perrache",
      "arrivee": "14:26",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "19303-1",
+   "numero": "19303",
+   "nom": "19303",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 93,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Bern",
+     "arrivee": null,
+     "depart": "13:46"
+    },
+    {
+     "gare": "Fribourg",
+     "arrivee": "14:05",
+     "depart": "14:07"
+    },
+    {
+     "gare": "Lausanne",
+     "arrivee": "14:48",
+     "depart": "14:51"
+    },
+    {
+     "gare": "Vallorbe",
+     "arrivee": "15:29",
+     "depart": "15:31"
+    },
+    {
+     "gare": "Frasne",
+     "arrivee": "15:44",
+     "depart": "15:46"
+    },
+    {
+     "gare": "Dole-Ville",
+     "arrivee": "16:26",
+     "depart": "16:28"
+    },
+    {
+     "gare": "Dijon-Ville",
+     "arrivee": "16:52",
      "depart": null
     }
    ]
@@ -44875,52 +48304,52 @@
     },
     {
      "gare": "Issoire",
-     "arrivee": "14:29",
-     "depart": "14:31"
+     "arrivee": "14:36",
+     "depart": "14:38"
     },
     {
      "gare": "Arvant",
-     "arrivee": "14:44",
-     "depart": "14:46"
+     "arrivee": "14:56",
+     "depart": "14:58"
     },
     {
      "gare": "Brioude",
-     "arrivee": "14:52",
-     "depart": "14:54"
+     "arrivee": "15:05",
+     "depart": "15:07"
     },
     {
      "gare": "St-Georges-d'Aurac",
-     "arrivee": "15:12",
-     "depart": "15:14"
+     "arrivee": "15:24",
+     "depart": "15:26"
     },
     {
      "gare": "Langogne",
-     "arrivee": "16:10",
-     "depart": "16:12"
+     "arrivee": "16:56",
+     "depart": "16:58"
     },
     {
      "gare": "La Bastide-St-Laurent-les-Bains",
-     "arrivee": "16:27",
-     "depart": "16:29"
+     "arrivee": "17:18",
+     "depart": "17:20"
     },
     {
      "gare": "Génolhac",
-     "arrivee": "16:54",
-     "depart": "16:56"
+     "arrivee": "17:52",
+     "depart": "17:54"
     },
     {
      "gare": "Ste-Cécile-d'Andorge",
-     "arrivee": "17:06",
-     "depart": "17:08"
+     "arrivee": "18:11",
+     "depart": "18:13"
     },
     {
      "gare": "Alès",
-     "arrivee": "17:25",
-     "depart": "17:27"
+     "arrivee": "18:37",
+     "depart": "18:39"
     },
     {
      "gare": "Nîmes",
-     "arrivee": "17:53",
+     "arrivee": "19:13",
      "depart": null
     }
    ]
@@ -45163,6 +48592,43 @@
    ]
   },
   {
+   "id": "29411-1",
+   "numero": "29411",
+   "nom": "29411",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": null,
+     "depart": "14:26"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "14:40",
+     "depart": "14:42"
+    },
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": "15:08",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "21127-1",
    "numero": "21127",
    "nom": "21127",
@@ -45303,7 +48769,7 @@
    "sens": "vers_clermont",
    "jour": 1,
    "materiel": null,
-   "filiale": "Arverne",
+   "filiale": "L'Helvète",
    "prix": {
     "premiere": null,
     "seconde": null
@@ -46046,6 +49512,48 @@
    ]
   },
   {
+   "id": "19602-1",
+   "numero": "19602",
+   "nom": "19602",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 96,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "London St Pancras",
+     "arrivee": null,
+     "depart": "14:40"
+    },
+    {
+     "gare": "Paris Nord",
+     "arrivee": "18:40",
+     "depart": "18:55"
+    },
+    {
+     "gare": "Paris Gare de Lyon",
+     "arrivee": "19:05",
+     "depart": "19:15"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "22:30",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "21727-1",
    "numero": "21727",
    "nom": "21727",
@@ -46078,6 +49586,58 @@
     {
      "gare": "Bourg-en-Bresse",
      "arrivee": "15:21",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "29506-1",
+   "numero": "29506",
+   "nom": "29506",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 95,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Offenburg",
+     "arrivee": null,
+     "depart": "14:41"
+    },
+    {
+     "gare": "Lahr",
+     "arrivee": "14:51",
+     "depart": "14:53"
+    },
+    {
+     "gare": "Freiburg am Breisgau Hbf",
+     "arrivee": "15:17",
+     "depart": "15:20"
+    },
+    {
+     "gare": "Müllheim",
+     "arrivee": "15:35",
+     "depart": "15:37"
+    },
+    {
+     "gare": "Basel Bad Bf",
+     "arrivee": "15:59",
+     "depart": "16:01"
+    },
+    {
+     "gare": "Bâle-CFF/SNCF",
+     "arrivee": "16:06",
      "depart": null
     }
    ]
@@ -46236,66 +49796,133 @@
     {
      "gare": "Clermont-Ferrand",
      "arrivee": null,
-     "depart": "14:50"
+     "depart": "14:54"
     },
     {
      "gare": "St-Étienne-Châteaucreux",
-     "arrivee": "16:48",
-     "depart": "16:54"
+     "arrivee": "16:52",
+     "depart": "16:58"
     },
     {
      "gare": "Lyon Perrache",
-     "arrivee": "17:36",
-     "depart": "17:42"
+     "arrivee": "17:40",
+     "depart": "17:46"
     },
     {
      "gare": "Chambéry-Challes les Eaux",
-     "arrivee": "19:03",
-     "depart": "19:08"
+     "arrivee": "19:07",
+     "depart": "19:12"
     },
     {
      "gare": "St Jean de Maurienne",
-     "arrivee": "19:49",
-     "depart": "19:53"
+     "arrivee": "19:53",
+     "depart": "19:57"
     },
     {
      "gare": "Modane",
-     "arrivee": "20:16",
-     "depart": "20:27"
+     "arrivee": "20:20",
+     "depart": "20:31"
     },
     {
      "gare": "Bardonecchia",
-     "arrivee": "20:43",
-     "depart": "21:02"
+     "arrivee": "20:47",
+     "depart": "21:06"
     },
     {
      "gare": "Torino Porta Susa",
-     "arrivee": "21:55",
-     "depart": "21:56"
+     "arrivee": "21:59",
+     "depart": "22:00"
     },
     {
      "gare": "Vercelli",
-     "arrivee": "22:30",
-     "depart": "22:30"
+     "arrivee": "22:34",
+     "depart": "22:37"
     },
     {
      "gare": "Novara",
-     "arrivee": "23:05",
-     "depart": "23:05"
+     "arrivee": "22:49",
+     "depart": "22:51"
     },
     {
      "gare": "Rho",
-     "arrivee": "23:39",
-     "depart": "23:39"
+     "arrivee": "23:09",
+     "depart": "23:11"
     },
     {
      "gare": "Milano Centrale",
-     "arrivee": "00:14",
-     "depart": "00:14"
+     "arrivee": "23:21",
+     "depart": "00:02"
     },
     {
      "gare": "Verona Porta Nuova",
-     "arrivee": "00:48",
+     "arrivee": "01:17",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "1694-1",
+   "numero": "1694",
+   "nom": "1694",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 6,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne Sancy",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Bordeaux St-Jean",
+     "arrivee": null,
+     "depart": "15:00"
+    },
+    {
+     "gare": "Périgueux",
+     "arrivee": "16:10",
+     "depart": "16:13"
+    },
+    {
+     "gare": "Limoges-Bénédictins",
+     "arrivee": "17:08",
+     "depart": "17:11"
+    },
+    {
+     "gare": "Meymac",
+     "arrivee": "18:30",
+     "depart": "18:33"
+    },
+    {
+     "gare": "Ussel",
+     "arrivee": "18:44",
+     "depart": "18:47"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "20:45",
+     "depart": "20:50"
+    },
+    {
+     "gare": "St-Étienne-Châteaucreux",
+     "arrivee": "22:50",
+     "depart": "22:53"
+    },
+    {
+     "gare": "Lyon Perrache",
+     "arrivee": "23:36",
+     "depart": "23:39"
+    },
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": "23:47",
      "depart": null
     }
    ]
@@ -46364,52 +49991,52 @@
     },
     {
      "gare": "Alès",
-     "arrivee": "15:33",
-     "depart": "15:35"
+     "arrivee": "15:41",
+     "depart": "15:43"
     },
     {
      "gare": "Ste-Cécile-d'Andorge",
-     "arrivee": "15:52",
-     "depart": "15:54"
+     "arrivee": "16:07",
+     "depart": "16:09"
     },
     {
      "gare": "Génolhac",
-     "arrivee": "16:04",
-     "depart": "16:06"
+     "arrivee": "16:26",
+     "depart": "16:28"
     },
     {
      "gare": "La Bastide-St-Laurent-les-Bains",
-     "arrivee": "16:31",
-     "depart": "16:33"
+     "arrivee": "17:00",
+     "depart": "17:02"
     },
     {
      "gare": "Langogne",
-     "arrivee": "16:48",
-     "depart": "16:50"
+     "arrivee": "17:22",
+     "depart": "17:24"
     },
     {
      "gare": "St-Georges-d'Aurac",
-     "arrivee": "17:46",
-     "depart": "17:48"
+     "arrivee": "18:54",
+     "depart": "18:56"
     },
     {
      "gare": "Brioude",
-     "arrivee": "18:06",
-     "depart": "18:08"
+     "arrivee": "19:13",
+     "depart": "19:15"
     },
     {
      "gare": "Arvant",
-     "arrivee": "18:14",
-     "depart": "18:16"
+     "arrivee": "19:22",
+     "depart": "19:24"
     },
     {
      "gare": "Issoire",
-     "arrivee": "18:29",
-     "depart": "18:31"
+     "arrivee": "19:42",
+     "depart": "19:44"
     },
     {
      "gare": "Clermont-Ferrand",
-     "arrivee": "18:50",
+     "arrivee": "20:10",
      "depart": null
     }
    ]
@@ -46581,58 +50208,6 @@
    ]
   },
   {
-   "id": "2704-1",
-   "numero": "2704",
-   "nom": "2704",
-   "gamme": "regio",
-   "service": "Régio",
-   "axe": 7,
-   "sens": "vers_clermont",
-   "jour": 1,
-   "materiel": "RGL 04",
-   "filiale": "Arverne Limagne",
-   "prix": {
-    "premiere": null,
-    "seconde": null
-   },
-   "en_circulation": false,
-   "retard": null,
-   "jours": "LMMJVSD",
-   "svc": "RGL 04",
-   "arrets": [
-    {
-     "gare": "Brive-la-Gaillarde",
-     "arrivee": null,
-     "depart": "15:15"
-    },
-    {
-     "gare": "Ussel",
-     "arrivee": "16:47",
-     "depart": "16:47"
-    },
-    {
-     "gare": "Eygurande-Merlines",
-     "arrivee": "16:47",
-     "depart": "16:47"
-    },
-    {
-     "gare": "Laqueuille",
-     "arrivee": "17:07",
-     "depart": "17:07"
-    },
-    {
-     "gare": "Volvic",
-     "arrivee": "17:51",
-     "depart": "17:51"
-    },
-    {
-     "gare": "Clermont-Ferrand",
-     "arrivee": "17:59",
-     "depart": null
-    }
-   ]
-  },
-  {
    "id": "3520-1",
    "numero": "3520",
    "nom": "3520",
@@ -46670,6 +50245,43 @@
     {
      "gare": "Clermont-Ferrand",
      "arrivee": "15:52",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "29412-1",
+   "numero": "29412",
+   "nom": "29412",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": null,
+     "depart": "15:16"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "15:42",
+     "depart": "15:44"
+    },
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": "15:58",
      "depart": null
     }
    ]
@@ -46818,6 +50430,38 @@
    ]
   },
   {
+   "id": "8513-1",
+   "numero": "8513",
+   "nom": "8513",
+   "gamme": "express",
+   "service": "Express",
+   "axe": null,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Paris Gare de Lyon",
+     "arrivee": null,
+     "depart": "15:24"
+    },
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": "17:16",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "21087-1",
    "numero": "21087",
    "nom": "21087",
@@ -46907,6 +50551,43 @@
     {
      "gare": "Lyon Perrache",
      "arrivee": "15:53",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "19203-1",
+   "numero": "19203",
+   "nom": "19203",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 92,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Zürich HB",
+     "arrivee": null,
+     "depart": "15:29"
+    },
+    {
+     "gare": "Bâle-CFF/SNCF",
+     "arrivee": "16:19",
+     "depart": "16:22"
+    },
+    {
+     "gare": "Strasbourg-Ville",
+     "arrivee": "17:24",
      "depart": null
     }
    ]
@@ -47317,6 +50998,58 @@
    ]
   },
   {
+   "id": "2704-1",
+   "numero": "2704",
+   "nom": "2704",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 7,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": "RGL 04",
+   "filiale": "Arverne Limagne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": "RGL 04",
+   "arrets": [
+    {
+     "gare": "Brive-la-Gaillarde",
+     "arrivee": null,
+     "depart": "15:45"
+    },
+    {
+     "gare": "Ussel",
+     "arrivee": "17:30",
+     "depart": "17:32"
+    },
+    {
+     "gare": "Eygurande-Merlines",
+     "arrivee": "17:53",
+     "depart": "17:55"
+    },
+    {
+     "gare": "Laqueuille",
+     "arrivee": "18:21",
+     "depart": "18:23"
+    },
+    {
+     "gare": "Volvic",
+     "arrivee": "19:13",
+     "depart": "19:15"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "19:38",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "21075-1",
    "numero": "21075",
    "nom": "21075",
@@ -47608,17 +51341,17 @@
     },
     {
      "gare": "Arvant",
-     "arrivee": "20:45",
-     "depart": "20:45"
+     "arrivee": "20:50",
+     "depart": "20:55"
     },
     {
      "gare": "Issoire",
-     "arrivee": "21:02",
-     "depart": "21:03"
+     "arrivee": "21:20",
+     "depart": "21:22"
     },
     {
      "gare": "Clermont-Ferrand",
-     "arrivee": "21:28",
+     "arrivee": "21:47",
      "depart": null
     }
    ]
@@ -47797,6 +51530,43 @@
    ]
   },
   {
+   "id": "29413-1",
+   "numero": "29413",
+   "nom": "29413",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": null,
+     "depart": "16:08"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "16:22",
+     "depart": "16:24"
+    },
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": "16:50",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "11130-1",
    "numero": "11130",
    "nom": "11130",
@@ -47866,6 +51636,58 @@
     {
      "gare": "Modane",
      "arrivee": "16:24",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "29507-1",
+   "numero": "29507",
+   "nom": "29507",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 95,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Bâle-CFF/SNCF",
+     "arrivee": null,
+     "depart": "16:12"
+    },
+    {
+     "gare": "Basel Bad Bf",
+     "arrivee": "16:17",
+     "depart": "16:19"
+    },
+    {
+     "gare": "Müllheim",
+     "arrivee": "16:41",
+     "depart": "16:44"
+    },
+    {
+     "gare": "Freiburg am Breisgau Hbf",
+     "arrivee": "16:59",
+     "depart": "17:02"
+    },
+    {
+     "gare": "Lahr",
+     "arrivee": "17:26",
+     "depart": "17:28"
+    },
+    {
+     "gare": "Offenburg",
+     "arrivee": "17:38",
      "depart": null
     }
    ]
@@ -48560,6 +52382,43 @@
    ]
   },
   {
+   "id": "29414-1",
+   "numero": "29414",
+   "nom": "29414",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": null,
+     "depart": "16:58"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "17:24",
+     "depart": "17:26"
+    },
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": "17:40",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "31362-1",
    "numero": "31362",
    "nom": "31362",
@@ -48916,6 +52775,63 @@
    ]
   },
   {
+   "id": "19304-1",
+   "numero": "19304",
+   "nom": "19304",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 93,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Dijon-Ville",
+     "arrivee": null,
+     "depart": "17:12"
+    },
+    {
+     "gare": "Dole-Ville",
+     "arrivee": "17:36",
+     "depart": "17:38"
+    },
+    {
+     "gare": "Frasne",
+     "arrivee": "18:18",
+     "depart": "18:20"
+    },
+    {
+     "gare": "Vallorbe",
+     "arrivee": "18:33",
+     "depart": "18:35"
+    },
+    {
+     "gare": "Lausanne",
+     "arrivee": "19:13",
+     "depart": "19:16"
+    },
+    {
+     "gare": "Fribourg",
+     "arrivee": "19:57",
+     "depart": "19:59"
+    },
+    {
+     "gare": "Bern",
+     "arrivee": "20:18",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "2205-1",
    "numero": "2205",
    "nom": "2205",
@@ -49194,7 +53110,7 @@
    "sens": "depuis_clermont",
    "jour": 1,
    "materiel": null,
-   "filiale": "Arverne",
+   "filiale": "L'Helvète",
    "prix": {
     "premiere": null,
     "seconde": null
@@ -49548,6 +53464,73 @@
    ]
   },
   {
+   "id": "1693-1",
+   "numero": "1693",
+   "nom": "1693",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 6,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne Sancy",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": null,
+     "depart": "17:35"
+    },
+    {
+     "gare": "Lyon Perrache",
+     "arrivee": "17:43",
+     "depart": "17:46"
+    },
+    {
+     "gare": "St-Étienne-Châteaucreux",
+     "arrivee": "18:29",
+     "depart": "18:32"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "20:32",
+     "depart": "20:37"
+    },
+    {
+     "gare": "Ussel",
+     "arrivee": "22:35",
+     "depart": "22:38"
+    },
+    {
+     "gare": "Meymac",
+     "arrivee": "22:49",
+     "depart": "22:52"
+    },
+    {
+     "gare": "Limoges-Bénédictins",
+     "arrivee": "00:11",
+     "depart": "00:14"
+    },
+    {
+     "gare": "Périgueux",
+     "arrivee": "01:09",
+     "depart": "01:12"
+    },
+    {
+     "gare": "Bordeaux St-Jean",
+     "arrivee": "02:22",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "21229-1",
    "numero": "21229",
    "nom": "21229",
@@ -49862,6 +53845,38 @@
    ]
   },
   {
+   "id": "8514-1",
+   "numero": "8514",
+   "nom": "8514",
+   "gamme": "express",
+   "service": "Express",
+   "axe": null,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": null,
+     "depart": "17:38"
+    },
+    {
+     "gare": "Paris Gare de Lyon",
+     "arrivee": "19:30",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "2255-1",
    "numero": "2255",
    "nom": "2255",
@@ -50107,6 +54122,95 @@
     {
      "gare": "Dijon-Porte-Neuve",
      "arrivee": "19:29",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "29508-1",
+   "numero": "29508",
+   "nom": "29508",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 95,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Offenburg",
+     "arrivee": null,
+     "depart": "17:48"
+    },
+    {
+     "gare": "Lahr",
+     "arrivee": "17:58",
+     "depart": "18:00"
+    },
+    {
+     "gare": "Freiburg am Breisgau Hbf",
+     "arrivee": "18:24",
+     "depart": "18:27"
+    },
+    {
+     "gare": "Müllheim",
+     "arrivee": "18:42",
+     "depart": "18:44"
+    },
+    {
+     "gare": "Basel Bad Bf",
+     "arrivee": "19:06",
+     "depart": "19:08"
+    },
+    {
+     "gare": "Bâle-CFF/SNCF",
+     "arrivee": "19:13",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "29415-1",
+   "numero": "29415",
+   "nom": "29415",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": null,
+     "depart": "17:50"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "18:04",
+     "depart": "18:06"
+    },
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": "18:32",
      "depart": null
     }
    ]
@@ -50391,6 +54495,43 @@
     {
      "gare": "Clermont-Ferrand",
      "arrivee": "20:50",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "19204-1",
+   "numero": "19204",
+   "nom": "19204",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 92,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Strasbourg-Ville",
+     "arrivee": null,
+     "depart": "18:04"
+    },
+    {
+     "gare": "Bâle-CFF/SNCF",
+     "arrivee": "19:06",
+     "depart": "19:09"
+    },
+    {
+     "gare": "Zürich HB",
+     "arrivee": "19:59",
      "depart": null
     }
    ]
@@ -51256,6 +55397,43 @@
     {
      "gare": "Modane",
      "arrivee": "18:54",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "29416-1",
+   "numero": "29416",
+   "nom": "29416",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": null,
+     "depart": "18:40"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "19:06",
+     "depart": "19:08"
+    },
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": "19:22",
      "depart": null
     }
    ]
@@ -52316,6 +56494,58 @@
    ]
   },
   {
+   "id": "29509-1",
+   "numero": "29509",
+   "nom": "29509",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 95,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Bâle-CFF/SNCF",
+     "arrivee": null,
+     "depart": "19:25"
+    },
+    {
+     "gare": "Basel Bad Bf",
+     "arrivee": "19:30",
+     "depart": "19:32"
+    },
+    {
+     "gare": "Müllheim",
+     "arrivee": "19:54",
+     "depart": "19:56"
+    },
+    {
+     "gare": "Freiburg am Breisgau Hbf",
+     "arrivee": "20:11",
+     "depart": "20:14"
+    },
+    {
+     "gare": "Lahr",
+     "arrivee": "20:38",
+     "depart": "20:40"
+    },
+    {
+     "gare": "Offenburg",
+     "arrivee": "20:50",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "3714-1",
    "numero": "3714",
    "nom": "3714",
@@ -52385,6 +56615,43 @@
     {
      "gare": "St-Germain des Fossés",
      "arrivee": "20:07",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "29417-1",
+   "numero": "29417",
+   "nom": "29417",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": null,
+     "depart": "19:32"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "19:46",
+     "depart": "19:48"
+    },
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": "20:14",
      "depart": null
     }
    ]
@@ -52543,6 +56810,38 @@
     {
      "gare": "Lyon Perrache",
      "arrivee": "20:26",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "8515-1",
+   "numero": "8515",
+   "nom": "8515",
+   "gamme": "express",
+   "service": "Express",
+   "axe": null,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Paris Gare de Lyon",
+     "arrivee": null,
+     "depart": "19:50"
+    },
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": "21:42",
      "depart": null
     }
    ]
@@ -53005,6 +57304,43 @@
    ]
   },
   {
+   "id": "29418-1",
+   "numero": "29418",
+   "nom": "29418",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": null,
+     "depart": "20:22"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "20:48",
+     "depart": "20:50"
+    },
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": "21:04",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "3834-1",
    "numero": "3834",
    "nom": "3834",
@@ -53074,6 +57410,43 @@
     {
      "gare": "Dijon-Porte-Neuve",
      "arrivee": "22:08",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "19205-1",
+   "numero": "19205",
+   "nom": "19205",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 92,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Zürich HB",
+     "arrivee": null,
+     "depart": "20:24"
+    },
+    {
+     "gare": "Bâle-CFF/SNCF",
+     "arrivee": "21:14",
+     "depart": "21:17"
+    },
+    {
+     "gare": "Strasbourg-Ville",
+     "arrivee": "22:19",
      "depart": null
     }
    ]
@@ -53224,7 +57597,7 @@
    "sens": "vers_clermont",
    "jour": 1,
    "materiel": null,
-   "filiale": "Arverne",
+   "filiale": "L'Helvète",
    "prix": {
     "premiere": null,
     "seconde": null
@@ -54103,6 +58476,58 @@
    ]
   },
   {
+   "id": "29510-1",
+   "numero": "29510",
+   "nom": "29510",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 95,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Offenburg",
+     "arrivee": null,
+     "depart": "21:00"
+    },
+    {
+     "gare": "Lahr",
+     "arrivee": "21:10",
+     "depart": "21:12"
+    },
+    {
+     "gare": "Freiburg am Breisgau Hbf",
+     "arrivee": "21:36",
+     "depart": "21:39"
+    },
+    {
+     "gare": "Müllheim",
+     "arrivee": "21:54",
+     "depart": "21:56"
+    },
+    {
+     "gare": "Basel Bad Bf",
+     "arrivee": "22:18",
+     "depart": "22:20"
+    },
+    {
+     "gare": "Bâle-CFF/SNCF",
+     "arrivee": "22:25",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "1116-1",
    "numero": "1116",
    "nom": "1116",
@@ -54134,7 +58559,7 @@
     },
     {
      "gare": "Clermont-Ferrand",
-     "arrivee": "00:45",
+     "arrivee": "00:20",
      "depart": null
     }
    ]
@@ -54227,6 +58652,43 @@
     {
      "gare": "Lyon Perrache",
      "arrivee": "23:30",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "29419-1",
+   "numero": "29419",
+   "nom": "29419",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": null,
+     "depart": "21:14"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "21:28",
+     "depart": "21:30"
+    },
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": "21:56",
      "depart": null
     }
    ]
@@ -55045,6 +59507,38 @@
    ]
   },
   {
+   "id": "8516-1",
+   "numero": "8516",
+   "nom": "8516",
+   "gamme": "express",
+   "service": "Express",
+   "axe": null,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne Dôme",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Lyon Part-Dieu",
+     "arrivee": null,
+     "depart": "22:02"
+    },
+    {
+     "gare": "Paris Gare de Lyon",
+     "arrivee": "23:54",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "31367-1",
    "numero": "31367",
    "nom": "31367",
@@ -55087,6 +59581,43 @@
     {
      "gare": "Villefranche-sur-Saône",
      "arrivee": "22:28",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "29420-1",
+   "numero": "29420",
+   "nom": "29420",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": null,
+     "depart": "22:04"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "22:30",
+     "depart": "22:32"
+    },
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": "22:46",
      "depart": null
     }
    ]
@@ -55238,6 +59769,75 @@
    ]
   },
   {
+   "id": "Régulation-1",
+   "numero": "Régulation",
+   "nom": "Régulation",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": null,
+   "sens": null,
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne Forge",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Issoire",
+     "arrivee": null,
+     "depart": "22:30"
+    },
+    {
+     "gare": "Clermont-Ferrand",
+     "arrivee": "23:02",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "29421-1",
+   "numero": "29421",
+   "nom": "29421",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "depuis_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": null,
+     "depart": "22:56"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "23:10",
+     "depart": "23:12"
+    },
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": "23:38",
+     "depart": null
+    }
+   ]
+  },
+  {
    "id": "31370-1",
    "numero": "31370",
    "nom": "31370",
@@ -55280,6 +59880,43 @@
     {
      "gare": "Lyon Perrache",
      "arrivee": "23:23",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "19206-1",
+   "numero": "19206",
+   "nom": "19206",
+   "gamme": "express",
+   "service": "Express",
+   "axe": 92,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Strasbourg-Ville",
+     "arrivee": null,
+     "depart": "22:59"
+    },
+    {
+     "gare": "Bâle-CFF/SNCF",
+     "arrivee": "00:01",
+     "depart": "00:04"
+    },
+    {
+     "gare": "Zürich HB",
+     "arrivee": "00:54",
      "depart": null
     }
    ]
@@ -55354,6 +59991,43 @@
     {
      "gare": "St Jean de Maurienne",
      "arrivee": "23:34",
+     "depart": null
+    }
+   ]
+  },
+  {
+   "id": "29422-1",
+   "numero": "29422",
+   "nom": "29422",
+   "gamme": "regio",
+   "service": "Régio",
+   "axe": 94,
+   "sens": "vers_clermont",
+   "jour": 1,
+   "materiel": null,
+   "filiale": "Arverne",
+   "prix": {
+    "premiere": null,
+    "seconde": null
+   },
+   "en_circulation": false,
+   "retard": null,
+   "jours": "LMMJVSD",
+   "svc": null,
+   "arrets": [
+    {
+     "gare": "Évian-les-Bains",
+     "arrivee": null,
+     "depart": "23:46"
+    },
+    {
+     "gare": "Annemasse",
+     "arrivee": "00:12",
+     "depart": "00:14"
+    },
+    {
+     "gare": "Genève-Cornavin",
+     "arrivee": "00:28",
      "depart": null
     }
    ]

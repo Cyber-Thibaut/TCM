@@ -180,6 +180,21 @@
    ],
    "image": null,
    "livree": "À définir (série ajoutée depuis MyTCM)."
+  },
+  "lhelvete": {
+   "nom": "L'Helvète",
+   "engin_te": "CFF RABDe 500 Rénové",
+   "id_te": null,
+   "vmax": 160,
+   "places": {
+    "premiere": null,
+    "seconde": null
+   },
+   "gammes": [
+    "regio"
+   ],
+   "image": null,
+   "livree": "À définir (série ajoutée depuis MyTCM)."
   }
  },
  "rames": {

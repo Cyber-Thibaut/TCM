@@ -188,6 +188,29 @@
     "seconde_km": 0.1,
     "minimum": 8
    }
+  },
+  "lhelvete": {
+   "nom": "L'Helvète",
+   "court": "L'Helvète",
+   "standing": "",
+   "rang": 7,
+   "type": "voyageurs",
+   "noms": [
+    "L'Helvète"
+   ],
+   "gammes": [
+    "regio"
+   ],
+   "couleur": "#c37155",
+   "texte": "#FFFFFF",
+   "icone": "fa-train",
+   "accroche": "",
+   "services": [],
+   "tarif": {
+    "premiere_km": 0.14,
+    "seconde_km": 0.1,
+    "minimum": 8
+   }
   }
  }
 }

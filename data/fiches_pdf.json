@@ -329,5 +329,12 @@
       "genere": "2026-12-03T19:45:43.020Z"
     }
   },
-  "genere": "2026-12-03T19:45:43.020Z"
+  "genere": "2026-12-03T19:45:43.020Z",
+  "guide": {
+    "fichier": "/pdf/tcm/guide-du-reseau.pdf",
+    "octets": 30251031,
+    "pages": 115,
+    "edition": "2027-01-04",
+    "genere": "2026-12-28T21:55:43.193Z"
+  }
 }

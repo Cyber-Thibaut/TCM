@@ -232,7 +232,23 @@ function sansRebroussement(pp) {
 
 function svg({ titre, sous, r, trains = [], legende, tamise = false, sortie = null, largeur = 0, style = "classique", noms = false, vue = null, soloFond = false, fondImage = null }) {
   const th = fondCarte.style(style);
-  const nomAff = (g) => (noms ? nomPlat(g.nom) : g.nom);
+  if (th.classement && String(titre).startsWith("Réseau des compagnies")) titre = "Championnat du monde des constructeurs" + titre.slice("Réseau des compagnies".length);
+  /* plusieurs gares d'une même ville auraient le même plat : on précise avec le nom de la gare */
+  const dejaPris = new Map(), memo = new Map();
+  const nomAff = (g) => {
+    if (!noms) return g.nom;
+    if (memo.has(g.cle)) return memo.get(g.cle);
+    let n = nomPlat(g.nom);
+    if (dejaPris.has(n)) {
+      const suite = g.nom.split(/[\s-]+/).slice(1).join(" ").trim();
+      const k = dejaPris.get(n) + 1;
+      n = `${n} (${suite || "bis " + k})`;
+      if (dejaPris.has(n)) n += " " + k;
+    }
+    dejaPris.set(n, (dejaPris.get(n) || 0) + 1);
+    memo.set(g.cle, n);
+    return n;
+  };
   const pts = [...r.gares.values()].map((g) => g.p);
   const Wmax = largeur || largeurCarte(r.gares.size);
   const nLeg = Math.max(legende.length, vue ? 6 : 0) + (r.aretes.some((a) => a.mode === "g") ? 1 : 0);
@@ -416,6 +432,59 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false, sortie = nu
     legende = legende.map((l) => ({ ...l, n: +((/(\d+) train/.exec(l.texte) || [])[1] || 0) })).sort((a, b) => b.n - a.n)
       .map((l, i) => ({ couleur: l.couleur, texte: `P${i + 1}  ${l.texte.replace(/ · .*$/, "")} · ${l.n} trains · ${PTS[i] || 0} pts` }));
   }
+  let f1extra = "";
+  if (th.classement && !bilan) {
+    const top = legende.filter((l) => /^P\d/.test(l.texte)).slice(0, 3);
+    const px = W - 400, py = 84;
+    const nomEq = (l) => l.texte.replace(/^P\d+\s+/, "").replace(/ · .*$/, "");
+    const ptsEq = (l) => (/(\d+) pts/.exec(l.texte) || [])[1] || "0";
+    const marches = [[1, 62, 0], [0, 92, 1], [2, 42, 2]]; /* ordre d'affichage P2, P1, P3 */
+    let pod = `<rect x="${px - 14}" y="${py - 10}" width="394" height="196" rx="6" fill="${th.mer}" fill-opacity="0.88" stroke="${th.accent}" stroke-width="2"/><text x="${px + 4}" y="${py + 14}" font-size="15" font-weight="800" fill="${th.accent}" letter-spacing="2">PODIUM</text>`;
+    marches.forEach(([idx, h, pos]) => {
+      const l = top[idx]; if (!l) return;
+      const x = px + pos * 126, base = py + 176;
+      pod += `<rect x="${x}" y="${base - h}" width="118" height="${h}" fill="${esc(l.couleur)}"/><text x="${x + 59}" y="${base - h + 34}" font-size="30" font-weight="900" text-anchor="middle" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">${idx + 1}</text><text x="${x + 59}" y="${base - h - 22}" font-size="12" font-weight="800" text-anchor="middle" fill="${th.texte}">${esc(nomEq(l).toUpperCase().slice(0, 17))}</text><text x="${x + 59}" y="${base - h - 7}" font-size="12" text-anchor="middle" fill="${th.texteSec}">${ptsEq(l)} pts</text>`;
+    });
+    f1extra += `<g>${pod}</g>`;
+    /* tableau des temps (tour de chronométrage) à gauche */
+    const tous = legende.filter((l) => /^P\d/.test(l.texte));
+    const nTr = (l) => +((/(\d+) train/.exec(l.texte) || [])[1] || 0);
+    const code = (l) => nomEq(l).normalize("NFD").replace(/[^A-Za-z]/g, "").slice(0, 3).toUpperCase().padEnd(3, "X");
+    const lead = tous.length ? nTr(tous[0]) : 0;
+    let tour = `<rect x="22" y="${py - 10}" width="236" height="${34 + tous.length * 28}" rx="6" fill="${th.mer}" fill-opacity="0.9" stroke="${th.accent}" stroke-width="2"/><text x="38" y="${py + 14}" font-size="14" font-weight="900" fill="${th.accent}" letter-spacing="2">TABLEAU DES TEMPS</text>`;
+    tous.forEach((l, i) => {
+      const y = py + 28 + i * 28;
+      const ecart = i === 0 ? "LEADER" : "+" + (lead - nTr(l)) + " tr.";
+      tour += `<rect x="30" y="${y}" width="26" height="22" fill="#fff"/><text x="43" y="${y + 17}" font-size="15" font-weight="900" text-anchor="middle" fill="#111">${i + 1}</text><rect x="58" y="${y}" width="6" height="22" fill="${esc(l.couleur)}"/><text x="74" y="${y + 17}" font-size="16" font-weight="900" fill="${th.texte}" letter-spacing="1">${code(l)}</text><text x="248" y="${y + 17}" font-size="13" font-weight="700" text-anchor="end" fill="${i === 0 ? "#f2c500" : th.texteSec}">${ecart}</text>`;
+    });
+    f1extra += `<g>${tour}</g>`;
+    /* zones DRS sur les LGV les plus longues */
+    const lgv = r.aretes.filter((a) => a.mode === "g").map((a) => [f(a.a), f(a.b)]).map(([a, b]) => ({ m: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], l: Math.hypot(a[0] - b[0], a[1] - b[1]) })).sort((a, b) => b.l - a.l);
+    const posesDrs = [];
+    for (const e of lgv) {
+      if (posesDrs.length >= 6 || e.l < 60) break;
+      if (posesDrs.some((q) => Math.hypot(q[0] - e.m[0], q[1] - e.m[1]) < 120)) continue;
+      posesDrs.push(e.m);
+      f1extra += `<g transform="translate(${e.m[0].toFixed(1)},${(e.m[1] + 24).toFixed(1)})"><rect x="-22" y="-10" width="44" height="18" rx="4" fill="#00c853" stroke="#fff" stroke-width="1.4"/><text y="4" font-size="12" font-weight="900" text-anchor="middle" fill="#04200f">DRS</text></g>`;
+    }
+    /* radio d'écurie du leader */
+    if (top[0]) {
+      const citations = ["Box, box, box !", "Le train a du retard ? C'est la stratégie.", "Plan B… non, plan C. Plan D, même.", "J'ai un souci de moteur, je le sens.", "Tu me confirmes que c'est bien le bon quai ?", "Laisse-le passer… non, ne le laisse pas passer.", "Les pneus sont finis. Enfin, les rails."];
+      const q = citations[(top[0].texte.length * 7 + (top[0].couleur.charCodeAt(2) || 0)) % citations.length];
+      const bx = W / 2 - 270, by = H - 74;
+      f1extra += `<g><rect x="${bx}" y="${by}" width="540" height="50" rx="8" fill="${th.mer}" fill-opacity="0.92" stroke="${esc(top[0].couleur)}" stroke-width="3"/><text x="${bx + 16}" y="${by + 20}" font-size="12" font-weight="900" fill="${th.accent}" letter-spacing="2">TEAM RADIO · ${esc(nomEq(top[0]).toUpperCase())}</text><text x="${bx + 16}" y="${by + 40}" font-size="17" font-style="italic" fill="${th.texte}">« ${esc(q)} »</text></g>`;
+    }
+    const meilleur = [...r.aretes].sort((a, b) => b.n - a.n)[0];
+    if (meilleur) {
+      const [ax, ay] = f(meilleur.a), [bx, by] = f(meilleur.b), mx = (ax + bx) / 2, my = (ay + by) / 2;
+      f1extra += `<g transform="translate(${mx.toFixed(1)},${(my - 26).toFixed(1)})" font-size="12" font-weight="900"><rect x="-84" y="-14" width="168" height="22" rx="11" fill="#9b30ff" stroke="#fff" stroke-width="1.5"/><text y="2" text-anchor="middle" fill="#fff" letter-spacing="1">TOUR LE PLUS RAPIDE</text></g>`;
+    }
+    const pole = gs[0];
+    if (pole) {
+      const [gx, gy] = f(pole.p);
+      f1extra += `<g transform="translate(${gx.toFixed(1)},${gy.toFixed(1)})"><path d="M0 0V-34" stroke="#fff" stroke-width="2"/><path d="M0 -34h30v18H0z" fill="url(#dam)"/><text x="36" y="-20" font-size="12" font-weight="900" fill="${th.texte}" stroke="${th.halo}" stroke-width="3" paint-order="stroke">POLE POSITION</text></g>`;
+    }
+  }
   if (!bilan && r.aretes.some((a) => a.mode === "g")) legende = legende.concat([{ couleur: "#8A8F98", texte: "tireté : ligne à grande vitesse (LGV)" }]);
   const lg = legende
     .map((l, i) => `<g transform="translate(36,${H - 30 - (legende.length - 1 - i) * 24})"><rect width="22" height="8" rx="4" fill="${esc(l.couleur)}" y="-8"/><text x="32" y="0">${esc(l.texte)}</text></g>`)
@@ -427,12 +496,12 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false, sortie = nu
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="${th.police}">
 ${fond}
 <clipPath id="carte"><rect y="67" width="${W}" height="${H - 67}"/></clipPath>
-<g clip-path="url(#carte)">${empr}${lignes}<g fill="none" stroke="${th.texteSec}" stroke-width="1" opacity="0.75">${reperes}</g>${points}${V.surcouche || ""}
+<g clip-path="url(#carte)">${empr}${lignes}<g fill="none" stroke="${th.texteSec}" stroke-width="1" opacity="0.75">${reperes}</g>${points}${V.surcouche || ""}${f1extra}
 <g fill="${th.texte}" font-size="14.5" font-weight="600"${th.italique ? ' font-style="italic"' : ""} stroke="${th.halo}" stroke-width="3.6" paint-order="stroke">${etiquettes}</g>
 <g>${marqueurs}</g></g>
 <rect width="${W}" height="64" fill="${th.entete}"/>${damier}<rect y="64" width="${W}" height="3" fill="${th.accent}"/>
 <text x="36" y="40" fill="${tc}" font-size="26" font-weight="800" letter-spacing="1.5"${th.italique ? ' font-style="italic"' : ""}>${esc(th.maj ? titre.toUpperCase() : titre)}</text>
-<text x="${W - 36}" y="40" fill="${th.enteteTexte ? th.enteteTexte : th.texteSec}" font-size="15" text-anchor="end">${esc(sous)}</text>
+<text x="${W - 36}" y="40" fill="${th.enteteTexte ? th.enteteTexte : th.texteSec}" font-size="15" text-anchor="end">${esc(sous)}</text>${th.classement ? `<g transform="translate(${W / 2 - 120},18)" font-size="11" font-weight="900" text-anchor="middle"><rect width="76" height="9" fill="#9b30ff"/><rect x="82" width="76" height="9" fill="#00c853"/><rect x="164" width="76" height="9" fill="#f2c500"/><text x="38" y="24" fill="${th.texteSec}">S1</text><text x="120" y="24" fill="${th.texteSec}">S2</text><text x="202" y="24" fill="${th.texteSec}">S3</text></g>` : ""}
 <g fill="${th.texte}" font-size="15" font-weight="600" stroke="${th.halo}" stroke-width="3.4" paint-order="stroke">${lg}</g>
 </svg>`;
 }
@@ -497,7 +566,7 @@ function zonesDetail(r, titre, nommees, rendu, max = 9) {
   return { vues, impossibles: [...impossibles] };
 }
 
-const TITRES_VUE = { dominante: "Compagnie dominante par région", risk: "Conquête des régions", chaleur: "Carte de chaleur", atteignable: "Jusqu'où en N h", deserts: "Déserts ferroviaires", meteo: "Météo des rails" };
+const TITRES_VUE = { dominante: "Compagnie dominante par région", risk: "Conquête des régions", chaleur: "Carte de chaleur", atteignable: "Jusqu'où en N h", deserts: "Déserts ferroviaires", meteo: "Météo des rails", tournoi: "Tournoi des 6 Nations" };
 
 /* vue : reseau | dominante | risk | chaleur | atteignable | deserts | meteo (options : gare, t0, heures pour « atteignable ») */
 async function rendreReseau(d, { compagnie = null, region = null, now, details = true, style = "classique", noms = false, vue = "reseau", gare = null, t0 = null, heures = 3 } = {}) {

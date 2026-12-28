@@ -232,6 +232,7 @@ function sansRebroussement(pp) {
 
 function svg({ titre, sous, r, trains = [], legende, tamise = false, sortie = null, largeur = 0, style = "classique", noms = false, vue = null, soloFond = false, fondImage = null }) {
   const th = fondCarte.style(style);
+  if (th.classement && String(titre).startsWith("Réseau des compagnies")) titre = "Championnat du monde des constructeurs" + titre.slice("Réseau des compagnies".length);
   /* plusieurs gares d'une même ville auraient le même plat : on précise avec le nom de la gare */
   const dejaPris = new Map(), memo = new Map();
   const nomAff = (g) => {
@@ -445,6 +446,34 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false, sortie = nu
       pod += `<rect x="${x}" y="${base - h}" width="118" height="${h}" fill="${esc(l.couleur)}"/><text x="${x + 59}" y="${base - h + 34}" font-size="30" font-weight="900" text-anchor="middle" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">${idx + 1}</text><text x="${x + 59}" y="${base - h - 22}" font-size="12" font-weight="800" text-anchor="middle" fill="${th.texte}">${esc(nomEq(l).toUpperCase().slice(0, 17))}</text><text x="${x + 59}" y="${base - h - 7}" font-size="12" text-anchor="middle" fill="${th.texteSec}">${ptsEq(l)} pts</text>`;
     });
     f1extra += `<g>${pod}</g>`;
+    /* tableau des temps (tour de chronométrage) à gauche */
+    const tous = legende.filter((l) => /^P\d/.test(l.texte));
+    const nTr = (l) => +((/(\d+) train/.exec(l.texte) || [])[1] || 0);
+    const code = (l) => nomEq(l).normalize("NFD").replace(/[^A-Za-z]/g, "").slice(0, 3).toUpperCase().padEnd(3, "X");
+    const lead = tous.length ? nTr(tous[0]) : 0;
+    let tour = `<rect x="22" y="${py - 10}" width="236" height="${34 + tous.length * 28}" rx="6" fill="${th.mer}" fill-opacity="0.9" stroke="${th.accent}" stroke-width="2"/><text x="38" y="${py + 14}" font-size="14" font-weight="900" fill="${th.accent}" letter-spacing="2">TABLEAU DES TEMPS</text>`;
+    tous.forEach((l, i) => {
+      const y = py + 28 + i * 28;
+      const ecart = i === 0 ? "LEADER" : "+" + (lead - nTr(l)) + " tr.";
+      tour += `<rect x="30" y="${y}" width="26" height="22" fill="#fff"/><text x="43" y="${y + 17}" font-size="15" font-weight="900" text-anchor="middle" fill="#111">${i + 1}</text><rect x="58" y="${y}" width="6" height="22" fill="${esc(l.couleur)}"/><text x="74" y="${y + 17}" font-size="16" font-weight="900" fill="${th.texte}" letter-spacing="1">${code(l)}</text><text x="248" y="${y + 17}" font-size="13" font-weight="700" text-anchor="end" fill="${i === 0 ? "#f2c500" : th.texteSec}">${ecart}</text>`;
+    });
+    f1extra += `<g>${tour}</g>`;
+    /* zones DRS sur les LGV les plus longues */
+    const lgv = r.aretes.filter((a) => a.mode === "g").map((a) => [f(a.a), f(a.b)]).map(([a, b]) => ({ m: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], l: Math.hypot(a[0] - b[0], a[1] - b[1]) })).sort((a, b) => b.l - a.l);
+    const posesDrs = [];
+    for (const e of lgv) {
+      if (posesDrs.length >= 6 || e.l < 60) break;
+      if (posesDrs.some((q) => Math.hypot(q[0] - e.m[0], q[1] - e.m[1]) < 120)) continue;
+      posesDrs.push(e.m);
+      f1extra += `<g transform="translate(${e.m[0].toFixed(1)},${(e.m[1] + 24).toFixed(1)})"><rect x="-22" y="-10" width="44" height="18" rx="4" fill="#00c853" stroke="#fff" stroke-width="1.4"/><text y="4" font-size="12" font-weight="900" text-anchor="middle" fill="#04200f">DRS</text></g>`;
+    }
+    /* radio d'écurie du leader */
+    if (top[0]) {
+      const citations = ["Box, box, box !", "Le train a du retard ? C'est la stratégie.", "Plan B… non, plan C. Plan D, même.", "J'ai un souci de moteur, je le sens.", "Tu me confirmes que c'est bien le bon quai ?", "Laisse-le passer… non, ne le laisse pas passer.", "Les pneus sont finis. Enfin, les rails."];
+      const q = citations[(top[0].texte.length * 7 + (top[0].couleur.charCodeAt(2) || 0)) % citations.length];
+      const bx = W / 2 - 270, by = H - 74;
+      f1extra += `<g><rect x="${bx}" y="${by}" width="540" height="50" rx="8" fill="${th.mer}" fill-opacity="0.92" stroke="${esc(top[0].couleur)}" stroke-width="3"/><text x="${bx + 16}" y="${by + 20}" font-size="12" font-weight="900" fill="${th.accent}" letter-spacing="2">TEAM RADIO · ${esc(nomEq(top[0]).toUpperCase())}</text><text x="${bx + 16}" y="${by + 40}" font-size="17" font-style="italic" fill="${th.texte}">« ${esc(q)} »</text></g>`;
+    }
     const meilleur = [...r.aretes].sort((a, b) => b.n - a.n)[0];
     if (meilleur) {
       const [ax, ay] = f(meilleur.a), [bx, by] = f(meilleur.b), mx = (ax + bx) / 2, my = (ay + by) / 2;
@@ -472,7 +501,7 @@ ${fond}
 <g>${marqueurs}</g></g>
 <rect width="${W}" height="64" fill="${th.entete}"/>${damier}<rect y="64" width="${W}" height="3" fill="${th.accent}"/>
 <text x="36" y="40" fill="${tc}" font-size="26" font-weight="800" letter-spacing="1.5"${th.italique ? ' font-style="italic"' : ""}>${esc(th.maj ? titre.toUpperCase() : titre)}</text>
-<text x="${W - 36}" y="40" fill="${th.enteteTexte ? th.enteteTexte : th.texteSec}" font-size="15" text-anchor="end">${esc(sous)}</text>
+<text x="${W - 36}" y="40" fill="${th.enteteTexte ? th.enteteTexte : th.texteSec}" font-size="15" text-anchor="end">${esc(sous)}</text>${th.classement ? `<g transform="translate(${W / 2 - 120},18)" font-size="11" font-weight="900" text-anchor="middle"><rect width="76" height="9" fill="#9b30ff"/><rect x="82" width="76" height="9" fill="#00c853"/><rect x="164" width="76" height="9" fill="#f2c500"/><text x="38" y="24" fill="${th.texteSec}">S1</text><text x="120" y="24" fill="${th.texteSec}">S2</text><text x="202" y="24" fill="${th.texteSec}">S3</text></g>` : ""}
 <g fill="${th.texte}" font-size="15" font-weight="600" stroke="${th.halo}" stroke-width="3.4" paint-order="stroke">${lg}</g>
 </svg>`;
 }
@@ -537,7 +566,7 @@ function zonesDetail(r, titre, nommees, rendu, max = 9) {
   return { vues, impossibles: [...impossibles] };
 }
 
-const TITRES_VUE = { dominante: "Compagnie dominante par région", risk: "Conquête des régions", chaleur: "Carte de chaleur", atteignable: "Jusqu'où en N h", deserts: "Déserts ferroviaires", meteo: "Météo des rails" };
+const TITRES_VUE = { dominante: "Compagnie dominante par région", risk: "Conquête des régions", chaleur: "Carte de chaleur", atteignable: "Jusqu'où en N h", deserts: "Déserts ferroviaires", meteo: "Météo des rails", tournoi: "Tournoi des 6 Nations" };
 
 /* vue : reseau | dominante | risk | chaleur | atteignable | deserts | meteo (options : gare, t0, heures pour « atteignable ») */
 async function rendreReseau(d, { compagnie = null, region = null, now, details = true, style = "classique", noms = false, vue = "reseau", gare = null, t0 = null, heures = 3 } = {}) {

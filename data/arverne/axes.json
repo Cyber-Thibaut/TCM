@@ -90,6 +90,41 @@
    "nom": "Modane – St Jean de Maurienne",
    "region": null,
    "gares": []
+  },
+  "90": {
+   "nom": "Genève – Zürich",
+   "region": null,
+   "gares": []
+  },
+  "91": {
+   "nom": "Genève – Lausanne",
+   "region": null,
+   "gares": []
+  },
+  "92": {
+   "nom": "Zürich – Paris Est",
+   "region": null,
+   "gares": []
+  },
+  "93": {
+   "nom": "Bern – Dijon",
+   "region": null,
+   "gares": []
+  },
+  "94": {
+   "nom": "Genève – Évian",
+   "region": null,
+   "gares": []
+  },
+  "95": {
+   "nom": "Bâle – Offenburg",
+   "region": null,
+   "gares": []
+  },
+  "96": {
+   "nom": "Clermont – Londres",
+   "region": null,
+   "gares": []
   }
  }
 }

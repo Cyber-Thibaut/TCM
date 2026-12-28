@@ -4,6 +4,7 @@ const data = require("../data");
 const config = require("../config");
 const carte = require("../carte");
 const { maintenant } = require("../temps");
+const { STYLES } = require("../fond");
 
 module.exports = {
   data: new SlashCommandBuilder()
@@ -18,13 +19,18 @@ module.exports = {
       o.setName("region").setDescription("Limiter à une région ou un pays (carte zoomée)");
       for (const [id, r] of Object.entries(carte.REGIONS)) o.addChoices({ name: r.nom, value: id });
       return o;
+    })
+    .addStringOption((o) => {
+      o.setName("style").setDescription("Style visuel de la carte");
+      for (const [id, st] of Object.entries(STYLES)) o.addChoices({ name: st.nom, value: id });
+      return o;
     }),
   async execute(i) {
     await i.deferReply();
     const d = await data.charger();
     const cie = i.options.getString("compagnie");
     const region = i.options.getString("region");
-    const r = await carte.rendreReseau(d, { compagnie: cie, region, now: maintenant() });
+    const r = await carte.rendreReseau(d, { compagnie: cie, region, now: maintenant(), style: i.options.getString("style") || "classique" });
     if (!r.gares) return i.editReply(region ? `Aucune gare des compagnies dans cette région (${carte.REGIONS[region].nom}).` : "Aucune gare à placer : les compagnies n'ont encore renvoyé aucun train.");
     const e = new EmbedBuilder().setColor(0xc8461c).setTitle("Réseau des compagnies").setImage("attachment://carte.png");
     const det = r.details || [];

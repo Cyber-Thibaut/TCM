@@ -8,7 +8,7 @@
     "reseau": "python outils/generer_reseau.py",
     "plans": "python outils/maj_plans.py",
     "fiches": "node outils/fiches_pdf.js",
-    "guide": "node outils/guide_reseau.js"
+    "grilles": "node outils/proposer_grille.js"
   },
   "devDependencies": {
     "@tailwindcss/cli": "4.1.11",

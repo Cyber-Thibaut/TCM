@@ -28,6 +28,27 @@ const garesJeu = (() => {
   try { return JSON.parse(fs.readFileSync(path.join(__dirname, "../data/gares-jeu.json"), "utf8")).gares || {}; } catch { return {}; }
 })();
 
+/* Voies à quai saisies à la main pour les gares absentes de la liste SNCF (ex. gares étrangères) :
+   { "Milano Centrale": { "voies_quai": 24, "quais": 12 }, … } */
+const quaisExtra = new Map();
+try {
+  for (const [n, v] of Object.entries(JSON.parse(fs.readFileSync(path.join(__dirname, "../data/quais-extra.json"), "utf8")))) if (n[0] !== "_") quaisExtra.set(cleGare(n), v);
+} catch { /* fichier facultatif */ }
+
+/* Estimation du nombre de voies d'une gare sans donnée réelle, d'après le trafic des horaires chargés :
+   1 + √(trains par jour / 2), de 1 à 12 voies. Recalculée à chaque chargement des horaires. */
+let voiesEstimees = new Map();
+function estimerVoies(circulations) {
+  const trains = new Map();
+  for (const c of circulations) for (const a of c.arrets) {
+    if (!trains.has(a.cle)) trains.set(a.cle, new Set());
+    trains.get(a.cle).add(c.compagnie.id + "|" + c.id);
+  }
+  const m = new Map();
+  for (const [k, set] of trains) m.set(k, Math.max(1, Math.min(12, Math.round(1 + Math.sqrt(set.size / 2)))));
+  voiesEstimees = m;
+}
+
 const COMPAGNIE_DEMO = { id: "arverne", nom: "Arverne", cle: "", url: null, couleur: "#C8461C" };
 
 /* Circulation du contrat → circulation avec heures absolues (minutes depuis minuit du jour 0). */
@@ -62,6 +83,12 @@ function fiche(nom) {
     if (!f.quais) f.quais = q.q;
     if (!f.longueur_quai_max) f.longueur_quai_max = q.l;
     if (f.lat == null) { f.lat = q.la; f.lon = q.lo; }
+  }
+  /* gares hors liste SNCF (étranger, petites gares) : valeurs saisies à la main (data/quais-extra.json), sinon estimation */
+  if (!f.voies_quai) {
+    const m = quaisExtra.get(k);
+    if (m) Object.assign(f, m);
+    else if (voiesEstimees.has(k)) { f.voies_quai = voiesEstimees.get(k); f.estime = true; }
   }
   return f;
 }
@@ -99,6 +126,7 @@ function variantesNom(nom) {
   ajouter(base);
   ajouter(base.replace(/\bhbf\b/g, "hauptbahnhof"));
   ajouter(base.replace(/\b(main|am main)\b/g, "").trim());
+  ajouter(base.replace(/\b(am|im|an der|an|bei) /g, "").trim()); /* « Freiburg am Breisgau Hbf » → « freiburg breisgau hbf » (OSM : « Freiburg (Breisgau) Hbf ») */
   const sans = mots.filter((m) => m !== "aeroport");
   for (let n = mots.length - 1; n >= 1; n--) ajouter(mots.slice(0, n).join(" ")); /* préfixes : « berlin hbf lehrter » → « berlin hbf » */
   for (let d = 1; d < mots.length; d++) ajouter(mots.slice(d).join(" ")); /* suffixes : « bruxelles aeroport zaventem » → « zaventem » */
@@ -130,7 +158,31 @@ function coordonnees(nom, ref = null) {
     if (liste && liste.length) { const r = choisir(liste, pays, ref); if (r) return r; }
   }
   for (const c of cles) if (coordsExtra.has(c)) return coordsExtra.get(c);
+  /* dernier recours (avec une gare voisine du même train) : nom OSM suivi d'un complément (« Müllheim (Baden) », « Lahr (Schwarzw) »,
+     « Biberach (Baden) »), on prend le plus proche de la gare voisine, à moins de 3° */
+  if (ref) {
+    const suf = prefixesEurope();
+    for (const c of cles.slice(0, 3)) {
+      const liste = (suf.get(c) || []).filter((x) => distance2(x, ref) < 9);
+      if (liste.length) { const r = choisir(liste, pays, ref); if (r) return r; }
+    }
+  }
   return null;
+}
+let prefixes = null;
+function prefixesEurope() {
+  if (prefixes) return prefixes;
+  const eu = lireEurope().gares;
+  prefixes = new Map();
+  for (const [k, liste] of eu) {
+    const m = k.lastIndexOf(" ");
+    if (m < 4) continue;
+    const base = k.slice(0, m);
+    if (eu.has(base)) continue;
+    if (!prefixes.has(base)) prefixes.set(base, []);
+    prefixes.get(base).push(...liste);
+  }
+  return prefixes;
 }
 
 /* « sûre » = position du jeu (manuelle ou OSM) ou de gares.json / liste SNCF ; sinon approximative (liste européenne, variantes) */
@@ -147,26 +199,73 @@ const pointsFond = () => {
   return e.length ? e : [...quaisSncf.values()].map((q) => [q.la, q.lo]);
 };
 
-/* Voie d'un train en gare. La voie configurée (par axe) est gardée si elle existe réellement à quai ;
-   sinon, ou si la gare n'a pas de voie configurée, on en choisit une plausible parmi les voies à quai :
-   gare à 2 voies = une voie par sens, sinon répartition stable selon le numéro du train. */
-function voie(gare, circ) {
+/* Voie préférée d'un train en gare. La voie configurée (data/gares.json, gares du réseau Arverne : par axe) ne vaut que
+   pour la compagnie du fichier (GARES_JSON_COMPAGNIE, « arverne » par défaut) et est gardée si elle existe réellement à quai ;
+   sinon on en choisit une plausible parmi les voies à quai : gare à 2 voies = une voie par sens, sinon répartition stable
+   selon le numéro du train. */
+const CIE_GARES_JSON = new RegExp(process.env.GARES_JSON_COMPAGNIE || "arverne", "i");
+function voiePreferee(gare, circ) {
   const f = fiche(gare);
   const n = f.voies_quai;
-  const cfg = f.voies ? f.voies[String(circ.axe)] || f.voies["*"] || null : null;
+  const cfg = f.voies && CIE_GARES_JSON.test((circ.compagnie && circ.compagnie.nom) || "") ? f.voies[String(circ.axe)] || f.voies["*"] || null : null;
   if (cfg && (!n || !/^\d+$/.test(String(cfg)) || +cfg <= n)) return String(cfg);
   if (!n) return cfg ? String(cfg) : null;
   if (n === 1) return "1";
-  const num = parseInt(circ.numero, 10) || 0;
+  /* numéros non numériques (« LYD-PLY 2 ») : parseInt donnait 0 et tous les trains tombaient sur la voie 1 → on hache le texte */
+  const texte = String(circ.numero ?? "") + "|" + ((circ.compagnie && circ.compagnie.id) || "");
+  let num = 0;
+  for (let k = 0; k < texte.length; k++) num = (num * 31 + texte.charCodeAt(k)) >>> 0;
   if (n === 2) return circ.sens === "vers_clermont" ? "2" : circ.sens === "depuis_clermont" ? "1" : String((num % 2) + 1);
-  return String(((num * 7 + (circ.axe || 0)) % n) + 1);
+  return String(((num + (circ.axe || 0)) % n) + 1);
+}
+
+/* Occupation des voies d'une gare sur toute la journée des horaires chargés : chaque train garde sa voie préférée si elle
+   est libre pendant son arrêt (arrivée → départ, + 3 min de marge), sinon prend la voie à quai suivante qui l'est.
+   → Map(id de circulation → voie). Mis en cache par horaires chargés. */
+const planVoies = new WeakMap();
+function attribuerVoies(d, gare) {
+  if (!d || !d.circulations) return new Map();
+  const k = cleGare(gare);
+  if (!planVoies.has(d)) planVoies.set(d, new Map());
+  const cache = planVoies.get(d);
+  if (cache.has(k)) return cache.get(k);
+  const n = fiche(gare).voies_quai || 0;
+  const pool = Array.from({ length: n }, (_, i) => String(i + 1));
+  const evts = [];
+  for (const c of d.circulations) {
+    const a = c.arrets.find((x) => x.cle === k);
+    if (!a) continue;
+    const debut = a.arr != null ? a.arr : a.dep - 5;
+    const fin = (a.dep != null ? a.dep : a.arr + 5) + 3;
+    evts.push({ c, debut, fin, pref: voiePreferee(gare, c) });
+  }
+  evts.sort((x, y) => x.debut - y.debut || x.fin - y.fin || String(x.c.id).localeCompare(String(y.c.id)));
+  const libreA = new Map(); /* voie → fin du dernier occupant */
+  const out = new Map();
+  for (const e of evts) {
+    const i = pool.indexOf(e.pref);
+    const suite = i >= 0 ? pool.slice(i + 1).concat(pool.slice(0, i)) : pool;
+    const candidats = [e.pref, ...suite].filter((v, j, t) => v != null && t.indexOf(v) === j);
+    let choix = candidats.find((v) => (libreA.get(v) ?? -Infinity) <= e.debut);
+    if (choix == null) choix = candidats.sort((x, y) => (libreA.get(x) ?? -Infinity) - (libreA.get(y) ?? -Infinity))[0] ?? null; /* gare saturée : la moins occupée */
+    if (choix != null) libreA.set(choix, e.fin);
+    out.set(e.c.id, choix);
+  }
+  cache.set(k, out);
+  return out;
+}
+
+/* Voie d'un train en gare : celle du plan d'occupation si les horaires `d` sont donnés, sinon la voie préférée. */
+function voie(gare, circ, d) {
+  if (d) { const v = attribuerVoies(d, gare).get(circ.id); if (v !== undefined) return v; }
+  return voiePreferee(gare, circ);
 }
 
 /* « 8 voies à quai · 4 quais · quai max 498 m » (null si inconnu) */
 function infosQuais(gare) {
   const f = fiche(gare);
   const p = [];
-  if (f.voies_quai) p.push(`${f.voies_quai} voie${f.voies_quai > 1 ? "s" : ""} à quai`);
+  if (f.voies_quai) p.push(f.estime ? `≈ ${f.voies_quai} voie${f.voies_quai > 1 ? "s" : ""} (estimé)` : `${f.voies_quai} voie${f.voies_quai > 1 ? "s" : ""} à quai`);
   if (f.quais) p.push(`${f.quais} quai${f.quais > 1 ? "s" : ""}`);
   if (f.longueur_quai_max) p.push(`quai max ${f.longueur_quai_max} m`);
   return p.length ? p.join(" · ") : null;
@@ -222,6 +321,7 @@ async function recharger() {
     circulations: resultats.flatMap((r) => r.circ),
     compagnies: resultats.map((r) => r.co),
   };
+  estimerVoies(val.circulations);
   cache = { t: Date.now(), val };
   return val;
 }
@@ -266,4 +366,4 @@ function trouverGare(d, texte) {
   return noms.find((n) => cleGare(n) === k) || noms.find((n) => cleGare(n).startsWith(k)) || noms.find((n) => cleGare(n).includes(k)) || null;
 }
 
-module.exports = { positionConnue, flottes, coordonnees, variantesNom, pointsFond, charger, instantane, nomsDeGares, trouverGare, fiche, voie, infosQuais, correspondanceMin, gares };
+module.exports = { attribuerVoies, estimerVoies, positionConnue, flottes, coordonnees, variantesNom, pointsFond, charger, instantane, nomsDeGares, trouverGare, fiche, voie, infosQuais, correspondanceMin, gares };

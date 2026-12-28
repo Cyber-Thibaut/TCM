@@ -1,0 +1,130 @@
+{
+ "_doc": "Axes des nouvelles régions Arverne (numéro GAADD : gamme, axe à deux chiffres 10 à 99, course). Généré par MyTCM à la publication ; ne pas éditer à la main.",
+ "axes": {
+  "10": {
+   "nom": "Clermont-Ferrand – Verona Porta Nuova",
+   "region": null,
+   "gares": []
+  },
+  "11": {
+   "nom": "Lyon Perrache – St Jean de Maurienne",
+   "region": "Lyon Perrache",
+   "gares": [
+    "Chambéry-Challes les Eaux",
+    "Lyon Part-Dieu",
+    "Lyon Perrache",
+    "Montmélian",
+    "St Jean de Maurienne",
+    "St-Pierre-d'Albigny"
+   ]
+  },
+  "12": {
+   "nom": "Lyon Perrache – Annemasse",
+   "region": "Lyon Perrache",
+   "gares": [
+    "Ambérieu",
+    "Annemasse",
+    "Bellegarde",
+    "Culoz",
+    "Lyon Perrache"
+   ]
+  },
+  "13": {
+   "nom": "Lyon Perrache – Beaune",
+   "region": "Lyon Perrache",
+   "gares": [
+    "Beaune",
+    "Chagny",
+    "Chalon-sur-Saône",
+    "Collonges-Fontaines",
+    "Crèches-sur-Saône",
+    "Lyon Perrache",
+    "Lyon Vaise",
+    "Mâcon",
+    "St-Germain au Mont-d'Or",
+    "Villefranche-sur-Saône"
+   ]
+  },
+  "14": {
+   "nom": "Lyon Perrache – Roanne",
+   "region": "Lyon Perrache",
+   "gares": [
+    "Lyon Perrache",
+    "Roanne",
+    "St-Étienne-Châteaucreux"
+   ]
+  },
+  "15": {
+   "nom": "Lyon Perrache – Valence-Ville",
+   "region": "Lyon Perrache",
+   "gares": [
+    "Lyon Perrache",
+    "Valence-Ville"
+   ]
+  },
+  "16": {
+   "nom": "Lyon Perrache – St André le Gaz",
+   "region": "Lyon Perrache",
+   "gares": [
+    "Bourgoin-Jallieu",
+    "Lyon Perrache",
+    "St André le Gaz",
+    "Vénissieux"
+   ]
+  },
+  "17": {
+   "nom": "Lyon Perrache – Bourg-en-Bresse",
+   "region": "Lyon Perrache",
+   "gares": [
+    "Ambérieu",
+    "Bourg-en-Bresse",
+    "Lyon Perrache"
+   ]
+  },
+  "18": {
+   "nom": "Jarrie-Vizille – St Jean de Maurienne",
+   "region": null,
+   "gares": []
+  },
+  "19": {
+   "nom": "Modane – St Jean de Maurienne",
+   "region": null,
+   "gares": []
+  },
+  "90": {
+   "nom": "Genève – Zürich",
+   "region": null,
+   "gares": []
+  },
+  "91": {
+   "nom": "Genève – Lausanne",
+   "region": null,
+   "gares": []
+  },
+  "92": {
+   "nom": "Zürich – Paris Est",
+   "region": null,
+   "gares": []
+  },
+  "93": {
+   "nom": "Bern – Dijon",
+   "region": null,
+   "gares": []
+  },
+  "94": {
+   "nom": "Genève – Évian",
+   "region": null,
+   "gares": []
+  },
+  "95": {
+   "nom": "Bâle – Offenburg",
+   "region": null,
+   "gares": []
+  },
+  "96": {
+   "nom": "Clermont – Londres",
+   "region": null,
+   "gares": []
+  }
+ }
+}

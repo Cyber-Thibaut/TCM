@@ -23,12 +23,12 @@ function planifierFermeture() {
 }
 
 /* Rend un HTML (ou une URL) en PNG */
-async function capture({ html, url, width, height, fullPage = false, attente = 0, rogner = false }) {
+async function capture({ html, url, width, height, fullPage = false, attente = 0, rogner = false, echelle = 2 }) {
   enCours++;
   clearTimeout(minuterie);
   try {
     const b = await ouvrir();
-    const ctx = await b.newContext({ viewport: { width, height }, deviceScaleFactor: 2 });
+    const ctx = await b.newContext({ viewport: { width, height }, deviceScaleFactor: echelle });
     try {
       const page = await ctx.newPage();
       if (url) await page.goto(url, { waitUntil: "networkidle", timeout: 30000 });

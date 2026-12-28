@@ -6,6 +6,7 @@ const { erreurEmbed } = require("./erreurs");
 const browser = require("./browser");
 const data = require("./data");
 const direct = require("./direct");
+const piques = require("./piques");
 
 if (!config.token) {
   console.error("DISCORD_TOKEN manquant : copiez .env.example en .env et remplissez-le.");
@@ -27,7 +28,12 @@ client.on(Events.InteractionCreate, async (i) => {
   if (!cmd) return;
   try {
     if (i.isAutocomplete()) return await cmd.autocomplete(i);
-    if (i.isChatInputCommand()) return await cmd.execute(i);
+    if (i.isChatInputCommand()) {
+      const seule = piques.seule(i);
+      if (seule) return await i.reply({ content: "*" + seule + "*" });
+      piques.brancher(i);
+      return await cmd.execute(i);
+    }
     if (i.isButton() && cmd.bouton) return await cmd.bouton(i);
   } catch (e) {
     if (i.isAutocomplete()) return;

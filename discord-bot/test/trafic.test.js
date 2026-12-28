@@ -132,3 +132,122 @@ test("spot : rame Arverne → série → engin de la flotte, sinon livrée local
   assert.strictEqual(imageDe("IC 01", engins, opt), "data:local");
   assert.strictEqual(imageDe("TGV 01", engins, opt), null);
 });
+
+test("carte : un direct longue distance suit les liaisons connues si le détour est raisonnable", () => {
+  const { tracerChemins } = require("../src/carte");
+  const P = [45.18, 0.72], L = [45.83, 1.27], C = [45.78, 3.08], Y = [45.76, 4.86], N = [48.85, 2.37];
+  const e = (a, b) => ({ a, b });
+  const ch = tracerChemins([e(P, L), e(L, C), e(C, Y), e(P, Y), e(N, Y), e(N, C)]);
+  const p = ch.get(P.join(",") + "|" + Y.join(","));
+  assert.deepStrictEqual(p, [P, L, C, Y]); /* Périgueux → Limoges → Clermont → Lyon */
+  assert.ok(!ch.has(N.join(",") + "|" + Y.join(","))); /* Paris–Lyon : pas de détour raisonnable, reste droit */
+});
+
+test("rails : un trajet Périgueux → Lyon suit les voies (par Clermont) et reste raisonnable", () => {
+  const rails = require("../src/rails");
+  assert.ok(rails.disponible());
+  const c = rails.chemin([45.1835, 0.7218], [45.7606, 4.8597]);
+  assert.ok(c && c.length > 20);
+  assert.ok(c.some(([la, lo]) => Math.abs(la - 45.78) < 0.15 && Math.abs(lo - 3.1) < 0.2), "passe près de Clermont-Ferrand");
+  assert.strictEqual(rails.chemin([0, 0], [1, 1]), null); /* hors réseau */
+});
+
+test("quais : une gare hors liste SNCF reçoit une estimation étiquetée, proportionnelle au trafic", () => {
+  const d = require("../src/data");
+  const circ = [];
+  for (let i = 0; i < 60; i++) circ.push(train("a", String(3000 + i), [["Zzz Hbf", null, H(8)], ["Yyy-Dorf", H(9), null]]));
+  circ.forEach((c, i) => (c.id = "t" + i));
+  d.estimerVoies(circ);
+  const grande = d.fiche("Zzz Hbf"), petite = d.fiche("Yyy-Dorf");
+  assert.strictEqual(grande.estime, true);
+  assert.strictEqual(grande.voies_quai, petite.voies_quai); /* même trafic : mêmes voies */
+  assert.ok(grande.voies_quai >= 5 && grande.voies_quai <= 7); /* 1 + √(60/2) ≈ 6 */
+  assert.match(d.infosQuais("Zzz Hbf"), /estimé/);
+  const n = d.voie("Zzz Hbf", { numero: "3007", axe: null });
+  assert.ok(+n >= 1 && +n <= grande.voies_quai);
+  d.estimerVoies([]); /* ne pas polluer les autres tests */
+});
+
+test("rails : Paris-Est → Strasbourg est plus court par la LGV que par la ligne classique", () => {
+  const rails = require("../src/rails");
+  const PE = [48.8788, 2.3592], SXB = [48.5853, 7.7339];
+  const lgv = rails.longueur(rails.chemin(PE, SXB, { grandeVitesse: true }));
+  const classique = rails.longueur(rails.chemin(PE, SXB, { grandeVitesse: false }));
+  assert.ok(lgv < classique - 20, `LGV ${Math.round(lgv)} km, classique ${Math.round(classique)} km`);
+});
+
+test("carte : modeTroncon suit la liste LGV du jeu et la vitesse", () => {
+  const { modeTroncon } = require("../src/carte");
+  const { cleGare } = require("../src/temps");
+  const PE = cleGare("Paris Est"), SXB = cleGare("Strasbourg-Ville");
+  assert.strictEqual(modeTroncon(null, null, 480, 590, PE, SXB), "g"); /* 502 km classique en 1 h 50 : impossible */
+  assert.strictEqual(modeTroncon(null, null, 480, 780, PE, SXB), ""); /* 5 h : ligne classique */
+  assert.strictEqual(modeTroncon([46.9885, 3.1527], [45.7786, 3.1006], 0, 60, "nevers", "clermont ferrand"), ""); /* pas de LGV */
+});
+
+test("carte : pas de LGV sans tracé LGV (Nevers → Clermont-Ferrand)", () => {
+  const { modeTroncon } = require("../src/carte");
+  assert.strictEqual(modeTroncon([46.9885, 3.1527], [45.7786, 3.1006], 0, 40), "");
+});
+
+test("iata : OpenStreetMap, désaccord Wikidata, aéroport et gare sans code", () => {
+  const iata = require("../src/iata");
+  assert.strictEqual(iata.code("Bruxelles-Midi").code, "ZYR");
+  assert.strictEqual(iata.code("Lyon Part-Dieu").code, "XYD");
+  assert.strictEqual(iata.code("Zürich HB").code, "ZLP"); /* Hauptbahnhof = HB */
+  const m = iata.code("Mannheim Hbf");
+  assert.ok(m.source === "OpenStreetMap" && m.autre && m.autre.source === "Wikidata" && m.autre.code !== m.code);
+  assert.ok(iata.parCode("zyr").length >= 1);
+  assert.strictEqual(iata.code("Gare qui n'existe pas"), null);
+  assert.ok(require("../data/iata-osm.json").aeroports.includes("FCO")); /* codes d'aéroports signalés */
+});
+
+test("iata : trigramme SNCF (code interne) et recherche inverse", () => {
+  const iata = require("../src/iata");
+  assert.strictEqual(iata.trigramme("Paris Nord"), "PNO");
+  assert.strictEqual(iata.trigramme("Lyon Part-Dieu"), "LYD");
+  assert.ok(iata.parTrigramme("pno").includes("paris nord"));
+  assert.strictEqual(iata.trigramme("Bruxelles-Midi"), null); /* gare étrangère : pas de trigramme SNCF */
+});
+
+test("iata : code national d'une gare étrangère (OpenStreetMap)", () => {
+  const iata = require("../src/iata");
+  assert.deepStrictEqual(iata.codeNational("Bruxelles-Midi"), { code: "FBMZ", pays: "BE" }); /* railway:ref, pas le CRS BXS */
+  assert.strictEqual(iata.codeNational("Lyon Part-Dieu"), null); /* France : trigramme SNCF */
+  assert.strictEqual(iata.codeNational("Mannheim Hbf").code, "RM");
+  assert.strictEqual(iata.codeNational("Gare qui n'existe pas"), null);
+});
+
+test("voies : deux trains simultanés n'ont pas la même voie, la voie configurée ne vaut que pour Arverne", () => {
+  const data = require("../src/data");
+  const { cleGare } = require("../src/temps");
+  const G = "Paris Gare de Lyon";
+  const mk = (id, cie, dep) => ({ id, numero: id, axe: 1, compagnie: { id: cie, nom: cie }, arrets: [{ gare: G, cle: cleGare(G), arr: null, dep }, { gare: "Lyon Part-Dieu", cle: cleGare("Lyon Part-Dieu"), arr: dep + 120, dep: null }] });
+  const d = { circulations: [mk("a1", "Arverne", 240), mk("r1", "R'Mobilité", 240), mk("r2", "R'Mobilité", 240), mk("r3", "R'Mobilité", 242), mk("a2", "Arverne", 270)] };
+  const v = (id) => data.voie(G, d.circulations.find((c) => c.id === id), d);
+  assert.strictEqual(v("a1"), "M"); /* Arverne : voie configurée */
+  assert.strictEqual(v("a2"), "M"); /* 30 min plus tard : libre */
+  const simultanes = ["a1", "r1", "r2", "r3"].map(v);
+  assert.strictEqual(new Set(simultanes).size, 4, simultanes.join(","));
+  assert.ok(/^\d+$/.test(v("r1"))); /* autre compagnie : voie numérotée */
+});
+
+test("carte : une région ne garde que ses gares et les liaisons qui y entrent", () => {
+  const { reseau, REGIONS } = require("../src/carte");
+  const { cleGare } = require("../src/temps");
+  const mk = (id, gares) => ({ id, numero: id, compagnie: { id: "a", nom: "A", couleur: "#c8461c" }, arrets: gares.map(([g, t]) => ({ gare: g, cle: cleGare(g), arr: t, dep: t })) });
+  const d = { circulations: [mk("1", [["Rennes", 0], ["Paris Montparnasse", 120]]), mk("2", [["Lyon Part-Dieu", 0], ["Marseille St Charles", 100]])], compagnies: [] };
+  const tout = reseau(d, {});
+  const bretagne = reseau(d, { region: "bretagne" });
+  assert.ok(tout.gares.size >= 4 && tout.aretes.length === 2);
+  assert.deepStrictEqual([...bretagne.gares.values()].map((g) => g.nom), ["Rennes"]);
+  assert.strictEqual(bretagne.aretes.length, 1); /* Rennes → Paris entre dans la région, Lyon → Marseille non */
+  assert.ok(Object.keys(REGIONS).length <= 25); /* limite des choix Discord */
+});
+
+test("un train signalé en cours par le jeu mais dont l'horaire tombe le lendemain est recalé sur aujourd'hui", () => {
+  const mk = (jour, ec) => ({ retard: 0, en_circulation: ec, arrets: [{ arr: null, dep: jour * 1440 + 1215 }, { arr: jour * 1440 + 1455, dep: null }] });
+  const p = require("../src/trafic").position(mk(1, true), 1246);
+  assert.ok(p && !p.attente && p.avance > 0 && p.avance < 1);
+  assert.equal(require("../src/trafic").position(mk(1, false), 1246), null);
+});

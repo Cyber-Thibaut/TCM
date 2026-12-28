@@ -7,10 +7,61 @@ const { position } = require("./trafic");
 const { capture } = require("./browser");
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const W = 1100;
+/* largeur du canevas (px logiques) : plus le réseau est dense, plus la carte est grande, pour que toutes les gares restent lisibles */
+const largeurCarte = (n) => (n <= 40 ? 1100 : n <= 120 ? 1500 : 1900);
+
+/* Mode d'un tronçon : « g » (ligne à grande vitesse) ou « » (ligne classique).
+   Le jeu donne les liaisons LGV (data/lignes-lgv.json, tiré de lines.csv : « (Par LGV) » et distance par LGV / par ligne
+   classique). Pour une paire connue : seule LGV → « g » ; LGV et classique → « g » si le temps de parcours est
+   impossible par la ligne classique (vitesse moyenne sur la distance classique > SEUIL_CLASSIQUE_KMH).
+   Paire absente du jeu (arrêt intermédiaire) : « g » si la vitesse moyenne à vol d'oiseau dépasse SEUIL_LGV_KMH,
+   que le tronçon fait plus de 60 km et que le tracé calculé roule réellement sur des LGV. */
+const SEUIL_LGV_KMH = Number(process.env.SEUIL_LGV_KMH) || 250;
+const SEUIL_CLASSIQUE_KMH = Number(process.env.SEUIL_CLASSIQUE_KMH) || 200;
+const LGV_JEU = (() => { try { return require("../data/lignes-lgv.json").paires; } catch { return {}; } })();
+function modeTroncon(p1, p2, t1, t2, c1, c2) {
+  if (t1 == null || t2 == null || t2 <= t1) return "";
+  const h = (t2 - t1) / 60;
+  const e = c1 && c2 ? LGV_JEU[[c1, c2].sort().join("|")] : null;
+  if (e) return !e.classique || e.classique / h > SEUIL_CLASSIQUE_KMH ? "g" : "";
+  if (!p1 || !p2) return "";
+  const d = rails.km(p1[0], p1[1], p2[0], p2[1]);
+  if (!(d >= 60 && d / h >= SEUIL_LGV_KMH)) return "";
+  const c = rails.chemin(p1, p2, { grandeVitesse: true });
+  return c && c.partLgv >= 0.3 ? "g" : "";
+}
+const suffixe = (mode) => (mode === "g" ? "|g" : "");
+
+/* Régions pour limiter une carte : rectangle [lat min, lat max, lon min, lon max] (approximatif : les rectangles de régions voisines se
+   recouvrent un peu). Les gares du rectangle sont affichées, ainsi que les liaisons qui y entrent ou en sortent (coupées au cadre). */
+const REGIONS = {
+  "ile-de-france": { nom: "Île-de-France", b: [48.1, 49.25, 1.4, 3.6] },
+  "hauts-de-france": { nom: "Hauts-de-France", b: [48.8, 51.1, 1.4, 4.3] },
+  normandie: { nom: "Normandie", b: [48.1, 50.1, -1.95, 1.8] },
+  bretagne: { nom: "Bretagne", b: [47.25, 48.9, -5.2, -1.0] },
+  "pays-de-la-loire": { nom: "Pays de la Loire", b: [46.25, 48.6, -2.6, 0.95] },
+  "centre-val-de-loire": { nom: "Centre-Val de Loire", b: [46.35, 48.95, 0.05, 3.15] },
+  "grand-est": { nom: "Grand Est", b: [47.4, 50.2, 3.4, 8.25] },
+  "bourgogne-franche-comte": { nom: "Bourgogne-Franche-Comté", b: [46.15, 48.4, 2.8, 7.2] },
+  "nouvelle-aquitaine": { nom: "Nouvelle-Aquitaine", b: [42.75, 47.2, -1.8, 2.6] },
+  occitanie: { nom: "Occitanie", b: [42.3, 45.05, -0.35, 4.85] },
+  "auvergne-rhone-alpes": { nom: "Auvergne-Rhône-Alpes", b: [44.1, 46.8, 2.05, 7.2] },
+  paca: { nom: "Provence-Alpes-Côte d'Azur", b: [43.0, 45.15, 4.2, 7.75] },
+  corse: { nom: "Corse", b: [41.3, 43.05, 8.5, 9.6] },
+  belgique: { nom: "Belgique", b: [49.45, 51.55, 2.5, 6.45] },
+  "pays-bas": { nom: "Pays-Bas", b: [50.7, 53.6, 3.3, 7.25] },
+  luxembourg: { nom: "Luxembourg", b: [49.4, 50.2, 5.7, 6.55] },
+  allemagne: { nom: "Allemagne", b: [47.2, 55.1, 5.8, 15.1] },
+  suisse: { nom: "Suisse", b: [45.8, 47.85, 5.9, 10.55] },
+  autriche: { nom: "Autriche", b: [46.3, 49.1, 9.5, 17.2] },
+  italie: { nom: "Italie du Nord", b: [43.7, 46.7, 6.5, 13.0] },
+  espagne: { nom: "Espagne", b: [40.5, 43.5, -2.0, 3.4] },
+  "royaume-uni": { nom: "Royaume-Uni", b: [49.8, 55.9, -6.4, 1.8] },
+};
+const dans = (b, p) => p[0] >= b[0] && p[0] <= b[1] && p[1] >= b[2] && p[1] <= b[3];
 
 /* Réseau : arêtes (paire de gares, par compagnie) et gares (nombre de circulations). */
-function reseau(d, { compagnie = null } = {}) {
+function reseau(d, { compagnie = null, region = null, zone = null } = {}) {
   const aretes = new Map();
   const gares = new Map();
   let sansPosition = new Set();
@@ -23,88 +74,291 @@ function reseau(d, { compagnie = null } = {}) {
       const deja = gares.get(a.cle);
       const p = deja ? deja.p : coordonnees(a.gare, prec ? prec.p : sure);
       if (!p) { sansPosition.add(a.gare); prec = null; continue; } /* pas de trait à travers une gare inconnue */
-      const g = gares.get(a.cle) || { nom: a.gare, p, n: 0, cies: new Set() };
+      const g = gares.get(a.cle) || { nom: a.gare, p, n: 0, cies: new Set(), cle: a.cle };
       g.n++; g.cies.add(c.compagnie.id); gares.set(a.cle, g);
       if (prec && prec.cle !== a.cle) {
+        const mode = modeTroncon(prec.p, p, prec.t, a.arr ?? a.dep, prec.cle, a.cle);
         const [x, y] = prec.cle < a.cle ? [prec, { cle: a.cle, p }] : [{ cle: a.cle, p }, prec];
-        const key = x.cle + "|" + y.cle + "|" + c.compagnie.id;
-        if (!aretes.has(key)) aretes.set(key, { a: x.p, b: y.p, cie: c.compagnie, n: 0 });
+        const key = x.cle + "|" + y.cle + "|" + c.compagnie.id + "|" + mode;
+        if (!aretes.has(key)) aretes.set(key, { a: x.p, b: y.p, cie: c.compagnie, n: 0, mode });
         aretes.get(key).n++;
       }
-      prec = { cle: a.cle, p };
+      prec = { cle: a.cle, p, t: a.dep ?? a.arr };
     }
   }
-  return { aretes: [...aretes.values()], gares, sansPosition: [...sansPosition] };
+  let liste = [...aretes.values()];
+  const R = zone || (region && REGIONS[region]);
+  if (R) {
+    liste = liste.filter((a) => dans(R.b, a.a) || dans(R.b, a.b));
+    for (const [k, g] of gares) if (!dans(R.b, g.p)) gares.delete(k);
+  }
+  return { aretes: liste, gares, sansPosition: [...sansPosition], chemins: cheminsReseau(liste), cadre: R ? R.b : null, region: R ? R.nom : null };
+}
+
+/* Un train « direct » (sans arrêt dans l'API) relie deux gares éloignées : le trait droit traverserait la carte
+   en ignorant le réseau. On le fait suivre les liaisons connues quand elles offrent un détour raisonnable
+   (≤ 1,2 × la distance à vol d'oiseau), comme le ferait la voie ferrée. Clé « a|b » (points « lat,lon »). */
+const rails = require("./rails");
+const cleP = (p) => p.join(",");
+
+/* Tracé de chaque liaison : le long des vraies voies (data/rails.json) quand c'est possible, sinon, pour les
+   longues liaisons, le long des liaisons connues (tracerChemins), sinon en ligne droite. */
+function cheminsReseau(aretes) {
+  const out = tracerChemins(aretes);
+  if (!rails.disponible()) return out;
+  for (const e of aretes) {
+    const u = cleP(e.a), v = cleP(e.b), sf = suffixe(e.mode);
+    if (out.has(u + "|" + v + sf) && out.get(u + "|" + v + sf).__rails) continue;
+    const c = rails.chemin(e.a, e.b, { grandeVitesse: e.mode === "g" });
+    if (!c) continue;
+    c.__rails = true;
+    out.set(u + "|" + v + sf, c);
+    out.set(v + "|" + u + sf, Object.assign([...c].reverse(), { __rails: true }));
+  }
+  return out;
+}
+const km = (a, b) => Math.hypot((a[0] - b[0]) * 111, (a[1] - b[1]) * 111 * Math.cos((((a[0] + b[0]) / 2) * Math.PI) / 180));
+function tracerChemins(aretes, { mini = 40, tolerance = 1.2 } = {}) {
+  const adj = new Map(), pts = new Map();
+  const ajouter = (u, v, w) => { if (!adj.has(u)) adj.set(u, []); adj.get(u).push([v, w]); };
+  const uniques = new Map();
+  for (const e of aretes) {
+    const u = cleP(e.a), v = cleP(e.b);
+    if (u === v) continue;
+    pts.set(u, e.a); pts.set(v, e.b);
+    const k = u < v ? u + "|" + v : v + "|" + u;
+    if (!uniques.has(k)) uniques.set(k, [u, v]);
+  }
+  for (const [u, v] of uniques.values()) { const w = km(pts.get(u), pts.get(v)); ajouter(u, v, w); ajouter(v, u, w); }
+  const out = new Map();
+  for (const [u, v] of uniques.values()) {
+    const D = km(pts.get(u), pts.get(v));
+    if (D < mini) continue;
+    /* Dijkstra de u à v sans l'arête u–v, abandonné au-delà de tolerance × D */
+    const dist = new Map([[u, 0]]), prec = new Map(), fait = new Set();
+    for (;;) {
+      let cur = null, cd = Infinity;
+      for (const [n, dd] of dist) if (!fait.has(n) && dd < cd) { cur = n; cd = dd; }
+      if (cur == null || cd > D * tolerance || cur === v) break;
+      fait.add(cur);
+      for (const [n, w] of adj.get(cur) || []) {
+        if ((cur === u && n === v) || (cur === v && n === u)) continue;
+        const nd = cd + w;
+        if (nd < (dist.has(n) ? dist.get(n) : Infinity)) { dist.set(n, nd); prec.set(n, cur); }
+      }
+    }
+    if (!dist.has(v) || dist.get(v) > D * tolerance || !prec.has(v)) continue;
+    const chemin = [];
+    for (let n = v; n != null; n = prec.get(n)) chemin.unshift(pts.get(n));
+    out.set(u + "|" + v, chemin);
+    out.set(v + "|" + u, [...chemin].reverse());
+  }
+  return out;
 }
 
 /* Projection équirectangulaire ajustée au cadre. */
-function projection(points, haut) {
+function projection(points, haut, cadre = null, bas = 0, W = 1100) {
   const pad = 70;
   let [la0, la1, lo0, lo1] = [90, -90, 180, -180];
   for (const [la, lo] of points) { la0 = Math.min(la0, la); la1 = Math.max(la1, la); lo0 = Math.min(lo0, lo); lo1 = Math.max(lo1, lo); }
   if (!points.length) [la0, la1, lo0, lo1] = [41, 51.5, -5, 9.5];
-  const marge = 0.8;
+  const marge = cadre ? 0.05 : 0.8;
+  if (cadre) {
+    /* région : on se resserre sur les gares affichées (sans sortir du cadre de la région) */
+    if (points.length) {
+      const m = 0.35, [c0, c1, d0, d1] = cadre;
+      [la0, la1, lo0, lo1] = [Math.max(c0, la0 - m), Math.min(c1, la1 + m), Math.max(d0, lo0 - m), Math.min(d1, lo1 + m)];
+    } else [la0, la1, lo0, lo1] = cadre;
+  }
   la0 -= marge; la1 += marge; lo0 -= marge; lo1 += marge;
   const k = Math.cos((((la0 + la1) / 2) * Math.PI) / 180);
   const larg = (lo1 - lo0) * k, hauteur = la1 - la0;
-  const H = Math.round(Math.min(950, Math.max(520, ((W - 2 * pad) * hauteur) / larg + 2 * pad + (haut || 0))));
-  const echelle = Math.min((W - 2 * pad) / larg, (H - 2 * pad - (haut || 0)) / hauteur);
-  const ox = (W - larg * echelle) / 2, oy = pad + (haut || 0) + (H - 2 * pad - (haut || 0) - hauteur * echelle) / 2;
+  const H = Math.round(Math.min(Math.round((950 * W) / 1100), Math.max(520, ((W - 2 * pad) * hauteur) / larg + 2 * pad + (haut || 0) + bas)));
+  const echelle = Math.min((W - 2 * pad) / larg, (H - 2 * pad - (haut || 0) - bas) / hauteur);
+  /* carte plus haute que large : on resserre le canevas sur le réseau (de la place reste pour les noms) au lieu de laisser des marges vides */
+  const Wn = echelle < (W - 2 * pad) / larg ? Math.max(760, Math.min(W, Math.round(larg * echelle + 2 * pad + 240))) : W;
+  const ox = (Wn - larg * echelle) / 2, oy = pad + (haut || 0) + (H - 2 * pad - (haut || 0) - bas - hauteur * echelle) / 2;
   const f = ([la, lo]) => [ox + (lo - lo0) * k * echelle, oy + (la1 - la) * echelle];
-  return { f, H, bornes: [la0, la1, lo0, lo1] };
+  return { f, H, W: Wn, bornes: [la0, la1, lo0, lo1] };
 }
 
-function svg({ titre, sous, r, trains = [], legende, tamise = false }) {
+/* Simplification (Douglas-Peucker) puis tracé arrondi : les tracés issus des voies ont des petits crans qui, une fois
+   décalés, donnaient des lignes en dents de scie (surtout les LGV, tracées en tireté). */
+function simplifier(pts, eps) {
+  if (pts.length < 3) return pts;
+  const garde = new Uint8Array(pts.length);
+  garde[0] = garde[pts.length - 1] = 1;
+  const pile = [[0, pts.length - 1]];
+  while (pile.length) {
+    const [a, b] = pile.pop();
+    let dmax = 0, im = -1;
+    const [ax, ay] = pts[a], [bx, by] = pts[b];
+    const dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy;
+    for (let i = a + 1; i < b; i++) {
+      const [px, py] = pts[i];
+      const t = L ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / L)) : 0;
+      const d = Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+      if (d > dmax) { dmax = d; im = i; }
+    }
+    if (dmax > eps && im > 0) { garde[im] = 1; pile.push([a, im], [im, b]); }
+  }
+  return pts.filter((_, i) => garde[i]);
+}
+/* courbe quadratique passant par le milieu de chaque segment, les sommets servant de points de contrôle */
+function courbe(pts) {
+  const f = (n) => n.toFixed(1);
+  if (pts.length < 3) return pts.map(([x, y], j) => (j ? "L" : "M") + f(x) + " " + f(y)).join("");
+  let d = "M" + f(pts[0][0]) + " " + f(pts[0][1]);
+  for (let i = 1; i < pts.length - 1; i++) {
+    const mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2;
+    d += (i === 1 ? "L" + f((pts[0][0] + pts[1][0]) / 2) + " " + f((pts[0][1] + pts[1][1]) / 2) : "") + "Q" + f(pts[i][0]) + " " + f(pts[i][1]) + " " + f(mx) + " " + f(my);
+  }
+  const l = pts[pts.length - 1];
+  return d + "L" + f(l[0]) + " " + f(l[1]);
+}
+
+/* supprime les « crochets » : le tracé qui va au bout d'une voie sans issue et revient sur ses pas */
+function sansRebroussement(pp) {
+  const out = [];
+  for (const p of pp) {
+    if (out.length >= 2 && Math.hypot(out[out.length - 2][0] - p[0], out[out.length - 2][1] - p[1]) < 2) out.pop();
+    else out.push(p);
+  }
+  return out.length >= 2 ? out : pp;
+}
+
+function svg({ titre, sous, r, trains = [], legende, tamise = false, sortie = null, largeur = 0 }) {
   const pts = [...r.gares.values()].map((g) => g.p);
-  const { f, H, bornes } = projection(pts, 0);
+  const Wmax = largeur || largeurCarte(r.gares.size);
+  const nLeg = legende.length + (r.aretes.some((a) => a.mode === "g") ? 1 : 0);
+  const { f, H, W, bornes } = projection(pts, 0, r.cadre, Math.max(0, nLeg * 24 - 30), Wmax);
   const [la0, la1, lo0, lo1] = bornes;
   const fond = pointsFond()
     .filter(([la, lo]) => la >= la0 && la <= la1 && lo >= lo0 && lo <= lo1)
     .map((p) => f(p))
     .map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.4"/>`)
     .join("");
-  /* décalage parallèle quand plusieurs compagnies partagent une arête */
-  const parPaire = new Map();
-  for (const a of r.aretes) {
-    const k = [a.a, a.b].map((p) => p.join(",")).join("|");
-    if (!parPaire.has(k)) parPaire.set(k, []);
-    parPaire.get(k).push(a);
-  }
+  /* Décalage parallèle : sur chaque petit tronçon de voie, les compagnies qui le partagent sont dessinées côte à côte
+     (et plus les unes sur les autres). Le décalage est calculé tronçon par tronçon, dans une direction canonique,
+     puis lissé aux sommets : deux lignes qui ne se partagent qu'une partie du trajet ne se superposent que là où elles roulent ensemble. */
+  const q = ([x, y]) => Math.round(x) + "," + Math.round(y);
+  const cleSeg = (p1, p2) => { const k1 = q(p1), k2 = q(p2); return k1 < k2 ? k1 + "|" + k2 : k2 + "|" + k1; };
+  const traces = r.aretes.map((a) => {
+    const chemin = r.chemins.get(cleP(a.a) + "|" + cleP(a.b) + suffixe(a.mode)) || r.chemins.get(cleP(a.a) + "|" + cleP(a.b)) || [a.a, a.b];
+    return { a, pp: sansRebroussement(chemin.map((p) => f(p))) };
+  });
+  const usagers = new Map(); /* tronçon → compagnies qui l'empruntent */
+  const nomsCie = [...new Set(r.aretes.map((a) => a.cie.nom))].sort();
+  for (const t of traces)
+    for (let j = 1; j < t.pp.length; j++) {
+      const k = cleSeg(t.pp[j - 1], t.pp[j]);
+      if (!usagers.has(k)) usagers.set(k, new Set());
+      usagers.get(k).add(t.a.cie.nom);
+    }
+  const PAS = 4.2;
+  /* Orientation de référence de chaque tronçon (la même pour toutes les compagnies qui le partagent) : fixée par le premier tracé
+     qui l'emprunte, puis prolongée sans à-coup le long de chaque tracé (une orientation « canonique » recalculée tronçon par tronçon
+     changeait de signe d'un tronçon à l'autre et renvoyait la ligne de l'autre côté : les zigzags). */
+  const orient = new Map();
+  const R_LISSAGE = 45; /* px : le décalage est moyenné sur cette distance pour que les changements de nombre de lignes soient progressifs */
   let lignes = "";
-  for (const liste of parPaire.values())
-    liste.forEach((a, i) => {
-      const [x1, y1] = f(a.a), [x2, y2] = f(a.b);
-      const dx = x2 - x1, dy = y2 - y1, l = Math.hypot(dx, dy) || 1;
-      const o = (i - (liste.length - 1) / 2) * 4;
-      const nx = (-dy / l) * o, ny = (dx / l) * o;
-      lignes += `<line x1="${(x1 + nx).toFixed(1)}" y1="${(y1 + ny).toFixed(1)}" x2="${(x2 + nx).toFixed(1)}" y2="${(y2 + ny).toFixed(1)}" stroke="${esc(a.cie.couleur)}" stroke-width="${Math.min(5, 2 + Math.log2(1 + a.n) * 0.5)}" stroke-linecap="round" opacity="${tamise ? 0.28 : 0.9}"/>`;
+  for (const { a, pp } of traces) {
+    const n = pp.length;
+    const vec = [], lon = [], mil = [];
+    let s = 1, cumul = 0;
+    for (let j = 1; j < n; j++) {
+      const [x1, y1] = pp[j - 1], [x2, y2] = pp[j];
+      const dx = x2 - x1, dy = y2 - y1, l = Math.hypot(dx, dy);
+      const k = cleSeg(pp[j - 1], pp[j]);
+      const u = [...usagers.get(k)].sort((x, y) => nomsCie.indexOf(x) - nomsCie.indexOf(y));
+      let off = [0, 0];
+      if (l > 0.01) {
+        const ux = dx / l, uy = dy / l;
+        if (orient.has(k)) { const o = orient.get(k); s = ux * o[0] + uy * o[1] >= 0 ? 1 : -1; }
+        else orient.set(k, [ux * s, uy * s]);
+        if (u.length > 1) {
+          const o = (u.indexOf(a.cie.nom) - (u.length - 1) / 2) * PAS;
+          const ref = orient.get(k);
+          off = [-ref[1] * o, ref[0] * o];
+        }
+      }
+      vec.push(off); lon.push(l); mil.push(cumul + l / 2); cumul += l;
+    }
+    /* position curviligne de chaque sommet, puis moyenne pondérée des décalages voisins */
+    const sv = [0];
+    for (let j = 0; j < lon.length; j++) sv.push(sv[j] + lon[j]);
+    const decale = pp.map(([x, y], j) => {
+      let sx = 0, sy = 0, sw = 0;
+      for (let k = 0; k < vec.length; k++) {
+        const dd = Math.abs(mil[k] - sv[j]);
+        if (dd >= R_LISSAGE) { if (mil[k] > sv[j]) break; continue; }
+        const w = (1 - dd / R_LISSAGE) * (lon[k] + 0.5);
+        sx += vec[k][0] * w; sy += vec[k][1] * w; sw += w;
+      }
+      return sw ? [x + sx / sw, y + sy / sw] : [x, y];
     });
+    const d = courbe(simplifier(decale, a.mode === "g" ? 4 : 2));
+    lignes += `<path d="${d}" fill="none" stroke="${esc(a.cie.couleur)}" stroke-width="${Math.min(4, 1.8 + Math.log2(1 + a.n) * 0.4)}" stroke-linecap="round" stroke-linejoin="round"${a.mode === "g" ? ' stroke-dasharray="14 7"' : ""} opacity="${tamise ? 0.28 : 0.9}"/>`;
+  }
   /* gares, étiquettes des principales sans chevauchement */
   const gs = [...r.gares.values()].sort((a, b) => b.n - a.n);
-  const posees = [];
+  const nommees = new Set();
+  const boites = []; /* étiquettes déjà posées : [x0, y0, x1, y1] */
   let points = "", etiquettes = "";
+  const libre = (b) => !boites.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
+  const cadreCarte = (b) => b[0] >= 8 && b[2] <= W - 8 && b[1] >= 74;
   for (const g of gs) {
     const [x, y] = f(g.p);
-    const rayon = Math.min(7, 2.5 + Math.sqrt(g.n) * 0.6);
+    const rayon = Math.min(8, 3 + Math.sqrt(g.n) * 0.65);
     points += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rayon.toFixed(1)}" fill="${tamise ? "#3a404a" : "#14171c"}" stroke="${tamise ? "#5d636d" : "#E9E6E1"}" stroke-width="1.6"/>`;
-    if (posees.length < 28 && !posees.some(([px, py]) => Math.hypot(px - x, py - y) < 46)) {
-      posees.push([x, y]);
-      const droite = x < W - 190;
-      etiquettes += `<text x="${(x + (droite ? 10 : -10)).toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="${droite ? "start" : "end"}">${esc(g.nom)}</text>`;
+    if (boites.length >= 400) continue;
+    const l = g.nom.length * 7.6 + 6, h = 17;
+    /* à droite, sinon à gauche, sinon au-dessus ou au-dessous de la gare */
+    const essais = [
+      [x + rayon + 3, y - h / 2 - 1, "start", x + rayon + 5], [x - rayon - 3 - l, y - h / 2 - 1, "end", x - rayon - 5],
+      [x - l / 2, y - rayon - h - 2, "middle", x], [x - l / 2, y + rayon + 3, "middle", x],
+      /* gares quasi superposées (plusieurs gares d'une même ville) : on empile les noms */
+      [x + rayon + 3, y - h / 2 - 1 + h, "start", x + rayon + 5], [x + rayon + 3, y - h / 2 - 1 - h, "start", x + rayon + 5],
+      [x - rayon - 3 - l, y - h / 2 - 1 + h, "end", x - rayon - 5], [x - rayon - 3 - l, y - h / 2 - 1 - h, "end", x - rayon - 5],
+      [x + rayon + 3, y - h / 2 - 1 + 2 * h, "start", x + rayon + 5], [x + rayon + 3, y - h / 2 - 1 - 2 * h, "start", x + rayon + 5],
+    ];
+    for (const [bx, by, ancre, tx] of essais) {
+      const b = [bx, by, bx + l, by + h];
+      if (!cadreCarte(b) || !libre(b)) continue;
+      boites.push(b);
+      nommees.add(g.cle);
+      etiquettes += `<text x="${tx.toFixed(1)}" y="${(by + h - 4).toFixed(1)}" text-anchor="${ancre}">${esc(g.nom)}</text>`;
+      break;
     }
   }
+  if (sortie) sortie.nommees = nommees;
   /* trains en ligne : les retardataires d'abord, étiquettes sans chevauchement (avec celles des gares) */
   let marqueurs = "";
   const petit = trains.length > 40;
   const placerTrain = (t) => {
-    const pa = coordonnees(t.precedent.gare, coordonnees(t.suivant.gare)), ps = coordonnees(t.suivant.gare, pa);
+    const gp = (a, autre) => (r.gares.get(a.cle) || {}).p || coordonnees(a.gare, autre);
+    const pa = gp(t.precedent, null), ps = gp(t.suivant, pa);
     const base = pa || ps, cible = ps || pa;
     if (!base) return;
-    const [x1, y1] = f(base), [x2, y2] = f(cible);
-    return [x1 + (x2 - x1) * t.avance, y1 + (y2 - y1) * t.avance];
+    const sf = suffixe(modeTroncon(pa, ps, t.precedent.d, t.suivant.a, t.precedent.cle, t.suivant.cle));
+    const chemin = (pa && ps && (r.chemins.get(cleP(pa) + "|" + cleP(ps) + sf) || r.chemins.get(cleP(pa) + "|" + cleP(ps)))) || [base, cible];
+    const pp = chemin.map((p) => f(p));
+    const long = [];
+    let total = 0;
+    for (let i = 1; i < pp.length; i++) { total += Math.hypot(pp[i][0] - pp[i - 1][0], pp[i][1] - pp[i - 1][1]); long.push(total); }
+    let reste = total * Math.min(1, Math.max(0, t.avance || 0));
+    for (let i = 1; i < pp.length; i++) {
+      const seg = long[i - 1] - (long[i - 2] || 0);
+      if (reste <= seg || i === pp.length - 1) {
+        const k = seg ? Math.min(1, reste / seg) : 0;
+        return [pp[i - 1][0] + (pp[i][0] - pp[i - 1][0]) * k, pp[i - 1][1] + (pp[i][1] - pp[i - 1][1]) * k];
+      }
+      reste -= seg;
+    }
+    return pp[0];
   };
   const ordre = [...trains].sort((a, b) => (b.circ.retard > 0) - (a.circ.retard > 0) || (b.circ.retard || 0) - (a.circ.retard || 0));
-  const etiq = [...posees];
+  const etiq = boites.map((b) => [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]);
   const rayon = petit ? 5 : 8;
   /* cercles d'abord, étiquettes ensuite pour qu'elles restent lisibles par-dessus */
   let cercles = "", textes = "";
@@ -119,48 +373,126 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false }) {
       textes += `<text x="${(x + rayon + 4).toFixed(1)}" y="${(y - rayon).toFixed(1)}">${esc(t.circ.numero)}${retard ? " +" + t.circ.retard : ""}</text>`;
     }
   }
-  marqueurs = cercles + `<g fill="#F2B544" font-size="11" font-weight="800" stroke="#14171c" stroke-width="3" paint-order="stroke">${textes}</g>`;
+  marqueurs = cercles + `<g fill="#F2B544" font-size="13" font-weight="800" stroke="#14171c" stroke-width="3.4" paint-order="stroke">${textes}</g>`;
+  if (r.aretes.some((a) => a.mode === "g")) legende = legende.concat([{ couleur: "#8A8F98", texte: "tireté : ligne à grande vitesse (LGV)" }]);
   const lg = legende
-    .map((l, i) => `<g transform="translate(36,${H - 30 - (legende.length - 1 - i) * 22})"><rect width="22" height="8" rx="4" fill="${esc(l.couleur)}" y="-8"/><text x="32" y="0">${esc(l.texte)}</text></g>`)
+    .map((l, i) => `<g transform="translate(36,${H - 30 - (legende.length - 1 - i) * 24})"><rect width="22" height="8" rx="4" fill="${esc(l.couleur)}" y="-8"/><text x="32" y="0">${esc(l.texte)}</text></g>`)
     .join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Helvetica Neue,Arial,sans-serif">
 <rect width="${W}" height="${H}" fill="#14171c"/><g fill="#323843">${fond}</g>
-${lignes}${points}
-<g fill="#E9E6E1" font-size="12" font-weight="600" stroke="#14171c" stroke-width="3" paint-order="stroke">${etiquettes}</g>
-<g>${marqueurs}</g>
+<clipPath id="carte"><rect y="67" width="${W}" height="${H - 67}"/></clipPath>
+<g clip-path="url(#carte)">${lignes}${points}
+<g fill="#E9E6E1" font-size="14.5" font-weight="600" stroke="#14171c" stroke-width="3.6" paint-order="stroke">${etiquettes}</g>
+<g>${marqueurs}</g></g>
 <rect width="${W}" height="64" fill="#1E2229"/><rect y="64" width="${W}" height="3" fill="#C8461C"/>
 <text x="36" y="40" fill="#E9E6E1" font-size="26" font-weight="800" letter-spacing="1.5">${esc(titre.toUpperCase())}</text>
 <text x="${W - 36}" y="40" fill="#8A8F98" font-size="15" text-anchor="end">${esc(sous)}</text>
-<g fill="#E9E6E1" font-size="13" font-weight="600" stroke="#14171c" stroke-width="3" paint-order="stroke">${lg}</g>
+<g fill="#E9E6E1" font-size="15" font-weight="600" stroke="#14171c" stroke-width="3.4" paint-order="stroke">${lg}</g>
 </svg>`;
 }
 
-async function png(s) {
-  const h = +/height="(\d+)"/.exec(s)[1];
-  return capture({ html: `<!doctype html><body style="margin:0;background:#14171c">${s}</body>`, width: W, height: h });
+async function png(s, { max = 9 * 1024 * 1024 } = {}) {
+  const h = +/height="(\d+)"/.exec(s)[1], w = +/width="(\d+)"/.exec(s)[1];
+  const html = `<!doctype html><body style="margin:0;background:#14171c">${s}</body>`;
+  let echelle = +process.env.CARTE_ECHELLE || Math.min(3, Math.round((4200 / w) * 10) / 10);
+  let buf = await capture({ html, width: w, height: h, echelle });
+  /* Discord refuse les fichiers trop lourds : on retombe sur une définition plus petite */
+  while (buf.length > max && echelle > 1) { echelle = Math.max(1, echelle - 0.5); buf = await capture({ html, width: w, height: h, echelle }); }
+  return buf;
 }
 
 function legendeCies(d, compagnie, compte) {
   return d.compagnies.filter((c) => !compagnie || c.id === compagnie).map((c) => ({ couleur: c.couleur, texte: `${c.nom}${compte && compte[c.id] != null ? " · " + compte[c.id] : ""}` }));
 }
 
-async function rendreReseau(d, { compagnie = null, now } = {}) {
-  const r = reseau(d, { compagnie });
-  const parCie = {};
-  for (const a of r.aretes) parCie[a.cie.id] = (parCie[a.cie.id] || 0) + 1;
-  const s = svg({
-    titre: "Réseau des compagnies",
-    sous: `${r.gares.size} gares · ${r.aretes.length} liaisons · ${hhmm(now)}`,
-    r,
-    legende: legendeCies(d, compagnie, Object.fromEntries(d.compagnies.map((c) => [c.id, d.circulations.filter((x) => x.compagnie.id === c.id).length + " trains"]).map(([k, v]) => [k, v]))).map((l) => l),
-  });
-  return { png: await png(s), gares: r.gares.size, liaisons: r.aretes.length, sansPosition: r.sansPosition };
+/* Sous-réseau limité à un cadre [lat0, lat1, lon0, lon1] (mêmes tracés, calculés une seule fois) */
+function restreindre(r, b, nom) {
+  const gares = new Map([...r.gares].filter(([, g]) => dans(b, g.p)));
+  return { ...r, aretes: r.aretes.filter((a) => dans(b, a.a) || dans(b, a.b)), gares, cadre: b, region: nom };
 }
 
-async function rendreEnLigne(d, trains, { compagnie = null, now } = {}) {
-  const r = reseau(d, { compagnie });
+/* Vues détaillées : la vue d'ensemble ne peut nommer qu'une partie des gares ; on ajoute des cadres sur les zones où des gares
+   restent sans nom, jusqu'à ce que chacune soit nommée sur au moins une image (au plus `max` vues). */
+function zonesDetail(r, titre, nommees, rendu, max = 9) {
+  const toutes = [...r.gares.values()];
+  const vues = [];
+  let sans = toutes.filter((g) => !nommees.has(g.cle));
+  const impossibles = new Set();
+  if (!toutes.length) return { vues, impossibles: [] };
+  let [la0, la1, lo0, lo1] = [90, -90, 180, -180];
+  for (const g of toutes) { la0 = Math.min(la0, g.p[0]); la1 = Math.max(la1, g.p[0]); lo0 = Math.min(lo0, g.p[1]); lo1 = Math.max(lo1, g.p[1]); }
+  while (sans.length && vues.length < max) {
+    let retenu = null;
+    for (const frac of [0.36, 0.24, 0.15, 0.09]) {
+      const dla = Math.max(0.35, (la1 - la0) * frac), dlo = Math.max(0.5, (lo1 - lo0) * frac);
+      let meilleur = null;
+      for (let a = la0 - dla / 2; a <= la1; a += dla / 2)
+        for (let o = lo0 - dlo / 2; o <= lo1; o += dlo / 2) {
+          const b = [a, a + dla, o, o + dlo];
+          const n = sans.filter((g) => dans(b, g.p)).length;
+          if (n && (!meilleur || n > meilleur.n)) meilleur = { b, n };
+        }
+      if (!meilleur) break;
+      const sortie = {};
+      const sr = restreindre(r, meilleur.b, null);
+      rendu(sr, sortie, "dry");
+      const nouvelles = sans.filter((g) => dans(meilleur.b, g.p) && sortie.nommees.has(g.cle));
+      if (nouvelles.length && (nouvelles.length >= meilleur.n * 0.8 || frac === 0.09)) { retenu = { b: meilleur.b, nouvelles }; break; }
+      if (nouvelles.length && !retenu) retenu = { b: meilleur.b, nouvelles };
+    }
+    if (!retenu) { for (const g of sans) impossibles.add(g.cle); break; }
+    const dedans = sans.filter((g) => dans(retenu.b, g.p)).sort((x, y) => y.n - x.n);
+    vues.push({ b: retenu.b, ville: dedans[0] ? dedans[0].nom : "", nouvelles: retenu.nouvelles.length });
+    for (const g of retenu.nouvelles) nommees.add(g.cle);
+    sans = sans.filter((g) => !nommees.has(g.cle));
+  }
+  for (const g of sans) impossibles.add(g.cle);
+  return { vues, impossibles: [...impossibles] };
+}
+
+async function rendreReseau(d, { compagnie = null, region = null, now, details = true } = {}) {
+  const r = reseau(d, { compagnie, region });
+  const legende = () => legendeCies(d, compagnie, Object.fromEntries(d.compagnies.map((c) => [c.id, d.circulations.filter((x) => x.compagnie.id === c.id).length + " trains"])));
+  const titre = "Réseau des compagnies" + (r.region ? " · " + r.region : "");
+  /* une seule grande carte : on agrandit le canevas jusqu'à ce que toutes les gares soient nommées (les polices gardent leur taille) */
+  const base = largeurCarte(r.gares.size);
+  let sortie, s;
+  for (const w of [...new Set([base, 2400, 3000, 3600])].filter((w) => w >= base)) {
+    sortie = {};
+    s = svg({ titre, sous: `${r.gares.size} gares · ${r.aretes.length} liaisons · ${hhmm(now)}`, r, legende: legende(), sortie, largeur: w });
+    if (sortie.nommees.size >= r.gares.size) break;
+  }
+  const out = { png: null, details: [], vueEnsemble: sortie.nommees.size, gares: r.gares.size, liaisons: r.aretes.length, sansPosition: r.sansPosition, nommees: 0, sansNom: [] };
+  const nommees = new Set(sortie.nommees);
+  const svgDetail = (sr, so, t) => svg({ titre: titre + (t === "dry" ? "" : " · vue " + t), sous: `${sr.gares.size} gares · ${hhmm(now)}`, r: sr, legende: legende(), sortie: so });
+  let plan = { vues: [], impossibles: [] };
+  if (details && r.gares.size > 0) plan = zonesDetail(r, titre, nommees, svgDetail);
+  out.nommees = nommees.size;
+  out.sansNom = plan.impossibles.map((k) => (r.gares.get(k) || {}).nom).filter(Boolean);
+  out.png = await png(s);
+  let total = out.png.length;
+  for (let k = 0; k < plan.vues.length; k++) {
+    const v = plan.vues[k];
+    const sr = restreindre(r, v.b, null);
+    const buf = await png(svgDetail(sr, {}, `${k + 1}/${plan.vues.length}`), { max: Math.max(1, 9.5 * 1024 * 1024 - total) });
+    total += buf.length;
+    out.details.push({ png: buf, ville: v.ville, nouvelles: v.nouvelles });
+  }
+  return out;
+}
+
+/* Trains dont la gare précédente ou suivante est dans la région (tous si pas de région) */
+function trainsDeRegion(trains, region) {
+  const R = region && REGIONS[region];
+  if (!R) return trains;
+  return trains.filter((t) => [t.precedent, t.suivant].some((a) => { const p = coordonnees(a.gare, null); return p && dans(R.b, p); }));
+}
+
+async function rendreEnLigne(d, trains, { compagnie = null, region = null, now } = {}) {
+  const r = reseau(d, { compagnie, region });
+  trains = trainsDeRegion(trains, region);
   const s = svg({
-    titre: "Trains en ligne",
+    titre: "Trains en ligne" + (r.region ? " · " + r.region : ""),
     sous: `${trains.length} train${trains.length > 1 ? "s" : ""} · ${hhmm(now)}`,
     r,
     trains,
@@ -170,4 +502,24 @@ async function rendreEnLigne(d, trains, { compagnie = null, now } = {}) {
   return { png: await png(s), sansPosition: r.sansPosition };
 }
 
-module.exports = { reseau, rendreReseau, rendreEnLigne, projection };
+/* Parcours d'un train : distance le long des voies, avec les tronçons LGV repérés, et la distance qu'ils auraient
+   par la ligne classique → { km, kmClassique, lgv } ou null si une gare est inconnue. */
+function parcours(c) {
+  let km = 0, kmClassique = 0, lgv = false, prec = null;
+  for (const a of c.arrets) {
+    const p = coordonnees(a.gare, prec ? prec.p : null);
+    if (!p) return null;
+    if (prec && prec.cle !== a.cle) {
+      const mode = modeTroncon(prec.p, p, prec.t, a.arr ?? a.dep, prec.cle, a.cle);
+      const droit = rails.km(prec.p[0], prec.p[1], p[0], p[1]);
+      const long = (m) => { const ch = rails.chemin(prec.p, p, { grandeVitesse: m === "g" }); return ch ? rails.longueur(ch) : droit * 1.15; };
+      const l = long(mode);
+      km += l;
+      if (mode === "g") { lgv = true; kmClassique += long(""); } else kmClassique += l;
+    }
+    prec = { cle: a.cle, p, t: a.dep ?? a.arr };
+  }
+  return km ? { km: Math.round(km), kmClassique: Math.round(kmClassique), lgv } : null;
+}
+
+module.exports = { REGIONS, trainsDeRegion, reseau, rendreReseau, rendreEnLigne, projection, tracerChemins, parcours, modeTroncon };

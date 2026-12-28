@@ -1,10 +1,12 @@
 "use strict";
 const { SlashCommandBuilder, EmbedBuilder } = require("discord.js");
 const data = require("../data");
+const piques = require("../piques");
 const { creerPlanificateur } = require("../planner");
 const { prixTrajet, euros } = require("../prix");
 const { hhmm, duree, parseHeure, maintenant, cleGare } = require("../temps");
 
+const HORIZON_H = 72; /* un trajet long avec correspondances de nuit dépasse vite 48 h */
 const GAMMES = { express: "Express", regio: "Régio", navette: "Navette", nuit: "Nuit", autre: "Train" };
 
 async function autoGares(i) {
@@ -59,10 +61,17 @@ module.exports = {
     const plan = creerPlanificateur(d.circulations, {
       correspondanceMin: data.correspondanceMin,
       aPied: data.gares.a_pied || [],
-      repeter: { depuis, jusqua: depuis + 48 * 60 },
+      repeter: { depuis, jusqua: depuis + HORIZON_H * 60 },
     });
     const res = plan.chercher(de, vers, depuis, 3);
-    if (!res.length) return i.editReply(`Aucun trajet trouvé de **${de}** à **${vers}** dans les prochaines 48 heures.`);
+    if (!res.length) {
+      /* aide au diagnostic : un des deux côtés n'est peut-être desservi par aucun train */
+      const kd = cleGare(de), kv = cleGare(vers);
+      const part = d.circulations.filter((c) => c.arrets.some((a, n) => a.cle === kd && n < c.arrets.length - 1)).length;
+      const arrive = d.circulations.filter((c) => c.arrets.some((a, n) => a.cle === kv && n > 0)).length;
+      const indice = !part ? `\nAucun train ne part de **${de}** dans les horaires connus.` : !arrive ? `\nAucun train n'arrive à **${vers}** dans les horaires connus.` : `\n${part} train(s) partent de **${de}** et ${arrive} arrivent à **${vers}**, mais aucune combinaison ne les relie (correspondances impossibles ou trop longues).`;
+      return i.editReply(`Aucun trajet trouvé de **${de}** à **${vers}** dans les prochaines ${HORIZON_H} heures.${indice}${(() => { const p = piques.pique(i, 0.6, "introuvable"); return p ? `\n*${p}*` : ""; })()}`);
+    }
     const e = new EmbedBuilder().setColor(0xc8461c).setTitle(`${de} → ${vers}`);
     if (res.some((j) => j.legs.some((l) => l.type === "train" && (l.de.estime || l.vers.estime))))
       e.setDescription("≈ heure estimée : l'API ne donne pas l'horaire de cet arrêt intermédiaire.");

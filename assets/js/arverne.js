@@ -51,6 +51,19 @@
       .toLowerCase()
       .replace(/[\s\-–—']+/g, " ")
       .trim();
+  /* axes des nouvelles régions (numéros GAADD, axes 10 à 99) : data/arverne/axes.json, généré par MyTCM ; ils s'ajoutent à ARV.AXES, hors Clermont */
+  ARV.chargerAxes = () =>
+    (cache.axes =
+      cache.axes ||
+      json("/data/arverne/axes.json")
+        .then((a) => {
+          for (const [k, v] of Object.entries(a.axes || {})) {
+            ARV.AXES[k] = v.nom || "Axe " + k;
+            ARV.HORS_CLERMONT[k] = true;
+          }
+          return a;
+        })
+        .catch(() => ({ axes: {} })));
   ARV.chargerGares = () =>
     (cache.gares =
       cache.gares ||
@@ -205,9 +218,8 @@
   ARV.chargerVoies = () =>
     (cache.voies =
       cache.voies ||
-      json("/data/arverne/voies.json")
-        .then((v) => (V = v.voies || {}))
-        .catch(() => V));
+      /* voies.json (OSM, prioritaire) complété par voies-ne.json (Natural Earth, paires sans tracé OSM) */
+      Promise.all([json("/data/arverne/voies.json").catch(() => ({})), json("/data/arverne/voies-ne.json").catch(() => ({}))]).then(([osm, ne]) => (V = Object.assign({}, ne.voies || {}, osm.voies || {}))));
   const mesure = (a, b) => {
     const k = Math.PI / 180;
     return 6371000 * Math.hypot((b[1] - a[1]) * k * Math.cos(((a[0] + b[0]) / 2) * k), (b[0] - a[0]) * k);
@@ -333,10 +345,16 @@
     if (opts.recharger) delete cache.flux, delete cache.donnees, delete cache.inc;
     return (cache.donnees =
       cache.donnees ||
-      Promise.all([ARV.flux(), ARV.chargerGares(), ARV.incidentsBruts(), ARV.chargerMateriel(), ARV.chargerFiliales(), ARV.chargerVoies(), ARV.chargerGrille()]).then(async ([f, , inc, , , , grille]) => {
+      Promise.all([ARV.flux(), ARV.chargerGares(), ARV.incidentsBruts(), ARV.chargerMateriel(), ARV.chargerFiliales(), ARV.chargerVoies(), ARV.chargerGrille(), ARV.chargerAxes()]).then(async ([f, , inc, , , , grille]) => {
         const base = jourZero(f);
         const G = f.source === "demo" ? null : grille.circulations;
         let C = f.circulations.map((c) => convertir(completer(c, G), base));
+        /* axe fixé dans MyTCM pour les numéros hors convention (ex. IT 0001 → axe 10) : la grille publiée le donne */
+        if (G) {
+          const axeGrille = {};
+          for (const r of G) if (r.axe != null && r.numero != null) axeGrille[r.numero] = r.axe;
+          for (const c of C) if (c.axe == null && axeGrille[c.numero] != null) c.axe = axeGrille[c.numero];
+        }
         if (typeof ARV.appliquerIncidents === "function") C = (await ARV.appliquerIncidents(C, inc.incidents || [])) || C;
         C.forEach(ARV.reelles);
         /* trains de travaux (type « i » de Train Empire) : à part, jamais mêlés aux voyageurs */

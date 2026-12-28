@@ -13,7 +13,8 @@
     TCM.json("/data/tarifs.json").catch(() => null),
     TCM.messages().catch(() => []),
   ]);
-  const PDFS = ((await TCM.json("/data/fiches_pdf.json").catch(() => ({}))).tcm) || {};
+  const INDEX_PDF = await TCM.json("/data/fiches_pdf.json").catch(() => ({}));
+  const PDFS = INDEX_PDF.tcm || {};
   const L = R.lignes;
   const ids = Object.keys(L).sort(TCM.triLignes);
   let id = TCM.param("l");
@@ -291,6 +292,11 @@
       b.disabled = pc.boucle && b.dataset.sens !== "0";
     });
     $("#fh-fiche").href = TCM.lienLigne(id);
+    const guide = $("#fh-guide");
+    if (guide) {
+      guide.hidden = !INDEX_PDF.guide;
+      if (INDEX_PDF.guide) guide.href = INDEX_PDF.guide.fichier;
+    }
     const pdf = $("#fh-pdf");
     if (pdf) {
       pdf.hidden = !PDFS[id];

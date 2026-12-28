@@ -1,0 +1,47 @@
+# Régénère les PDF du site (fiches horaires TCM, fiches Arverne, guide du réseau) et ouvre une PR vers beta.
+# À lancer à la main : onglet Actions → « PDF du site » → Run workflow (édition facultative, ex. 2027-01-04).
+name: PDF du site
+on:
+  workflow_dispatch:
+    inputs:
+      edition:
+        description: "Date d'édition du guide du réseau (AAAA-MM-JJ), vide = aujourd'hui"
+        type: string
+        default: ""
+      fiches:
+        description: "Refaire aussi les fiches horaires (sinon : seulement le guide, à partir des fiches existantes)"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: beta
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Fiches horaires
+        if: ${{ inputs.fiches }}
+        run: npm run fiches
+      - name: Guide du réseau
+        run: npm run guide -- ${{ inputs.edition && format('--edition {0}', inputs.edition) || '' }}
+      - name: PR vers beta
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pdf data/fiches_pdf.json
+          git diff --cached --quiet && { echo "Aucun changement."; exit 0; }
+          git checkout -b pdf-${{ github.run_id }}
+          git commit -m "PDF du site : fiches horaires et guide du réseau"
+          git push -u origin HEAD
+          gh pr create --base beta --title "PDF du site : fiches horaires et guide du réseau" --body "Généré par le workflow « PDF du site » (outils/fiches_pdf.js, outils/guide_reseau.js)."

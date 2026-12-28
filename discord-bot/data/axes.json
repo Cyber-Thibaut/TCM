@@ -1,0 +1,20 @@
+{
+  "_doc": "Axes pour /sillons : chaque axe est une ligne continue, gares dans l'ordre. Une gare peut avoir des noms de rechange (tableau). Premier jet à valider : voir scripts/propose-axes.js pour comparer avec les trains réels.",
+  "axes": [
+    { "id": "paris-clermont", "nom": "Paris – Nevers – Clermont-Ferrand", "gares": ["Paris Gare de Lyon", "Nevers", "St-Germain des Fossés", "Riom-Châtel-Guyon", "Clermont-Ferrand"] },
+    { "id": "clermont-nimes", "nom": "Clermont-Ferrand – Issoire – Langogne – Nîmes (Cévenol)", "gares": ["Clermont-Ferrand", "Vic-le-Comte", "Issoire", "Arvant", "Brioude", "Langogne", "Nîmes"] },
+    { "id": "clermont-ussel", "nom": "Clermont-Ferrand – Laqueuille – Ussel", "gares": ["Clermont-Ferrand", "Volvic", "Laqueuille", "Ussel"] },
+    { "id": "clermont-lyon", "nom": "Clermont-Ferrand – Roanne – Lyon", "gares": ["Clermont-Ferrand", "St-Germain des Fossés", "Roanne", "Lyon Perrache"] },
+    { "id": "paris-marseille", "nom": "Paris – Lyon – Marseille (LGV)", "gares": ["Paris Gare de Lyon", "Lyon Part-Dieu", "Valence TGV", "Avignon TGV", "Marseille St Charles"] },
+    { "id": "paris-lyon-classique", "nom": "Paris – Dijon – Mâcon – Lyon", "gares": ["Paris Gare de Lyon", "Dijon-Ville", "Mâcon", "Lyon Part-Dieu"] },
+    { "id": "paris-strasbourg", "nom": "Paris Est – Nancy – Strasbourg", "gares": ["Paris Est", "Châlons-en-Champagne", "Nancy-Ville", "Strasbourg-Ville"] },
+    { "id": "paris-bruxelles", "nom": "Paris Nord – Lille – Bruxelles", "gares": ["Paris Nord", "Lille-Europe", "Bruxelles-Midi"] },
+    { "id": "paris-bordeaux", "nom": "Paris Montparnasse – Tours – Poitiers – Bordeaux", "gares": ["Paris Montparnasse", "Tours", "Poitiers", "Angoulême", "Bordeaux St-Jean"] },
+    { "id": "paris-rennes", "nom": "Paris Montparnasse – Le Mans – Rennes", "gares": ["Paris Montparnasse", "Le Mans", "Rennes"] },
+    { "id": "bruxelles-amsterdam", "nom": "Bruxelles – Anvers – Rotterdam – Amsterdam", "gares": ["Bruxelles-Midi", "Antwerpen-Centraal", "Roosendaal", "Dordrecht", ["Rotterdam-Centraal", "Rotterdam Centraal"], "Den Haag HS", "Schiphol Airport", ["Amsterdam-Centraal", "Amsterdam Centraal"]] },
+    { "id": "bruxelles-cologne", "nom": "Bruxelles – Liège – Cologne", "gares": ["Bruxelles-Midi", "Liège-Guillemins", "Köln Hbf"] },
+    { "id": "bale-offenburg", "nom": "Bâle – Fribourg-en-Brisgau – Offenburg", "gares": ["Bâle-CFF/SNCF", "Basel Bad Bf", "Müllheim", "Freiburg am Breisgau Hbf", "Lahr", "Offenburg"] },
+    { "id": "strasbourg-zurich", "nom": "Strasbourg – Mulhouse – Bâle – Zurich", "gares": ["Strasbourg-Ville", "Mulhouse", "Bâle-CFF/SNCF", "Zürich HB"] },
+    { "id": "geneve-zurich", "nom": "Genève – Lausanne – Berne – Zurich", "gares": ["Genève-Cornavin", "Nyon", "Lausanne", "Fribourg", "Bern", "Zürich HB"] }
+  ]
+}

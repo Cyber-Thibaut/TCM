@@ -232,7 +232,22 @@ function sansRebroussement(pp) {
 
 function svg({ titre, sous, r, trains = [], legende, tamise = false, sortie = null, largeur = 0, style = "classique", noms = false, vue = null, soloFond = false, fondImage = null }) {
   const th = fondCarte.style(style);
-  const nomAff = (g) => (noms ? nomPlat(g.nom) : g.nom);
+  /* plusieurs gares d'une même ville auraient le même plat : on précise avec le nom de la gare */
+  const dejaPris = new Map(), memo = new Map();
+  const nomAff = (g) => {
+    if (!noms) return g.nom;
+    if (memo.has(g.cle)) return memo.get(g.cle);
+    let n = nomPlat(g.nom);
+    if (dejaPris.has(n)) {
+      const suite = g.nom.split(/[\s-]+/).slice(1).join(" ").trim();
+      const k = dejaPris.get(n) + 1;
+      n = `${n} (${suite || "bis " + k})`;
+      if (dejaPris.has(n)) n += " " + k;
+    }
+    dejaPris.set(n, (dejaPris.get(n) || 0) + 1);
+    memo.set(g.cle, n);
+    return n;
+  };
   const pts = [...r.gares.values()].map((g) => g.p);
   const Wmax = largeur || largeurCarte(r.gares.size);
   const nLeg = Math.max(legende.length, vue ? 6 : 0) + (r.aretes.some((a) => a.mode === "g") ? 1 : 0);
@@ -416,6 +431,31 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false, sortie = nu
     legende = legende.map((l) => ({ ...l, n: +((/(\d+) train/.exec(l.texte) || [])[1] || 0) })).sort((a, b) => b.n - a.n)
       .map((l, i) => ({ couleur: l.couleur, texte: `P${i + 1}  ${l.texte.replace(/ · .*$/, "")} · ${l.n} trains · ${PTS[i] || 0} pts` }));
   }
+  let f1extra = "";
+  if (th.classement && !bilan) {
+    const top = legende.filter((l) => /^P\d/.test(l.texte)).slice(0, 3);
+    const px = W - 400, py = 84;
+    const nomEq = (l) => l.texte.replace(/^P\d+\s+/, "").replace(/ · .*$/, "");
+    const ptsEq = (l) => (/(\d+) pts/.exec(l.texte) || [])[1] || "0";
+    const marches = [[1, 62, 0], [0, 92, 1], [2, 42, 2]]; /* ordre d'affichage P2, P1, P3 */
+    let pod = `<rect x="${px - 14}" y="${py - 10}" width="394" height="196" rx="6" fill="${th.mer}" fill-opacity="0.88" stroke="${th.accent}" stroke-width="2"/><text x="${px + 4}" y="${py + 14}" font-size="15" font-weight="800" fill="${th.accent}" letter-spacing="2">PODIUM</text>`;
+    marches.forEach(([idx, h, pos]) => {
+      const l = top[idx]; if (!l) return;
+      const x = px + pos * 126, base = py + 176;
+      pod += `<rect x="${x}" y="${base - h}" width="118" height="${h}" fill="${esc(l.couleur)}"/><text x="${x + 59}" y="${base - h + 34}" font-size="30" font-weight="900" text-anchor="middle" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">${idx + 1}</text><text x="${x + 59}" y="${base - h - 22}" font-size="12" font-weight="800" text-anchor="middle" fill="${th.texte}">${esc(nomEq(l).toUpperCase().slice(0, 17))}</text><text x="${x + 59}" y="${base - h - 7}" font-size="12" text-anchor="middle" fill="${th.texteSec}">${ptsEq(l)} pts</text>`;
+    });
+    f1extra += `<g>${pod}</g>`;
+    const meilleur = [...r.aretes].sort((a, b) => b.n - a.n)[0];
+    if (meilleur) {
+      const [ax, ay] = f(meilleur.a), [bx, by] = f(meilleur.b), mx = (ax + bx) / 2, my = (ay + by) / 2;
+      f1extra += `<g transform="translate(${mx.toFixed(1)},${(my - 26).toFixed(1)})" font-size="12" font-weight="900"><rect x="-84" y="-14" width="168" height="22" rx="11" fill="#9b30ff" stroke="#fff" stroke-width="1.5"/><text y="2" text-anchor="middle" fill="#fff" letter-spacing="1">TOUR LE PLUS RAPIDE</text></g>`;
+    }
+    const pole = gs[0];
+    if (pole) {
+      const [gx, gy] = f(pole.p);
+      f1extra += `<g transform="translate(${gx.toFixed(1)},${gy.toFixed(1)})"><path d="M0 0V-34" stroke="#fff" stroke-width="2"/><path d="M0 -34h30v18H0z" fill="url(#dam)"/><text x="36" y="-20" font-size="12" font-weight="900" fill="${th.texte}" stroke="${th.halo}" stroke-width="3" paint-order="stroke">POLE POSITION</text></g>`;
+    }
+  }
   if (!bilan && r.aretes.some((a) => a.mode === "g")) legende = legende.concat([{ couleur: "#8A8F98", texte: "tireté : ligne à grande vitesse (LGV)" }]);
   const lg = legende
     .map((l, i) => `<g transform="translate(36,${H - 30 - (legende.length - 1 - i) * 24})"><rect width="22" height="8" rx="4" fill="${esc(l.couleur)}" y="-8"/><text x="32" y="0">${esc(l.texte)}</text></g>`)
@@ -427,7 +467,7 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false, sortie = nu
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="${th.police}">
 ${fond}
 <clipPath id="carte"><rect y="67" width="${W}" height="${H - 67}"/></clipPath>
-<g clip-path="url(#carte)">${empr}${lignes}<g fill="none" stroke="${th.texteSec}" stroke-width="1" opacity="0.75">${reperes}</g>${points}${V.surcouche || ""}
+<g clip-path="url(#carte)">${empr}${lignes}<g fill="none" stroke="${th.texteSec}" stroke-width="1" opacity="0.75">${reperes}</g>${points}${V.surcouche || ""}${f1extra}
 <g fill="${th.texte}" font-size="14.5" font-weight="600"${th.italique ? ' font-style="italic"' : ""} stroke="${th.halo}" stroke-width="3.6" paint-order="stroke">${etiquettes}</g>
 <g>${marqueurs}</g></g>
 <rect width="${W}" height="64" fill="${th.entete}"/>${damier}<rect y="64" width="${W}" height="3" fill="${th.accent}"/>

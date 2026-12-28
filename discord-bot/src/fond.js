@@ -220,7 +220,7 @@ function decorFantasy(th, f, bornes, echelleLon, gares, W, H) {
 }
 
 /* Régions remplies : liste [{k (index région), couleur, fill?, opacite?, nom, pastille?, icone?}] → SVG (fond coloré, nom discret, pastille ou icône au centre) */
-function regionsRemplies(liste, f, bornes, th) {
+function regionsRemplies(liste, f, bornes, th, eviter = []) {
   const R = donnees().regions || [];
   let fond = "", noms = "", marques = "";
   const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -237,7 +237,20 @@ function regionsRemplies(liste, f, bornes, th) {
     if (grand) {
       let [a0, a1, o0, o1] = [90, -90, 180, -180];
       for (let i = 0; i < grand.length; i += 2) { a0 = Math.min(a0, grand[i]); a1 = Math.max(a1, grand[i]); o0 = Math.min(o0, grand[i + 1]); o1 = Math.max(o1, grand[i + 1]); }
-      const [x, y] = f([(a0 + a1) / 2, (o0 + o1) / 2]);
+      let [x, y] = f([(a0 + a1) / 2, (o0 + o1) / 2]);
+      /* le nom va à l'endroit de la région le plus éloigné des gares (et des autres pastilles) */
+      if (eviter.length) {
+        const dedans = (la, lo) => { let c = false; for (let i = 0, j = grand.length - 2; i < grand.length; j = i, i += 2) { if ((grand[i + 1] > lo) !== (grand[j + 1] > lo) && la < ((grand[j] - grand[i]) * (lo - grand[i + 1])) / (grand[j + 1] - grand[i + 1]) + grand[i]) c = !c; } return c; };
+        let meilleur = -1;
+        for (let i = 1; i < 12; i++) for (let j = 1; j < 12; j++) {
+          const la = a0 + ((a1 - a0) * i) / 12, lo = o0 + ((o1 - o0) * j) / 12;
+          if (!dedans(la, lo)) continue;
+          const [px, py] = f([la, lo]);
+          let m = 1e9;
+          for (const q of eviter) m = Math.min(m, Math.hypot(q[0] - px, q[1] - py));
+          if (m > meilleur) { meilleur = m; x = px; y = py; }
+        }
+      }
       noms += `<text x="${f1(x)}" y="${f1(y + (pastille || icone ? 34 : 0))}" text-anchor="middle">${esc(nom)}</text>`;
       if (pastille != null) marques += `<g transform="translate(${f1(x)},${f1(y)})"><circle r="15" fill="${th.mer}" stroke="${couleur}" stroke-width="3"/><text y="5" text-anchor="middle" font-size="14" font-weight="800" fill="${th.texte}" stroke="none">${esc(pastille)}</text></g>`;
       if (icone) marques += `<g transform="translate(${f1(x)},${f1(y)})">${icone}</g>`;

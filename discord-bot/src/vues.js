@@ -44,7 +44,7 @@ function dominante(r, f, bornes, th) {
     gagnees.set(nom, { n: (gagnees.has(nom) ? gagnees.get(nom).n : 0) + 1, couleur: v.couleur });
   }
   const bilan = [...gagnees.entries()].sort((a, b) => b[1].n - a[1].n).map(([nom, v]) => ({ couleur: v.couleur, texte: `${nom} · dominante dans ${v.n} région${v.n > 1 ? "s" : ""}` }));
-  return { extra: fond.regionsRemplies(liste, f, bornes, th), bilan, titre: "Compagnie dominante par région", sous: "mesure : passages de trains en gare" };
+  return { extra: fond.regionsRemplies(liste, f, bornes, th, [...r.gares.values()].map((g) => f(g.p))), bilan, titre: "Compagnie dominante par région", sous: "mesure : passages de trains en gare" };
 }
 
 /* Risk : territoires, armées = passages de trains, régions disputées (le 2e a au moins 70 % du 1er) hachurées */
@@ -69,7 +69,7 @@ function risk(r, f, bornes, th) {
     tern.set(nom, { n: (tern.has(nom) ? tern.get(nom).n : 0) + 1, couleur: v.couleur });
   }
   const bilan = [...tern.entries()].sort((a, b) => b[1].n - a[1].n).map(([nom, v]) => ({ couleur: v.couleur, texte: `${nom} · ${v.n} territoire${v.n > 1 ? "s" : ""}${dispute.get(nom) ? ` (dont ${dispute.get(nom)} disputé${dispute.get(nom) > 1 ? "s" : ""})` : ""}` }));
-  return { extra: `<defs>${defs}</defs>` + fond.regionsRemplies(liste, f, bornes, th), bilan, titre: "Conquête des régions", sous: `armées = passages de trains · hachures = région disputée (${nDisputes})` };
+  return { extra: `<defs>${defs}</defs>` + fond.regionsRemplies(liste, f, bornes, th, [...r.gares.values()].map((g) => f(g.p))), bilan, titre: "Conquête des régions", sous: `armées = passages de trains · hachures = région disputée (${nDisputes})` };
 }
 
 /* Carte de chaleur : chaque gare rayonne selon son nombre de passages */
@@ -191,7 +191,7 @@ function meteo(r, f, bornes, th) {
   /* régions du pays sans aucune gare : orage aussi (pays où le réseau passe seulement) */
   const pays = new Set([...tot.keys()].map((k) => R[k].pays));
   R.forEach((g, k) => { if (!tot.has(k) && pays.has(g.pays)) { compte.o++; liste.push({ k, couleur: "#5b4d8c", opacite: 0.32, nom: g.nom, icone: orage }); } });
-  return { extra: fond.regionsRemplies(liste, f, bornes, th), titre: "Météo des rails", sous: "soleil = très bien desservi · nuages = moyennement · orages = peu ou pas de trains",
+  return { extra: fond.regionsRemplies(liste, f, bornes, th, [...r.gares.values()].map((g) => f(g.p))), titre: "Météo des rails", sous: "soleil = très bien desservi · nuages = moyennement · orages = peu ou pas de trains",
     bilan: [{ couleur: "#f2b52e", texte: `☀ ensoleillé : ${compte.s} région${compte.s > 1 ? "s" : ""}` }, { couleur: "#9fb0c3", texte: `⛅ nuageux : ${compte.n}` }, { couleur: "#5b4d8c", texte: `⛈ orageux : ${compte.o}` }] };
 }
 

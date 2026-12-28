@@ -2,6 +2,8 @@
 /* Cartes du réseau (SVG → PNG) : sans fond de carte externe. Les 2 297 gares SNCF servent de points de fond
    et dessinent la France ; les lignes sont tracées entre arrêts consécutifs, par compagnie. */
 const { coordonnees, pointsFond } = require("./data");
+const fondCarte = require("./fond");
+const { nomPlat } = require("./plats");
 const { hhmm, cleGare } = require("./temps");
 const { position } = require("./trafic");
 const { capture } = require("./browser");
@@ -182,6 +184,37 @@ function projection(points, haut, cadre = null, bas = 0, W = 1100) {
   return { f, H, W: Wn, bornes: [la0, la1, lo0, lo1] };
 }
 
+/* Compagnie dominante par région : mesure = passages de trains en gare (arrivées et départs sur les liaisons affichées),
+   additionnés pour les gares de la région. Retourne le fond coloré et la légende (régions gagnées par compagnie). */
+function dominanceRegions(r, f, bornes, th) {
+  const R = fondCarte.regions();
+  const parGare = new Map();
+  const ajouter = (p, cie, n) => {
+    const k = cleP(p);
+    if (!parGare.has(k)) parGare.set(k, new Map());
+    const m = parGare.get(k);
+    m.set(cie.nom, { n: (m.has(cie.nom) ? m.get(cie.nom).n : 0) + n, couleur: cie.couleur });
+  };
+  for (const a of r.aretes) { ajouter(a.a, a.cie, a.n); ajouter(a.b, a.cie, a.n); }
+  const parRegion = new Map();
+  for (const g of r.gares.values()) {
+    const k = fondCarte.regionDe(g.p[0], g.p[1]);
+    const m = parGare.get(cleP(g.p));
+    if (k == null || !m) continue;
+    if (!parRegion.has(k)) parRegion.set(k, new Map());
+    const t = parRegion.get(k);
+    for (const [nom, v] of m) t.set(nom, { n: (t.has(nom) ? t.get(nom).n : 0) + v.n, couleur: v.couleur });
+  }
+  const liste = [], gagnees = new Map();
+  for (const [k, t] of parRegion) {
+    const [nom, v] = [...t.entries()].sort((a, b) => b[1].n - a[1].n)[0];
+    liste.push({ k, couleur: v.couleur, nom: R[k].nom });
+    gagnees.set(nom, { n: (gagnees.has(nom) ? gagnees.get(nom).n : 0) + 1, couleur: v.couleur });
+  }
+  const bilan = [...gagnees.entries()].sort((a, b) => b[1].n - a[1].n).map(([nom, v]) => ({ couleur: v.couleur, texte: `${nom} · dominante dans ${v.n} région${v.n > 1 ? "s" : ""}` }));
+  return { extra: fondCarte.regionsRemplies(liste, f, bornes, th), bilan };
+}
+
 /* Simplification (Douglas-Peucker) puis tracé arrondi : les tracés issus des voies ont des petits crans qui, une fois
    décalés, donnaient des lignes en dents de scie (surtout les LGV, tracées en tireté). */
 function simplifier(pts, eps) {
@@ -227,17 +260,17 @@ function sansRebroussement(pp) {
   return out.length >= 2 ? out : pp;
 }
 
-function svg({ titre, sous, r, trains = [], legende, tamise = false, sortie = null, largeur = 0 }) {
+function svg({ titre, sous, r, trains = [], legende, tamise = false, sortie = null, largeur = 0, style = "classique", noms = false, dominance = false }) {
+  const th = fondCarte.style(style);
+  const nomAff = (g) => (noms ? nomPlat(g.nom) : g.nom);
   const pts = [...r.gares.values()].map((g) => g.p);
   const Wmax = largeur || largeurCarte(r.gares.size);
   const nLeg = legende.length + (r.aretes.some((a) => a.mode === "g") ? 1 : 0);
   const { f, H, W, bornes } = projection(pts, 0, r.cadre, Math.max(0, nLeg * 24 - 30), Wmax);
   const [la0, la1, lo0, lo1] = bornes;
-  const fond = pointsFond()
-    .filter(([la, lo]) => la >= la0 && la <= la1 && lo >= lo0 && lo <= lo1)
-    .map((p) => f(p))
-    .map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.4"/>`)
-    .join("");
+  let extra = "", bilan = null;
+  if (dominance) ({ extra, bilan } = dominanceRegions(r, f, bornes, th));
+  const fond = fondCarte.fondSvg(th, f, bornes, W, H, pointsFond().filter(([la, lo]) => la >= la0 && la <= la1 && lo >= lo0 && lo <= lo1).map((p) => f(p)), extra);
   /* Décalage parallèle : sur chaque petit tronçon de voie, les compagnies qui le partagent sont dessinées côte à côte
      (et plus les unes sur les autres). Le décalage est calculé tronçon par tronçon, dans une direction canonique,
      puis lissé aux sommets : deux lignes qui ne se partagent qu'une partie du trajet ne se superposent que là où elles roulent ensemble. */
@@ -304,15 +337,16 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false, sortie = nu
   const gs = [...r.gares.values()].sort((a, b) => b.n - a.n);
   const nommees = new Set();
   const boites = []; /* étiquettes déjà posées : [x0, y0, x1, y1] */
-  let points = "", etiquettes = "";
+  let points = "", etiquettes = "", reperes = "";
   const libre = (b) => !boites.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
   const cadreCarte = (b) => b[0] >= 8 && b[2] <= W - 8 && b[1] >= 74;
   for (const g of gs) {
     const [x, y] = f(g.p);
     const rayon = Math.min(8, 3 + Math.sqrt(g.n) * 0.65);
-    points += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rayon.toFixed(1)}" fill="${tamise ? "#3a404a" : "#14171c"}" stroke="${tamise ? "#5d636d" : "#E9E6E1"}" stroke-width="1.6"/>`;
+    points += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rayon.toFixed(1)}" fill="${tamise ? "#3a404a" : th.gare}" stroke="${tamise ? "#5d636d" : th.gareContour}" stroke-width="1.6"/>`;
     if (boites.length >= 400) continue;
-    const l = g.nom.length * 7.6 + 6, h = 17;
+    const nomG = nomAff(g);
+    const l = nomG.length * 7.6 + 6, h = 17;
     /* à droite, sinon à gauche, sinon au-dessus ou au-dessous de la gare */
     const essais = [
       [x + rayon + 3, y - h / 2 - 1, "start", x + rayon + 5], [x - rayon - 3 - l, y - h / 2 - 1, "end", x - rayon - 5],
@@ -322,13 +356,34 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false, sortie = nu
       [x - rayon - 3 - l, y - h / 2 - 1 + h, "end", x - rayon - 5], [x - rayon - 3 - l, y - h / 2 - 1 - h, "end", x - rayon - 5],
       [x + rayon + 3, y - h / 2 - 1 + 2 * h, "start", x + rayon + 5], [x + rayon + 3, y - h / 2 - 1 - 2 * h, "start", x + rayon + 5],
     ];
+    let pose = false;
     for (const [bx, by, ancre, tx] of essais) {
       const b = [bx, by, bx + l, by + h];
       if (!cadreCarte(b) || !libre(b)) continue;
       boites.push(b);
       nommees.add(g.cle);
-      etiquettes += `<text x="${tx.toFixed(1)}" y="${(by + h - 4).toFixed(1)}" text-anchor="${ancre}">${esc(g.nom)}</text>`;
+      etiquettes += `<text x="${tx.toFixed(1)}" y="${(by + h - 4).toFixed(1)}" text-anchor="${ancre}">${esc(nomG)}</text>`;
+      pose = true;
       break;
+    }
+    /* zone encombrée (Paris, Bruxelles, Lyon, Marseille…) : le nom est posé plus loin, relié à sa gare par un fin trait */
+    if (!pose) {
+      const lointains = [];
+      for (const dist of [22, 36, 52, 72, 96]) for (let k = 0; k < 12; k++) {
+        const a = (k * Math.PI) / 6, ca = Math.cos(a), sa = Math.sin(a);
+        const px = x + ca * (rayon + dist), py = y + sa * (rayon + dist);
+        const bx = ca > 0.35 ? px : ca < -0.35 ? px - l : px - l / 2, by = sa > 0.35 ? py : sa < -0.35 ? py - h : py - h / 2;
+        lointains.push([bx, by, ca > 0.35 ? "start" : ca < -0.35 ? "end" : "middle", ca > 0.35 ? bx + 2 : ca < -0.35 ? bx + l - 2 : bx + l / 2, px, py]);
+      }
+      for (const [bx, by, ancre, tx, px, py] of lointains) {
+        const b = [bx, by, bx + l, by + h];
+        if (!cadreCarte(b) || !libre(b)) continue;
+        boites.push(b);
+        nommees.add(g.cle);
+        reperes += `<path d="M${x.toFixed(1)} ${y.toFixed(1)}L${px.toFixed(1)} ${py.toFixed(1)}"/>`;
+        etiquettes += `<text x="${tx.toFixed(1)}" y="${(by + h - 4).toFixed(1)}" text-anchor="${ancre}">${esc(nomG)}</text>`;
+        break;
+      }
     }
   }
   if (sortie) sortie.nommees = nommees;
@@ -373,27 +428,37 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false, sortie = nu
       textes += `<text x="${(x + rayon + 4).toFixed(1)}" y="${(y - rayon).toFixed(1)}">${esc(t.circ.numero)}${retard ? " +" + t.circ.retard : ""}</text>`;
     }
   }
-  marqueurs = cercles + `<g fill="#F2B544" font-size="13" font-weight="800" stroke="#14171c" stroke-width="3.4" paint-order="stroke">${textes}</g>`;
+  marqueurs = cercles + `<g fill="#F2B544" font-size="13" font-weight="800" stroke="${th.halo}" stroke-width="3.4" paint-order="stroke">${textes}</g>`;
+  if (bilan) legende = bilan;
+  else if (th.classement) {
+    const PTS = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1];
+    legende = legende.map((l) => ({ ...l, n: +((/(\d+) train/.exec(l.texte) || [])[1] || 0) })).sort((a, b) => b.n - a.n)
+      .map((l, i) => ({ couleur: l.couleur, texte: `P${i + 1}  ${l.texte.replace(/ · .*$/, "")} · ${l.n} trains · ${PTS[i] || 0} pts` }));
+  }
   if (r.aretes.some((a) => a.mode === "g")) legende = legende.concat([{ couleur: "#8A8F98", texte: "tireté : ligne à grande vitesse (LGV)" }]);
   const lg = legende
     .map((l, i) => `<g transform="translate(36,${H - 30 - (legende.length - 1 - i) * 24})"><rect width="22" height="8" rx="4" fill="${esc(l.couleur)}" y="-8"/><text x="32" y="0">${esc(l.texte)}</text></g>`)
     .join("");
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Helvetica Neue,Arial,sans-serif">
-<rect width="${W}" height="${H}" fill="#14171c"/><g fill="#323843">${fond}</g>
+  const damier = th.damier ? `<defs><pattern id="dam" width="16" height="12" patternUnits="userSpaceOnUse"><rect width="16" height="12" fill="#fff"/><rect width="8" height="6" fill="#111"/><rect x="8" y="6" width="8" height="6" fill="#111"/></pattern></defs><rect y="52" width="${W}" height="12" fill="url(#dam)"/>` : "";
+  const empr = th.pas ? traces.map((t) => fondCarte.empreintes(t.pp, th.cadre)).join("") : "";
+  const tc = th.enteteTexte || th.texte;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="${th.police}">
+${fond}
 <clipPath id="carte"><rect y="67" width="${W}" height="${H - 67}"/></clipPath>
-<g clip-path="url(#carte)">${lignes}${points}
-<g fill="#E9E6E1" font-size="14.5" font-weight="600" stroke="#14171c" stroke-width="3.6" paint-order="stroke">${etiquettes}</g>
+<g clip-path="url(#carte)">${empr}${lignes}<g fill="none" stroke="${th.texteSec}" stroke-width="1" opacity="0.75">${reperes}</g>${points}
+<g fill="${th.texte}" font-size="14.5" font-weight="600"${th.italique ? ' font-style="italic"' : ""} stroke="${th.halo}" stroke-width="3.6" paint-order="stroke">${etiquettes}</g>
 <g>${marqueurs}</g></g>
-<rect width="${W}" height="64" fill="#1E2229"/><rect y="64" width="${W}" height="3" fill="#C8461C"/>
-<text x="36" y="40" fill="#E9E6E1" font-size="26" font-weight="800" letter-spacing="1.5">${esc(titre.toUpperCase())}</text>
-<text x="${W - 36}" y="40" fill="#8A8F98" font-size="15" text-anchor="end">${esc(sous)}</text>
-<g fill="#E9E6E1" font-size="15" font-weight="600" stroke="#14171c" stroke-width="3.4" paint-order="stroke">${lg}</g>
+<rect width="${W}" height="64" fill="${th.entete}"/>${damier}<rect y="64" width="${W}" height="3" fill="${th.accent}"/>
+<text x="36" y="40" fill="${tc}" font-size="26" font-weight="800" letter-spacing="1.5"${th.italique ? ' font-style="italic"' : ""}>${esc(th.maj ? titre.toUpperCase() : titre)}</text>
+<text x="${W - 36}" y="40" fill="${th.enteteTexte ? th.enteteTexte : th.texteSec}" font-size="15" text-anchor="end">${esc(sous)}</text>
+<g fill="${th.texte}" font-size="15" font-weight="600" stroke="${th.halo}" stroke-width="3.4" paint-order="stroke">${lg}</g>
 </svg>`;
 }
 
 async function png(s, { max = 9 * 1024 * 1024 } = {}) {
   const h = +/height="(\d+)"/.exec(s)[1], w = +/width="(\d+)"/.exec(s)[1];
-  const html = `<!doctype html><body style="margin:0;background:#14171c">${s}</body>`;
+  const bg = (/<rect width="\d+" height="\d+" fill="(#[0-9a-fA-F]{3,6})"/.exec(s) || [])[1] || "#14171c";
+  const html = `<!doctype html><body style="margin:0;background:${bg}">${s}</body>`;
   let echelle = +process.env.CARTE_ECHELLE || Math.min(3, Math.round((4200 / w) * 10) / 10);
   let buf = await capture({ html, width: w, height: h, echelle });
   /* Discord refuse les fichiers trop lourds : on retombe sur une définition plus petite */
@@ -450,21 +515,22 @@ function zonesDetail(r, titre, nommees, rendu, max = 9) {
   return { vues, impossibles: [...impossibles] };
 }
 
-async function rendreReseau(d, { compagnie = null, region = null, now, details = true } = {}) {
+async function rendreReseau(d, { compagnie = null, region = null, now, details = true, style = "classique", noms = false, dominance = false } = {}) {
   const r = reseau(d, { compagnie, region });
   const legende = () => legendeCies(d, compagnie, Object.fromEntries(d.compagnies.map((c) => [c.id, d.circulations.filter((x) => x.compagnie.id === c.id).length + " trains"])));
-  const titre = "Réseau des compagnies" + (r.region ? " · " + r.region : "");
+  const titre = (dominance ? "Compagnie dominante par région" : "Réseau des compagnies") + (r.region ? " · " + r.region : "");
+  if (dominance) details = false;
   /* une seule grande carte : on agrandit le canevas jusqu'à ce que toutes les gares soient nommées (les polices gardent leur taille) */
   const base = largeurCarte(r.gares.size);
   let sortie, s;
   for (const w of [...new Set([base, 2400, 3000, 3600])].filter((w) => w >= base)) {
     sortie = {};
-    s = svg({ titre, sous: `${r.gares.size} gares · ${r.aretes.length} liaisons · ${hhmm(now)}`, r, legende: legende(), sortie, largeur: w });
+    s = svg({ titre, sous: dominance ? `mesure : passages de trains en gare · ${r.gares.size} gares · ${hhmm(now)}` : `${r.gares.size} gares · ${r.aretes.length} liaisons · ${hhmm(now)}`, r, legende: legende(), sortie, largeur: w, style, noms, dominance });
     if (sortie.nommees.size >= r.gares.size) break;
   }
   const out = { png: null, details: [], vueEnsemble: sortie.nommees.size, gares: r.gares.size, liaisons: r.aretes.length, sansPosition: r.sansPosition, nommees: 0, sansNom: [] };
   const nommees = new Set(sortie.nommees);
-  const svgDetail = (sr, so, t) => svg({ titre: titre + (t === "dry" ? "" : " · vue " + t), sous: `${sr.gares.size} gares · ${hhmm(now)}`, r: sr, legende: legende(), sortie: so });
+  const svgDetail = (sr, so, t) => svg({ titre: titre + (t === "dry" ? "" : " · vue " + t), sous: `${sr.gares.size} gares · ${hhmm(now)}`, r: sr, legende: legende(), sortie: so, style, noms, dominance });
   let plan = { vues: [], impossibles: [] };
   if (details && r.gares.size > 0) plan = zonesDetail(r, titre, nommees, svgDetail);
   out.nommees = nommees.size;

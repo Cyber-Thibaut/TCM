@@ -60,7 +60,7 @@ function construire() {
   tracer(j.lignes, false);
   /* Royaume-Uni et tunnel sous la Manche (absents de Natural Earth) : data/rails-gb.json (dépôt) ou data/rails-gb.local.json
      (écrit par scripts/build-rails-gb.js, ignoré par Git) */
-  for (const f of ["rails-gb.json", "rails-gb.local.json"]) {
+  for (const f of ["rails-gb.json", "rails-gb.local.json", "rails-de.json", "rails-de.local.json"]) {
     try { tracer(JSON.parse(fs.readFileSync(path.join(__dirname, "../data", f), "utf8")).lignes || [], false); } catch { /* facultatif */ }
   }
   tracer(lgvLignes, true);

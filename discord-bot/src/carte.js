@@ -7,7 +7,8 @@ const { position } = require("./trafic");
 const { capture } = require("./browser");
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const W = 1100;
+/* largeur du canevas (px logiques) : plus le réseau est dense, plus la carte est grande, pour que toutes les gares restent lisibles */
+const largeurCarte = (n) => (n <= 40 ? 1100 : n <= 120 ? 1500 : 1900);
 
 /* Mode d'un tronçon : « g » (ligne à grande vitesse) ou « » (ligne classique).
    Le jeu donne les liaisons LGV (data/lignes-lgv.json, tiré de lines.csv : « (Par LGV) » et distance par LGV / par ligne
@@ -156,7 +157,7 @@ function tracerChemins(aretes, { mini = 40, tolerance = 1.2 } = {}) {
 }
 
 /* Projection équirectangulaire ajustée au cadre. */
-function projection(points, haut, cadre = null, bas = 0) {
+function projection(points, haut, cadre = null, bas = 0, W = 1100) {
   const pad = 70;
   let [la0, la1, lo0, lo1] = [90, -90, 180, -180];
   for (const [la, lo] of points) { la0 = Math.min(la0, la); la1 = Math.max(la1, la); lo0 = Math.min(lo0, lo); lo1 = Math.max(lo1, lo); }
@@ -172,7 +173,7 @@ function projection(points, haut, cadre = null, bas = 0) {
   la0 -= marge; la1 += marge; lo0 -= marge; lo1 += marge;
   const k = Math.cos((((la0 + la1) / 2) * Math.PI) / 180);
   const larg = (lo1 - lo0) * k, hauteur = la1 - la0;
-  const H = Math.round(Math.min(950, Math.max(520, ((W - 2 * pad) * hauteur) / larg + 2 * pad + (haut || 0) + bas)));
+  const H = Math.round(Math.min(Math.round((950 * W) / 1100), Math.max(520, ((W - 2 * pad) * hauteur) / larg + 2 * pad + (haut || 0) + bas)));
   const echelle = Math.min((W - 2 * pad) / larg, (H - 2 * pad - (haut || 0) - bas) / hauteur);
   const ox = (W - larg * echelle) / 2, oy = pad + (haut || 0) + (H - 2 * pad - (haut || 0) - bas - hauteur * echelle) / 2;
   const f = ([la, lo]) => [ox + (lo - lo0) * k * echelle, oy + (la1 - la) * echelle];
@@ -226,8 +227,9 @@ function sansRebroussement(pp) {
 
 function svg({ titre, sous, r, trains = [], legende, tamise = false }) {
   const pts = [...r.gares.values()].map((g) => g.p);
+  const W = largeurCarte(r.gares.size);
   const nLeg = legende.length + (r.aretes.some((a) => a.mode === "g") ? 1 : 0);
-  const { f, H, bornes } = projection(pts, 0, r.cadre, Math.max(0, nLeg * 24 - 30));
+  const { f, H, bornes } = projection(pts, 0, r.cadre, Math.max(0, nLeg * 24 - 30), W);
   const [la0, la1, lo0, lo1] = bornes;
   const fond = pointsFond()
     .filter(([la, lo]) => la >= la0 && la <= la1 && lo >= lo0 && lo <= lo1)
@@ -298,16 +300,27 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false }) {
   }
   /* gares, étiquettes des principales sans chevauchement */
   const gs = [...r.gares.values()].sort((a, b) => b.n - a.n);
-  const posees = [];
+  const boites = []; /* étiquettes déjà posées : [x0, y0, x1, y1] */
   let points = "", etiquettes = "";
+  const libre = (b) => !boites.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
+  const cadreCarte = (b) => b[0] >= 8 && b[2] <= W - 8 && b[1] >= 74;
   for (const g of gs) {
     const [x, y] = f(g.p);
     const rayon = Math.min(8, 3 + Math.sqrt(g.n) * 0.65);
     points += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rayon.toFixed(1)}" fill="${tamise ? "#3a404a" : "#14171c"}" stroke="${tamise ? "#5d636d" : "#E9E6E1"}" stroke-width="1.6"/>`;
-    if (posees.length < (r.cadre ? 45 : 28) && !posees.some(([px, py]) => Math.hypot(px - x, py - y) < (r.cadre ? 34 : 52))) {
-      posees.push([x, y]);
-      const droite = x < W - 220;
-      etiquettes += `<text x="${(x + (droite ? 10 : -10)).toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="${droite ? "start" : "end"}">${esc(g.nom)}</text>`;
+    if (boites.length >= 140) continue;
+    const l = g.nom.length * 7.6 + 6, h = 17;
+    /* à droite, sinon à gauche, sinon au-dessus ou au-dessous de la gare */
+    const essais = [
+      [x + rayon + 3, y - h / 2 - 1, "start", x + rayon + 5], [x - rayon - 3 - l, y - h / 2 - 1, "end", x - rayon - 5],
+      [x - l / 2, y - rayon - h - 2, "middle", x], [x - l / 2, y + rayon + 3, "middle", x],
+    ];
+    for (const [bx, by, ancre, tx] of essais) {
+      const b = [bx, by, bx + l, by + h];
+      if (!cadreCarte(b) || !libre(b)) continue;
+      boites.push(b);
+      etiquettes += `<text x="${tx.toFixed(1)}" y="${(by + h - 4).toFixed(1)}" text-anchor="${ancre}">${esc(g.nom)}</text>`;
+      break;
     }
   }
   /* trains en ligne : les retardataires d'abord, étiquettes sans chevauchement (avec celles des gares) */
@@ -336,7 +349,7 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false }) {
     return pp[0];
   };
   const ordre = [...trains].sort((a, b) => (b.circ.retard > 0) - (a.circ.retard > 0) || (b.circ.retard || 0) - (a.circ.retard || 0));
-  const etiq = [...posees];
+  const etiq = boites.map((b) => [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]);
   const rayon = petit ? 5 : 8;
   /* cercles d'abord, étiquettes ensuite pour qu'elles restent lisibles par-dessus */
   let cercles = "", textes = "";
@@ -370,12 +383,12 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false }) {
 }
 
 async function png(s) {
-  const h = +/height="(\d+)"/.exec(s)[1];
+  const h = +/height="(\d+)"/.exec(s)[1], w = +/width="(\d+)"/.exec(s)[1];
   const html = `<!doctype html><body style="margin:0;background:#14171c">${s}</body>`;
-  let echelle = +process.env.CARTE_ECHELLE || 3;
-  let buf = await capture({ html, width: W, height: h, echelle });
+  let echelle = +process.env.CARTE_ECHELLE || Math.min(3, Math.round((3600 / w) * 10) / 10);
+  let buf = await capture({ html, width: w, height: h, echelle });
   /* Discord refuse les fichiers trop lourds : on retombe sur une définition plus petite */
-  while (buf.length > 9 * 1024 * 1024 && echelle > 1.5) { echelle -= 0.5; buf = await capture({ html, width: W, height: h, echelle }); }
+  while (buf.length > 9 * 1024 * 1024 && echelle > 1.5) { echelle -= 0.5; buf = await capture({ html, width: w, height: h, echelle }); }
   return buf;
 }
 

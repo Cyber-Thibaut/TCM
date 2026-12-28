@@ -26,7 +26,7 @@ module.exports = {
     const region = i.options.getString("region");
     const r = await carte.rendreReseau(d, { compagnie: cie, region, now: maintenant() });
     if (!r.gares) return i.editReply(region ? `Aucune gare des compagnies dans cette région (${carte.REGIONS[region].nom}).` : "Aucune gare à placer : les compagnies n'ont encore renvoyé aucun train.");
-    const e = new EmbedBuilder().setColor(0xc8461c).setTitle("Réseau des compagnies").setImage("attachment://carte.png");
+    const e = new EmbedBuilder().setColor(0xc8461c).setTitle("Réseau des compagnies").setDescription("Clique sur l'image pour l'ouvrir en grand : toutes les gares y sont nommées. `region` donne une vue détaillée.").setImage("attachment://carte.png");
     if (r.sansPosition.length) e.setFooter({ text: `Position inconnue : ${r.sansPosition.slice(0, 6).join(", ")}${r.sansPosition.length > 6 ? "…" : ""}` });
     await i.editReply({ embeds: [e], files: [new AttachmentBuilder(r.png, { name: "carte.png" })] });
   },

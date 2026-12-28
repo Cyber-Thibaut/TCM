@@ -21,3 +21,27 @@ test("région d'un point", () => {
   assert.equal(R[k].nom, "Auvergne-Rhône-Alpes");
   assert.equal(fond.regionDe(40, -30), null);
 });
+
+const vues = require("../src/vues");
+const { octilineaire } = require("../src/metro");
+const cg = require("../src/temps").cleGare;
+const arr = (g, a, dp) => ({ gare: g, cle: cg(g), arr: a, dep: dp });
+test("atteignable : correspondance respectée, délai de correspondance exigé", () => {
+  const d = { circulations: [
+    { arrets: [arr("A", null, 100), arr("B", 130, 131)] },
+    { arrets: [arr("B", null, 133), arr("C", 160, null)] }, /* 2 min : trop court avec 6 min de correspondance */
+    { arrets: [arr("B", null, 140), arr("D", 170, null)] },
+  ] };
+  const t = vues.atteignables(d, cg("A"), 100, 300, () => 6);
+  assert.equal(t.get(cg("B")), 130);
+  assert.equal(t.has(cg("C")), false);
+  assert.equal(t.get(cg("D")), 170);
+});
+test("plan de métro : tracé à angles de 45° ou droits", () => {
+  const p = octilineaire([0, 0], [100, 40]);
+  for (let i = 1; i < p.length; i++) {
+    const dx = Math.abs(p[i][0] - p[i - 1][0]), dy = Math.abs(p[i][1] - p[i - 1][1]);
+    assert.ok(dx === 0 || dy === 0 || dx === dy);
+  }
+  assert.deepEqual(p[p.length - 1], [100, 40]);
+});

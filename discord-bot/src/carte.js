@@ -302,7 +302,7 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false, sortie = nu
   const gs = [...r.gares.values()].sort((a, b) => b.n - a.n);
   const nommees = new Set();
   const boites = []; /* étiquettes déjà posées : [x0, y0, x1, y1] */
-  let points = "", etiquettes = "";
+  let points = "", etiquettes = "", reperes = "";
   const libre = (b) => !boites.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
   const cadreCarte = (b) => b[0] >= 8 && b[2] <= W - 8 && b[1] >= 74;
   for (const g of gs) {
@@ -320,13 +320,34 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false, sortie = nu
       [x - rayon - 3 - l, y - h / 2 - 1 + h, "end", x - rayon - 5], [x - rayon - 3 - l, y - h / 2 - 1 - h, "end", x - rayon - 5],
       [x + rayon + 3, y - h / 2 - 1 + 2 * h, "start", x + rayon + 5], [x + rayon + 3, y - h / 2 - 1 - 2 * h, "start", x + rayon + 5],
     ];
+    let pose = false;
     for (const [bx, by, ancre, tx] of essais) {
       const b = [bx, by, bx + l, by + h];
       if (!cadreCarte(b) || !libre(b)) continue;
       boites.push(b);
       nommees.add(g.cle);
       etiquettes += `<text x="${tx.toFixed(1)}" y="${(by + h - 4).toFixed(1)}" text-anchor="${ancre}">${esc(g.nom)}</text>`;
+      pose = true;
       break;
+    }
+    /* zone encombrée (Paris, Bruxelles, Lyon, Marseille…) : le nom est posé plus loin, relié à sa gare par un fin trait */
+    if (!pose) {
+      const lointains = [];
+      for (const dist of [22, 36, 52, 72, 96]) for (let k = 0; k < 12; k++) {
+        const a = (k * Math.PI) / 6, ca = Math.cos(a), sa = Math.sin(a);
+        const px = x + ca * (rayon + dist), py = y + sa * (rayon + dist);
+        const bx = ca > 0.35 ? px : ca < -0.35 ? px - l : px - l / 2, by = sa > 0.35 ? py : sa < -0.35 ? py - h : py - h / 2;
+        lointains.push([bx, by, ca > 0.35 ? "start" : ca < -0.35 ? "end" : "middle", ca > 0.35 ? bx + 2 : ca < -0.35 ? bx + l - 2 : bx + l / 2, px, py]);
+      }
+      for (const [bx, by, ancre, tx, px, py] of lointains) {
+        const b = [bx, by, bx + l, by + h];
+        if (!cadreCarte(b) || !libre(b)) continue;
+        boites.push(b);
+        nommees.add(g.cle);
+        reperes += `<path d="M${x.toFixed(1)} ${y.toFixed(1)}L${px.toFixed(1)} ${py.toFixed(1)}"/>`;
+        etiquettes += `<text x="${tx.toFixed(1)}" y="${(by + h - 4).toFixed(1)}" text-anchor="${ancre}">${esc(g.nom)}</text>`;
+        break;
+      }
     }
   }
   if (sortie) sortie.nommees = nommees;
@@ -381,7 +402,7 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false, sortie = nu
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="${th.police}">
 ${fond}
 <clipPath id="carte"><rect y="67" width="${W}" height="${H - 67}"/></clipPath>
-<g clip-path="url(#carte)">${empr}${lignes}${points}
+<g clip-path="url(#carte)">${empr}${lignes}<g fill="none" stroke="${th.texteSec}" stroke-width="1" opacity="0.75">${reperes}</g>${points}
 <g fill="${th.texte}" font-size="14.5" font-weight="600"${th.italique ? ' font-style="italic"' : ""} stroke="${th.halo}" stroke-width="3.6" paint-order="stroke">${etiquettes}</g>
 <g>${marqueurs}</g></g>
 <rect width="${W}" height="64" fill="${th.entete}"/><rect y="64" width="${W}" height="3" fill="${th.accent}"/>

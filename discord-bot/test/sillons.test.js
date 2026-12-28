@@ -19,3 +19,9 @@ test("hors fenêtre ou une seule gare de l'axe : ignoré", () => {
     { numero: 2, compagnie: { id: "x" }, arrets: [arret("A", null, 100), arret("Q", 150, null)] }] };
   assert.equal(tracer(d, axe, { debut: 0, fin: 300 }).trains.length, 0);
 });
+test("train direct Paris GdL → Lyon Part-Dieu de demain sur l'axe Paris–Marseille", () => {
+  const axe = require("../src/sillons").axes().find((a) => a.id === "paris-marseille");
+  const d = { circulations: [{ numero: 8503, compagnie: { id: "arv" }, arrets: [arret("Paris Gare de Lyon", null, 1440 + 568), arret("Lyon Part-Dieu", 1440 + 700, null)] }] };
+  assert.equal(tracer(d, axe, { debut: 1440 + 480, fin: 1440 + 840 }).trains.length, 1);
+  assert.equal(tracer(d, axe, { debut: 480, fin: 840 }).trains.length, 0);
+});

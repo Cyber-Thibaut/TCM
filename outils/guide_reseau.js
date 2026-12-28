@@ -256,6 +256,7 @@ async function main() {
       });
       pages[z.p].node.addAnnot(ctx.register(lien));
     }
+    dedoublonner(doc, PDFLib);
     /* signets : Garde, Sommaire, Calendrier, puis famille > ligne */
     const noeuds = [];
     const feuille = (titre, ref) => ({ titre, ref, enfants: [] });
@@ -302,6 +303,56 @@ async function main() {
     await navigateur.close();
   }
 }
+/* Les logos de ligne et les pictogrammes reviennent d'une fiche à l'autre : chaque fiche les embarque à nouveau, ce qui
+   donne 27 Mo d'images pour 2 Mo d'images distinctes. On garde un seul exemplaire de chaque flux identique : images, masques, profils de couleur, polices (sans perte).
+   Les profils de couleur et les masques passent en premier (passes successives), car l'image qui les référence ne devient identique qu'ensuite. */
+function dedoublonner(doc, PDFLib) {
+  const { PDFRef, PDFDict, PDFArray, PDFName, PDFRawStream, PDFStream } = PDFLib;
+  const ctx = doc.context;
+  const signature = (obj) => {
+    const dict = obj.dict;
+    const cles = [...dict.keys()].map((k) => k.asString()).sort();
+    return cles.map((k) => k + "=" + String(dict.get(PDFName.of(k.slice(1)))) ).join("|") + "#" + Buffer.from(obj.contents).toString("latin1");
+  };
+  const remplacer = (n, table) => {
+    const parcours = (v) => {
+      if (v instanceof PDFDict) {
+        for (const [k, w] of v.entries()) {
+          if (w instanceof PDFRef) {
+            const c = table.get(w.tag);
+            if (c) v.set(k, c);
+          } else parcours(w);
+        }
+      } else if (v instanceof PDFArray) {
+        for (let i = 0; i < v.size(); i++) {
+          const w = v.get(i);
+          if (w instanceof PDFRef) {
+            const c = table.get(w.tag);
+            if (c) v.set(i, c);
+          } else parcours(w);
+        }
+      } else if (v instanceof PDFStream) parcours(v.dict);
+    };
+    for (const [, obj] of ctx.enumerateIndirectObjects()) parcours(obj);
+    parcours(doc.catalog);
+  };
+  let supprimes = 0;
+  for (let passe = 0; passe < 8; passe++) {
+    const vus = new Map(), table = new Map();
+    for (const [ref, obj] of ctx.enumerateIndirectObjects()) {
+      if (!(obj instanceof PDFRawStream)) continue;
+      const sig = signature(obj);
+      if (vus.has(sig)) table.set(ref.tag, vus.get(sig));
+      else vus.set(sig, ref);
+    }
+    if (!table.size) break;
+    remplacer(null, table);
+    for (const [ref] of [...ctx.enumerateIndirectObjects()]) if (table.has(ref.tag)) ctx.delete(ref);
+    supprimes += table.size;
+  }
+  console.log(`  ${supprimes} flux en double retirés`);
+}
+
 const totalFront0 = (front, pagesFiches) => front + pagesFiches;
 
 main().catch((e) => {

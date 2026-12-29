@@ -241,7 +241,8 @@
     if (!c) return;
     const pts = c.arrets.filter((a) => a.lat != null).map((a) => [a.lat, a.lon]);
     if (pts.length < 2) return;
-    const l = Lf.polyline(pts, { color: "#C8461C", weight: 4, opacity: 0.95, className: "rd-sillon" }).addTo(coucheSillon);
+    const inc = etatDe(c) !== "prevu";
+    const l = Lf.polyline(pts, { color: inc ? "#C8461C" : "#E9E6E1", weight: 4, opacity: 0.95, className: "rd-sillon" + (inc ? " reg-incident" : "") }).addTo(coucheSillon);
     const el = l.getElement && l.getElement();
     if (el) el.setAttribute("pathLength", "1");
     for (const a of c.arrets) if (a.lat != null) Lf.circleMarker([a.lat, a.lon], { radius: 4, color: "#E9E6E1", weight: 2, fillColor: "#1E2229", fillOpacity: 1 }).bindTooltip(a.g).addTo(coucheSillon);

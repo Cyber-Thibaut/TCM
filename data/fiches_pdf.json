@@ -419,5 +419,79 @@
       "genere": "2026-12-28T23:02:38.000Z"
     }
   },
-  "genere": "2026-12-28T23:02:38.000Z"
+  "genere": "2026-12-28T23:02:38.000Z",
+  "arverne_lignes": {
+    "_doc": "Fiches horaires du jeu par ligne (export du 29/12/2026) : semaine et week-end séparés.",
+    "dijon": {
+      "nom": "Lyon – Dijon",
+      "fichier": "/pdf/arverne/lignes/arverne-ligne-dijon.pdf",
+      "octets": 14662,
+      "trains": 30
+    },
+    "maurienne": {
+      "nom": "Lyon – Chambéry – St Jean de Maurienne",
+      "fichier": "/pdf/arverne/lignes/arverne-ligne-maurienne.pdf",
+      "octets": 16224,
+      "trains": 27
+    },
+    "annemasse": {
+      "nom": "Lyon – Ambérieu – Annemasse",
+      "fichier": "/pdf/arverne/lignes/arverne-ligne-annemasse.pdf",
+      "octets": 14871,
+      "trains": 26
+    },
+    "bourg": {
+      "nom": "Lyon – Bourg-en-Bresse",
+      "fichier": "/pdf/arverne/lignes/arverne-ligne-bourg.pdf",
+      "octets": 8575,
+      "trains": 12
+    },
+    "st-andre": {
+      "nom": "Lyon – St André le Gaz",
+      "fichier": "/pdf/arverne/lignes/arverne-ligne-st-andre.pdf",
+      "octets": 14415,
+      "trains": 26
+    },
+    "beaune": {
+      "nom": "Lyon – Mâcon – Beaune",
+      "fichier": "/pdf/arverne/lignes/arverne-ligne-beaune.pdf",
+      "octets": 17047,
+      "trains": 22
+    },
+    "roanne": {
+      "nom": "Lyon – St-Étienne – Roanne",
+      "fichier": "/pdf/arverne/lignes/arverne-ligne-roanne.pdf",
+      "octets": 12495,
+      "trains": 10
+    },
+    "valence": {
+      "nom": "Lyon – Valence",
+      "fichier": "/pdf/arverne/lignes/arverne-ligne-valence.pdf",
+      "octets": 12530,
+      "trains": 20
+    },
+    "ardoise": {
+      "nom": "Rive droite du Rhône : Lyon – L'Ardoise",
+      "fichier": "/pdf/arverne/lignes/arverne-ligne-ardoise.pdf",
+      "octets": 16811,
+      "trains": 12
+    },
+    "offenburg": {
+      "nom": "Bâle – Offenburg",
+      "fichier": "/pdf/arverne/lignes/arverne-ligne-offenburg.pdf",
+      "octets": 17978,
+      "trains": 22
+    },
+    "zurich": {
+      "nom": "Bâle – Zürich",
+      "fichier": "/pdf/arverne/lignes/arverne-ligne-zurich.pdf",
+      "octets": 13098,
+      "trains": 16
+    },
+    "recueil": {
+      "nom": "Recueil des nouvelles lignes",
+      "fichier": "/pdf/arverne/lignes/arverne-recueil-nouvelles-lignes.pdf",
+      "octets": 150449
+    }
+  }
 }

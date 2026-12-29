@@ -1,0 +1,91 @@
+{
+ "_doc": "Régions du réseau Arverne : regroupement des axes (docs/arverne/CONTRAT.md, §1). Sert à arverne-regions.html. Un train est « en service » s'il figure dans le flux du jeu (ARV.donnees), « prévu » s'il n'est que dans la grille publiée (data/arverne/grille.json).",
+ "regions": [
+  {
+   "cle": "auvergne",
+   "nom": "Auvergne",
+   "pole": "Clermont-Ferrand",
+   "sigle": "AU",
+   "axes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "accroche": "Le cœur du réseau : huit axes qui partent de Clermont-Ferrand vers Paris, Lyon, les Cévennes, le Cantal, le Limousin et l'Allier."
+  },
+  {
+   "cle": "paris-lyon",
+   "nom": "Paris – Lyon",
+   "pole": "Paris Gare de Lyon",
+   "sigle": "PL",
+   "axes": [
+    9
+   ],
+   "accroche": "La grande vitesse Euroduplex entre Paris Gare de Lyon et Lyon, hors Clermont."
+  },
+  {
+   "cle": "lyon-perrache",
+   "nom": "Lyon Perrache",
+   "pole": "Lyon Perrache",
+   "sigle": "LP",
+   "axes": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "accroche": "Le réseau régional de la métropole lyonnaise : Maurienne, Annemasse, Beaune, Roanne, Valence, Saint-André-le-Gaz et Bourg-en-Bresse."
+  },
+  {
+   "cle": "alpes-italie",
+   "nom": "Alpes et Italie",
+   "pole": "St Jean de Maurienne",
+   "sigle": "AI",
+   "axes": [
+    10,
+    18,
+    19
+   ],
+   "accroche": "Les liaisons de montagne vers la Maurienne, Modane et l'Italie."
+  },
+  {
+   "cle": "suisse-allemagne",
+   "nom": "Suisse et Allemagne",
+   "pole": "Bâle",
+   "sigle": "SA",
+   "axes": [
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    97,
+    98
+   ],
+   "accroche": "Les axes transfrontaliers autour de Genève, Zürich, Bâle et Offenburg."
+  },
+  {
+   "cle": "londres",
+   "nom": "Londres",
+   "pole": "Clermont-Ferrand",
+   "sigle": "LO",
+   "axes": [
+    96
+   ],
+   "accroche": "Le train de nuit Obsidienne entre Clermont-Ferrand et Londres St Pancras par le tunnel sous la Manche."
+  }
+ ],
+ "noms_axes": {
+  "97": "Bâle – Strasbourg",
+  "98": "Bâle – Zürich"
+ }
+}

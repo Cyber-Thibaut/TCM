@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Régions — Arverne</title>
+    <meta name="description" content="Le réseau Arverne par région : Auvergne, Paris – Lyon, Lyon Perrache, Alpes, Suisse et Allemagne, Londres. Lignes, gares, trains en service et trains prévus." />
+    <meta name="theme-color" content="#1E2229" />
+    <link rel="icon" href="/img/arverne.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/img/icones/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Transport Clermont Métropole" />
+    <meta property="og:title" content="Régions — Arverne" />
+    <meta property="og:description" content="Le réseau Arverne par région : lignes, gares, trains en service et prévus." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/assets/fonts/Archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/dist/output.css" />
+    <link rel="stylesheet" href="/assets/css/arverne-vitrine.css" />
+    <link rel="stylesheet" href="/assets/css/arverne-pages.css" />
+    <link rel="stylesheet" href="/assets/css/arverne-regions.css" />
+    <script>
+      try {
+        var t = localStorage.getItem("tcm-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "light");
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    </script>
+    <script src="https://kit.fontawesome.com/d8bf012a3e.js" crossorigin="anonymous" defer></script>
+    <script src="/assets/js/site.js" defer></script>
+    <script src="/assets/js/arverne.js" defer></script>
+    <script src="/assets/js/arverne-incidents.js" defer></script>
+    <script src="/assets/js/pages/arverne-regions.js" defer></script>
+  </head>
+  <body class="vit-page">
+    <div id="entete-arverne"></div>
+    <main id="contenu">
+      <section class="courbes bg-basalte text-calcaire" style="--courbes-opacite: 0.06">
+        <div class="conteneur pb-10 pt-10 sm:pb-12 sm:pt-14">
+          <nav id="rg-fil" class="text-[11px] font-bold uppercase tracking-[0.18em] text-pierre" aria-label="Fil d'Ariane"></nav>
+          <p id="rg-surtitre" class="arv-surtitre mt-8">Arverne · par région</p>
+          <h1 id="rg-titre" class="arv-titre mt-3 text-5xl sm:text-7xl">Régions</h1>
+          <p id="rg-accroche" class="mt-5 max-w-3xl text-lg text-calcaire/80"></p>
+          <dl id="rg-chiffres" class="rg-chiffres" hidden></dl>
+        </div>
+        <div class="arv-diagonale h-1.5 opacity-80" aria-hidden="true"></div>
+      </section>
+      <div class="conteneur mt-10" id="rg-corps" aria-live="polite"><p class="text-doux">Chargement du réseau…</p></div>
+    </main>
+    <div id="pied-arverne"></div>
+  </body>
+</html>

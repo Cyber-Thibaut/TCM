@@ -901,7 +901,7 @@
     const hote = document.getElementById("entete-site");
     if (!hote) return;
     const lien = "relative flex h-full items-center gap-2 whitespace-nowrap px-3 text-[12.5px] font-bold uppercase tracking-[0.08em] transition-colors";
-    const souligne = "text-encre after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:bg-tcm-600 after:[border-radius:3px_0_3px_0]";
+    const souligne = "text-encre after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:bg-tcm-600 ";
     const desk = NAV.map(
       (n) =>
         `<a href="${n.href}" class="${lien} ${n.classe || ""} ${actif(n.href) ? souligne : "text-encre/70 hover:text-encre"}"${actif(n.href) ? ' aria-current="page"' : ""}>${n.titre}${n.badge ? badge("h-5 min-w-5 px-1 text-[11px]") : ""}</a>`
@@ -910,7 +910,7 @@
       `<div><p class="surtitre mb-3">${c.titre}</p><ul class="space-y-0.5">${c.liens
         .map(
           (s) =>
-            `<li><a href="${s.href}" class="group/l flex items-start gap-3 px-2 py-2 transition-colors hover:bg-carte-2 tuile ${actif(s.href) ? "bg-carte-2" : ""}"><i class="fa-solid ${s.icone} mt-0.5 w-5 text-center text-tcm-600 dark:text-tcm-300"></i><span><span class="block text-sm font-bold group-hover/l:text-tcm-600 dark:group-hover/l:text-tcm-300">${s.titre}</span><span class="block text-xs text-doux">${s.texte}</span></span></a></li>`
+            `<li><a href="${s.href}" class="group/l flex items-start gap-3 px-2 py-2 transition-colors hover:bg-carte-2 ${actif(s.href) ? "bg-carte-2" : ""}"><i class="fa-solid ${s.icone} mt-0.5 w-5 text-center text-tcm-600 dark:text-tcm-300"></i><span><span class="block text-sm font-bold group-hover/l:text-tcm-600 dark:group-hover/l:text-tcm-300">${s.titre}</span><span class="block text-xs text-doux">${s.texte}</span></span></a></li>`
         )
         .join("")}</ul></div>`;
     const mob = [...NAV.map((n) => ({ ...n, icone: null })), ...PLUS.flatMap((c) => c.liens)]
@@ -940,7 +940,7 @@
           </div>
         </div>
       </div>
-      <header class="sticky top-0 z-40 border-b border-trait bg-carte/90 backdrop-blur-md">
+      <header class="sticky top-0 z-40 border-b border-trait bg-carte">
         <div class="conteneur flex h-16 items-stretch gap-4">
           <a href="/index.html" class="flex shrink-0 items-center gap-3" aria-label="TCM, accueil">
             <img src="/img/TCM.svg" alt="" class="h-9 w-9" width="36" height="36">
@@ -950,7 +950,7 @@
             ${desk}
             <div class="groupe-menu relative flex h-full items-stretch">
               <button type="button" class="${lien} text-encre/70 hover:text-encre" aria-haspopup="true" aria-expanded="false" data-action="plus">Plus<i class="fa-solid fa-plus text-[9px] transition-transform"></i></button>
-              <div class="menu-deroulant absolute right-0 top-full z-50 grid w-[46rem] grid-cols-[1fr_1fr_14rem] gap-6 border border-trait bg-carte p-6 shadow-flotte tuile-m">
+              <div class="menu-deroulant absolute right-0 top-full z-50 grid w-[46rem] grid-cols-[1fr_1fr_14rem] gap-6 border border-trait bg-carte p-6 shadow-flotte">
                 ${PLUS.map(colonne).join("")}
                 <div data-menu-une class="flex flex-col gap-2"><p class="surtitre mb-1">À la une</p></div>
               </div>
@@ -1021,7 +1021,7 @@
           document.getElementById("bandeau-site").innerHTML = `
           <a href="/nouveau-reseau.html" class="group block text-white fond-signal">
             <span class="conteneur flex h-10 items-center justify-between gap-4 text-[12px] font-bold uppercase tracking-[0.1em]">
-              <span class="flex min-w-0 items-center gap-3">${avant ? `<span class="chiffres bg-volt px-2 py-0.5 text-tcm-950 tuile-s">J-${jours}</span>` : '<i class="fa-solid fa-circle-check text-volt"></i>'}<span class="truncate"><span class="sm:hidden">${avant ? "Nouveau réseau le " + TCM.dateFr(R.mise_en_service, { annee: false }) : "Nouveau réseau en service"}</span><span class="hidden sm:inline">${avant ? "Le nouveau réseau arrive le " + TCM.dateFr(R.mise_en_service, { jour: true }) : "Le nouveau réseau est en service depuis le " + TCM.dateFr(R.mise_en_service, { annee: false })}</span></span></span>
+              <span class="flex min-w-0 items-center gap-3">${avant ? `<span class="chiffres bg-volt px-2 py-0.5 text-tcm-950">J-${jours}</span>` : '<i class="fa-solid fa-circle-check text-volt"></i>'}<span class="truncate"><span class="sm:hidden">${avant ? "Nouveau réseau le " + TCM.dateFr(R.mise_en_service, { annee: false }) : "Nouveau réseau en service"}</span><span class="hidden sm:inline">${avant ? "Le nouveau réseau arrive le " + TCM.dateFr(R.mise_en_service, { jour: true }) : "Le nouveau réseau est en service depuis le " + TCM.dateFr(R.mise_en_service, { annee: false })}</span></span></span>
               <span class="appel flex shrink-0 items-center gap-2"><span class="hidden sm:inline">Ce qui change</span><i class="fa-solid fa-arrow-right"></i></span>
             </span>
           </a>`;
@@ -1053,7 +1053,7 @@
     /* temps forts : pastilles dans le menu et carte « À la une » du menu Plus */
     TCM.tempsForts().then(async (tf) => {
       const pil = (t, grand) =>
-        `<a href="${t.href}" class="inline-flex items-center gap-1.5 ${grand ? "h-7 px-2.5 text-[11px]" : "text-[12px]"} font-bold uppercase tracking-[0.08em] transition-opacity hover:opacity-80 ${grand ? "tuile-s text-white" : ""}" ${grand ? `style="background:${t.teinte}"` : `style="color:${t.teinte === "#204BFE" ? "#8CA5FF" : t.teinte === "#0E7FC0" ? "#7FD3FF" : "#B6F25A"}"`}><i class="fa-solid ${t.icone}"></i>${t.titre}</a>`;
+        `<a href="${t.href}" class="inline-flex items-center gap-1.5 ${grand ? "h-7 px-2.5 text-[11px]" : "text-[12px]"} font-bold uppercase tracking-[0.08em] transition-opacity hover:opacity-80 ${grand ? "text-white" : ""}" ${grand ? `style="background:${t.teinte}"` : `style="color:${t.teinte === "#204BFE" ? "#8CA5FF" : t.teinte === "#0E7FC0" ? "#7FD3FF" : "#B6F25A"}"`}><i class="fa-solid ${t.icone}"></i>${t.titre}</a>`;
       document.querySelectorAll("[data-temps-forts]").forEach((h) => (h.innerHTML = tf.map((t) => pil(t, true)).join("")));
       document.querySelectorAll("[data-temps-forts-mini]").forEach((h) => (h.innerHTML = tf.map((t) => pil(t, false)).join("")));
       const une = hote.querySelector("[data-menu-une]");
@@ -1063,7 +1063,7 @@
         const M = await TCM.montagne();
         const s = TCM.saisonMontagne(M, new Date());
         cartes.push(
-          `<a href="/montagne.html" class="group block p-4 text-white tuile" style="background:${s.type === "hiver" ? "linear-gradient(140deg,#0E7FC0,#072A45)" : "linear-gradient(140deg,#2F8F3A,#14301A)"}"><i class="fa-solid ${s.mode.icone || "fa-mountain"} text-lg"></i><p class="mt-6 text-sm font-black uppercase leading-tight">${TCM.esc(s.nom)}</p><p class="mt-1 text-xs text-white/70">${s.etat === "en-cours" ? "Jusqu'au " + TCM.dateFr(s.fin, { annee: false }) : s.etat === "a-venir" ? "Dès le " + TCM.dateFr(s.debut, { annee: false }) : "Saison terminée"}</p></a>`
+          `<a href="/montagne.html" class="group block p-4 text-white" style="background:${s.type === "hiver" ? "linear-gradient(140deg,#0E7FC0,#072A45)" : "linear-gradient(140deg,#2F8F3A,#14301A)"}"><i class="fa-solid ${s.mode.icone || "fa-mountain"} text-lg"></i><p class="mt-6 text-sm font-black uppercase leading-tight">${TCM.esc(s.nom)}</p><p class="mt-1 text-xs text-white/70">${s.etat === "en-cours" ? "Jusqu'au " + TCM.dateFr(s.fin, { annee: false }) : s.etat === "a-venir" ? "Dès le " + TCM.dateFr(s.debut, { annee: false }) : "Saison terminée"}</p></a>`
         );
       } catch (e) {}
       try {
@@ -1071,7 +1071,7 @@
         const m = TCM.prochainMatch(G);
         if (m)
           cartes.push(
-            `<a href="/rugby.html" class="group block bg-tcm-950 p-4 text-white tuile"><i class="fa-solid fa-football text-lg text-volt"></i><p class="mt-6 text-sm font-black uppercase leading-tight">Rugby 2027</p><p class="mt-1 text-xs text-white/70">${TCM.esc(TCM.affiche(m))} · ${TCM.dateFr(m.date, { annee: false })}</p></a>`
+            `<a href="/rugby.html" class="group block bg-tcm-950 p-4 text-white"><i class="fa-solid fa-football text-lg text-volt"></i><p class="mt-6 text-sm font-black uppercase leading-tight">Rugby 2027</p><p class="mt-1 text-xs text-white/70">${TCM.esc(TCM.affiche(m))} · ${TCM.dateFr(m.date, { annee: false })}</p></a>`
           );
       } catch (e) {}
       une.insertAdjacentHTML("beforeend", cartes.join(""));

@@ -186,7 +186,7 @@
     const desservi = (x) => (window.ARV && ARV.desservi ? ARV.desservi(c, x) : !x.supprime);
     return rangee(
       "",
-      `<div class="tuile-m overflow-hidden border border-basalte/20 bg-calcaire/40 dark:border-calcaire/15 dark:bg-basalte-2/60">
+      `<div class="overflow-hidden border border-basalte/20 bg-calcaire/40 dark:border-calcaire/15 dark:bg-basalte-2/60">
         <div class="flex flex-wrap items-center gap-3 bg-basalte px-4 py-3 text-white dark:border-b dark:border-calcaire/10 dark:bg-black/45">
           <span class="hidden sm:inline-flex">${pictoTrain(c, 34)}</span>
           <div class="min-w-0 flex-1">

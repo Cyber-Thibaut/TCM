@@ -80,18 +80,18 @@
           const etat = TCM.etatLigne(l, ms);
           const alerte = etat.messages.filter((m) => m.type !== "information")[0];
           let droite;
-          if (!TCM.circule(l, now)) droite = `<p class="text-sm font-bold text-doux">${TCM.esc(etat.texte)}</p>`;
-          else if (!ps.length) droite = `<p class="text-sm font-bold text-doux">Plus de passage aujourd'hui</p>`;
+          if (!TCM.circule(l, now)) droite = `<p class="text-sm font-bold text-[#9FB0E8]">${TCM.esc(etat.texte)}</p>`;
+          else if (!ps.length) droite = `<p class="text-sm font-bold text-[#9FB0E8]">Plus de passage aujourd'hui</p>`;
           else
             droite = `<div class="flex items-end gap-6 text-right">
-              <div><p class="chiffres text-3xl font-black leading-none text-tcm-600 dark:text-tcm-300">${TCM.delai(ps[0], now)}</p><p class="chiffres mt-1 text-xs font-bold text-doux">${heure(ps[0])}</p></div>
-              ${ps[1] ? `<div class="hidden sm:block"><p class="chiffres text-xl font-black leading-none">${TCM.delai(ps[1], now)}</p><p class="chiffres mt-1 text-xs font-bold text-doux">${heure(ps[1])}</p></div>` : ""}
+              <div><p class="chiffres flip text-3xl font-black leading-none">${TCM.delai(ps[0], now)}</p><p class="chiffres mt-1 text-xs font-bold text-[#9FB0E8]">${heure(ps[0])}</p></div>
+              ${ps[1] ? `<div class="hidden sm:block"><p class="chiffres flip text-xl font-black leading-none text-[#C5D0F5]">${TCM.delai(ps[1], now)}</p><p class="chiffres mt-1 text-xs font-bold text-[#9FB0E8]">${heure(ps[1])}</p></div>` : ""}
             </div>`;
-          return `<li class="flex items-center gap-4 py-4">
+          return `<li class="panneau-rang">
             ${TCM.picto(l, 44, true)}
             <div class="min-w-0 flex-1">
-              <p class="truncate font-bold"><span class="font-normal text-doux">Vers</span> ${TCM.esc(p.dir)}</p>
-              <p class="mt-0.5 truncate text-xs text-doux">${(TCM.MODES[l.mode] || TCM.MODES.bus).nom}${l.frequences ? "" : ""}${alerte ? ` · <span class="${TCM.TYPES[alerte.type].classe} texte-statut font-bold">${TCM.esc(alerte.titre)}</span>` : ""}</p>
+              <p class="truncate font-bold"><span class="font-normal text-[#9FB0E8]">Vers</span> ${TCM.esc(p.dir)}</p>
+              <p class="mt-0.5 truncate text-xs text-[#9FB0E8]">${(TCM.MODES[l.mode] || TCM.MODES.bus).nom}${l.frequences ? "" : ""}${alerte ? ` · <span class="${TCM.TYPES[alerte.type].classe} texte-statut font-bold">${TCM.esc(alerte.titre)}</span>` : ""}</p>
             </div>
             ${droite}
           </li>`;
@@ -100,10 +100,10 @@
     const sco = await Promise.all(
       scolaires.map(async (l) => {
         const e = await TCM.etatScolaire(l, now);
-        return `<li class="flex items-center gap-4 py-4">${TCM.picto(l, 44, true)}<div class="min-w-0 flex-1"><p class="font-bold">Service scolaire</p><p class="mt-0.5 text-xs text-doux">${TCM.esc(e.titre)}${e.texte ? " · " + TCM.esc(e.texte) : ""}</p></div></li>`;
+        return `<li class="panneau-rang">${TCM.picto(l, 44, true)}<div class="min-w-0 flex-1"><p class="font-bold">Service scolaire</p><p class="mt-0.5 text-xs text-[#9FB0E8]">${TCM.esc(e.titre)}${e.texte ? " · " + TCM.esc(e.texte) : ""}</p></div></li>`;
       })
     );
-    $("#departs").innerHTML = lignes.join("") + sco.join("") || '<li class="py-8 text-doux">Aucune ligne régulière ne dessert cet arrêt.</li>';
+    $("#departs").innerHTML = lignes.join("") + sco.join("") || '<li class="p-6 text-[#9FB0E8]">Aucune ligne régulière ne dessert cet arrêt.</li>';
   };
   if (new Date() < TCM.date(R.mise_en_service))
     $("#departs").insertAdjacentHTML(

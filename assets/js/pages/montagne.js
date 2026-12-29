@@ -146,7 +146,7 @@
     $("#m-atouts").innerHTML = mode.atouts
       .map(
         (a) =>
-          `<div class="flex flex-col bg-carte p-6 tuile-m sm:p-8"><span class="grid h-14 w-14 place-items-center text-2xl text-white tuile" style="background:var(--saison)"><i class="fa-solid ${a.icone}"></i></span><h3 class="mt-8 text-xl uppercase leading-tight">${TCM.esc(a.titre)}</h3><p class="mt-2 text-doux">${TCM.esc(a.texte)}</p></div>`
+          `<div class="flex flex-col bg-carte p-6 sm:p-8"><span class="grid h-14 w-14 place-items-center text-2xl text-white tuile" style="background:var(--saison)"><i class="fa-solid ${a.icone}"></i></span><h3 class="mt-8 text-xl uppercase leading-tight">${TCM.esc(a.titre)}</h3><p class="mt-2 text-doux">${TCM.esc(a.texte)}</p></div>`
       )
       .join("");
     $("#m-tarifs").innerHTML = mode.tarifs

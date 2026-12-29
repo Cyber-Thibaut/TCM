@@ -25,7 +25,7 @@
     ]
       .map(
         ([v, t]) =>
-          `<div class="min-w-24 border border-white/20 bg-white/5 px-5 py-4 text-center backdrop-blur tuile"><p class="chiffres text-5xl font-black text-volt">${v}</p><p class="text-xs uppercase tracking-wider text-white/60">${t}</p></div>`
+          `<div class="min-w-24 border border-white/20 bg-white/5 px-5 py-4 text-center tuile"><p class="chiffres text-5xl font-black text-volt">${v}</p><p class="text-xs uppercase tracking-wider text-white/60">${t}</p></div>`
       )
       .join("");
   };
@@ -151,7 +151,7 @@
   $("#faq").innerHTML = faq
     .map(
       ([q, r]) =>
-        `<details class="carte group p-5 open:shadow-haute"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-black">${TCM.esc(q)}<i class="fa-solid fa-plus text-doux transition group-open:rotate-45"></i></summary><p class="mt-3 text-doux">${TCM.esc(r)}</p></details>`
+        `<details class="carte group p-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-black">${TCM.esc(q)}<i class="fa-solid fa-plus text-doux transition group-open:rotate-45"></i></summary><p class="mt-3 text-doux">${TCM.esc(r)}</p></details>`
     )
     .join("");
 })();

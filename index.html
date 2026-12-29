@@ -44,7 +44,7 @@
             <p class="mt-7 max-w-xl text-lg text-doux">
               Tramway, tram-train, bus à haut niveau de service, bus et cars : un seul réseau pour Clermont-Ferrand et toute sa métropole.
             </p>
-            <div class="relative mt-9 max-w-xl border border-trait bg-carte p-2 shadow-flotte tuile-m">
+            <div class="relative mt-9 max-w-xl border border-trait bg-carte p-2">
               <div class="flex gap-1 px-1 pt-1" role="tablist" id="heros-onglets">
                 <button type="button" class="onglet" role="tab" aria-selected="true" aria-controls="heros-iti" data-t="heros-iti">
                   <i class="fa-solid fa-route mr-2"></i>Itinéraire
@@ -61,9 +61,9 @@
                     id="heros-de"
                     type="text"
                     placeholder="Départ"
-                    class="h-14 w-full border border-transparent bg-carte-2 pl-11 pr-4 text-lg outline-none transition-colors tuile-s focus:border-tcm-600 focus:bg-carte"
+                    class="h-14 w-full border border-transparent bg-carte-2 pl-11 pr-4 text-lg outline-none transition-colors focus:border-tcm-600 focus:bg-carte"
                   />
-                  <div id="heros-de-liste" hidden class="carte absolute inset-x-0 top-full z-30 mt-1 max-h-[60vh] overflow-y-auto p-1 shadow-flotte"></div>
+                  <div id="heros-de-liste" hidden class="carte absolute inset-x-0 top-full z-30 mt-1 max-h-[60vh] overflow-y-auto p-1"></div>
                 </div>
                 <div class="relative">
                   <label for="heros-a" class="sr-only">Arrivée</label>
@@ -72,9 +72,9 @@
                     id="heros-a"
                     type="text"
                     placeholder="Arrivée"
-                    class="h-14 w-full border border-transparent bg-carte-2 pl-11 pr-4 text-lg outline-none transition-colors tuile-s focus:border-tcm-600 focus:bg-carte"
+                    class="h-14 w-full border border-transparent bg-carte-2 pl-11 pr-4 text-lg outline-none transition-colors focus:border-tcm-600 focus:bg-carte"
                   />
-                  <div id="heros-a-liste" hidden class="carte absolute inset-x-0 top-full z-30 mt-1 max-h-[60vh] overflow-y-auto p-1 shadow-flotte"></div>
+                  <div id="heros-a-liste" hidden class="carte absolute inset-x-0 top-full z-30 mt-1 max-h-[60vh] overflow-y-auto p-1"></div>
                 </div>
                 <button type="submit" class="bouton-plein !h-14 sm:w-14 sm:!px-0" aria-label="Calculer l'itinéraire">
                   <span class="sm:sr-only">Calculer</span><i class="fa-solid fa-arrow-right"></i>
@@ -87,12 +87,12 @@
                   type="search"
                   autocomplete="off"
                   placeholder="Numéro de ligne, terminus, commune"
-                  class="h-14 w-full border border-transparent bg-carte-2 px-4 text-lg outline-none transition-colors tuile-s focus:border-tcm-600 focus:bg-carte"
+                  class="h-14 w-full border border-transparent bg-carte-2 px-4 text-lg outline-none transition-colors focus:border-tcm-600 focus:bg-carte"
                 />
-                <span class="grid h-14 w-14 shrink-0 place-items-center bg-tcm-600 text-white tuile" aria-hidden="true"
+                <span class="grid h-14 w-14 shrink-0 place-items-center bg-tcm-600 text-white" aria-hidden="true"
                   ><i class="fa-solid fa-arrow-right"></i
                 ></span>
-                <div id="recherche-resultats" hidden class="carte absolute inset-x-0 top-full z-30 mt-1 max-h-[60vh] overflow-y-auto p-1 shadow-flotte"></div>
+                <div id="recherche-resultats" hidden class="carte absolute inset-x-0 top-full z-30 mt-1 max-h-[60vh] overflow-y-auto p-1"></div>
               </form>
             </div>
             <div class="mt-6 flex flex-wrap items-center gap-3">
@@ -121,15 +121,15 @@
               id="heros-campagne"
               href="/nouveau-reseau.html"
               hidden
-              class="group absolute right-4 top-4 flex items-center gap-3 bg-volt py-2 pl-2 pr-4 text-tcm-950 shadow-flotte tuile sm:right-6 sm:top-6"
+              class="group absolute right-4 top-4 flex items-center gap-3 bg-volt py-2 pl-2 pr-4 text-tcm-950 sm:right-6 sm:top-6"
             >
-              <span id="heros-campagne-j" class="chiffres grid h-12 min-w-12 place-items-center bg-tcm-950 px-2 text-lg font-black text-volt tuile-s"></span>
+              <span id="heros-campagne-j" class="chiffres grid h-12 min-w-12 place-items-center bg-tcm-950 px-2 text-lg font-black text-volt"></span>
               <span class="text-[12px] font-black uppercase leading-tight tracking-[0.08em]">Nouveau<br />réseau</span>
               <i class="fa-solid fa-arrow-right text-sm transition-transform group-hover:translate-x-1"></i>
             </a>
             <a
               href="/trafic.html"
-              class="absolute inset-x-4 bottom-4 block bg-tcm-950/85 p-5 text-white backdrop-blur-md transition-colors hover:bg-tcm-950 tuile-m sm:inset-x-auto sm:bottom-6 sm:left-6 sm:min-w-80"
+              class="absolute inset-x-4 bottom-4 block bg-tcm-950/85 p-5 text-white transition-colors hover:bg-tcm-950 sm:inset-x-auto sm:bottom-6 sm:left-6 sm:min-w-80"
             >
               <span class="flex items-center justify-between gap-6">
                 <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-white/55">État du réseau</span>
@@ -151,7 +151,7 @@
             <p id="trafic-resume" class="mt-2 text-sm text-doux">Chargement de l'état du réseau…</p>
             <a href="/trafic.html" class="lien mt-4 inline-block text-sm">Tout l'info trafic</a>
           </div>
-          <ul id="trafic-liste" class="grid gap-px overflow-hidden border border-trait bg-trait tuile-m lg:col-span-9 lg:grid-cols-3"></ul>
+          <ul id="trafic-liste" class="grid gap-px overflow-hidden border border-trait bg-trait lg:col-span-9 lg:grid-cols-3"></ul>
         </div>
       </section>
 
@@ -224,10 +224,10 @@
           <p class="max-w-sm text-sm text-doux">Ouvertures, saisons et grands rendez-vous : ce qui se prépare sur le réseau.</p>
         </div>
         <div id="une" class="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-          <div class="squelette h-96 tuile-m"></div>
-          <div class="squelette h-96 tuile-m"></div>
-          <div class="squelette h-96 tuile-m"></div>
-          <div class="squelette h-96 tuile-m"></div>
+          <div class="squelette h-96"></div>
+          <div class="squelette h-96"></div>
+          <div class="squelette h-96"></div>
+          <div class="squelette h-96"></div>
         </div>
       </section>
 
@@ -247,7 +247,7 @@
               <p id="nouveau-compte" hidden class="mt-6 inline-flex items-center gap-3 text-sm font-bold uppercase tracking-[0.12em] text-white/70"></p>
             </div>
           </div>
-          <div id="nouveau-cartes" class="mt-14 grid overflow-hidden border-l border-t border-white/15 tuile-m sm:grid-cols-2 lg:grid-cols-4"></div>
+          <div id="nouveau-cartes" class="mt-14 grid overflow-hidden border-l border-t border-white/15 sm:grid-cols-2 lg:grid-cols-4"></div>
           <ol id="nouveau-etapes" class="mt-14 grid gap-8 md:grid-cols-3"></ol>
           <div class="mt-14 flex flex-wrap gap-3">
             <a href="/nouveau-reseau.html" class="bouton-volt">Tout ce qui change <i class="fa-solid fa-arrow-right"></i></a>
@@ -308,7 +308,7 @@
 
       <!-- ============ PARKINGS + AGENCES ============ -->
       <section class="conteneur py-20">
-        <div class="grid gap-px overflow-hidden border border-trait bg-trait tuile-l lg:grid-cols-2">
+        <div class="grid gap-px overflow-hidden border border-trait bg-trait lg:grid-cols-2">
           <div class="apparait bg-fond p-6 sm:p-10" aria-labelledby="titre-pr">
             <div class="flex items-start justify-between gap-4">
               <div>

@@ -1,0 +1,41 @@
+/* Arverne — DA « vitrine voyageurs » sur les pages intérieures (gare, train, sillons, billets, filiales, fiches).
+   Chargé après les feuilles de page ; ne change que l'habillage (voir docs/arverne/DA-VITRINE.md). Couleurs de CONTRAT.md §1. */
+.vit-page {
+  --vp-basalte: #1E2229; --vp-nuit: #14171c; --vp-lave: #C8461C; --vp-pierre: #8A8F98; --vp-calcaire: #E9E6E1;
+  --vp-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* ---- en-tête de page : plus de diagonales, la chaîne des Puys en filet et un rail lave ---- */
+.vit-page main > section:first-of-type { position: relative; }
+.vit-page main > section:first-of-type > [aria-hidden="true"].pointer-events-none,
+.vit-page main > section:first-of-type > .arv-diagonale { display: none; }
+.vit-page main > section:first-of-type::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5.5rem; z-index: 0; pointer-events: none; opacity: 0.9;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'><path d='M0 120V78L80 74 170 56 230 38 270 32 310 38 380 58 450 70 520 50 580 20 612 14 646 20 700 50 770 68 850 56 910 28 950 22 990 30 1040 58 1120 72 1200 44 1270 36 1340 52 1440 70V120Z' fill='%2314171c'/><path d='M0 78L80 74 170 56 230 38 270 32 310 38 380 58 450 70 520 50 580 20 612 14 646 20 700 50 770 68 850 56 910 28 950 22 990 30 1040 58 1120 72 1200 44 1270 36 1340 52 1440 70' fill='none' stroke='%23E9E6E1' stroke-opacity='.5' stroke-width='1' vector-effect='non-scaling-stroke'/></svg>") bottom / 100% 100% no-repeat;
+}
+.vit-page main > section:first-of-type > .conteneur { position: relative; z-index: 1; padding-bottom: 6rem; }
+.vit-page .arv-filet-lave { height: 4px; background: var(--vp-lave); position: relative; z-index: 2; }
+.vit-page .arv-titre, .vit-page .arv-titre-p { font-stretch: 118%; font-weight: 800; text-transform: uppercase; }
+.vit-page .arv-chiffres, .vit-page .arv-num { font-variant-numeric: tabular-nums; }
+/* ---- voie : tuile réduite encadrée ---- */
+.vit-page .arv-voie { border-radius: 5px 0 5px 0; border: 1px solid currentColor; background: transparent; color: inherit; font-stretch: 75%; font-variant-numeric: tabular-nums; }
+.vit-page .arv-voie[data-change] { background: var(--vp-lave) !important; border-color: var(--vp-lave); color: #fff !important; }
+/* ---- fiche train : pas d'animation continue, repère statique ---- */
+.vit-page .arv-frise-point { border-radius: 4px 0 4px 0; }
+.vit-page .arv-frise-train { border-radius: 5px 0 5px 0; }
+.vit-page .arv-frise-train::after { animation: none; }
+/* ---- sillons : trait actif en lave, les autres en retrait ---- */
+.vit-page .sg-train.sg-actif .sg-trait { stroke: var(--vp-lave) !important; stroke-width: 4; }
+.vit-page .sg-cadre { border: 1px solid rgba(30, 34, 41, 0.25); border-radius: 18px 0 18px 0; }
+/* ---- billet : papier calcaire, talon détachable, règle graduée ---- */
+.vit-page .bil-billet { background: #F7F4EE; border: 0; box-shadow: 0 2px 0 #cfc9bd; border-radius: 18px 0 18px 0; color: var(--vp-basalte); }
+.vit-page .bil-billet::before { width: 6px; background: var(--vp-lave); }
+.vit-page .bil-billet-talon { border-left: 2px dashed #9a958c; background: #dedad0; }
+@media (max-width: 767px) { .vit-page .bil-billet-talon { border-left: 0; border-top: 2px dashed #9a958c; } }
+.vit-page .bil-heure { font-stretch: 75%; font-variant-numeric: tabular-nums; }
+.vit-page .bil-etape { border-radius: 5px 0 5px 0; font-variant-numeric: tabular-nums; }
+.vit-page .bil-place { border-radius: 4px 0 4px 0; font-variant-numeric: tabular-nums; }
+/* ---- boutons et champs : tuile TCM, focus lave visible ---- */
+.vit-page a:focus-visible, .vit-page button:focus-visible, .vit-page select:focus-visible, .vit-page input:focus-visible { outline: 2px solid var(--vp-lave); outline-offset: 2px; }
+/* ---- mouvement ---- */
+@media (prefers-reduced-motion: reduce) { .vit-page *, .vit-page *::before, .vit-page *::after { animation: none !important; transition: none !important; } }
+@media print { .vit-page main > section:first-of-type::after { display: none; } .vit-page .bil-billet { box-shadow: none; border: 1px solid #1E2229; } }

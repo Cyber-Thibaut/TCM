@@ -425,73 +425,73 @@
     "dijon": {
       "nom": "Lyon – Dijon",
       "fichier": "/pdf/arverne/lignes/arverne-ligne-dijon.pdf",
-      "octets": 14662,
+      "octets": 12089,
       "trains": 30
     },
     "maurienne": {
       "nom": "Lyon – Chambéry – St Jean de Maurienne",
       "fichier": "/pdf/arverne/lignes/arverne-ligne-maurienne.pdf",
-      "octets": 16224,
-      "trains": 27
+      "octets": 17446,
+      "trains": 26
     },
     "annemasse": {
       "nom": "Lyon – Ambérieu – Annemasse",
       "fichier": "/pdf/arverne/lignes/arverne-ligne-annemasse.pdf",
-      "octets": 14871,
+      "octets": 16183,
       "trains": 26
     },
     "bourg": {
       "nom": "Lyon – Bourg-en-Bresse",
       "fichier": "/pdf/arverne/lignes/arverne-ligne-bourg.pdf",
-      "octets": 8575,
+      "octets": 7299,
       "trains": 12
     },
     "st-andre": {
       "nom": "Lyon – St André le Gaz",
       "fichier": "/pdf/arverne/lignes/arverne-ligne-st-andre.pdf",
-      "octets": 14415,
+      "octets": 11820,
       "trains": 26
     },
     "beaune": {
       "nom": "Lyon – Mâcon – Beaune",
       "fichier": "/pdf/arverne/lignes/arverne-ligne-beaune.pdf",
-      "octets": 17047,
+      "octets": 18016,
       "trains": 22
     },
     "roanne": {
       "nom": "Lyon – St-Étienne – Roanne",
       "fichier": "/pdf/arverne/lignes/arverne-ligne-roanne.pdf",
-      "octets": 12495,
+      "octets": 9663,
       "trains": 10
     },
     "valence": {
       "nom": "Lyon – Valence",
       "fichier": "/pdf/arverne/lignes/arverne-ligne-valence.pdf",
-      "octets": 12530,
+      "octets": 9814,
       "trains": 20
     },
     "ardoise": {
       "nom": "Rive droite du Rhône : Lyon – L'Ardoise",
       "fichier": "/pdf/arverne/lignes/arverne-ligne-ardoise.pdf",
-      "octets": 16811,
+      "octets": 17771,
       "trains": 12
     },
     "offenburg": {
       "nom": "Bâle – Offenburg",
       "fichier": "/pdf/arverne/lignes/arverne-ligne-offenburg.pdf",
-      "octets": 17978,
+      "octets": 19816,
       "trains": 22
     },
     "zurich": {
       "nom": "Bâle – Zürich",
       "fichier": "/pdf/arverne/lignes/arverne-ligne-zurich.pdf",
-      "octets": 13098,
+      "octets": 10509,
       "trains": 16
     },
     "recueil": {
       "nom": "Recueil des nouvelles lignes",
       "fichier": "/pdf/arverne/lignes/arverne-recueil-nouvelles-lignes.pdf",
-      "octets": 150449
+      "octets": 142033
     }
   }
 }

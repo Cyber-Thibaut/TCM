@@ -253,7 +253,6 @@ function tournoi(r, f, bornes, th) {
 /* Voyageurs transportés (estimation) : places × taux de remplissage sur chaque liaison, pour les trains du jour */
 const milliers = (n) => Math.round(n).toLocaleString("fr-FR").replace(/\u202f|\u00a0/g, " ");
 function voyageurs(r, f, bornes, th, W) {
-  const { TAUX } = require("./places");
   const k = W / 1100;
   const parGare = new Map();
   for (const a of r.aretes) for (const [p, nom] of [[a.a, a.na], [a.b, a.nb]]) {
@@ -274,7 +273,7 @@ function voyageurs(r, f, bornes, th, W) {
   const parCie = new Map();
   for (const a of r.aretes) { const v = parCie.get(a.cie.nom) || { n: 0, couleur: a.cie.couleur }; v.n += a.pax; parCie.set(a.cie.nom, v); }
   const top = [...r.aretes].filter((a) => a.pax > 0).sort((a, b) => b.pax - a.pax).slice(0, 3);
-  const bilan = [{ couleur: "#b6ff5a", texte: `${milliers(total)} voyageurs estimés aujourd'hui (taux de remplissage ${Math.round(TAUX() * 100)} %)` }]
+  const bilan = [{ couleur: "#b6ff5a", texte: `${milliers(total)} voyageurs estimés aujourd'hui (remplissage estimé par compagnie)` }]
     .concat([...parCie.entries()].sort((a, b) => b[1].n - a[1].n).map(([nom, v]) => ({ couleur: v.couleur, texte: `${nom} · ${milliers(v.n)} voyageurs` })))
     .concat(top.map((a, i) => ({ couleur: "#22c3a6", texte: `Top ${i + 1} : ${a.na} – ${a.nb} · ${milliers(a.pax)}` })));
   return { extra, tamise: true, bilan, titre: "Voyageurs transportés (estimation)", sous: "places des rames × remplissage, trains du jour, par liaison" };

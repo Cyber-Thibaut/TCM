@@ -12,3 +12,14 @@ Fichiers : `assets/css/arverne-vitrine.css`, `arverne.html` (hero), `assets/js/p
 La recherche ouvre `billets.html?de=&a=&h=#/resultats` (pré-remplissage lu dans `billets.js`, réservation fictive via `ARV.Resa`).
 
 Reste à habiller : `arverne-gare.html`, `arverne-train.html`, `arverne-sillons.html`, `billets.html`, `arverne-filiales.html`.
+
+## Pages intérieures (`assets/css/arverne-pages.css`, `<body class="vit-page">`)
+Gare, fiche train, sillons, billets, filiales et fiches horaires : en-tête sans diagonales, chaîne des Puys en filet et rail lave, voies encadrées en tuile réduite, billet calcaire avec talon, trait de sillon actif en lave qui se dessine en 500 ms, filiales par sigle encadré. Afficheur plein écran (`vit-ecran` : états sans couleur nouvelle, plus de clignotement) et info trafic inclus.
+
+## Pages par région (arverne-regions.html)
+
+DA validée le 29/12/2026. Une seule page, deux vues : la liste des régions, puis `?r=<cle>` pour une région.
+- `data/arverne/regions.json` regroupe les axes en régions (Auvergne 1 à 8, Paris – Lyon 9, Lyon Perrache 11 à 17, Alpes et Italie 10/18/19, Suisse et Allemagne 90 à 95/97/98, Londres 96).
+- **En service** = le train figure dans le flux du jeu (`ARV.donnees()`). **Prévu** = il n'est que dans la grille publiée (`data/arverne/grille.json`). Aucun statut n'est saisi à la main : une région passe d'elle-même de « prévue » à « en service ».
+- Axe d'un train : champ `axe`, sinon 85xx = 9, GAADD = chiffres 2 et 3, GADD = chiffre 2, G0xxx = dépannage (ignoré).
+- Styles : `assets/css/arverne-regions.css` (palette du contrat, pas de lave en petit texte, états lisibles par la forme).

@@ -18,8 +18,8 @@
         .map((c) => `<li><a href="/arverne-train.html?n=${encodeURIComponent(c.id)}" class="flex items-center gap-3 text-sm hover:underline"><span class="arv-chiffres w-12 font-black">${ARV.hm(c.heureDepart)}</span><span class="arv-chiffres w-12 text-doux">${esc(c.numero)}</span><span class="min-w-0 truncate">${esc(ARV.gare(c.origine).nom)} → ${esc(ARV.gare(c.terminus).nom)}</span></a></li>`)
         .join("");
       return `<article id="${esc(f.cle)}" class="carte scroll-mt-28 overflow-hidden">
-        <div class="flex flex-wrap items-center gap-4 p-5 sm:p-6" style="border-left:8px solid ${esc(f.couleur)}">
-          <span class="tuile grid h-14 w-14 shrink-0 place-items-center text-2xl" style="background:${esc(f.couleur)};color:${esc(f.texte)}"><i class="fa-solid ${esc(f.icone)}"></i></span>
+        <div class="flex flex-wrap items-center gap-4 p-5 sm:p-6" style="border-left:3px solid var(--color-lave, #C8461C)">
+          <span class="grid h-14 w-14 shrink-0 place-items-center border-2 border-current text-lg font-black" style="border-radius:5px 0 5px 0;font-stretch:125%" aria-hidden="true">${esc(({ dome: "AD", sancy: "SA", limagne: "LI", obsidienne: "OB", arvernepariou: "PA", arverne: "AR", forge: "FO" })[f.cle] || String(f.court || f.nom).slice(0, 2).toUpperCase())}</span>
           <div class="min-w-0"><p class="text-[11px] font-bold uppercase tracking-[0.16em] text-doux">${esc(f.standing)}</p><h2 class="arv-titre text-3xl">${esc(f.nom)}</h2></div>
           <p class="arv-chiffres ml-auto text-sm text-doux"><strong class="font-arverne text-2xl font-extrabold text-encre">${C.length}</strong> train${C.length > 1 ? "s" : ""} aujourd'hui${axes.length ? " · " + axes.length + " ligne" + (axes.length > 1 ? "s" : "") : ""}</p>
         </div>

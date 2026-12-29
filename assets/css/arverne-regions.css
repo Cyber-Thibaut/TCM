@@ -1,0 +1,62 @@
+/* Pages par région Arverne (arverne-regions.html). Palette du contrat : basalte, calcaire, lave, pierre ; jamais de lave en petit texte sur fond clair. */
+.rg-chiffres { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 2rem; max-width: 46rem; border-top: 1px solid var(--vit-filet-clair); }
+.rg-chiffres[hidden] { display: none; }
+.rg-chiffres > div { padding: 0.9rem 1rem 0 0; }
+.rg-chiffres dt { font: 700 11px "Archivo", sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #B4B8BF; }
+.rg-chiffres dd { margin: 0.2rem 0 0; font: 800 2.4rem/1 "Archivo", sans-serif; font-stretch: 118%; color: var(--vit-calcaire); }
+
+.rg-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr)); gap: 0 2rem; margin-bottom: 3rem; }
+.rg-carte { display: grid; grid-template-columns: 3.2rem 1fr; gap: 0.15rem 1rem; align-content: start; padding: 1.4rem 0 1.5rem; border-bottom: 1px solid var(--vit-filet); color: inherit; text-decoration: none; transition: background 180ms var(--vit-ease), padding 180ms var(--vit-ease); }
+.rg-carte:hover, .rg-carte:focus-visible { background: rgba(30, 34, 41, 0.05); padding-left: 0.6rem; }
+.rg-bloc { grid-row: 1 / 3; display: grid; place-items: center; width: 3.2rem; height: 3.2rem; border: 2px solid var(--vit-basalte); border-radius: var(--vit-tuile-s); font: 900 1rem "Archivo", sans-serif; font-stretch: 125%; }
+.rg-nom { font: 800 1.35rem/1.1 "Archivo", sans-serif; font-stretch: 118%; text-transform: uppercase; align-self: end; }
+.rg-pole { font: 700 11px "Archivo", sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #565B64; }
+.rg-txt { grid-column: 1 / 3; margin-top: 0.7rem; font-size: 14px; color: #3d424a; }
+.rg-bas { grid-column: 1 / 3; display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin-top: 0.8rem; font: 700 12px "Archivo", sans-serif; letter-spacing: 0.06em; text-transform: uppercase; }
+.rg-faible { color: #565B64; }
+
+.rg-lignes { margin-top: 1.2rem; border-top: 2px solid var(--vit-basalte); }
+.rg-ligne { display: grid; grid-template-columns: 3rem 1fr auto; gap: 0.3rem 1rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--vit-filet); }
+.rg-axe { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border: 2px solid var(--vit-basalte); border-radius: var(--vit-tuile-s); font: 900 0.95rem "Archivo", sans-serif; }
+.rg-ligne-t h3 { font: 800 1.05rem/1.2 "Archivo", sans-serif; font-stretch: 112%; margin: 0; }
+.rg-ligne-m { margin: 0.15rem 0 0; font-size: 13px; color: #565B64; }
+.rg-statut { font: 800 10px "Archivo", sans-serif; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.2rem 0.5rem; border: 1px solid var(--vit-basalte); color: var(--vit-basalte); white-space: nowrap; }
+.rg-statut.rg-prevu { border-style: dashed; }
+.rg-statut.rg-vide { border-color: #8A8F98; color: #565B64; border-style: dotted; }
+.rg-statut.rg-service, .rg-statut.rg-mixte { background: var(--vit-basalte); color: var(--vit-calcaire); }
+.rg-sig { grid-column: 2 / 4; display: flex; gap: 0.35rem; }
+.rg-sigle { display: inline-grid; place-items: center; min-width: 1.7rem; height: 1.4rem; padding: 0 0.2rem; border: 1px solid var(--vit-basalte); border-radius: 3px 0 3px 0; font: 800 10px "Archivo", sans-serif; letter-spacing: 0.04em; }
+.rg-gares { grid-column: 2 / 4; font-size: 13px; color: #3d424a; }
+.rg-gares summary { cursor: pointer; font: 700 11px "Archivo", sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #565B64; }
+.rg-gares summary:hover { color: var(--vit-basalte); }
+.rg-gares p { margin: 0.5rem 0 0; line-height: 1.6; }
+
+.rg-deps { list-style: none; margin: 1.2rem 0 0; padding: 0; border-top: 2px solid var(--vit-basalte); }
+.rg-deps li { border-bottom: 1px solid var(--vit-filet); }
+.rg-deps a { display: grid; grid-template-columns: 4rem 4.2rem 1fr auto; gap: 1rem; align-items: center; padding: 0.8rem 0; color: inherit; text-decoration: none; }
+.rg-deps a:hover { background: rgba(30, 34, 41, 0.05); }
+.rg-h { font: 800 1.25rem "Archivo", sans-serif; }
+.rg-num { font-size: 13px; color: #565B64; }
+.rg-trj { font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rg-etat { font: 800 10px "Archivo", sans-serif; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.15rem 0.45rem; border: 1px solid #565B64; color: #565B64; white-space: nowrap; }
+.rg-etat.retard { background: var(--vit-lave); border-color: var(--vit-lave); color: #fff; }
+.rg-etat.partiel { border-style: dashed; border-color: var(--vit-basalte); color: var(--vit-basalte); }
+.rg-etat.supprime { border-color: var(--vit-basalte); color: var(--vit-basalte); text-decoration: line-through; }
+
+.rg-prevus { margin-top: 1.2rem; overflow-x: auto; }
+.rg-prevus table { width: 100%; min-width: 30rem; border-collapse: collapse; font-size: 14px; }
+.rg-prevus th { text-align: left; padding: 0.6rem 0.8rem 0.6rem 0; border-bottom: 2px solid var(--vit-basalte); font: 700 11px "Archivo", sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #565B64; }
+.rg-prevus td { padding: 0.55rem 0.8rem 0.55rem 0; border-bottom: 1px solid var(--vit-filet); border-top: 0; }
+.rg-prevus tbody tr:nth-child(n) td:first-child { font-weight: 800; }
+.rg-vide { margin-top: 1rem; padding: 1rem 1.2rem; border: 1px dashed #565B64; color: #3d424a; }
+
+@media (max-width: 40rem) {
+  .rg-chiffres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rg-ligne { grid-template-columns: 2.6rem 1fr; }
+  .rg-statut { grid-column: 2; justify-self: start; }
+  .rg-sig, .rg-gares { grid-column: 1 / 3; }
+  .rg-deps a { grid-template-columns: 3.4rem 1fr auto; }
+  .rg-num { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .rg-carte { transition: none; } }
+@media print { .rg-carte { break-inside: avoid; } .rg-gares[open], .rg-gares { display: block; } }

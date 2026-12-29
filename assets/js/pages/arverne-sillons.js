@@ -296,7 +296,16 @@
       actif = id;
       if (!id) return;
       const g = defil.querySelector(`.sg-train[data-id="${CSS.escape(id)}"]`);
-      if (g) (g.classList.add("sg-actif"), g.parentNode.appendChild(g));
+      if (g) {
+        g.classList.add("sg-actif");
+        g.parentNode.appendChild(g);
+        /* tracé du sillon : se dessine en 500 ms (coupé si l'utilisateur réduit les animations) */
+        const t = g.querySelector(".sg-trait");
+        if (t && t.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches && t.getTotalLength) {
+          const L = t.getTotalLength();
+          if (L > 0) t.animate([{ strokeDasharray: L + " " + L, strokeDashoffset: L }, { strokeDasharray: L + " " + L, strokeDashoffset: 0 }], { duration: 500, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" });
+        }
+      }
       const tr = document.querySelector(`#sg-liste tr[data-id="${CSS.escape(id)}"]`);
       if (tr) tr.classList.add("bg-carte-2");
     };

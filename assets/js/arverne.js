@@ -466,6 +466,7 @@
     { titre: "Accueil", href: "/arverne.html" },
     { titre: "Départs et arrivées", href: "/arverne-gare.html?g=Clermont-Ferrand", actif: "/arverne-gare.html" },
     { titre: "Fiches horaires", href: "/arverne-fiches.html" },
+    { titre: "Régions", href: "/arverne-regions.html" },
     { titre: "Filiales", href: "/arverne-filiales.html" },
     { titre: "Sillons", href: "/arverne-sillons.html" },
     { titre: "Carte des trains", href: "/arverne-carte.html" },

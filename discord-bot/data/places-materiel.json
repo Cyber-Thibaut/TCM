@@ -1,0 +1,45 @@
+{
+  "_doc": "Places assises par rame (estimations, à corriger selon le jeu). Clé = morceau du nom de la rame (insensible à la casse, espaces ignorés) ; la 1re clé qui correspond gagne. Sans correspondance, la gamme du train donne une valeur par défaut. Remplissage : « taux » par compagnie (nom sans accents ni espaces), sinon 0,85 ; TAUX_REMPLISSAGE dans .env remplace tout. Capacités relevées dans le jeu : R2N 770, RGL/CEV 01 354, B 84500 AURA 220, Z 56500 421, Z 55500 C2 491, Z 55500 AURA 350, BR 1440 264, B 85000 360, Z 21500 211.",
+  "rames": {
+    "r2n": 770,
+    "rgl": 354,
+    "cev01": 354,
+    "hautsdefrance": 770,
+    "bassenormandie": 354,
+    "paysdelaloire": 421,
+    "b84500aura": 220,
+    "z55500aura": 350,
+    "z56500": 421,
+    "z21500": 211,
+    "br1440": 264,
+    "br612": 146,
+    "z55500": 491,
+    "b84500": 328,
+    "b85000": 360,
+    "u52500": 220,
+    "etr610": 457,
+    "euroduplex": 509,
+    "tgvduplex": 509,
+    "tgv": 485,
+    "ice3": 440,
+    "ice": 460,
+    "thalys": 377,
+    "eurostar": 900,
+    "regiolis": 220,
+    "regio2n": 330,
+    "coradialiner": 360,
+    "bb26000": 450,
+    "br442": 280,
+    "bluepullman": 200
+  },
+  "gammes": {
+    "express": 400,
+    "regio": 250,
+    "navette": 200,
+    "nuit": 300
+  },
+  "defaut": 250,
+  "taux": {
+    "arverne": 1.0
+  }
+}

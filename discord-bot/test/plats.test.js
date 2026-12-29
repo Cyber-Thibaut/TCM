@@ -45,3 +45,15 @@ test("plan de métro : tracé à angles de 45° ou droits", () => {
   }
   assert.deepEqual(p[p.length - 1], [100, 40]);
 });
+
+test("un train qui roule aujourd'hui et demain n'est compté qu'une fois", () => {
+  const { reseau, nbTrains } = require("../src/carte");
+  const cie = { id: "a", nom: "A", couleur: "#fff" };
+  const c = (jour, numero) => ({ id: numero + "-" + jour, numero, jour, compagnie: cie, gamme: "regio", arrets: [
+    { gare: "Paris Gare de Lyon", cle: cg("Paris Gare de Lyon"), arr: null, dep: 600 + jour * 1440 }, { gare: "Dijon-Ville", cle: cg("Dijon-Ville"), arr: 700 + jour * 1440, dep: null }] });
+  const d = { circulations: [c(0, "1001"), c(1, "1001"), c(1, "1002")] };
+  assert.equal(nbTrains(d.circulations), 2);
+  const r = reseau(d, {});
+  assert.equal([...r.gares.values()].find((g) => g.nom === "Dijon-Ville").n, 2);
+  assert.equal(r.aretes.reduce((s, a) => s + a.n, 0), 2);
+});

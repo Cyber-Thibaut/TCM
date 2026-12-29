@@ -12,16 +12,20 @@
     <link rel="stylesheet" href="/assets/css/arverne-carte.css" />
     <link rel="stylesheet" href="/assets/css/reseau-direct.css" />
     <script src="/assets/js/site.js" defer></script>
+    <script src="/assets/js/arverne.js" defer></script>
+    <script src="/assets/js/arverne-incidents.js" defer></script>
     <script src="/assets/js/pages/reseau-direct.js" defer></script>
   </head>
-  <body class="rd">
+  <body class="rd" data-arv-sans-bandeau>
     <header class="rd-barre">
       <h1>Réseau en direct</h1>
       <nav class="rd-onglets" aria-label="Affichage">
         <button type="button" data-vue="carte" aria-pressed="true">Carte</button>
         <button type="button" data-vue="gare" aria-pressed="false">Gare</button>
+        <button type="button" data-vue="suivi" aria-pressed="false">Suivi</button>
       </nav>
       <span id="rd-cies" class="rd-cies"></span>
+      <button type="button" id="rd-imprimer" class="rd-imprimer">Imprimer</button>
     </header>
 
     <main id="rd-carte" class="acarte rd-vue">
@@ -34,23 +38,33 @@
             <div><b id="rd-retards">0</b><span>En retard</span></div>
           </div>
           <div id="rd-filtres" class="acarte-filtres" role="group" aria-label="Filtrer par compagnie"></div>
+          <div id="rd-etats" class="acarte-filtres rd-etats" role="group" aria-label="Filtrer par état">
+            <button type="button" data-e="retard" aria-pressed="false">Retard</button>
+            <button type="button" data-e="partiel" aria-pressed="false">Parcours modifié</button>
+            <button type="button" data-e="supprime" aria-pressed="false">Supprimé</button>
+          </div>
+          <input id="rd-q" class="rd-q" type="search" placeholder="Train, gare, destination…" autocomplete="off" aria-label="Recherche rapide" />
+          <p id="rd-incidents" class="rd-incidents" hidden></p>
         </div>
         <div id="rd-liste" class="acarte-liste" aria-live="polite"></div>
         <p id="rd-note" class="acarte-note"></p>
       </aside>
-      <section class="acarte-zone" aria-label="Carte"><div id="rd-map" class="acarte-carte"></div></section>
+      <section class="acarte-zone" aria-label="Carte"><div id="rd-map" class="acarte-carte"></div>
+        <aside id="rd-fiche" class="rd-fiche" hidden aria-label="Fiche du train"></aside></section>
     </main>
 
     <main id="rd-gare" class="rd-vue rd-gare" hidden>
       <div class="rd-gare-tete">
-        <input id="rd-recherche" list="rd-gares" type="search" placeholder="Nom de la gare" autocomplete="off" aria-label="Gare" />
-        <datalist id="rd-gares"></datalist>
+        <div class="rd-champ"><input id="rd-recherche" type="search" placeholder="Nom de la gare" autocomplete="off" aria-label="Gare" aria-controls="rd-sugg" /><div id="rd-sugg" class="rd-sugg" role="listbox" hidden></div></div>
         <div class="rd-mode" role="group" aria-label="Sens">
           <button type="button" data-mode="departs" aria-pressed="true">Départs</button>
           <button type="button" data-mode="arrivees" aria-pressed="false">Arrivées</button>
         </div>
       </div>
       <div id="rd-panneau" class="rd-panneau" aria-live="polite"></div>
+    </main>
+    <main id="rd-suivi" class="rd-vue rd-gare" hidden>
+      <div id="rd-epingles" class="rd-panneau" aria-live="polite"></div>
     </main>
   </body>
 </html>

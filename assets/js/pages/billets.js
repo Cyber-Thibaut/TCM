@@ -55,6 +55,17 @@
     const x = JSON.parse(sessionStorage.getItem("arv-resa"));
     if (x) S = Object.assign(defaut(), x);
   } catch (e) {}
+  /* passerelle depuis « Réseau en direct » : ?de=<gare>&a=<gare>&h=<heure de départ> */
+  try {
+    const pq = new URLSearchParams(location.search);
+    if (pq.get("de") && pq.get("a")) {
+      S.de = pq.get("de");
+      S.a = pq.get("a");
+      S.date = isoJour(aujourdhui());
+      if (pq.get("h") != null && !isNaN(+pq.get("h"))) S.heure = Math.max(0, Math.min(23, +pq.get("h")));
+      history.replaceState(null, "", location.pathname + location.hash);
+    }
+  } catch (e) {}
   const nbVoy = () => Object.values(S.voy).reduce((a, b) => a + b, 0);
   const nbPlaces = () => nbVoy() - S.voy.bebe;
   const listeVoyageurs = () => Object.entries(S.voy).flatMap(([type, n]) => Array.from({ length: n }, () => ({ type })));

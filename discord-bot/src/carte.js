@@ -379,7 +379,7 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false, sortie = nu
         if (!cadreCarte(b) || !libre(b)) continue;
         boites.push(b);
         nommees.add(g.cle);
-        reperes += `<path d="M${x.toFixed(1)} ${y.toFixed(1)}L${px.toFixed(1)} ${py.toFixed(1)}"/>`;
+        reperes += `<path d="M${x.toFixed(1)} ${y.toFixed(1)}L${px.toFixed(1)} ${py.toFixed(1)}"/><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="2.4" fill="${th.texte}" stroke="none"/>`;
         etiquettes += `<text x="${tx.toFixed(1)}" y="${(by + h - 4).toFixed(1)}" text-anchor="${ancre}">${esc(nomG)}</text>`;
         break;
       }
@@ -498,7 +498,7 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false, sortie = nu
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="${th.police}">
 ${fond}
 <clipPath id="carte"><rect y="67" width="${W}" height="${H - 67}"/></clipPath>
-<g clip-path="url(#carte)">${empr}${lignes}<g fill="none" stroke="${th.texteSec}" stroke-width="1" opacity="0.75">${reperes}</g>${points}${V.surcouche || ""}${f1extra}
+<g clip-path="url(#carte)">${empr}${lignes}<g fill="none" stroke="${th.texte}" stroke-width="1.6" opacity="0.9">${reperes}</g>${points}${V.surcouche || ""}${f1extra}
 <g fill="${th.texte}" font-size="14.5" font-weight="600"${th.italique ? ' font-style="italic"' : ""} stroke="${th.halo}" stroke-width="3.6" paint-order="stroke">${etiquettes}</g>
 <g>${marqueurs}</g></g>
 <rect width="${W}" height="64" fill="${th.entete}"/>${damier}<rect y="64" width="${W}" height="3" fill="${th.accent}"/>

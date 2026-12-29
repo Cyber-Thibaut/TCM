@@ -1,0 +1,83 @@
+/* Arverne — DA « régulation » : jetons et composants signatures.
+   Couleurs contractuelles seulement (docs/arverne/CONTRAT.md §1). Chargé après reseau-direct.css. */
+:root {
+  /* palette contractuelle */
+  --reg-basalte: #1E2229; --reg-lave: #C8461C; --reg-pierre: #8A8F98; --reg-calcaire: #E9E6E1; --reg-tcm: #204BFE;
+  /* surfaces techniques dérivées du basalte */
+  --reg-s0: #14171c; --reg-s1: #1E2229; --reg-s2: #272C35;
+  /* filets de télémétrie */
+  --reg-filet: rgba(233, 230, 225, 0.16); --reg-filet-fort: rgba(233, 230, 225, 0.38);
+  --reg-graduation: repeating-linear-gradient(90deg, var(--reg-filet-fort) 0 1px, transparent 1px 10px);
+  /* états de trafic : pas de couleur nouvelle */
+  --reg-ok: var(--reg-pierre); --reg-retard: var(--reg-lave); --reg-partiel: var(--reg-calcaire); --reg-supprime: var(--reg-lave);
+  /* mouvement */
+  --reg-ease: cubic-bezier(0.2, 0.8, 0.2, 1); --reg-t-ui: 180ms; --reg-t-flap: 260ms; --reg-t-trace: 800ms;
+  /* tuile TCM : deux coins arrondis en diagonale */
+  --reg-tuile: 14px 0 14px 0; /* grands cadres */
+  --reg-tuile-s: 5px 0 5px 0; /* repères : pastille, voie, marqueur */
+}
+.rd { background: var(--reg-s0); }
+/* ---- en-tête de régulation ---- */
+.rd-barre { gap: 1.5rem; padding: 0 1rem; background: var(--reg-s1); border-bottom: 1px solid var(--reg-filet-fort); min-height: 3.2rem; }
+.rd-barre h1 { font: 800 0.95rem "Archivo", system-ui, sans-serif; font-stretch: 118%; letter-spacing: 0.03em; }
+.rd-onglets { gap: 0; align-self: stretch; }
+.rd-onglets button { border: 0; border-bottom: 2px solid transparent; padding: 0 1rem; font: 700 11px "Archivo", sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: var(--reg-pierre); transition: color var(--reg-t-ui) var(--reg-ease), border-color var(--reg-t-ui) var(--reg-ease); }
+.rd-onglets button[aria-pressed="true"] { background: transparent; color: var(--reg-calcaire); border-bottom-color: var(--reg-lave); }
+.rd-onglets button:hover { color: var(--reg-calcaire); }
+.rd-imprimer, .rd-mode button { border: 1px solid var(--reg-filet-fort); font: 700 11px "Archivo", sans-serif; letter-spacing: 0.12em; text-transform: uppercase; }
+.rd-cies i { border-radius: 0; }
+/* ---- panneau + KPI télémétrique ---- */
+.rd .acarte-panneau { background: var(--reg-s1); border-right: 1px solid var(--reg-filet-fort); }
+.rd .acarte-tete { padding: 0; border-bottom: 1px solid var(--reg-filet-fort); }
+.rd .acarte-chiffres { margin: 0; gap: 0; border: 0; border-bottom: 1px solid var(--reg-filet-fort); background: none; text-align: left; }
+.rd .acarte-chiffres > div { position: relative; padding: 0.85rem 0.9rem 1rem; background: var(--reg-s1); border-right: 1px solid var(--reg-filet); }
+.rd .acarte-chiffres > div:last-child { border-right: 0; }
+.rd .acarte-chiffres > div::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: var(--reg-graduation); opacity: 0.7; }
+.rd .acarte-chiffres b { font: 700 1.6rem/1 "Archivo", sans-serif; font-stretch: 75%; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rd .acarte-chiffres span { display: block; margin-top: 0.4rem; font-size: 9px; letter-spacing: 0.1em; white-space: nowrap; color: var(--reg-pierre); opacity: 1; }
+.rd .acarte-filtres, .rd-q, .rd-incidents { margin-left: 1rem; margin-right: 1rem; }
+.rd .acarte-filtres { margin-top: 0.8rem; gap: 0.35rem; }
+.rd .acarte-filtres button { border: 1px solid var(--reg-filet-fort); padding: 0.3rem 0.6rem; font: 700 10.5px "Archivo", sans-serif; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.65; transition: background var(--reg-t-ui) var(--reg-ease), opacity var(--reg-t-ui) var(--reg-ease); }
+.rd .acarte-filtres button[aria-pressed="true"] { opacity: 1; background: var(--reg-calcaire); color: var(--reg-basalte); border-color: var(--reg-calcaire); }
+.rd .rd-etats button[aria-pressed="true"] { background: var(--reg-lave); border-color: var(--reg-lave); color: #fff; }
+.rd-q { width: calc(100% - 2rem); background: var(--reg-s0); border-color: var(--reg-filet-fort); }
+.rd-incidents { margin-bottom: 0.9rem; }
+/* ---- ligne de départ : heure tabulaire, voie encadrée, état en masque ---- */
+.ac-train { border-bottom: 1px solid var(--reg-filet); padding: 0.75rem 1rem; transition: background var(--reg-t-ui) var(--reg-ease); }
+.ac-train:hover { background: var(--reg-s2); }
+.ac-train[aria-current="true"] { background: var(--reg-s2); box-shadow: inset 3px 0 var(--reg-lave); }
+.ac-train .pastille { border-radius: var(--reg-tuile-s); font-variant-numeric: tabular-nums; }
+.ac-etat { border-radius: 0; font: 800 10px "Archivo", sans-serif; letter-spacing: 0.1em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.rd .ac-etat.ok { border-color: var(--reg-filet-fort); color: var(--reg-pierre); }
+.rd .ac-etat.partiel { border-style: dashed; border-color: var(--reg-calcaire); color: var(--reg-calcaire); }
+.rd .ac-etat.supprime { background: transparent; border-color: var(--reg-lave); color: var(--reg-lave); text-decoration: line-through; }
+.rd-panneau { background: var(--reg-s0); border: 1px solid var(--reg-filet-fort); }
+.rd-panneau h2 { font: 800 1.15rem "Archivo", sans-serif; font-stretch: 118%; letter-spacing: 0.02em; background: var(--reg-s1); border-bottom: 1px solid var(--reg-filet-fort); }
+.rd-ligne { border-bottom: 1px solid var(--reg-filet); transition: background var(--reg-t-ui) var(--reg-ease); }
+.rd-ligne:hover { background: var(--reg-s1); }
+.rd-ligne .h { font: 700 1.6rem "Archivo", sans-serif; font-stretch: 75%; font-variant-numeric: tabular-nums; }
+.rd-ligne .v { border: 1px solid var(--reg-calcaire); border-radius: var(--reg-tuile-s); font: 800 1.2rem "Archivo", sans-serif; font-stretch: 75%; font-variant-numeric: tabular-nums; }
+.rd-ligne .cie { border-radius: 0; }
+.rd-ligne .st.partiel { color: var(--reg-calcaire); }
+.rd-ligne .st.supprime { color: var(--reg-lave); }
+/* ---- fiche train : surface calcaire sur fond sombre, tuile TCM, règle graduée ---- */
+.rd-fiche { border-radius: var(--reg-tuile); transition: transform var(--reg-t-ui) var(--reg-ease), opacity var(--reg-t-ui) var(--reg-ease); animation: reg-fiche var(--reg-t-ui) var(--reg-ease); }
+.rd-fiche .hd { border-radius: var(--reg-tuile) 0 0 0; border-radius: 14px 0 0 0; }
+.rd-fiche .od b { font-family: "Archivo", sans-serif; font-stretch: 75%; font-weight: 700; font-size: 2.3rem; }
+.rd-fiche ol { position: relative; border-top: 0; padding-top: 0.5rem; }
+.rd-fiche ol::before { content: ""; display: block; height: 6px; margin-bottom: 0.25rem; background: repeating-linear-gradient(90deg, rgba(30, 34, 41, 0.55) 0 1px, transparent 1px 10px); }
+.rd-fiche .vv { border-radius: var(--reg-tuile-s); }
+.rd-fiche .tcm { border-radius: 0; }
+.rd-fiche .actions a, .rd-fiche .actions button { transition: background var(--reg-t-ui) var(--reg-ease), color var(--reg-t-ui) var(--reg-ease); }
+.rd-fiche .actions a:hover:not(.p), .rd-fiche .actions button:hover { background: var(--reg-basalte); color: var(--reg-calcaire); }
+@keyframes reg-fiche { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+/* ---- barre de graduation de la carte ---- */
+.acarte-zone::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 10px; z-index: 700; pointer-events: none; background: var(--reg-s1); border-top: 1px solid var(--reg-filet-fort); background-image: var(--reg-graduation); background-size: 100% 6px; background-repeat: no-repeat; background-position: 0 100%; }
+/* ---- sillon actif : tracé court, halo lave seulement sur incident ---- */
+.rd-sillon { animation-duration: var(--reg-t-trace); animation-timing-function: var(--reg-ease); }
+.rd-sillon.reg-incident { filter: drop-shadow(0 0 4px rgba(200, 70, 28, 0.6)); }
+.rd-sillon:not(.reg-incident) { filter: none; }
+.ac-marqueur { border-radius: var(--reg-tuile-s); font-variant-numeric: tabular-nums; }
+/* ---- accessibilité et impression ---- */
+@media (prefers-reduced-motion: reduce) { .rd *, .rd-fiche { animation: none !important; transition: none !important; } .rd-sillon { stroke-dashoffset: 0; } }
+@media print { .acarte-zone::after { display: none; } .rd-fiche { animation: none; } }

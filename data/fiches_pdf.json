@@ -479,19 +479,19 @@
     "offenburg": {
       "nom": "Bâle – Offenburg",
       "fichier": "/pdf/arverne/lignes/arverne-ligne-offenburg.pdf",
-      "octets": 19816,
+      "octets": 19903,
       "trains": 22
     },
     "zurich": {
       "nom": "Bâle – Zürich",
       "fichier": "/pdf/arverne/lignes/arverne-ligne-zurich.pdf",
-      "octets": 10509,
+      "octets": 10545,
       "trains": 16
     },
     "recueil": {
       "nom": "Recueil des nouvelles lignes",
       "fichier": "/pdf/arverne/lignes/arverne-recueil-nouvelles-lignes.pdf",
-      "octets": 142033
+      "octets": 142156
     }
   }
 }

@@ -224,7 +224,7 @@
   } catch (e) {
     const boite = $("#r-carte");
     if (boite) {
-      boite.className = "courbes relative flex h-[26rem] flex-col justify-end overflow-hidden bg-tcm-950 p-8 text-white tuile-l lg:h-full lg:min-h-[32rem]";
+      boite.className = "courbes relative flex h-[26rem] flex-col justify-end overflow-hidden bg-tcm-950 p-8 text-white lg:h-full lg:min-h-[32rem]";
       boite.style.cssText = "--courbes-opacite:.22;--courbes-pos:40% 50%";
       boite.innerHTML = `<span class="grid h-16 w-16 place-items-center bg-tcm-600 text-2xl tuile"><i class="fa-solid fa-tv"></i></span><p class="mt-6 text-4xl font-black uppercase leading-none">Place de Jaude</p><p class="mt-2 text-white/65">Arrêt Place de Jaude, au cœur de la ville.</p>`;
     }

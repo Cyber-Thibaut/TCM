@@ -39,3 +39,26 @@
 /* ---- mouvement ---- */
 @media (prefers-reduced-motion: reduce) { .vit-page *, .vit-page *::before, .vit-page *::after { animation: none !important; transition: none !important; } }
 @media print { .vit-page main > section:first-of-type::after { display: none; } .vit-page .bil-billet { box-shadow: none; border: 1px solid #1E2229; } }
+
+/* ---- info trafic : le séparateur diagonal devient le rail lave ---- */
+.vit-page .arv-diagonale { background-image: none; background: var(--vp-lave); height: 4px; opacity: 1; }
+.vit-page .arv-diagonale.h-1\.5 { height: 4px; }
+/* ---- afficheur plein écran : mêmes jetons, états sans couleur nouvelle, plus de clignotement ---- */
+.vit-ecran .arv-ecran { background: var(--vp-nuit, #14171c); }
+.vit-ecran .arv-ecran-tete { border-bottom: .5vh solid var(--vp-lave, #C8461C); }
+.vit-ecran .arv-ecran-tete .arv-heure { font-stretch: 75%; }
+.vit-ecran .arv-ecran-ligne .h { font-stretch: 75%; }
+.vit-ecran .arv-ecran-ligne .d { font-stretch: 118%; font-weight: 800; }
+.vit-ecran .arv-ecran-ligne:nth-child(even) { background: rgb(233 230 225 / .04); }
+.vit-ecran .arv-ecran-ligne .q { border-radius: .6vh 0 .6vh 0; background: transparent; color: var(--vp-calcaire, #E9E6E1); box-shadow: inset 0 0 0 .25vh var(--vp-calcaire, #E9E6E1); font-stretch: 75%; }
+.vit-ecran .arv-ecran-ligne .q:empty { background: transparent; box-shadow: inset 0 0 0 2px rgb(233 230 225 / .15); }
+.vit-ecran .arv-ecran-ligne .q[data-change] { background: var(--vp-lave, #C8461C); box-shadow: none; color: #fff; animation: none; }
+.vit-ecran .arv-ecran-ligne .s { font-variant-numeric: tabular-nums; }
+.vit-ecran .arv-ecran-ligne .s.ok { color: var(--vp-pierre, #8A8F98); }
+.vit-ecran .arv-ecran-ligne .s.retard { color: #fff; animation: none; }
+.vit-ecran .arv-ecran-ligne .s.retard::before { content: ""; display: inline-block; width: .9vh; height: .9vh; margin-right: .5vw; background: var(--vp-lave, #C8461C); vertical-align: .1em; }
+.vit-ecran .arv-ecran-ligne .s.supprime { color: #F0987B; animation: none; text-decoration: line-through; }
+.vit-ecran .arv-ecran-ligne .hr { color: var(--vp-pierre, #8A8F98); }
+.vit-ecran .arv-ecran-pied { background: var(--vp-calcaire, #E9E6E1); }
+.vit-ecran .arv-ecran-pied .etiq { border-radius: 0; }
+@media (prefers-reduced-motion: reduce) { .vit-ecran .arv-ecran-ligne .v > span, .vit-ecran .arv-ecran-pied .fil > span { animation: none; padding-left: 0; } }

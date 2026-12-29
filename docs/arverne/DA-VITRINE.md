@@ -14,4 +14,4 @@ La recherche ouvre `billets.html?de=&a=&h=#/resultats` (pré-remplissage lu dans
 Reste à habiller : `arverne-gare.html`, `arverne-train.html`, `arverne-sillons.html`, `billets.html`, `arverne-filiales.html`.
 
 ## Pages intérieures (`assets/css/arverne-pages.css`, `<body class="vit-page">`)
-Gare, fiche train, sillons, billets, filiales et fiches horaires : en-tête sans diagonales, chaîne des Puys en filet et rail lave, voies encadrées en tuile réduite, billet calcaire avec talon, trait de sillon actif en lave qui se dessine en 500 ms, filiales par sigle encadré. Reste : `arverne-ecran.html` (afficheur plein écran) et `arverne-trafic.html`.
+Gare, fiche train, sillons, billets, filiales et fiches horaires : en-tête sans diagonales, chaîne des Puys en filet et rail lave, voies encadrées en tuile réduite, billet calcaire avec talon, trait de sillon actif en lave qui se dessine en 500 ms, filiales par sigle encadré. Afficheur plein écran (`vit-ecran` : états sans couleur nouvelle, plus de clignotement) et info trafic inclus.

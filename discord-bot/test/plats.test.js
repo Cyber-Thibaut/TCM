@@ -57,3 +57,9 @@ test("un train qui roule aujourd'hui et demain n'est compté qu'une fois", () =>
   assert.equal([...r.gares.values()].find((g) => g.nom === "Dijon-Ville").n, 2);
   assert.equal(r.aretes.reduce((s, a) => s + a.n, 0), 2);
 });
+
+test("arrêts intermédiaires : les gares à tiret dans leur nom ne sont plus coupées", () => {
+  const { decouper } = require("../src/te");
+  assert.deepEqual(decouper("Évry - Châtelet - Les Halles - Gare du Nord"), ["Évry", "Châtelet - Les Halles", "Gare du Nord"]);
+  assert.deepEqual(decouper("Dijon; Les Arcs - Draguignan"), ["Dijon", "Les Arcs - Draguignan"]);
+});

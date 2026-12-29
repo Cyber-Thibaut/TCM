@@ -86,6 +86,33 @@ function fusionnerMinuit(groupes) {
   return out;
 }
 
+/* Arrêts intermédiaires : séparés par « ; » ou « - », mais certaines gares ont un « - » dans leur nom
+   (« Châtelet - Les Halles », « Les Arcs - Draguignan »…) : on les recolle d'après la liste des gares du jeu. */
+let composes = null;
+function nomsComposes() {
+  if (composes) return composes;
+  composes = new Set();
+  try {
+    for (const l of Object.values(require("../data/jeu-gares-export.json"))) for (const g of l) if (/ - /.test(g.name)) composes.add(sansAccent(g.name).toLowerCase().replace(/\s+/g, " "));
+  } catch { /* liste absente : pas de recollage */ }
+  return composes;
+}
+function decouper(txt) {
+  const parts = String(txt).split(/\s*;\s*|\s+-\s+/).map((x) => x.trim()).filter(Boolean);
+  const set = nomsComposes();
+  const out = [];
+  for (let i = 0; i < parts.length; i++) {
+    let fait = false;
+    for (const n of [3, 2]) {
+      if (i + n > parts.length) continue;
+      const nom = parts.slice(i, i + n).join(" - ");
+      if (set.has(sansAccent(nom).toLowerCase().replace(/\s+/g, " "))) { out.push(nom); i += n - 1; fait = true; break; }
+    }
+    if (!fait) out.push(parts[i]);
+  }
+  return out;
+}
+
 function regrouper(troncons) {
   troncons = (troncons || []).map((t) => t && { ...t, name: propre(t.name), from: propre(t.from), to: propre(t.to), intermediate: propre(t.intermediate) });
   const groupes = new Map();
@@ -100,7 +127,7 @@ function regrouper(troncons) {
   const circulations = [];
   for (const g of fusionnerMinuit([...groupes.values()])) {
     const ts = g.troncons;
-    const gares = (t) => [t.from, ...(t.intermediate && t.intermediate !== "direct" ? String(t.intermediate).split(/\s*;\s*|\s+-\s+/).filter(Boolean) : []), t.to].map((x) => String(x).trim());
+    const gares = (t) => [t.from, ...(t.intermediate && t.intermediate !== "direct" ? decouper(t.intermediate) : []), t.to].map((x) => String(x).trim());
     let ordre = [];
     for (const t of [...ts].sort((a, b) => gares(b).length - gares(a).length)) {
       const gs = gares(t);
@@ -195,4 +222,4 @@ async function flotte(compagnie) {
   });
 }
 
-module.exports = { lire, regrouper, flotte };
+module.exports = { lire, regrouper, flotte, decouper };

@@ -34,12 +34,13 @@
           : fp
             ? `Toutes les ${fp} min${l.mode === "nuit" ? " la nuit" : " en heure de pointe"}`
             : "";
-    const gros = fp && l.mode !== "scolaire" && l.mode !== "tad" ? `<p class="text-right text-2xl font-black leading-none">${fp}<span class="mt-1 block text-[10px] font-bold uppercase tracking-[0.1em] text-doux">min${l.mode === "nuit" ? " la nuit" : " en pointe"}</span></p>` : "";
+    const gros = fp && l.mode !== "scolaire" && l.mode !== "tad" ? `<p class="text-right text-2xl font-black leading-none">${fp}<span class="mt-1 block text-[10px] font-bold uppercase tracking-[0.1em] text-doux">min<br>${l.mode === "nuit" ? "nuit" : "pointe"}</span></p>` : "";
     return `<a href="${TCM.lienLigne(l.id)}" data-ligne="${TCM.esc(l.id)}" class="ligne-rangee group">
  ${TCM.picto(l, 44)}
  <div class="min-w-0">
  <p class="font-bold leading-snug">${TCM.esc(l.depart)} <span class="text-doux">⇄</span> ${TCM.esc(l.terminus)}</p>
- <p class="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-doux"><span>${m.nom}</span>${meta && !gros ? `<span>${meta}</span>` : ""}${etat}${badges}</p>
+ <p class="text-xs text-doux">${m.nom}${meta && !gros ? " · " + meta : ""}</p>
+ <div class="info-ligne">${etat}${badges}</div>
  </div>
  ${gros}
  </a>`;

@@ -64,13 +64,23 @@ const REGIONS = {
 };
 const dans = (b, p) => p[0] >= b[0] && p[0] <= b[1] && p[1] >= b[2] && p[1] <= b[3];
 
-/* Réseau : arêtes (paire de gares, par compagnie) et gares (nombre de circulations). */
+/* Un « train » = un numéro de train d'une compagnie. L'API renvoie aujourd'hui ET demain : un train qui roule les deux jours
+   donne deux circulations, mais n'est compté qu'une fois (partout : légende, passages en gare, voyageurs). */
+const cleTrain = (c) => c.compagnie.id + "|" + c.numero;
+const nbTrains = (circs) => new Set(circs.map(cleTrain)).size;
+
+/* Réseau : arêtes (paire de gares, par compagnie) et gares (nombre de trains distincts qui y passent). */
 function reseau(d, { compagnie = null, region = null, zone = null } = {}) {
   const aretes = new Map();
   const gares = new Map();
   let sansPosition = new Set();
+  const comptes = new Set();
   for (const c of d.circulations) {
     if (compagnie && c.compagnie.id !== compagnie) continue;
+    /* le tracé garde toutes les circulations ; les compteurs (n, pax) ne comptent chaque train qu'une fois */
+    const cle = cleTrain(c);
+    const compte = !comptes.has(cle);
+    comptes.add(cle);
     let prec = null;
     /* un nom présent dans plusieurs pays est départagé par une gare sûre du même train */
     const sure = c.arrets.map((a) => { const g = gares.get(a.cle); return g ? g.p : null; }).find(Boolean) || c.arrets.map((a) => coordonnees(a.gare)).find(Boolean) || null;
@@ -79,14 +89,14 @@ function reseau(d, { compagnie = null, region = null, zone = null } = {}) {
       const p = deja ? deja.p : coordonnees(a.gare, prec ? prec.p : sure);
       if (!p) { sansPosition.add(a.gare); prec = null; continue; } /* pas de trait à travers une gare inconnue */
       const g = gares.get(a.cle) || { nom: a.gare, p, n: 0, cies: new Set(), cle: a.cle };
-      g.n++; g.cies.add(c.compagnie.id); gares.set(a.cle, g);
+      if (compte) g.n++;
+      g.cies.add(c.compagnie.id); gares.set(a.cle, g);
       if (prec && prec.cle !== a.cle) {
         const mode = modeTroncon(prec.p, p, prec.t, a.arr ?? a.dep, prec.cle, a.cle);
         const [x, y] = prec.cle < a.cle ? [prec, { cle: a.cle, p, nom: a.gare }] : [{ cle: a.cle, p, nom: a.gare }, prec];
         const key = x.cle + "|" + y.cle + "|" + c.compagnie.id + "|" + mode;
         if (!aretes.has(key)) aretes.set(key, { a: x.p, b: y.p, na: x.nom, nb: y.nom, cie: c.compagnie, n: 0, pax: 0, mode });
-        aretes.get(key).n++;
-        if (!c.jour) aretes.get(key).pax += voyageurs(c);
+        if (compte) { aretes.get(key).n++; aretes.get(key).pax += voyageurs(c); }
       }
       prec = { cle: a.cle, p, t: a.dep ?? a.arr, nom: a.gare };
     }
@@ -583,7 +593,7 @@ async function rendreReseau(d, { compagnie = null, region = null, now, details =
       r = reseau(d, { compagnie, region, zone: { b, nom: null } });
     }
   }
-  const legende = () => legendeCies(d, compagnie, Object.fromEntries(d.compagnies.map((c) => [c.id, d.circulations.filter((x) => x.compagnie.id === c.id).length + " trains"])));
+  const legende = () => legendeCies(d, compagnie, Object.fromEntries(d.compagnies.map((c) => [c.id, nbTrains(d.circulations.filter((x) => x.compagnie.id === c.id)) + " trains"])));
   const titre = "Réseau des compagnies" + (r.region ? " · " + r.region : "");
   let vueFn = null;
   if (vue === "atteignable") vueFn = vues.atteignable(d, { gare, t0: t0 ?? now, heures, minCorr: (c) => correspondanceMin(c) });
@@ -667,4 +677,4 @@ function parcours(c) {
   return km ? { km: Math.round(km), kmClassique: Math.round(kmClassique), lgv } : null;
 }
 
-module.exports = { REGIONS, trainsDeRegion, reseau, rendreReseau, rendreEnLigne, projection, tracerChemins, parcours, modeTroncon };
+module.exports = { nbTrains, REGIONS, trainsDeRegion, reseau, rendreReseau, rendreEnLigne, projection, tracerChemins, parcours, modeTroncon };

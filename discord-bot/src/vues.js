@@ -250,7 +250,7 @@ function tournoi(r, f, bornes, th) {
   return { extra: fond.regionsRemplies(liste, f, bornes, th, [...r.gares.values()].map((g) => f(g.p))), bilan, titre: "Tournoi des 6 Nations", sous: "classement : passages de trains en gare dans chaque nation" };
 }
 
-/* Voyageurs transportés (estimation) : places × taux de remplissage sur chaque liaison, pour les trains du jour */
+/* Voyageurs transportés (estimation) : places × taux de remplissage sur chaque liaison, chaque train compté une fois */
 const milliers = (n) => Math.round(n).toLocaleString("fr-FR").replace(/\u202f|\u00a0/g, " ");
 function voyageurs(r, f, bornes, th, W) {
   const k = W / 1100;
@@ -273,10 +273,10 @@ function voyageurs(r, f, bornes, th, W) {
   const parCie = new Map();
   for (const a of r.aretes) { const v = parCie.get(a.cie.nom) || { n: 0, couleur: a.cie.couleur }; v.n += a.pax; parCie.set(a.cie.nom, v); }
   const top = [...r.aretes].filter((a) => a.pax > 0).sort((a, b) => b.pax - a.pax).slice(0, 3);
-  const bilan = [{ couleur: "#b6ff5a", texte: `${milliers(total)} voyageurs estimés aujourd'hui (remplissage estimé par compagnie)` }]
+  const bilan = [{ couleur: "#b6ff5a", texte: `${milliers(total)} voyageurs estimés (par jour de circulation) (remplissage estimé par compagnie)` }]
     .concat([...parCie.entries()].sort((a, b) => b[1].n - a[1].n).map(([nom, v]) => ({ couleur: v.couleur, texte: `${nom} · ${milliers(v.n)} voyageurs` })))
     .concat(top.map((a, i) => ({ couleur: "#22c3a6", texte: `Top ${i + 1} : ${a.na} – ${a.nb} · ${milliers(a.pax)}` })));
-  return { extra, tamise: true, bilan, titre: "Voyageurs transportés (estimation)", sous: "places des rames × remplissage, trains du jour, par liaison" };
+  return { extra, tamise: true, bilan, titre: "Voyageurs transportés (estimation)", sous: "places des rames × remplissage, chaque train compté une fois, par liaison" };
 }
 
 module.exports = { dominante, risk, chaleur, atteignable, deserts, meteo, tournoi, voyageurs, NATIONS, atteignables, scores };

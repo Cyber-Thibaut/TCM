@@ -5,7 +5,16 @@
   const esc = TCM.esc;
   const SIEGE = ARV.SIEGE;
 
-  const horloge = () => ($("#a-heure").textContent = ARV.hm(new Date()));
+  /* split-flap court : seuls les chiffres qui changent se retournent (coupé par prefers-reduced-motion en CSS) */
+  const flapHeure = (t) => [...t].map((ch) => `<span class="vit-flap">${esc(ch)}</span>`).join("");
+  const horloge = () => {
+    const el = $("#a-heure"), t = ARV.hm(new Date());
+    if (el.dataset.t === t) return;
+    const avant = el.dataset.t || "";
+    el.innerHTML = [...t].map((ch, i) => `<span class="${avant && avant[i] !== ch ? "vit-flap go" : "vit-flap"}">${esc(ch)}</span>`).join("");
+    el.dataset.t = t;
+    el.setAttribute("aria-label", t);
+  };
   horloge();
   setInterval(horloge, 15000);
 
@@ -27,24 +36,28 @@
       const c = d.circulation;
       const supp = c.etat === "supprime" || d.arret.supprime;
       const retard = !supp && d.heureReelle - d.heure >= 60000 ? Math.round((d.heureReelle - d.heure) / 60000) : 0;
-      const etat = supp
-        ? `<span class="font-bold text-lave-vif">Supprimé</span>`
-        : retard
-          ? `<span class="font-bold text-lave-vif">+${retard} min</span>`
-          : `<span class="text-calcaire/50">À l'heure</span>`;
-      const via = d.via
-        .slice(0, -1)
-        .map((a) => a.gare)
-        .slice(0, 3)
-        .join(" · ");
-      return `<li><a href="/arverne-train.html?n=${encodeURIComponent(c.id)}" class="grid grid-cols-[3.6rem_minmax(0,1fr)_auto] items-center gap-3 px-5 py-3 transition hover:bg-calcaire/5">
-        <span class="arv-chiffres font-arverne text-xl font-extrabold ${supp ? "line-through text-calcaire/40" : ""}">${ARV.hm(d.heure)}</span>
-        <span class="min-w-0"><span class="block truncate font-bold">${esc(ARV.gare(d.destination).nom || d.destination)}</span>
-          <span class="mt-0.5 flex min-w-0 items-center gap-2 text-xs text-calcaire/55">${etiquette(c)}<span class="truncate">${esc(via)}</span></span></span>
-        <span class="text-right text-xs"><span class="block text-[10px] uppercase tracking-[0.14em] text-calcaire/45">Voie</span><span class="arv-chiffres text-lg font-extrabold">${esc(d.voie || "–")}</span><span class="block">${etat}</span></span>
+      const etat = supp ? ["supprime", "Supprimé"] : retard ? ["retard", "+" + retard + " min"] : c.etat === "partiel" ? ["partiel", "Parcours modifié"] : ["ok", "À l'heure"];
+      const via = d.via.slice(0, -1).map((a) => a.gare).slice(0, 3).join(" · ");
+      const g = ARV.GAMMES[c.gamme] || ARV.GAMMES.autre;
+      return `<li><a href="/arverne-train.html?n=${encodeURIComponent(c.id)}" class="vit-ligne${supp ? " sup" : ""}">
+        <span class="vit-h">${flapHeure(ARV.hm(d.heure))}</span>
+        <span class="vit-dest"><b>${esc(ARV.gare(d.destination).nom || d.destination)}</b><small><span class="vit-pl">${esc(g.nom)} ${esc(c.numero)}</span>${esc(via)}</small></span>
+        <span class="vit-etat ${etat[0]}">${etat[1]}</span>
+        <span class="vit-voie" title="Voie"><span class="vit-voie-l">Voie</span>${esc(d.voie || "–")}</span>
       </a></li>`;
     }).join("");
   }
+
+  /* ---------- recherche : gares en liste, puis passerelle vers billets.html ---------- */
+  ARV.gares().then((G) => {
+    $("#vit-gares").innerHTML = G.map((g) => `<option value="${esc(ARV.gare(g).nom || g)}">`).join("");
+  }).catch(() => {});
+  $("#vit-recherche").addEventListener("submit", (e) => {
+    const h = $("#vit-h").value;
+    const f = e.currentTarget;
+    f.elements.h.value = h ? String(parseInt(h, 10)) : String(new Date().getHours());
+    f.action = "/billets.html#/resultats";
+  });
 
   /* ---------- tout le reste ---------- */
   const D = await ARV.donnees();
@@ -87,18 +100,25 @@
     })
     .join("");
 
-  /* filiales */
-  const fils = ARV.FILIALES().filter((f) => f.type !== "infra");
-  $("#a-filiales").innerHTML = fils
-    .map((f) => {
-      const C = aujourdhui.filter((c) => ARV.filiale(c).cle === f.cle);
-      return `<a href="/arverne-filiales.html#${esc(f.cle)}" class="tuile-m flex flex-col gap-3 border border-calcaire/15 bg-basalte-2 p-5 transition hover:border-calcaire/40">
-        <span class="tuile grid h-11 w-11 place-items-center text-lg" style="background:${f.couleur};color:${f.texte}"><i class="fa-solid ${f.icone}"></i></span>
-        <span class="arv-titre text-2xl">${esc(f.court)}</span><span class="text-[11px] font-bold uppercase tracking-[0.14em] text-pierre">${esc(f.standing)}</span>
-        <span class="text-sm text-calcaire/70">${esc(f.accroche)}</span>
-        <span class="arv-chiffres mt-auto pt-2 text-sm text-calcaire/60"><strong class="text-calcaire">${C.length}</strong> train${C.length > 1 ? "s" : ""} aujourd'hui</span></a>`;
-    })
-    .join("");
+  /* filiales : sigle encadré + libellé, jamais d'aplat de couleur (CONTRAT.md §1) ; Forge = infrastructure, hors voyageurs */
+  const SIGLES = { dome: "AD", sancy: "SA", limagne: "LI", obsidienne: "OB", arvernepariou: "PA", pariou: "PA", arverne: "AR", forge: "FO" };
+  /* noms exacts du jeu : seul « Arverne Dôme » garde le préfixe ; L'Helvète n'est pas une filiale Arverne */
+  const nomFil = (f) => (f.cle === "dome" ? f.nom : String(f.nom).replace(/^Arverne\s+/i, "") || f.nom);
+  const fils = ARV.FILIALES().filter((f) => f.type !== "infra" && f.cle !== "lhelvete");
+  const sigle = (f) => SIGLES[f.cle] || String(f.court || f.nom).slice(0, 2).toUpperCase();
+  $("#a-filiales").innerHTML =
+    fils
+      .map((f) => {
+        const C = aujourdhui.filter((c) => ARV.filiale(c).cle === f.cle);
+        return `<a href="/arverne-filiales.html#${esc(f.cle)}" class="vit-fil">
+        <span class="vit-sigle" aria-hidden="true">${esc(sigle(f))}</span>
+        <span class="vit-fil-nom">${esc(nomFil(f))}</span><span class="vit-fil-std">${esc(f.standing || "")}</span>
+        ${f.accroche ? `<span class="vit-fil-txt">${esc(f.accroche)}</span>` : ""}
+        <span class="vit-fil-n"><strong>${C.length}</strong> train${C.length > 1 ? "s" : ""} aujourd'hui</span></a>`;
+      })
+      .join("") +
+    `<div class="vit-fil vit-fil-infra"><span class="vit-sigle" aria-hidden="true">FO</span><span class="vit-fil-nom">Forge</span><span class="vit-fil-std">Infrastructure</span>
+      <span class="vit-fil-txt">Les trains de travaux et d'entretien. Jamais sur les panneaux voyageurs, jamais en vente.</span></div>`;
 
   /* destinations directes depuis Clermont */
   const maintenant = new Date();

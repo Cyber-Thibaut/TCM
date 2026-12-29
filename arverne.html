@@ -23,6 +23,7 @@
     <link rel="preload" href="/assets/fonts/CitroenType-Black.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/CitroenType-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/dist/output.css" />
+    <link rel="stylesheet" href="/assets/css/arverne-vitrine.css" />
     <script>
       try {
         var t = localStorage.getItem("tcm-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "light");
@@ -37,65 +38,43 @@
   <body>
     <div id="entete-arverne"></div>
     <main id="contenu">
-      <!-- En-tête Basalte : diagonale de lave, rails, départs en direct -->
-      <section class="relative overflow-hidden border-b border-black/30 bg-basalte text-calcaire">
-        <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-[0.9]">
-          <div class="absolute -right-24 top-0 h-full w-[38rem] max-w-[90vw] arv-diagonale opacity-80"></div>
-          <div class="absolute -right-10 top-0 h-full w-[30rem] max-w-[80vw]" style="background-image: linear-gradient(135deg, transparent 0 63%, rgb(233 230 225 / 0.18) 63% 64%, transparent 64% 70%, rgb(233 230 225 / 0.18) 70% 71%, transparent 71%)"></div>
-        </div>
-        <div class="conteneur relative grid gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_28rem] lg:py-20">
-          <div class="min-w-0">
-            <nav class="text-[11px] font-bold uppercase tracking-[0.18em] text-calcaire/50" aria-label="Fil d'Ariane">
-              <a href="/index.html" class="hover:text-calcaire">Accueil</a> <span class="mx-2">/</span> <span class="text-calcaire">Trains Arverne</span>
+      <!-- Hero opérationnel : message + recherche à gauche, tableau en direct à droite, chaîne des Puys en filet -->
+      <section class="vit-hero" aria-labelledby="vit-titre">
+        <div class="conteneur vit-hero-grille">
+          <div class="vit-hero-texte">
+            <p class="vit-surtitre">Compagnie ferroviaire · par TCM</p>
+            <h1 id="vit-titre" class="vit-titre">Clermont,<br />au pied<br />des <em>puys</em></h1>
+            <p class="vit-chapeau">Express vers Paris, Lyon et Londres. Régio dans toute l'Auvergne. Une gare, une voie, une heure : tout est affiché en direct.</p>
+            <form id="vit-recherche" class="vit-recherche" action="/billets.html" method="get" autocomplete="off">
+              <label><span>Départ</span><input name="de" id="vit-de" list="vit-gares" value="Clermont-Ferrand" required /></label>
+              <label><span>Arrivée</span><input name="a" id="vit-a" list="vit-gares" placeholder="Paris Gare de Lyon" required /></label>
+              <label class="vit-quand"><span>Heure</span><input name="h" id="vit-h" type="time" value="" /></label>
+              <button type="submit">Rechercher</button>
+              <datalist id="vit-gares"></datalist>
+            </form>
+            <nav class="vit-passerelles" aria-label="Accès rapides">
+              <a href="/reseau-direct.html">Réseau en direct</a>
+              <a href="/itineraire.html">Train + bus + tram</a>
+              <a href="/arverne-fiches.html">Fiches horaires A4</a>
+              <a href="/arverne-sillons.html">Sillons</a>
+              <a href="/billets.html#/billets">Mes billets</a>
             </nav>
-            <div class="mt-8 flex items-center gap-4">
-              <img src="/img/arverne.svg" alt="" width="64" height="64" class="h-16 w-16" />
-              <p class="arv-surtitre !text-lave-vif">Compagnie ferroviaire · par TCM</p>
-            </div>
-            <h1 class="arv-titre mt-6 text-6xl sm:text-8xl">Arverne</h1>
-            <p class="mt-6 max-w-xl text-lg text-calcaire/75">
-              Le train au départ de Clermont-Ferrand. Express vers Paris et Lyon, Régio dans toute l'Auvergne, Navettes autour de la métropole, et toujours une
-              correspondance avec le réseau TCM en gare.
-            </p>
-            <div class="mt-8 flex flex-wrap gap-3">
-              <a href="/arverne-gare.html?g=Clermont-Ferrand" class="tuile inline-flex items-center gap-3 bg-lave px-5 py-3 font-bold text-white transition hover:bg-lave-vif">
-                <i class="fa-solid fa-table-list"></i>Tous les départs de Clermont
-              </a>
-              <a href="/itineraire.html" class="tuile inline-flex items-center gap-3 border border-calcaire/30 px-5 py-3 font-bold transition hover:border-calcaire">
-                <i class="fa-solid fa-route"></i>Calculer un trajet
-              </a>
-              <a href="/arverne-fiches.html" class="tuile inline-flex items-center gap-3 border border-calcaire/30 px-5 py-3 font-bold transition hover:border-calcaire">
-                <i class="fa-solid fa-file-pdf"></i>Fiches horaires PDF
-              </a>
-              <a href="/arverne-sillons.html" class="tuile inline-flex items-center gap-3 border border-calcaire/30 px-5 py-3 font-bold transition hover:border-calcaire">
-                <i class="fa-solid fa-chart-gantt"></i>Graphique des sillons
-              </a>
-              <a href="/billets.html" class="tuile inline-flex items-center gap-3 border border-calcaire/30 px-5 py-3 font-bold transition hover:border-calcaire">
-                <i class="fa-solid fa-ticket"></i>Réserver un billet
-              </a>
-            </div>
-            <p id="a-source" class="mt-8 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-calcaire/55"></p>
+            <p id="a-source" class="vit-source"></p>
           </div>
-
-          <!-- prochains départs -->
-          <div class="min-w-0 self-end">
-            <div class="tuile-m overflow-hidden border border-calcaire/15 bg-basalte-2/90 backdrop-blur">
-              <div class="flex items-center justify-between gap-4 border-b border-calcaire/15 px-5 py-4">
-                <div>
-                  <p class="arv-surtitre">Prochains départs</p>
-                  <p class="mt-1 font-bold">Gare de Clermont-Ferrand</p>
-                </div>
-                <p id="a-heure" class="arv-chiffres font-arverne text-3xl font-extrabold"></p>
-              </div>
-              <ol id="a-departs" class="divide-y divide-calcaire/10" aria-live="polite">
-                <li class="px-5 py-6 text-sm text-calcaire/60">Chargement des départs…</li>
-              </ol>
-              <a href="/arverne-gare.html?g=Clermont-Ferrand" class="flex items-center justify-between border-t border-calcaire/15 px-5 py-3 text-sm font-bold text-calcaire/80 hover:text-calcaire">
-                Panneau complet départs et arrivées <i class="fa-solid fa-arrow-right"></i>
-              </a>
+          <div class="vit-tableau" role="region" aria-label="Prochains départs de Clermont-Ferrand">
+            <div class="vit-tableau-tete">
+              <div><p class="vit-surtitre">En direct</p><p class="vit-gare">Clermont-Ferrand · Départs</p></div>
+              <p id="a-heure" class="vit-heure"></p>
             </div>
+            <ol id="a-departs" class="vit-departs" aria-live="polite"><li class="vit-attente">Chargement des départs…</li></ol>
+            <a href="/arverne-gare.html?g=Clermont-Ferrand" class="vit-tableau-pied">Panneau complet départs et arrivées</a>
           </div>
         </div>
+        <svg class="vit-puys" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path d="M0 170V110L80 104 170 78 230 52 270 44 310 52 380 80 450 98 520 70 580 28 612 20 646 28 700 70 770 96 850 78 910 40 950 30 990 42 1040 80 1120 100 1200 62 1270 50 1340 72 1440 98V170Z" class="vit-puys-masse" />
+          <path d="M0 110L80 104 170 78 230 52 270 44 310 52 380 80 450 98 520 70 580 28 612 20 646 28 700 70 770 96 850 78 910 40 950 30 990 42 1040 80 1120 100 1200 62 1270 50 1340 72 1440 98" class="vit-puys-filet" vector-effect="non-scaling-stroke" />
+          <path d="M0 166H1440" class="vit-rail" vector-effect="non-scaling-stroke" />
+        </svg>
       </section>
 
       <!-- alerte trafic rail -->
@@ -111,16 +90,16 @@
       </section>
 
       <!-- filiales -->
-      <section class="border-b border-calcaire/10 bg-basalte text-calcaire">
+      <section class="vit-sec-filiales">
         <div class="conteneur py-14">
           <div class="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p class="arv-surtitre">Nos filiales</p>
               <h2 class="arv-titre mt-3 text-4xl sm:text-5xl">Un standing pour chaque voyage</h2>
             </div>
-            <a href="/arverne-filiales.html" class="inline-flex items-center gap-2 font-bold text-calcaire/80 hover:text-calcaire">Fiches, services et tarifs <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="/arverne-filiales.html" class="inline-flex items-center gap-2 font-bold hover:underline">Fiches, services et tarifs <i class="fa-solid fa-arrow-right"></i></a>
           </div>
-          <div id="a-filiales" class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
+          <div id="a-filiales" class="vit-fils"></div>
         </div>
       </section>
 

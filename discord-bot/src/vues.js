@@ -250,4 +250,34 @@ function tournoi(r, f, bornes, th) {
   return { extra: fond.regionsRemplies(liste, f, bornes, th, [...r.gares.values()].map((g) => f(g.p))), bilan, titre: "Tournoi des 6 Nations", sous: "classement : passages de trains en gare dans chaque nation" };
 }
 
-module.exports = { dominante, risk, chaleur, atteignable, deserts, meteo, tournoi, NATIONS, atteignables, scores };
+/* Voyageurs transportés (estimation) : places × taux de remplissage sur chaque liaison, pour les trains du jour */
+const milliers = (n) => Math.round(n).toLocaleString("fr-FR").replace(/\u202f|\u00a0/g, " ");
+function voyageurs(r, f, bornes, th, W) {
+  const { TAUX } = require("./places");
+  const k = W / 1100;
+  const parGare = new Map();
+  for (const a of r.aretes) for (const [p, nom] of [[a.a, a.na], [a.b, a.nb]]) {
+    const c = cleP(p), v = parGare.get(c) || { p, nom, pax: 0 };
+    v.pax += a.pax / 2; parGare.set(c, v);
+  }
+  const gares = [...parGare.values()].filter((g) => g.pax > 0).sort((a, b) => b.pax - a.pax);
+  const max = Math.max(1, ...gares.map((g) => g.pax));
+  let halo = "", coeur = "";
+  for (const g of gares) {
+    const [x, y] = f(g.p);
+    const ray = (12 + Math.sqrt(g.pax / max) * 64) * k;
+    halo += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${ray.toFixed(1)}"/>`;
+    coeur += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(ray * 0.42).toFixed(1)}"/>`;
+  }
+  const extra = `<defs><filter id="flou" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="${(12 * k).toFixed(1)}"/></filter></defs><g filter="url(#flou)"><g fill="#22c3a6" opacity="0.30">${halo}</g><g fill="#b6ff5a" opacity="0.55">${coeur}</g></g>`;
+  const total = r.aretes.reduce((s, a) => s + a.pax, 0);
+  const parCie = new Map();
+  for (const a of r.aretes) { const v = parCie.get(a.cie.nom) || { n: 0, couleur: a.cie.couleur }; v.n += a.pax; parCie.set(a.cie.nom, v); }
+  const top = [...r.aretes].filter((a) => a.pax > 0).sort((a, b) => b.pax - a.pax).slice(0, 3);
+  const bilan = [{ couleur: "#b6ff5a", texte: `${milliers(total)} voyageurs estimés aujourd'hui (taux de remplissage ${Math.round(TAUX() * 100)} %)` }]
+    .concat([...parCie.entries()].sort((a, b) => b[1].n - a[1].n).map(([nom, v]) => ({ couleur: v.couleur, texte: `${nom} · ${milliers(v.n)} voyageurs` })))
+    .concat(top.map((a, i) => ({ couleur: "#22c3a6", texte: `Top ${i + 1} : ${a.na} – ${a.nb} · ${milliers(a.pax)}` })));
+  return { extra, tamise: true, bilan, titre: "Voyageurs transportés (estimation)", sous: "places des rames × remplissage, trains du jour, par liaison" };
+}
+
+module.exports = { dominante, risk, chaleur, atteignable, deserts, meteo, tournoi, voyageurs, NATIONS, atteignables, scores };

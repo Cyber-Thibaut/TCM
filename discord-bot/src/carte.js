@@ -4,6 +4,7 @@
 const { coordonnees, pointsFond, correspondanceMin } = require("./data");
 const fondCarte = require("./fond");
 const { nomPlat } = require("./plats");
+const { voyageurs } = require("./places");
 const vues = require("./vues");
 const { hhmm, cleGare } = require("./temps");
 const { position } = require("./trafic");
@@ -81,12 +82,13 @@ function reseau(d, { compagnie = null, region = null, zone = null } = {}) {
       g.n++; g.cies.add(c.compagnie.id); gares.set(a.cle, g);
       if (prec && prec.cle !== a.cle) {
         const mode = modeTroncon(prec.p, p, prec.t, a.arr ?? a.dep, prec.cle, a.cle);
-        const [x, y] = prec.cle < a.cle ? [prec, { cle: a.cle, p }] : [{ cle: a.cle, p }, prec];
+        const [x, y] = prec.cle < a.cle ? [prec, { cle: a.cle, p, nom: a.gare }] : [{ cle: a.cle, p, nom: a.gare }, prec];
         const key = x.cle + "|" + y.cle + "|" + c.compagnie.id + "|" + mode;
-        if (!aretes.has(key)) aretes.set(key, { a: x.p, b: y.p, cie: c.compagnie, n: 0, mode });
+        if (!aretes.has(key)) aretes.set(key, { a: x.p, b: y.p, na: x.nom, nb: y.nom, cie: c.compagnie, n: 0, pax: 0, mode });
         aretes.get(key).n++;
+        if (!c.jour) aretes.get(key).pax += voyageurs(c);
       }
-      prec = { cle: a.cle, p, t: a.dep ?? a.arr };
+      prec = { cle: a.cle, p, t: a.dep ?? a.arr, nom: a.gare };
     }
   }
   let liste = [...aretes.values()];
@@ -566,7 +568,7 @@ function zonesDetail(r, titre, nommees, rendu, max = 9) {
   return { vues, impossibles: [...impossibles] };
 }
 
-const TITRES_VUE = { dominante: "Compagnie dominante par région", risk: "Conquête des régions", chaleur: "Carte de chaleur", atteignable: "Jusqu'où en N h", deserts: "Déserts ferroviaires", meteo: "Météo des rails", tournoi: "Tournoi des 6 Nations" };
+const TITRES_VUE = { dominante: "Compagnie dominante par région", risk: "Conquête des régions", chaleur: "Carte de chaleur", atteignable: "Jusqu'où en N h", deserts: "Déserts ferroviaires", meteo: "Météo des rails", tournoi: "Tournoi des 6 Nations", voyageurs: "Voyageurs transportés (estimation)" };
 
 /* vue : reseau | dominante | risk | chaleur | atteignable | deserts | meteo (options : gare, t0, heures pour « atteignable ») */
 async function rendreReseau(d, { compagnie = null, region = null, now, details = true, style = "classique", noms = false, vue = "reseau", gare = null, t0 = null, heures = 3 } = {}) {

@@ -1,0 +1,26 @@
+{
+  "_doc": "Places assises par rame (estimations, à corriger selon le jeu). Clé = morceau du nom de la rame (insensible à la casse, espaces ignorés) ; la 1re clé qui correspond gagne. Sans correspondance, la gamme du train donne une valeur par défaut.",
+  "rames": {
+    "z55500": 491,
+    "b84500": 328,
+    "b85000": 360,
+    "u52500": 220,
+    "etr610": 457,
+    "euroduplex": 509,
+    "tgvduplex": 509,
+    "tgv": 485,
+    "ice3": 440,
+    "ice": 460,
+    "thalys": 377,
+    "eurostar": 900,
+    "regiolis": 220,
+    "regio2n": 330,
+    "coradialiner": 360,
+    "bb26000": 450,
+    "br612": 150,
+    "br442": 280,
+    "bluepullman": 200
+  },
+  "gammes": { "express": 400, "regio": 250, "navette": 200, "nuit": 300 },
+  "defaut": 250
+}

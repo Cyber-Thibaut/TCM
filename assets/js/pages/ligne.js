@@ -204,7 +204,7 @@
             else
               corps = `<div class="mt-3 flex items-end gap-6">
                 <div><p class="chiffres flip text-4xl font-black leading-none">${TCM.delai(ps[0], now)}</p><p class="chiffres mt-1 text-xs font-bold text-[#9FB0E8]">${ps[0].getHours()}h${String(ps[0].getMinutes()).padStart(2, "0")}</p></div>
-                ${ps[1] ? `<div><p class="chiffres flip text-2xl font-black leading-none">${TCM.delai(ps[1], now)}</p><p class="chiffres mt-1 text-xs font-bold text-[#9FB0E8]">puis ${ps[1].getHours()}h${String(ps[1].getMinutes()).padStart(2, "0")}</p></div>` : ""}
+                ${ps[1] ? `<div><p class="chiffres flip text-2xl font-black leading-none text-[#C5D0F5]">${TCM.delai(ps[1], now)}</p><p class="chiffres mt-1 text-xs font-bold text-[#9FB0E8]">puis ${ps[1].getHours()}h${String(ps[1].getMinutes()).padStart(2, "0")}</p></div>` : ""}
               </div>`;
             return `<div class="panneau p-5"><p class="text-xs font-bold uppercase tracking-[0.14em] text-[#9FB0E8]"><i class="fa-solid fa-arrow-right mr-1.5"></i>Vers ${TCM.esc(dir)}</p>${corps}</div>`;
           })

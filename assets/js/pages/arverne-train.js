@@ -236,15 +236,31 @@
     if (!t || c.etat === "supprime") return ($("#train-corresp").innerHTML = "<p>Aucune : le train ne circule pas.</p>");
     const arr = t.heureArriveeReelle || t.heureArrivee;
     $("#titre-corresp").textContent = "Correspondances à " + P.nomGare(t.gare);
-    const [trains, T] = await Promise.all([P.correspondancesTrain(t.gare, arr, { exclure: c.numero, fenetre: 120, n: 5 }), P.passagesTCM(t.gare, arr, 1).catch(() => null)]);
+    const prevu = t.heureArrivee || arr;
+    const retardMin = Math.max(0, Math.round((arr - prevu) / 60000));
+    const [trains, T, initiaux] = await Promise.all([
+      P.correspondancesTrain(t.gare, arr, { exclure: c.numero, fenetre: 120, n: 5 }),
+      P.passagesTCM(t.gare, arr, 1).catch(() => null),
+      retardMin ? P.correspondancesTrain(t.gare, prevu, { exclure: c.numero, fenetre: 120, n: 5 }) : Promise.resolve([]),
+    ]);
+    /* correspondances prévues à l'horaire mais devenues impossibles à cause du retard de ce train */
+    const gardes = new Set(trains.map((x) => x.circulation.id));
+    const manquees = initiaux.filter((x) => !gardes.has(x.circulation.id));
+    const marge = (x) => Math.round((x.heureReelle - arr) / 60000);
     let html = "";
-    if (trains.length)
+    if (retardMin) html += `<p class="mb-2 text-sm font-bold text-encre">Ce train a ${retardMin} min de retard : les marges ci-dessous sont recalculées sur l'heure réelle d'arrivée.</p>`;
+    if (trains.length || manquees.length)
       html += `<ul class="divide-y divide-trait">${trains
         .map(
           (x) => `<li><a href="${P.lienTrain(x.circulation)}" class="flex items-center gap-3 py-2.5 hover:bg-carte-2">
           <span class="arv-num w-12 font-black text-encre">${P.hm(x.heure)}</span>${P.etiquette(x.circulation, { taille: "s" })}
           <span class="min-w-0 flex-1 truncate font-bold text-encre">${esc(P.nomGare(x.destination))}</span>
-          <span class="text-xs">${x.voie ? "voie " + esc(x.voie) : ""}</span></a></li>`
+          <span class="arv-num text-xs font-bold">Marge ${marge(x)} min</span><span class="text-xs">${x.voie ? "voie " + esc(x.voie) : ""}</span></a></li>`
+        )
+        .join("")}${manquees
+        .map(
+          (x) => `<li class="flex items-center gap-3 py-2.5 text-doux" aria-label="Correspondance manquée"><span class="arv-num w-12 font-black line-through">${P.hm(x.heure)}</span>
+          <span class="min-w-0 flex-1 truncate line-through">${esc(P.nomGare(x.destination))}</span><span class="border border-dashed border-current px-1.5 text-[10px] font-extrabold uppercase tracking-wider">Manquée</span></li>`
         )
         .join("")}</ul>`;
     else html += `<p>Pas de train Arverne dans les deux heures qui suivent l'arrivée.</p>`;

@@ -23,7 +23,7 @@
 .vit-recherche input[type="time"] { font-variant-numeric: tabular-nums; }
 .vit-recherche button { border: 0; background: var(--vit-lave); color: #fff; padding: 0 1.4rem; font: 800 12px "Archivo", sans-serif; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: background 180ms var(--vit-ease); }
 .vit-recherche button:hover, .vit-recherche button:focus-visible { background: #9d3714; }
-@media (max-width: 700px) { .vit-recherche { grid-template-columns: 1fr 1fr; } .vit-recherche button { grid-column: 1 / 3; padding: 0.9rem; } }
+@media (max-width: 700px) { .vit-recherche { grid-template-columns: 1fr; } .vit-recherche label { border-right: 0; border-bottom: 1px solid var(--vit-filet); } .vit-recherche button { padding: 0.9rem; } }
 .vit-passerelles { margin-top: 1.1rem; display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; font: 700 12px "Archivo", sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
 .vit-passerelles a { color: var(--vit-calcaire); padding: 0.2rem 0; border-bottom: 1px solid var(--vit-filet-clair); transition: border-color 180ms var(--vit-ease); }
 .vit-passerelles a:hover { border-color: var(--vit-lave); }

@@ -60,3 +60,12 @@
 }
 @media (prefers-reduced-motion: reduce) { .rg-carte { transition: none; } }
 @media print { .rg-carte { break-inside: avoid; } .rg-gares[open], .rg-gares { display: block; } }
+@media print {
+  .vit-page #entete-arverne, .vit-page #pied-arverne { display: none; }
+  .vit-page main > section.bg-basalte { background: #fff !important; color: #1E2229 !important; }
+  .vit-page main > section.bg-basalte * { color: #1E2229 !important; }
+  .vit-page main > section.bg-basalte .arv-surtitre { color: #565B64 !important; }
+  .rg-chiffres, .rg-chiffres dt, .rg-chiffres dd { border-color: #1E2229; }
+  .rg-statut.rg-service, .rg-statut.rg-mixte { background: none; color: #1E2229; border-width: 2px; }
+  .rg-gares > p { display: block; }
+}

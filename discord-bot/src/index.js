@@ -26,6 +26,19 @@ client.once(Events.ClientReady, (c) => {
 client.on(Events.InteractionCreate, async (i) => {
   const cmd = i.isButton() ? parNom.get(i.customId.split("|")[0]) : parNom.get(i.commandName);
   if (!cmd) return;
+  /* Diagnostic « Échec de l'interaction » : Discord veut un accusé dans les 3 s. On mesure le délai de réception
+     (heure de création de l'interaction → arrivée ici, dépend de l'horloge du Pi) et la durée de l'accusé. */
+  const recu = Date.now() - i.createdTimestamp;
+  if (!i.isAutocomplete()) {
+    if (recu > 1500) console.warn(`[lent] ${i.commandName || i.customId} reçue ${recu} ms après sa création · ping gateway ${client.ws.ping} ms`);
+    if (typeof i.deferReply === "function") {
+      const defer = i.deferReply.bind(i);
+      i.deferReply = async (...a) => {
+        const t = Date.now();
+        try { return await defer(...a); } catch (e) { console.error(`[accusé] échec après ${Date.now() - t} ms (reçue ${recu} ms après sa création, ping ${client.ws.ping} ms)`); throw e; }
+      };
+    }
+  }
   try {
     if (i.isAutocomplete()) return await cmd.autocomplete(i);
     if (i.isChatInputCommand()) {

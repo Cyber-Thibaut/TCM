@@ -25,7 +25,7 @@
     ]
       .map(
         ([v, t]) =>
-          `<div class="min-w-24 border border-white/20 bg-white/5 px-5 py-4 text-center backdrop-blur tuile"><p class="chiffres text-5xl font-black text-volt">${v}</p><p class="text-xs uppercase tracking-wider text-white/60">${t}</p></div>`
+          `<div class="min-w-24 border border-white/20 bg-white/5 px-5 py-4 text-center tuile"><p class="chiffres text-5xl font-black text-volt">${v}</p><p class="text-xs uppercase tracking-wider text-white/60">${t}</p></div>`
       )
       .join("");
   };

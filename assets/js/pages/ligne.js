@@ -32,13 +32,13 @@
       `<p class="mt-4 max-w-2xl text-sm text-doux"><i class="fa-solid fa-circle-info mr-2"></i>${TCM.esc(l.annonce)}</p>`
     );
   $("#ligne-badges").innerHTML = [
-    `<span class="${e.classe} pastille fond-statut"><span class="point-statut !h-2 !w-2"></span>${TCM.esc(e.texte)}</span>`,
-    l.nouvelle ? '<span class="pastille border border-trait text-encre">Nouvelle ligne</span>' : "",
+    `<span class="${e.classe} pastille !text-white"><span class="point-statut !h-2 !w-2"></span>${TCM.esc(e.texte)}</span>`,
+    l.nouvelle ? '<span class="pastille text-white">Nouvelle ligne</span>' : "",
     l.electrique
-      ? `<span class="pastille border border-trait text-encre"><i class="fa-solid fa-bolt"></i>Électrique${typeof l.electrique === "string" && l.electrique !== "dès l'ouverture" ? " dès " + l.electrique : ""}</span>`
+      ? `<span class="pastille text-white"><i class="fa-solid fa-bolt"></i>Électrique${typeof l.electrique === "string" && l.electrique !== "dès l'ouverture" ? " dès " + l.electrique : ""}</span>`
       : "",
-    l.aeroport ? '<span class="pastille border border-trait text-encre"><i class="fa-solid fa-plane"></i>Dessert l\'aéroport</span>' : "",
-    l.hns && l.mode === "bhns" ? '<span class="pastille border border-trait text-encre">Haut niveau de service</span>' : "",
+    l.aeroport ? '<span class="pastille text-white"><i class="fa-solid fa-plane"></i>Dessert l\'aéroport</span>' : "",
+    l.hns && l.mode === "bhns" ? '<span class="pastille text-white">Haut niveau de service</span>' : "",
   ].join("");
 
   /* ---- alertes ---- */
@@ -195,18 +195,18 @@
           sens.map(async ({ s, dir }) => {
             const termine = !li.boucle && ((s === 0 && +t >= fin) || (s === 1 && +t <= 0));
             if (termine)
-              return `<div class="bg-carte p-5"><p class="text-xs font-bold uppercase tracking-[0.14em] text-doux">Vers ${TCM.esc(dir)}</p><p class="mt-3 text-doux">Terminus : la ligne ne va pas plus loin dans ce sens.</p></div>`;
+              return `<div class="panneau p-5"><p class="text-xs font-bold uppercase tracking-[0.14em] text-[#9FB0E8]">Vers ${TCM.esc(dir)}</p><p class="mt-3 text-[#9FB0E8]">Terminus : la ligne ne va pas plus loin dans ce sens.</p></div>`;
             const ps = await TCM.passages(l, s, s === 0 ? +t : fin - +t, now, 2);
             const etat = TCM.etatLigne(l, ms);
             let corps;
-            if (!TCM.circule(l, now)) corps = `<p class="mt-3 font-bold text-doux">${TCM.esc(etat.texte)}</p>`;
-            else if (!ps.length) corps = `<p class="mt-3 font-bold text-doux">Plus de passage aujourd'hui</p>`;
+            if (!TCM.circule(l, now)) corps = `<p class="mt-3 font-bold text-[#9FB0E8]">${TCM.esc(etat.texte)}</p>`;
+            else if (!ps.length) corps = `<p class="mt-3 font-bold text-[#9FB0E8]">Plus de passage aujourd'hui</p>`;
             else
               corps = `<div class="mt-3 flex items-end gap-6">
-                <div><p class="chiffres text-4xl font-black leading-none text-tcm-600 dark:text-tcm-300">${TCM.delai(ps[0], now)}</p><p class="chiffres mt-1 text-xs font-bold text-doux">${ps[0].getHours()}h${String(ps[0].getMinutes()).padStart(2, "0")}</p></div>
-                ${ps[1] ? `<div><p class="chiffres text-2xl font-black leading-none">${TCM.delai(ps[1], now)}</p><p class="chiffres mt-1 text-xs font-bold text-doux">puis ${ps[1].getHours()}h${String(ps[1].getMinutes()).padStart(2, "0")}</p></div>` : ""}
+                <div><p class="chiffres flip text-4xl font-black leading-none">${TCM.delai(ps[0], now)}</p><p class="chiffres mt-1 text-xs font-bold text-[#9FB0E8]">${ps[0].getHours()}h${String(ps[0].getMinutes()).padStart(2, "0")}</p></div>
+                ${ps[1] ? `<div><p class="chiffres flip text-2xl font-black leading-none">${TCM.delai(ps[1], now)}</p><p class="chiffres mt-1 text-xs font-bold text-[#9FB0E8]">puis ${ps[1].getHours()}h${String(ps[1].getMinutes()).padStart(2, "0")}</p></div>` : ""}
               </div>`;
-            return `<div class="bg-carte p-5"><p class="text-xs font-bold uppercase tracking-[0.14em] text-doux"><i class="fa-solid fa-arrow-right mr-1.5"></i>Vers ${TCM.esc(dir)}</p>${corps}</div>`;
+            return `<div class="panneau p-5"><p class="text-xs font-bold uppercase tracking-[0.14em] text-[#9FB0E8]"><i class="fa-solid fa-arrow-right mr-1.5"></i>Vers ${TCM.esc(dir)}</p>${corps}</div>`;
           })
         );
         $("#passages").innerHTML = cartes.join("");

@@ -39,7 +39,7 @@
       </div>
 
       <div id="ligne" hidden>
-        <section id="ligne-tete" class="border-b border-trait bg-carte">
+        <section id="ligne-tete" class="entete-page !border-b-0">
           <div class="conteneur py-10 sm:py-14">
             <nav class="text-[11px] font-bold uppercase tracking-[0.18em] text-doux" aria-label="Fil d'Ariane">
               <a href="/index.html" class="hover:text-encre">Accueil</a> <span class="mx-2">/</span> <a href="/reseau.html" class="hover:text-encre">Lignes</a>
@@ -48,15 +48,15 @@
             <div class="mt-8 flex flex-col gap-6 sm:flex-row sm:items-end">
               <div id="ligne-picto" class="shrink-0"></div>
               <div class="min-w-0">
-                <p id="ligne-famille" class="text-[11px] font-bold uppercase tracking-[0.18em] text-doux"></p>
+                <p id="ligne-famille" class="text-[11px] font-bold uppercase tracking-[0.18em] !text-[#9FB0E8]"></p>
                 <h1 id="ligne-nom" class="mt-2 text-5xl uppercase leading-[0.9] tracking-[-0.03em] sm:text-7xl"></h1>
               </div>
               <div class="pas-imprime flex gap-2 sm:ml-auto">
-                <a id="lien-fiche" href="/fiche-horaire.html" class="bouton-ligne"><i class="fa-solid fa-file-lines"></i>Fiche horaire</a>
-                <a id="lien-carte" href="/carte.html" class="bouton-ligne"><i class="fa-solid fa-map"></i>Carte</a>
+                <a id="lien-fiche" href="/fiche-horaire.html" class="bouton bg-white text-tcm-950 hover:bg-tcm-600 hover:text-white"><i class="fa-solid fa-file-lines"></i>Fiche horaire</a>
+                <a id="lien-carte" href="/carte.html" class="bouton border border-white/40 text-white hover:bg-white hover:text-tcm-950"><i class="fa-solid fa-map"></i>Carte</a>
               </div>
             </div>
-            <p id="ligne-terminus" class="mt-8 border-t border-encre pt-5 text-xl font-bold sm:text-2xl"></p>
+            <p id="ligne-terminus" class="mt-8 border-t border-white/25 pt-5 text-xl font-bold !text-white sm:text-2xl"></p>
             <div id="ligne-badges" class="mt-4 flex flex-wrap gap-2"></div>
           </div>
           <div id="ligne-teinte" class="h-2"></div>
@@ -88,7 +88,7 @@
                   ><select id="pass-arret" class="champ h-11 max-w-full font-bold sm:w-72"></select
                 ></label>
               </div>
-              <div id="passages" class="mt-6 grid gap-px border border-trait bg-trait sm:grid-cols-2"></div>
+              <div id="passages" class="panneau mt-6 grid gap-px bg-[#1b2347] sm:grid-cols-2"></div>
               <p class="mt-4 text-xs text-doux">
                 <i class="fa-solid fa-circle-info mr-1"></i>Passages théoriques, calculés à partir des fréquences du service prévu. Ils ne tiennent pas compte
                 de la circulation. <a id="pass-lien" href="#" class="lien">Tous les départs de cet arrêt</a>

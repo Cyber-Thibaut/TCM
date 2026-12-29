@@ -16,14 +16,14 @@
     const fp = freqPointe(l);
     const m = TCM.MODES[l.mode] || TCM.MODES.bus;
     const badges = [
-      l.nouvelle ? '<span class="pastille bg-tcm-50 text-tcm-700 dark:bg-tcm-900/60 dark:text-tcm-200">Nouvelle</span>' : "",
-      l.electrique ? '<span class="pastille bg-[#12A150]/10 text-[#0E7E3F] dark:text-[#4ADE80]"><i class="fa-solid fa-bolt"></i>Électrique</span>' : "",
-      l.aeroport ? '<span class="pastille bg-carte-2 text-doux"><i class="fa-solid fa-plane"></i>Aéroport</span>' : "",
+      l.nouvelle ? '<span class="pastille text-tcm-600 dark:text-tcm-300">Nouvelle</span>' : "",
+      l.electrique ? '<span class="pastille text-[#0E7E3F] dark:text-[#4ADE80]"><i class="fa-solid fa-bolt"></i>Électrique</span>' : "",
+      l.aeroport ? '<span class="pastille text-doux"><i class="fa-solid fa-plane"></i>Aéroport</span>' : "",
     ].join("");
     const etat =
       e.classe === "statut-ok" && !e.messages.length
         ? ""
-        : `<span class="${e.classe} pastille fond-statut"><span class="point-statut !h-2 !w-2"></span>${TCM.esc(e.texte)}</span>`;
+        : `<span class="${e.classe} pastille texte-statut"><span class="point-statut !h-2 !w-2"></span>${TCM.esc(e.texte)}</span>`;
     const meta =
       l.mode === "scolaire"
         ? l.services_par_jour
@@ -34,15 +34,14 @@
           : fp
             ? `Toutes les ${fp} min${l.mode === "nuit" ? " la nuit" : " en heure de pointe"}`
             : "";
-    return `<a href="${TCM.lienLigne(l.id)}" data-ligne="${TCM.esc(l.id)}" class="carte-lien group flex min-w-0 items-center gap-4 p-4">
- ${TCM.picto(l, 52)}
- <div class="min-w-0 flex-1">
- <p class="truncate font-bold leading-snug">${TCM.esc(l.depart)}</p>
- <p class="truncate font-bold leading-snug"><i class="fa-solid fa-arrow-right-arrow-left mr-1 text-[11px] text-doux"></i>${TCM.esc(l.terminus)}</p>
- <p class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-doux"><span><i class="fa-solid ${m.icone} mr-1"></i>${m.nom}</span>${meta ? `<span>${meta}</span>` : ""}</p>
- ${badges || etat ? `<div class="mt-2 flex flex-wrap gap-1.5">${etat}${badges}</div>` : ""}
+    const gros = fp && l.mode !== "scolaire" && l.mode !== "tad" ? `<p class="text-right text-2xl font-black leading-none">${fp}<span class="mt-1 block text-[10px] font-bold uppercase tracking-[0.1em] text-doux">min${l.mode === "nuit" ? " la nuit" : " en pointe"}</span></p>` : "";
+    return `<a href="${TCM.lienLigne(l.id)}" data-ligne="${TCM.esc(l.id)}" class="ligne-rangee group">
+ ${TCM.picto(l, 44)}
+ <div class="min-w-0">
+ <p class="font-bold leading-snug">${TCM.esc(l.depart)} <span class="text-doux">⇄</span> ${TCM.esc(l.terminus)}</p>
+ <p class="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-doux"><span>${m.nom}</span>${meta && !gros ? `<span>${meta}</span>` : ""}${etat}${badges}</p>
  </div>
- <i class="fa-solid fa-chevron-right text-doux transition group-hover:translate-x-0.5 group-hover:text-tcm-600"></i>
+ ${gros}
  </a>`;
   };
 
@@ -53,11 +52,11 @@
     .map(
       (f) => `
  <section id="${f.cle}" data-famille="${f.cle}" class="scroll-mt-40">
- <div class="mb-6 flex items-center gap-4">
- <span class="grid h-12 w-12 shrink-0 place-items-center text-lg text-white" style="background:${f.couleur}"><i class="fa-solid ${f.icone}"></i></span>
- <div><h2 class="text-2xl">${TCM.esc(f.nom)}</h2><p class="text-sm text-doux">${TCM.esc(f.accroche)} · ${f.lignes.length} ligne${f.lignes.length > 1 ? "s" : ""}</p></div>
+ <div class="mb-4 flex items-center gap-4">
+ <span class="h-8 w-1.5 shrink-0" style="background:${f.couleur}"></span>
+ <div><h2 class="text-2xl uppercase">${TCM.esc(f.nom)}</h2><p class="text-sm text-doux">${TCM.esc(f.accroche)} · <span class="chiffres">${f.lignes.length}</span> ligne${f.lignes.length > 1 ? "s" : ""}</p></div>
  </div>
- <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-3">${f.lignes.map((id) => carte(L[id])).join("")}</div>
+ <div class="index-lignes">${f.lignes.map((id) => carte(L[id])).join("")}</div>
  </section>`
     )
     .join("");

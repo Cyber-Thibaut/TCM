@@ -582,7 +582,7 @@ function zonesDetail(r, titre, nommees, rendu, max = 9) {
   return { vues, impossibles: [...impossibles] };
 }
 
-const TITRES_VUE = { dominante: "Compagnie dominante par région", risk: "Conquête des régions", chaleur: "Carte de chaleur", atteignable: "Jusqu'où en N h", deserts: "Déserts ferroviaires", meteo: "Météo des rails", tournoi: "Tournoi des 6 Nations", voyageurs: "Voyageurs transportés (estimation)" };
+const TITRES_VUE = { dominante: "Compagnie dominante par région", risk: "Conquête des régions", chaleur: "Carte de chaleur", atteignable: "Jusqu'où en N h", deserts: "Déserts ferroviaires", meteo: "Météo des rails", voyageurs: "Voyageurs transportés (estimation)" };
 
 /* vue : reseau | dominante | risk | chaleur | atteignable | deserts | meteo (options : gare, t0, heures pour « atteignable ») */
 async function rendreReseau(d, { compagnie = null, region = null, now, details = true, style = "classique", noms = false, vue = "reseau", gare = null, t0 = null, heures = 3 } = {}) {

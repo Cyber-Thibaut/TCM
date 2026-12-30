@@ -276,61 +276,6 @@ function meteo(r, f, bornes, th) {
     bilan: [{ couleur: "#f2b52e", texte: `☀ ensoleillé : ${compte.s} région${compte.s > 1 ? "s" : ""}` }, { couleur: "#9fb0c3", texte: `⛅ nuageux : ${compte.n}` }, { couleur: "#5b4d8c", texte: `⛈ orageux : ${compte.o}` }] };
 }
 
-/* Tournoi des 6 Nations : France, Italie, Angleterre, Écosse, Pays de Galles, Irlande (maillots), classés au nombre de passages de trains */
-const NATIONS = [
-  { id: "fr", nom: "France", couleur: "#2d6cdf" }, { id: "it", nom: "Italie", couleur: "#2aa7e0" }, { id: "en", nom: "Angleterre", couleur: "#f1f1f1" },
-  { id: "sc", nom: "Écosse", couleur: "#1a2f6e" }, { id: "wa", nom: "Pays de Galles", couleur: "#d62b2b" }, { id: "ie", nom: "Irlande", couleur: "#1fa24a" },
-];
-const ECOSSE = new Set(["Highlands and Islands", "North Eastern", "South Western", "Eastern"]);
-const GALLES = new Set(["West Wales and the Valleys", "East Wales"]);
-function nationDe(g) {
-  if (g.pays === "FR") return "fr";
-  if (g.pays === "IT") return "it";
-  if (g.pays !== "GB") return null;
-  if (g.nom === "Northern Ireland") return "ie";
-  if (ECOSSE.has(g.nom)) return "sc";
-  if (GALLES.has(g.nom)) return "wa";
-  return "en";
-}
-function tournoi(r, f, bornes, th) {
-  const R = fond.regions();
-  const tot = new Map(NATIONS.map((n) => [n.id, 0]));
-  for (const [k, t] of scores(r)) {
-    const id = nationDe(R[k]);
-    if (id) tot.set(id, tot.get(id) + [...t.values()].reduce((s, v) => s + v.n, 0));
-  }
-  const classement = NATIONS.map((n, i) => ({ ...n, i, n: tot.get(n.id) })).sort((a, b) => b.n - a.n || a.i - b.i);
-  const somme = classement.reduce((s, x) => s + x.n, 0);
-  const rang = new Map(classement.map((x, i) => [x.id, i + 1]));
-  const britanniques = classement.filter((x) => ["en", "sc", "wa", "ie"].includes(x.id) && x.n > 0);
-  const liste = [], principal = new Map();
-  /* la pastille de chaque nation va dans la région qui compte le plus de gares (à défaut, la plus grande) */
-  const gareParRegion = new Map();
-  for (const g of r.gares.values()) { const k = fond.regionDe(g.p[0], g.p[1]); if (k != null) gareParRegion.set(k, (gareParRegion.get(k) || 0) + 1); }
-  R.forEach((g, k) => {
-    const id = nationDe(g);
-    if (!id) return;
-    const taille = (gareParRegion.get(k) || 0) * 1e6 + g.anneaux.reduce((s, a) => s + a.length, 0);
-    if (!principal.has(id) || taille > principal.get(id).taille) principal.set(id, { k, taille });
-  });
-  R.forEach((g, k) => {
-    const id = nationDe(g);
-    if (!id) return;
-    const n = NATIONS.find((x) => x.id === id);
-    const chef = principal.get(id).k === k;
-    liste.push({ k, couleur: n.couleur, opacite: 0.5, nom: chef ? `${n.nom.toUpperCase()} · ${tot.get(id)}` : "", pastille: chef ? rang.get(id) : undefined });
-  });
-  const bilan = classement.map((x, i) => {
-    const marques = [];
-    if (i === 0 && somme && x.n >= somme / 2) marques.push("Grand Chelem");
-    else if (i === 0) marques.push("vainqueur");
-    if (britanniques[0] && britanniques[0].id === x.id) marques.push("Triple Couronne");
-    if (i === classement.length - 1) marques.push("cuillère de bois");
-    return { couleur: x.couleur, texte: `${i + 1}. ${x.nom} · ${x.n} passages${marques.length ? " · " + marques.join(" · ") : ""}` };
-  });
-  return { extra: fond.regionsRemplies(liste, f, bornes, th, [...r.gares.values()].map((g) => f(g.p))), bilan, titre: "Tournoi des 6 Nations", sous: "classement : passages de trains en gare dans chaque nation" };
-}
-
 /* Voyageurs transportés (estimation) : places × taux de remplissage sur chaque liaison, chaque train compté une fois */
 const milliers = (n) => Math.round(n).toLocaleString("fr-FR").replace(/\u202f|\u00a0/g, " ");
 function voyageurs(r, f, bornes, th, W) {
@@ -362,4 +307,4 @@ function voyageurs(r, f, bornes, th, W) {
   return { extra, tamise: true, bilan, titre: "Voyageurs transportés (estimation)", sous: "places des rames × remplissage, chaque train compté une fois, par liaison" };
 }
 
-module.exports = { arcEnCiel, dominante, risk, chaleur, atteignable, deserts, meteo, tournoi, voyageurs, NATIONS, atteignables, scores };
+module.exports = { arcEnCiel, dominante, risk, chaleur, atteignable, deserts, meteo, voyageurs, atteignables, scores };

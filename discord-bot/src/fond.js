@@ -96,8 +96,10 @@ function fondSvg(th, f, bornes, W, H, points, extra = "", gares = []) {
   /* rose des vents + échelle */
   const R = 34, cx = W - 80, cy = H - 90;
   s += `<g transform="translate(${cx},${cy})" stroke="${th.cote}" fill="none" opacity="0.8"><circle r="${R}" stroke-width="1.2"/><circle r="${R - 8}" stroke-width="0.7"/><path d="M0 ${-R - 8}L7 0L0 ${R + 8}L-7 0Z" fill="${th.cote}" fill-opacity="0.25" stroke-width="1.3"/><path d="M${-R - 8} 0L0 5L${R + 8} 0L0 -5Z" stroke-width="0.9"/><text y="${-R - 14}" text-anchor="middle" fill="${th.texte}" stroke="none" font-size="15" font-weight="800">N</text></g>`;
-  const px100 = (echelleLon * 100) / (111.32 * Math.cos((((la0 + la1) / 2) * Math.PI) / 180)); /* 100 km en px */
-  const pas = 100;
+  const pxKm = echelleLon / (111.32 * Math.cos((((la0 + la1) / 2) * Math.PI) / 180)); /* 1 km en px */
+  /* échelle : plus grand pas rond qui tient dans ~100 px (100 km sur l'Europe, 5 ou 10 km sur Paris) */
+  const pas = [500, 200, 100, 50, 20, 10, 5, 2, 1].find((k) => k * pxKm <= 100) || 1;
+  const px100 = pas * pxKm;
   s += `<g transform="translate(${W - 80 - R},${H - 36})" stroke="${th.texte}" stroke-width="2" fill="none" opacity="0.8"><path d="M0 -6V0H${f1(px100)}V-6"/></g><text x="${f1(W - 80 - R)}" y="${H - 46}" font-size="13" fill="${th.texte}" opacity="0.8">${pas} km</text>`;
   if (th.hud) {
     /* écran tactique : repères aux angles, anneaux concentriques au centre, réticule */

@@ -11,25 +11,39 @@ const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 const cleP = (p) => p.join(",");
 
 /* Chemin octilinéaire de a à b (points de la grille) : tronçon droit puis diagonale */
-function octilineaire(a, b) {
+function octilineaire(a, b, inverse = false) {
   const dx = b[0] - a[0], dy = b[1] - a[1];
   const sx = Math.sign(dx), sy = Math.sign(dy);
   const ax = Math.abs(dx), ay = Math.abs(dy);
   const diag = Math.min(ax, ay);
   if (!diag || ax === ay) return [a, b];
-  const pts = [a];
-  if (ax > ay) pts.push([a[0] + sx * (ax - diag), a[1]]);
-  else pts.push([a[0], a[1] + sy * (ay - diag)]);
-  pts.push(b);
-  return pts;
+  /* variante normale : droit puis diagonale ; variante inverse : diagonale puis droit */
+  if (inverse) return [a, ax > ay ? [a[0] + sx * diag, a[1] + sy * diag] : [a[0] + sx * diag, a[1] + sy * diag], b];
+  return [a, ax > ay ? [a[0] + sx * (ax - diag), a[1]] : [a[0], a[1] + sy * (ay - diag)], b];
+}
+/* distance d'un point à un segment */
+function distSeg(p, a, b) {
+  const vx = b[0] - a[0], vy = b[1] - a[1], L = vx * vx + vy * vy;
+  const t = L ? Math.max(0, Math.min(1, ((p[0] - a[0]) * vx + (p[1] - a[1]) * vy) / L)) : 0;
+  return Math.hypot(p[0] - (a[0] + t * vx), p[1] - (a[1] + t * vy));
+}
+/* un segment coupe-t-il la boîte [x0,y0,x1,y1] ? (échantillonnage) */
+function coupeBoite(a, b, bx) {
+  const n = Math.max(2, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 6));
+  for (let i = 0; i <= n; i++) {
+    const x = a[0] + ((b[0] - a[0]) * i) / n, y = a[1] + ((b[1] - a[1]) * i) / n;
+    if (x >= bx[0] - 2 && x <= bx[2] + 2 && y >= bx[1] - 2 && y <= bx[3] + 2) return true;
+  }
+  return false;
 }
 
 async function rendre(d, { compagnie = null, region = null, now, style = "classique", noms = false } = {}) {
   const r = carte.reseau(d, { compagnie, region });
   if (!r.gares.size) return null;
   const th = fond.style(style);
-  const W = r.gares.size > 150 ? 2600 : r.gares.size > 60 ? 1900 : 1400;
-  const G = Math.round(W / (r.gares.size > 150 ? 60 : r.gares.size > 60 ? 44 : 34));
+  /* plus il y a de gares, plus la grille est large : un nom (~110 px) doit tenir entre deux gares voisines */
+  const W = r.gares.size > 150 ? 3300 : r.gares.size > 60 ? 2400 : 1700;
+  const G = r.gares.size > 150 ? 58 : r.gares.size > 60 ? 58 : 56;
   const bas = 40 + Math.max(0, (d.compagnies.length) * 26);
   const { f, H, W: Wn } = carte.projection([...r.gares.values()].map((g) => g.p), 70, null, bas, W);
   /* calage sur la grille : les gares les plus importantes gardent leur place, les autres cherchent la case libre la plus proche */
@@ -55,9 +69,23 @@ async function rendre(d, { compagnie = null, region = null, now, style = "classi
     pris.set(choix.c + "," + choix.l, g.cle);
     pos.set(cleP(g.p), [choix.c * G, 70 + choix.l * G]);
   }
-  /* liaisons : un faisceau par paire de gares, compagnies côte à côte */
+  /* liaisons : un faisceau par paire de gares, compagnies côte à côte.
+     Un « raccourci » (train sans arrêt entre deux gares éloignées) est omis quand la même compagnie dessine déjà le trajet
+     par des gares intermédiaires : sur un plan de métro on relie les gares voisines, pas les extrémités. */
   const faisceaux = new Map();
+  const raccourcis = new Set();
+  for (const co of new Set(r.aretes.map((a) => a.cie.nom))) {
+    const sous = r.aretes.filter((a) => a.cie.nom === co);
+    const ch = carte.tracerChemins(sous, { mini: 25, tolerance: 1.35 });
+    const dk = (a, b) => Math.hypot((a[0] - b[0]) * 111, (a[1] - b[1]) * 111 * Math.cos((((a[0] + b[0]) / 2) * Math.PI) / 180));
+    for (const [k, chemin] of ch) {
+      /* on n'omet que la liaison la plus longue de son détour : jamais un tronçon court qui ferait perdre la connexion */
+      const D = dk(chemin[0], chemin[chemin.length - 1]);
+      if (chemin.slice(1).every((q, i) => dk(chemin[i], q) < D)) raccourcis.add(co + "|" + k);
+    }
+  }
   for (const a of r.aretes) {
+    if (raccourcis.has(a.cie.nom + "|" + cleP(a.a) + "|" + cleP(a.b))) continue;
     const u = pos.get(cleP(a.a)), v = pos.get(cleP(a.b));
     if (!u || !v || (u[0] === v[0] && u[1] === v[1])) continue;
     const k = cleP(a.a) < cleP(a.b) ? cleP(a.a) + "|" + cleP(a.b) : cleP(a.b) + "|" + cleP(a.a);
@@ -67,9 +95,13 @@ async function rendre(d, { compagnie = null, region = null, now, style = "classi
   }
   const PAS = 5;
   let lignes = "";
+  const segments = [];
+  const occupe = [...pos.values()];
+  const traverse = (pts, u, v) => occupe.some((q) => q !== u && q !== v && pts.some((p, i) => i && distSeg(q, pts[i - 1], p) < 3));
   const nomsCies = [...new Set(r.aretes.map((a) => a.cie.nom))].sort();
   for (const F of faisceaux.values()) {
-    const base = octilineaire(F.u, F.v);
+    let base = octilineaire(F.u, F.v);
+    if (base.length > 2 && traverse(base, F.u, F.v)) { const alt = octilineaire(F.u, F.v, true); if (!traverse(alt, F.u, F.v)) base = alt; }
     const liste = [...F.cies.values()].sort((a, b) => a.nom.localeCompare(b.nom));
     liste.forEach((c, i) => {
       const dec = (i - (liste.length - 1) / 2) * PAS;
@@ -80,6 +112,7 @@ async function rendre(d, { compagnie = null, region = null, now, style = "classi
         tx /= L; ty /= L;
         return [p[0] - ty * dec, p[1] + tx * dec];
       });
+      for (let i = 1; i < pts.length; i++) segments.push([pts[i - 1], pts[i]]);
       lignes += `<path d="M${pts.map((p) => p[0].toFixed(1) + " " + p[1].toFixed(1)).join("L")}" fill="none" stroke="${esc(c.couleur)}" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>`;
     });
   }
@@ -98,13 +131,16 @@ async function rendre(d, { compagnie = null, region = null, now, style = "classi
     ronds += `<circle cx="${x}" cy="${y}" r="${ray}" fill="${th.gare === th.mer ? "#fff" : th.gare}" stroke="${th.gareContour}" stroke-width="${grosse ? 3 : 2}"/>`;
     const nom = noms ? nomPlat(g.nom) : g.nom;
     const l = nom.length * 7.6 + 6, h = 17;
-    const essais = [[x + ray + 4, y - h / 2, "start", x + ray + 6], [x - ray - 4 - l, y - h / 2, "end", x - ray - 6], [x - l / 2, y - ray - h - 3, "middle", x], [x - l / 2, y + ray + 4, "middle", x]];
-    for (const [bx, by, ancre, tx] of essais) {
-      const b = [bx, by, bx + l, by + h];
-      if (b[0] < 6 || b[2] > Wn - 6 || b[1] < 74 || !libre(b)) continue;
-      boites.push(b); nommees++;
+    const essais = [[x + ray + 4, y - h / 2, "start", x + ray + 6], [x - ray - 4 - l, y - h / 2, "end", x - ray - 6], [x - l / 2, y - ray - h - 3, "middle", x], [x - l / 2, y + ray + 4, "middle", x],
+      [x + ray + 2, y - h - ray, "start", x + ray + 4], [x + ray + 2, y + ray - 2, "start", x + ray + 4], [x - ray - 2 - l, y - h - ray, "end", x - ray - 4], [x - ray - 2 - l, y + ray - 2, "end", x - ray - 4]];
+    const valide = (b) => !(b[0] < 6 || b[2] > Wn - 6 || b[1] < 74 || !libre(b));
+    /* d'abord une place sans ligne dessous, sinon une place libre quelconque */
+    const choisi = essais.find(([bx, by]) => { const b = [bx, by, bx + l, by + h]; return valide(b) && !segments.some(([p, q]) => coupeBoite(p, q, b)); })
+      || essais.find(([bx, by]) => valide([bx, by, bx + l, by + h]));
+    if (choisi) {
+      const [bx, by, ancre, tx] = choisi;
+      boites.push([bx, by, bx + l, by + h]); nommees++;
       textes += `<text x="${tx.toFixed(1)}" y="${(by + h - 4).toFixed(1)}" text-anchor="${ancre}">${esc(nom)}</text>`;
-      break;
     }
   }
   const lg = nomsCies.map((n, i) => {

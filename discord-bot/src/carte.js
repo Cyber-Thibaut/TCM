@@ -40,6 +40,7 @@ const suffixe = (mode) => (mode === "g" ? "|g" : "");
    recouvrent un peu). Les gares du rectangle sont affichées, ainsi que les liaisons qui y entrent ou en sortent (coupées au cadre). */
 const REGIONS = {
   "ile-de-france": { nom: "Île-de-France", b: [48.1, 49.25, 1.4, 3.6] },
+  paris: { nom: "Paris et proche banlieue", b: [48.76, 48.97, 2.14, 2.56] },
   "hauts-de-france": { nom: "Hauts-de-France", b: [48.8, 51.1, 1.4, 4.3] },
   normandie: { nom: "Normandie", b: [48.1, 50.1, -1.95, 1.8] },
   bretagne: { nom: "Bretagne", b: [47.25, 48.9, -5.2, -1.0] },

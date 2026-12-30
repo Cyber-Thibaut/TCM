@@ -33,6 +33,22 @@ function scores(r) {
   }
   return parRegion;
 }
+/* Trains DIFFÉRENTS qui desservent chaque région, par compagnie (un train qui s'arrête dans 5 gares de la région compte 1) */
+function trainsParRegion(r) {
+  const parRegion = new Map();
+  for (const g of r.gares.values()) {
+    const k = fond.regionDe(g.p[0], g.p[1]);
+    if (k == null || !g.trains) continue;
+    if (!parRegion.has(k)) parRegion.set(k, new Map());
+    const t = parRegion.get(k);
+    for (const [nom, v] of g.trains) {
+      if (!t.has(nom)) t.set(nom, { couleur: v.couleur, ids: new Set() });
+      for (const id of v.ids) t.get(nom).ids.add(id);
+    }
+  }
+  for (const t of parRegion.values()) for (const v of t.values()) v.n = v.ids.size;
+  return parRegion;
+}
 const classes = (t) => [...t.entries()].sort((a, b) => b[1].n - a[1].n);
 
 function dominante(r, f, bornes, th) {
@@ -47,12 +63,12 @@ function dominante(r, f, bornes, th) {
   return { extra: fond.regionsRemplies(liste, f, bornes, th, [...r.gares.values()].map((g) => f(g.p))), bilan, titre: "Compagnie dominante par région", sous: "mesure : passages de trains en gare" };
 }
 
-/* Risk : territoires, armées = passages de trains, régions disputées (le 2e a au moins 70 % du 1er) hachurées */
+/* Risk : territoires, armées = trains différents, régions disputées (le 2e a au moins 70 % du 1er) hachurées */
 function risk(r, f, bornes, th) {
   const R = fond.regions();
   const liste = [], tern = new Map(), dispute = new Map();
   let defs = "", nDisputes = 0;
-  for (const [k, t] of scores(r)) {
+  for (const [k, t] of trainsParRegion(r)) {
     const c = classes(t);
     const [nom, v] = c[0];
     const second = c[1];
@@ -69,7 +85,7 @@ function risk(r, f, bornes, th) {
     tern.set(nom, { n: (tern.has(nom) ? tern.get(nom).n : 0) + 1, couleur: v.couleur });
   }
   const bilan = [...tern.entries()].sort((a, b) => b[1].n - a[1].n).map(([nom, v]) => ({ couleur: v.couleur, texte: `${nom} · ${v.n} territoire${v.n > 1 ? "s" : ""}${dispute.get(nom) ? ` (dont ${dispute.get(nom)} disputé${dispute.get(nom) > 1 ? "s" : ""})` : ""}` }));
-  return { extra: `<defs>${defs}</defs>` + fond.regionsRemplies(liste, f, bornes, th, [...r.gares.values()].map((g) => f(g.p))), bilan, titre: "Conquête des régions", sous: `armées = arrivées + départs de trains en gare · hachures = région disputée (${nDisputes})` };
+  return { extra: `<defs>${defs}</defs>` + fond.regionsRemplies(liste, f, bornes, th, [...r.gares.values()].map((g) => f(g.p))), bilan, titre: "Conquête des régions", sous: `armées = trains différents desservant la région · hachures = région disputée (${nDisputes})` };
 }
 
 /* Carte de chaleur : chaque gare rayonne selon son nombre de passages */

@@ -98,7 +98,7 @@
       <p class="font-black uppercase tracking-[0.06em]"><i class="fa-solid ${ico} mr-2"></i>${esc(titre)}</p>
       ${pos_ && c.etat !== "supprime" ? `<p class="font-bold text-encre"><span class="point-statut point-direct mr-2"></span>${esc(pos_)}</p>` : ""}
       ${detail ? `<p class="text-encre/80">${esc(detail)}</p>` : ""}
-      ${D.source === "demo" ? `<p class="ml-auto text-xs text-doux"><i class="fa-solid fa-flask mr-1"></i>Données de démonstration</p>` : ""}
+      ${ARV.horsLigne(D) ? `<p class="ml-auto text-xs text-doux"><i class="fa-solid fa-flask mr-1"></i>${esc(ARV.libelleSource(D))}</p>` : ""}
     </div></div>`;
     $("#train-maj").textContent = P.hmh(now);
   };

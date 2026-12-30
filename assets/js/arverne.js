@@ -63,6 +63,20 @@
           }
           return a;
         })
+        /* axes de la grille pas encore dans axes.json (publié par MyTCM) : noms de repli de data/arverne/regions.json */
+        .then((a) =>
+          json("/data/arverne/regions.json")
+            .then((r) => {
+              for (const [k, nom] of Object.entries(r.noms_axes || {})) {
+                if (!(a.axes && a.axes[k])) {
+                  ARV.AXES[k] = nom;
+                  ARV.HORS_CLERMONT[k] = true;
+                }
+              }
+              return a;
+            })
+            .catch(() => a)
+        )
         .catch(() => ({ axes: {} })));
   ARV.chargerGares = () =>
     (cache.gares =
@@ -183,7 +197,26 @@
           if (!f || !Array.isArray(f.circulations)) throw new Error("flux vide");
           return nettoyerFlux(f);
         })
-        .catch(() => json("/data/arverne/demo.json").then((f) => Object.assign(f, { source: "demo" }))));
+        .catch(() =>
+          /* flux du jeu indisponible : on affiche la grille publiée par MyTCM (tout le réseau, horaires théoriques),
+             et seulement à défaut les trains de démonstration */
+          json("/data/arverne/grille.json")
+            .then(depuisGrille)
+            .catch(() => json("/data/arverne/demo.json").then((f) => Object.assign(f, { source: "demo" })))
+        ));
+  /* grille publiée → même format que le flux : jour 0 = aujourd'hui, seuls les trains qui roulent ce jour de la semaine (L M M J V S D) */
+  function depuisGrille(g) {
+    if (!g || !Array.isArray(g.circulations) || !g.circulations.length) throw new Error("grille vide");
+    const dow = (plusJours) => (new Date(Date.now() + plusJours * 864e5).getDay() + 6) % 7; /* 0 = lundi */
+    const circ = g.circulations.filter((c) => {
+      const j = String(c.jours || "LMMJVSD");
+      return j[dow(c.jour || 0)] !== "-";
+    });
+    return nettoyerFlux({ genere: g.genere, source: "grille", date: null, circulations: circ, travaux: [] });
+  }
+  /* flux dégradé : horaires théoriques (grille) ou démonstration, au lieu du direct */
+  ARV.horsLigne = (D) => !!D && (D.source === "demo" || D.source === "grille");
+  ARV.libelleSource = (D) => (D && D.source === "demo" ? "Données de démonstration" : D && D.source === "grille" ? "Horaires publiés (le flux du jeu est indisponible)" : "En direct de Train Empire");
   /* ---------- filiales (data/arverne/filiales.json) ---------- */
   let F = { filiales: {} };
   const sa = (x) => cle(x);
@@ -347,7 +380,7 @@
       cache.donnees ||
       Promise.all([ARV.flux(), ARV.chargerGares(), ARV.incidentsBruts(), ARV.chargerMateriel(), ARV.chargerFiliales(), ARV.chargerVoies(), ARV.chargerGrille(), ARV.chargerAxes()]).then(async ([f, , inc, , , , grille]) => {
         const base = jourZero(f);
-        const G = f.source === "demo" ? null : grille.circulations;
+        const G = ARV.horsLigne(f) ? null : grille.circulations;
         let C = f.circulations.map((c) => convertir(completer(c, G), base));
         /* axe fixé dans MyTCM pour les numéros hors convention (ex. IT 0001 → axe 10) : la grille publiée le donne */
         if (G) {

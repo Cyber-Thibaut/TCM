@@ -305,7 +305,7 @@
       alertes.push(`<p class="statut-futur fond-statut p-4 text-sm"><i class="fa-solid fa-circle-info mr-2"></i>Calcul fait sur le nouveau réseau, en service à partir du ${TCM.dateFr(R.mise_en_service, { jour: true })}.</p>`);
     if (!sansTrain && M.theorique)
       alertes.push(`<p class="tuile border border-trait bg-carte p-4 text-sm"><i class="fa-solid fa-train mr-2 text-lave"></i>Trains Arverne en <b>horaires théoriques</b> : les horaires réels, avec retards et voies, sont publiés pour aujourd'hui et demain.</p>`);
-    else if (!sansTrain && env.D.source === "demo")
+    else if (!sansTrain && ARV.horsLigne(env.D))
       alertes.push(`<p class="tuile border border-trait bg-carte p-4 text-sm"><i class="fa-solid fa-train mr-2 text-lave"></i>Horaires Arverne de démonstration : le flux en direct n'est pas disponible pour le moment.</p>`);
     $("#iti-alerte").innerHTML = alertes.length ? `<div class="mb-8 grid gap-2">${alertes.join("")}</div>` : "";
     if (dep === arr) {

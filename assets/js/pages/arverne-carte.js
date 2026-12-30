@@ -216,7 +216,7 @@
   dessinerFiltres();
   dessinerReseau();
   $("#ac-note").textContent =
-    (D.source === "demo" ? "Données de démonstration. " : "") +
+    (ARV.horsLigne(D) ? ARV.libelleSource(D) + ". " : "") +
     "Positions estimées d'après les horaires et les retards connus, le long de la voie ferrée quand son tracé est connu, en ligne droite sinon. Mise à jour toutes les 5 secondes.";
   maj();
   setInterval(maj, 5000);

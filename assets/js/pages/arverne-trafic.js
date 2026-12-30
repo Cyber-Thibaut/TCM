@@ -67,7 +67,7 @@
       (e.nb ? ` ${e.nb} message${e.nb > 1 ? "s" : ""} en cours.` : " Tous les trains circulent comme prévu.") +
       (aVenir ? ` <span class="text-pierre">${aVenir} à venir.</span>` : "");
     $("#at-heure").textContent = hm(new Date());
-    $("#at-source").textContent = D.source === "demo" ? "Données de démonstration" : "En direct de Train Empire";
+    $("#at-source").textContent = ARV.libelleSource(D);
     const jour = D.circulations.filter((c) => c.jour === 0);
     const n = (f) => jour.filter(f).length;
     const ok = n((c) => c.etat === "prevu");

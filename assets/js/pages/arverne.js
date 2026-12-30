@@ -62,8 +62,8 @@
   /* ---------- tout le reste ---------- */
   const D = await ARV.donnees();
   $("#a-source").innerHTML =
-    D.source === "demo"
-      ? `<span class="inline-block h-2 w-2 rounded-full bg-pierre"></span>Horaires de démonstration`
+    ARV.horsLigne(D)
+      ? `<span class="inline-block h-2 w-2 rounded-full bg-pierre"></span>${esc(ARV.libelleSource(D))}`
       : `<span class="inline-block h-2 w-2 animate-pulse rounded-full bg-lave-vif"></span>En direct de Train Empire · mis à jour à ${ARV.hm(new Date(D.genere))}`;
   await departs();
   setInterval(async () => {

@@ -48,7 +48,7 @@
 .rg-prevus th { text-align: left; padding: 0.6rem 0.8rem 0.6rem 0; border-bottom: 2px solid var(--vit-basalte); font: 700 11px "Archivo", sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #565B64; }
 .rg-prevus td { padding: 0.55rem 0.8rem 0.55rem 0; border-bottom: 1px solid var(--vit-filet); border-top: 0; }
 .rg-prevus tbody tr:nth-child(n) td:first-child { font-weight: 800; }
-.rg-vide { margin-top: 1rem; padding: 1rem 1.2rem; border: 1px dashed #565B64; color: #3d424a; }
+.rg-vide { margin: 1rem 0 0; padding: 1rem 1.2rem; border: 1px dashed #565B64; color: #3d424a; }
 
 @media (max-width: 40rem) {
   .rg-chiffres { grid-template-columns: repeat(2, minmax(0, 1fr)); }

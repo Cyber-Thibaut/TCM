@@ -35,8 +35,8 @@
   const dateTxt = () => ($("#gare-date").textContent = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }));
   dateTxt();
 
-  if (D.source === "demo")
-    $("#gare-bandeau").innerHTML = `<div class="border-b border-trait bg-carte-2"><p class="conteneur py-2.5 text-xs text-doux"><i class="fa-solid fa-flask mr-2 text-lave"></i>Horaires de démonstration : le service Arverne en direct sera affiché dès que la liaison avec l'exploitation sera active.</p></div>`;
+  if (ARV.horsLigne(D))
+    $("#gare-bandeau").innerHTML = `<div class="border-b border-trait bg-carte-2"><p class="conteneur py-2.5 text-xs text-doux"><i class="fa-solid fa-flask mr-2 text-lave"></i>${D.source === "grille" ? "Horaires théoriques de la grille publiée : retards et voies réels indisponibles, le flux du jeu ne répond pas pour le moment." : "Horaires de démonstration : le service Arverne en direct sera affiché dès que la liaison avec l'exploitation sera active."}</p></div>`;
 
   /* ---------- gammes : légende et filtres ---------- */
   const presentes = [...new Set(D.circulations.filter((c) => c.arrets.some((a) => P.nomGare(a.gare) === etat.gare)).map((c) => c.gamme))];

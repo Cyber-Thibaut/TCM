@@ -15,6 +15,7 @@
     return;
   }
   const regions = R.regions;
+  const hors = ARV.horsLigne(D); /* flux du jeu indisponible : horaires de la grille publiée, rien n'est « en service » */
 
   /* axe d'un numéro de train : 85xx = axe 9 ; GADD (4 chiffres) = chiffre 2 ; GAADD (5 chiffres) = chiffres 2 et 3 ; G0xxx = dépannage, sans axe */
   const axeDe = (c) => {
@@ -30,7 +31,7 @@
   const hm = (s) => (typeof s === "string" ? s : "");
 
   /* trains en service : ceux du flux du jeu ; trains prévus : grille, absents du flux */
-  const enService = new Set(D.circulations.map((c) => c.numero));
+  const enService = new Set(hors ? [] : D.circulations.map((c) => c.numero));
   const parAxe = {};
   const classer = (liste, service) => {
     for (const c of liste) {
@@ -41,7 +42,7 @@
       if (!cible.has(c.numero)) cible.set(c.numero, c);
     }
   };
-  classer(D.circulations.filter((c) => c.jour === 0), true);
+  if (!hors) classer(D.circulations.filter((c) => c.jour === 0), true);
   classer(G.circulations.filter((c) => (c.jour || 0) === 0 && !enService.has(c.numero) && c.gamme !== "travaux"), false);
   for (const [k, a] of Object.entries(parAxe)) {
     for (const c of [...a.service.values(), ...a.prevu.values()]) {
@@ -59,6 +60,11 @@
     if (a) for (const g of v.gares || []) a.gares.add(g);
   }
 
+  /* axes présents dans les données mais dans aucune région : regroupés, jamais perdus */
+  const connus = new Set(regions.flatMap((r) => r.axes));
+  const autres = Object.keys(parAxe).map(Number).filter((k) => !connus.has(k)).sort((a, b) => a - b);
+  if (autres.length) regions.push({ cle: "autres", nom: "Autres lignes", pole: "Réseau Arverne", sigle: "··", axes: autres, accroche: "Lignes publiées qui ne sont pas encore rattachées à une région." });
+
   const resume = (r) => {
     const axes = r.axes.map((k) => parAxe[k] || { service: new Map(), prevu: new Map(), gares: new Set(), filiales: new Set() });
     const gares = new Set();
@@ -75,12 +81,15 @@
   const pluriel = (n, un, plus) => n + " " + (n > 1 ? plus : un);
   const chiffre = (n, l) => `<div><dt>${l}</dt><dd class="arv-chiffres">${n}</dd></div>`;
 
+  const avis = hors
+    ? '<p class="rg-vide" role="status"><b>Le flux du jeu ne répond pas pour le moment.</b> Les trains ci-dessous sont ceux de la grille publiée : aucun n\'est indiqué « en service ».</p>'
+    : "";
   /* ---------- liste ---------- */
   function vueListe() {
     document.title = "Régions — Arverne";
     $("#rg-fil").innerHTML = '<a href="/arverne.html" class="hover:text-calcaire">Arverne</a> <span class="mx-2">/</span> <span class="text-calcaire">Régions</span>';
     $("#rg-accroche").textContent = "Le réseau Arverne se découpe en régions. Pour chacune : ses lignes, ses gares, les trains déjà en service dans le jeu et ceux qui sont encore prévus.";
-    $("#rg-corps").innerHTML = `<div class="rg-liste">${regions
+    $("#rg-corps").innerHTML = avis + `<div class="rg-liste">${regions
       .map((r) => {
         const s = resume(r);
         return `<a class="rg-carte" href="/arverne-regions.html?r=${encodeURIComponent(r.cle)}">
@@ -137,7 +146,7 @@
       .join("");
 
     const prevus = r.axes.flatMap((k, i) => [...s.axes[i].prevu.values()].map((c) => ({ k, c })));
-    $("#rg-corps").innerHTML = `
+    $("#rg-corps").innerHTML = avis + `
       <section aria-labelledby="rg-t-lignes"><p class="arv-surtitre">Réseau</p><h2 id="rg-t-lignes" class="arv-titre mt-2 text-3xl">Lignes</h2>
         <div class="rg-lignes">${lignes}</div></section>
       <section class="mt-14" aria-labelledby="rg-t-dep"><p class="arv-surtitre">En direct</p><h2 id="rg-t-dep" class="arv-titre mt-2 text-3xl">Prochains départs en service</h2>

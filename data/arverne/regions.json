@@ -45,16 +45,15 @@
    "accroche": "Le réseau régional de la métropole lyonnaise : Maurienne, Annemasse, Beaune, Roanne, Valence, Saint-André-le-Gaz et Bourg-en-Bresse."
   },
   {
-   "cle": "alpes-italie",
-   "nom": "Alpes et Italie",
+   "cle": "alpes",
+   "nom": "Alpes",
    "pole": "St Jean de Maurienne",
-   "sigle": "AI",
+   "sigle": "AL",
    "axes": [
-    10,
     18,
     19
    ],
-   "accroche": "Les liaisons de montagne vers la Maurienne, Modane et l'Italie."
+   "accroche": "Les liaisons de montagne vers la Maurienne et Modane."
   },
   {
    "cle": "suisse-allemagne",
@@ -74,6 +73,28 @@
    "accroche": "Les axes transfrontaliers autour de Genève, Zürich, Bâle et Offenburg."
   },
   {
+   "cle": "italie",
+   "nom": "Italie",
+   "pole": "Milan Centrale",
+   "sigle": "IT",
+   "axes": [
+    10,
+    88,
+    99
+   ],
+   "accroche": "Clermont-Ferrand – Vérone, la Ligurie de Turin à Vintimille et l'axe Turin – Milan – Vérone."
+  },
+  {
+   "cle": "corse",
+   "nom": "Corse",
+   "pole": "Ajaccio",
+   "sigle": "CO",
+   "axes": [
+    80
+   ],
+   "accroche": "Le réseau corse de Bastia à Ajaccio, avec l'antenne de Calvi."
+  },
+  {
    "cle": "londres",
    "nom": "Londres",
    "pole": "Clermont-Ferrand",
@@ -86,6 +107,9 @@
  ],
  "noms_axes": {
   "97": "Bâle – Strasbourg",
-  "98": "Bâle – Zürich"
+  "98": "Bâle – Zürich",
+  "80": "Bastia – Ajaccio – Calvi",
+  "88": "Turin – Milan – Vintimille",
+  "99": "Turin – Milan – Vérone"
  }
 }

@@ -130,3 +130,7 @@ Chaque arrêt converti porte `heureArrivee` et `heureDepart` (`Date` ou `null`),
 ## 7. Navigation
 
 Les pages Arverne **n'affichent pas le menu TCM** : elles placent `<div id="entete-arverne"></div>` et `<div id="pied-arverne"></div>` (et non `#entete-site` / `#pied-site`), injectés par `assets/js/arverne.js`. L'en-tête porte un lien de retour vers le réseau TCM. Les entrées du menu sont dans `ARV.MENU`.
+
+## Flux indisponible : repli sur la grille publiée
+
+Quand `/api/arverne` répond une erreur (clé `TE_API_KEY` absente ou API du jeu en panne), `ARV.flux()` utilise `data/arverne/grille.json` (source `"grille"`, horaires théoriques du jour selon les jours de circulation) et seulement à défaut `data/arverne/demo.json` (source `"demo"`). Toute page teste `ARV.horsLigne(D)` et affiche `ARV.libelleSource(D)`. Les noms des axes absents d'`axes.json` viennent de `noms_axes` dans `data/arverne/regions.json`.

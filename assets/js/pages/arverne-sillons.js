@@ -357,7 +357,7 @@
       gs.map((k) => `<label class="flex items-center gap-1.5"><input type="checkbox" data-gamme="${k}" ${gammesOff.has(k) ? "" : "checked"} />${esc((ARV.GAMMES[k] || ARV.GAMMES.autre).nom)}</label>`).join("");
   }
   function entete() {
-    $("#sg-source").textContent = D.source === "demo" ? "Données de démonstration" : "En direct de Train Empire";
+    $("#sg-source").textContent = ARV.libelleSource(D);
     $("#sg-heure").textContent = hm(new Date());
   }
 

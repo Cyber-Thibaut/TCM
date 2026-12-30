@@ -975,7 +975,7 @@
   try {
     const D = await ARV.donnees();
     if (!D.circulations.length) throw new Error("aucun train");
-    if (D.source === "demo") alerte("Horaires de démonstration : le flux en direct du jeu n'est pas joignable pour le moment.");
+    if (ARV.horsLigne(D)) alerte(D.source === "grille" ? "Horaires théoriques de la grille publiée : le flux en direct du jeu n'est pas joignable pour le moment." : "Horaires de démonstration : le flux en direct du jeu n'est pas joignable pour le moment.");
   } catch (e) {
     sansDonnees = true;
     app.innerHTML = `<p class="py-16 text-center">Les horaires Arverne ne sont pas disponibles pour le moment. Réessayez dans quelques instants.</p>`;

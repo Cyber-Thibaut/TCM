@@ -27,7 +27,10 @@ module.exports = {
     const e = new EmbedBuilder().setColor(parseInt(String(co.couleur).replace("#", ""), 16) || 0xc8461c).setTitle(co.nom);
     if (!co.ok) return i.editReply({ embeds: [e.setDescription(`🔴 API indisponible : ${co.erreur}${co.perime ? "\nDonnées précédentes conservées." : ""}`)] });
 
-    const circ = d.circulations.filter((c) => c.compagnie.id === co.id);
+    const toutes = d.circulations.filter((c) => c.compagnie.id === co.id);
+    /* un train qui roule aujourd'hui et demain n'est compté qu'une fois */
+    const vus = new Set();
+    const circ = toutes.filter((c) => { const k = trafic.cleTrain(c); if (vus.has(k)) return false; vus.add(k); return true; });
     const enLigne = trafic.enLigne(d, now, { compagnie: co.id });
     const retards = trafic.retards(d, now, { compagnie: co.id });
     const gares = new Set(), termini = new Map(), gammes = new Map();
@@ -41,7 +44,7 @@ module.exports = {
     const moy = retards.length ? Math.round(retards.reduce((s, x) => s + x.retard, 0) / retards.length) : 0;
 
     e.addFields(
-      { name: "Trains au programme", value: `**${circ.length}** (d'ici demain)\n` + ([...gammes].sort((a, b) => b[1] - a[1]).map(([g, n]) => `${GAMMES[g] || g} ${n}`).join(" · ") || "—"), inline: true },
+      { name: "Trains au programme", value: `**${circ.length}** trains${toutes.length > circ.length ? ` (${toutes.length} circulations aujourd'hui + demain)` : ""}\n` + ([...gammes].sort((a, b) => b[1] - a[1]).map(([g, n]) => `${GAMMES[g] || g} ${n}`).join(" · ") || "—"), inline: true },
       { name: "En ligne maintenant", value: `**${enLigne.length}**\n${retards.length ? `🟠 ${retards.length} en retard (moy. ${moy} min, max ${retards[0].retard})` : "🟢 tous à l'heure"}`, inline: true },
       { name: "Réseau", value: `**${gares.size}** gares desservies` , inline: true }
     );

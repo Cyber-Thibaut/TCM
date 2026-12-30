@@ -29,7 +29,7 @@ module.exports = {
     const now = maintenant();
     const cie = i.options.getString("compagnie");
     const region = i.options.getString("region");
-    const trains = carte.trainsDeRegion(trafic.enLigne(d, now, { compagnie: cie }), region);
+    const trains = carte.trainsDeRegion(trafic.enLigne(d, now, { compagnie: cie, attente: true }), region);
     if (!trains.length) return i.editReply(region ? `Aucun train en circulation dans cette région (${carte.REGIONS[region].nom}).` : "Aucun train en circulation pour le moment.");
     const { png, sansPosition } = await carte.rendreEnLigne(d, trains, { compagnie: cie, region, now });
     const e = new EmbedBuilder().setColor(0xc8461c).setTitle("Trains en ligne").setImage("attachment://en-ligne.png");

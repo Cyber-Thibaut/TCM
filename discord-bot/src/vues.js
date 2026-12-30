@@ -69,7 +69,7 @@ function risk(r, f, bornes, th) {
     tern.set(nom, { n: (tern.has(nom) ? tern.get(nom).n : 0) + 1, couleur: v.couleur });
   }
   const bilan = [...tern.entries()].sort((a, b) => b[1].n - a[1].n).map(([nom, v]) => ({ couleur: v.couleur, texte: `${nom} · ${v.n} territoire${v.n > 1 ? "s" : ""}${dispute.get(nom) ? ` (dont ${dispute.get(nom)} disputé${dispute.get(nom) > 1 ? "s" : ""})` : ""}` }));
-  return { extra: `<defs>${defs}</defs>` + fond.regionsRemplies(liste, f, bornes, th, [...r.gares.values()].map((g) => f(g.p))), bilan, titre: "Conquête des régions", sous: `armées = passages de trains · hachures = région disputée (${nDisputes})` };
+  return { extra: `<defs>${defs}</defs>` + fond.regionsRemplies(liste, f, bornes, th, [...r.gares.values()].map((g) => f(g.p))), bilan, titre: "Conquête des régions", sous: `armées = arrivées + départs de trains en gare · hachures = région disputée (${nDisputes})` };
 }
 
 /* Carte de chaleur : chaque gare rayonne selon son nombre de passages */

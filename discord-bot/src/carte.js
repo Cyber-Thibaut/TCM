@@ -345,6 +345,9 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false, sortie = nu
   let points = "", etiquettes = "", reperes = "", aNommer = 0;
   const libre = (b) => !boites.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
   const cadreCarte = (b) => b[0] >= 8 && b[2] <= W - 8 && b[1] >= 74;
+  /* un nom ne doit pas recouvrir la gare d'une autre (sinon « Reding » se lit comme la gare de Saverne voisine) */
+  const pxGares = gs.map((g) => ({ g, p: f(g.p) }));
+  const surAutre = (b, g) => pxGares.some((o) => o.g !== g && o.p[0] > b[0] - 3 && o.p[0] < b[2] + 3 && o.p[1] > b[1] - 3 && o.p[1] < b[3] + 3);
   for (const g of gs) {
     const [x, y] = f(g.p);
     const rayon = Math.min(8, 3 + Math.sqrt(g.n) * 0.65);
@@ -370,7 +373,7 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false, sortie = nu
     let pose = false;
     for (const [bx, by, ancre, tx] of essais) {
       const b = [bx, by, bx + l, by + h];
-      if (!cadreCarte(b) || !libre(b)) continue;
+      if (!cadreCarte(b) || !libre(b) || surAutre(b, g)) continue;
       boites.push(b);
       nommees.add(g.cle);
       etiquettes += `<text x="${tx.toFixed(1)}" y="${(by + h - 4).toFixed(1)}" text-anchor="${ancre}">${esc(nomG)}</text>`;
@@ -388,7 +391,7 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false, sortie = nu
       }
       for (const [bx, by, ancre, tx, px, py] of lointains) {
         const b = [bx, by, bx + l, by + h];
-        if (!cadreCarte(b) || !libre(b)) continue;
+        if (!cadreCarte(b) || !libre(b) || surAutre(b, g)) continue;
         boites.push(b);
         nommees.add(g.cle);
         reperes += `<path d="M${x.toFixed(1)} ${y.toFixed(1)}L${px.toFixed(1)} ${py.toFixed(1)}"/><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="2.4" fill="${th.texte}" stroke="none"/>`;

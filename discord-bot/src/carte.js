@@ -88,8 +88,10 @@ function reseau(d, { compagnie = null, region = null, zone = null } = {}) {
       const deja = gares.get(a.cle);
       const p = deja ? deja.p : coordonnees(a.gare, prec ? prec.p : sure);
       if (!p) { sansPosition.add(a.gare); prec = null; continue; } /* pas de trait à travers une gare inconnue */
-      const g = gares.get(a.cle) || { nom: a.gare, p, n: 0, cies: new Set(), cle: a.cle };
+      const g = gares.get(a.cle) || { nom: a.gare, p, n: 0, cies: new Set(), cle: a.cle, trains: new Map() };
       if (compte) g.n++;
+      if (!g.trains.has(c.compagnie.nom)) g.trains.set(c.compagnie.nom, { couleur: c.compagnie.couleur, ids: new Set() });
+      g.trains.get(c.compagnie.nom).ids.add(cle);
       g.cies.add(c.compagnie.id); gares.set(a.cle, g);
       if (prec && prec.cle !== a.cle) {
         const mode = modeTroncon(prec.p, p, prec.t, a.arr ?? a.dep, prec.cle, a.cle);

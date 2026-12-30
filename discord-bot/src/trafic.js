@@ -33,14 +33,22 @@ function position(c, t) {
   return null;
 }
 
-/* Trains en ligne à l'instant t, avec leur position. */
-function enLigne(d, t, { compagnie = null } = {}) {
-  const out = [];
+/* Un train = une compagnie + un numéro (l'API renvoie aujourd'hui ET demain : le même train y figure deux fois). */
+const cleTrain = (c) => c.compagnie.id + "|" + c.numero;
+
+/* Trains en ligne à l'instant t, avec leur position. Un train n'est compté qu'une fois.
+   Par défaut seuls ceux qui sont réellement entre leur départ et leur terminus (retard compris) comptent :
+   avec `attente`, on garde aussi ceux que le jeu signale « en cours » alors qu'ils sont avant leur départ ou après leur arrivée. */
+function enLigne(d, t, { compagnie = null, attente = false } = {}) {
+  const vus = new Map();
   for (const c of d.circulations) {
     if (compagnie && c.compagnie.id !== compagnie) continue;
     const p = position(c, t);
-    if (p) out.push({ circ: c, ...p });
+    if (!p || (p.attente && !attente)) continue;
+    const k = cleTrain(c), avant = vus.get(k);
+    if (!avant || (avant.attente && !p.attente)) vus.set(k, { circ: c, ...p });
   }
+  const out = [...vus.values()];
   return out.sort((a, b) => (b.circ.retard || 0) - (a.circ.retard || 0) || String(a.circ.numero).localeCompare(String(b.circ.numero)));
 }
 
@@ -110,4 +118,4 @@ function correspondances(d, gare, t, { max = 45, toutes = false, mini = () => 6 
   return out;
 }
 
-module.exports = { position, enLigne, spot, retards, ponctualite, correspondances };
+module.exports = { cleTrain, position, enLigne, spot, retards, ponctualite, correspondances };

@@ -251,3 +251,19 @@ test("un train signalé en cours par le jeu mais dont l'horaire tombe le lendema
   assert.ok(p && !p.attente && p.avance > 0 && p.avance < 1);
   assert.equal(require("../src/trafic").position(mk(1, false), 1246), null);
 });
+
+test("enLigne : un train du jeu « en cours » hors de son horaire n'est compté qu'avec `attente`", () => {
+  const X = train("a", "2201", [["Clermont", null, H(8)], ["Riom", H(8, 30), null]], { en_circulation: true });
+  const dd = { circulations: [X], compagnies: [co("a")] };
+  assert.strictEqual(trafic.enLigne(dd, H(7, 50)).length, 0);
+  assert.strictEqual(trafic.enLigne(dd, H(7, 50), { attente: true }).length, 1);
+  assert.strictEqual(trafic.enLigne(dd, H(8, 10)).length, 1);
+});
+
+test("enLigne : le même train (aujourd'hui + demain) n'est compté qu'une fois", () => {
+  const X = train("a", "2202", [["Clermont", null, H(8)], ["Riom", H(8, 30), null]], { en_circulation: true });
+  const Y = { ...X, jour: 1 };
+  const dd = { circulations: [X, Y], compagnies: [co("a")] };
+  assert.strictEqual(trafic.enLigne(dd, H(8, 10)).length, 1);
+  assert.strictEqual(trafic.enLigne(dd, H(7, 50), { attente: true }).length, 1);
+});

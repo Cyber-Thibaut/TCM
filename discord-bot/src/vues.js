@@ -63,8 +63,57 @@ function dominante(r, f, bornes, th) {
   return { extra: fond.regionsRemplies(liste, f, bornes, th, [...r.gares.values()].map((g) => f(g.p))), bilan, titre: "Compagnie dominante par région", sous: "mesure : passages de trains en gare" };
 }
 
+/* Risk sur une carte régionale : chaque gare a son territoire (cellules les plus proches, limitées à la terre et à
+   une portée maximale), à la couleur de la compagnie qui y fait passer le plus de trains différents ; hachuré si le 2e en a ≥ 70 %. */
+function riskGares(r, f, bornes, th) {
+  const [la0, la1, lo0, lo1] = bornes;
+  const gs = [...r.gares.values()].filter((g) => g.trains && g.trains.size).map((g) => {
+    const c = [...g.trains.entries()].map(([nom, v]) => [nom, { n: v.ids.size, couleur: v.couleur }]).sort((a, b) => b[1].n - a[1].n);
+    const disp = c[1] && c[1][1].n >= 0.7 * c[0][1].n;
+    return { g, c, disp, xy: f(g.p), nom: c[0][0], couleur: c[0][1].couleur, n: c[0][1].n, couleur2: disp ? c[1][1].couleur : null };
+  });
+  if (!gs.length) return { extra: "", bilan: [], titre: "Conquête des gares", sous: "aucune gare" };
+  const [xa, ya] = f([la1, lo0]), [xb, yb] = f([la0, lo1]);
+  const larg = Math.abs(xb - xa), portee = Math.max(40, larg * 0.07);
+  const N = 120, dla = (la1 - la0) / N, dlo = (lo1 - lo0) / N;
+  const chemins = new Map();
+  let defs = "";
+  const motifs = new Set();
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+    const la = la0 + (i + 0.5) * dla, lo = lo0 + (j + 0.5) * dlo;
+    const [x, y] = f([la, lo]);
+    let m = 1e9, best = null;
+    for (const q of gs) { const dd = Math.hypot(q.xy[0] - x, q.xy[1] - y); if (dd < m) { m = dd; best = q; } }
+    if (!best || m > portee || fond.regionDe(la, lo) == null) continue;
+    const cle = best.disp ? best.couleur + "|" + best.couleur2 : best.couleur;
+    const P = [f([la0 + i * dla, lo0 + j * dlo]), f([la0 + (i + 1) * dla, lo0 + j * dlo]), f([la0 + (i + 1) * dla, lo0 + (j + 1) * dlo]), f([la0 + i * dla, lo0 + (j + 1) * dlo])];
+    chemins.set(cle, (chemins.get(cle) || "") + "M" + P.map((p) => p[0].toFixed(1) + " " + p[1].toFixed(1)).join("L") + "Z");
+  }
+  let corps = "";
+  for (const [cle, d] of chemins) {
+    let fill = cle;
+    if (cle.includes("|")) {
+      const [a, b] = cle.split("|"), id = "rg" + motifs.size;
+      motifs.add(id);
+      defs += `<pattern id="${id}" patternUnits="userSpaceOnUse" width="12" height="12" patternTransform="rotate(45)"><rect width="6" height="12" fill="${a}"/><rect x="6" width="6" height="12" fill="${b}"/></pattern>`;
+      fill = `url(#${id})`;
+    }
+    corps += `<path d="${d}" fill="${fill}" stroke="${fill}" stroke-width="1"/>`;
+  }
+  const tern = new Map();
+  let nDisputes = 0;
+  for (const q of gs) {
+    const t = tern.get(q.nom) || { n: 0, d: 0, couleur: q.couleur };
+    t.n++; if (q.disp) { t.d++; nDisputes++; }
+    tern.set(q.nom, t);
+  }
+  const bilan = [...tern.entries()].sort((a, b) => b[1].n - a[1].n).map(([nom, v]) => ({ couleur: v.couleur, texte: `${nom} · ${v.n} gare${v.n > 1 ? "s" : ""}${v.d ? ` (dont ${v.d} disputée${v.d > 1 ? "s" : ""})` : ""}` }));
+  return { extra: `<defs>${defs}</defs><g opacity="0.55">${corps}</g>`, bilan, titre: "Conquête des gares", sous: `couleur = compagnie la plus présente · hachures = disputée (${nDisputes})` };
+}
+
 /* Risk : territoires, armées = trains différents, régions disputées (le 2e a au moins 70 % du 1er) hachurées */
 function risk(r, f, bornes, th) {
+  if (r.cadre) return riskGares(r, f, bornes, th);
   const R = fond.regions();
   const liste = [], tern = new Map(), dispute = new Map();
   let defs = "", nDisputes = 0;

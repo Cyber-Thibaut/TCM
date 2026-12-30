@@ -39,20 +39,20 @@ const suffixe = (mode) => (mode === "g" ? "|g" : "");
 /* Régions pour limiter une carte : rectangle [lat min, lat max, lon min, lon max] (approximatif : les rectangles de régions voisines se
    recouvrent un peu). Les gares du rectangle sont affichées, ainsi que les liaisons qui y entrent ou en sortent (coupées au cadre). */
 const REGIONS = {
-  "ile-de-france": { nom: "Île-de-France", b: [48.1, 49.25, 1.4, 3.6] },
+  "ile-de-france": { nom: "Île-de-France", admin: "Île-de-France", b: [48.1, 49.25, 1.4, 3.6] },
   paris: { nom: "Paris et proche banlieue", b: [48.76, 48.97, 2.14, 2.56] },
-  "hauts-de-france": { nom: "Hauts-de-France", b: [48.8, 51.1, 1.4, 4.3] },
-  normandie: { nom: "Normandie", b: [48.1, 50.1, -1.95, 1.8] },
-  bretagne: { nom: "Bretagne", b: [47.25, 48.9, -5.2, -1.0] },
-  "pays-de-la-loire": { nom: "Pays de la Loire", b: [46.25, 48.6, -2.6, 0.95] },
-  "centre-val-de-loire": { nom: "Centre-Val de Loire", b: [46.35, 48.95, 0.05, 3.15] },
-  "grand-est": { nom: "Grand Est", b: [47.4, 50.2, 3.4, 8.25] },
-  "bourgogne-franche-comte": { nom: "Bourgogne-Franche-Comté", b: [46.15, 48.4, 2.8, 7.2] },
-  "nouvelle-aquitaine": { nom: "Nouvelle-Aquitaine", b: [42.75, 47.2, -1.8, 2.6] },
-  occitanie: { nom: "Occitanie", b: [42.3, 45.05, -0.35, 4.85] },
-  "auvergne-rhone-alpes": { nom: "Auvergne-Rhône-Alpes", b: [44.1, 46.8, 2.05, 7.2] },
-  paca: { nom: "Provence-Alpes-Côte d'Azur", b: [43.0, 45.15, 4.2, 7.75] },
-  corse: { nom: "Corse", b: [41.3, 43.05, 8.5, 9.6] },
+  "hauts-de-france": { nom: "Hauts-de-France", admin: "Hauts-de-France", b: [48.8, 51.1, 1.4, 4.3] },
+  normandie: { nom: "Normandie", admin: "Normandie", b: [48.1, 50.1, -1.95, 1.8] },
+  bretagne: { nom: "Bretagne", admin: "Bretagne", b: [47.25, 48.9, -5.2, -1.0] },
+  "pays-de-la-loire": { nom: "Pays de la Loire", admin: "Pays de la Loire", b: [46.25, 48.6, -2.6, 0.95] },
+  "centre-val-de-loire": { nom: "Centre-Val de Loire", admin: "Centre-Val de Loire", b: [46.35, 48.95, 0.05, 3.15] },
+  "grand-est": { nom: "Grand Est", admin: "Grand Est", b: [47.4, 50.2, 3.4, 8.25] },
+  "bourgogne-franche-comte": { nom: "Bourgogne-Franche-Comté", admin: "Bourgogne-Franche-Comté", b: [46.15, 48.4, 2.8, 7.2] },
+  "nouvelle-aquitaine": { nom: "Nouvelle-Aquitaine", admin: "Nouvelle-Aquitaine", b: [42.75, 47.2, -1.8, 2.6] },
+  occitanie: { nom: "Occitanie", admin: "Occitanie", b: [42.3, 45.05, -0.35, 4.85] },
+  "auvergne-rhone-alpes": { nom: "Auvergne-Rhône-Alpes", admin: "Auvergne-Rhône-Alpes", b: [44.1, 46.8, 2.05, 7.2] },
+  paca: { nom: "Provence-Alpes-Côte d'Azur", admin: "Provence-Alpes-Côte-d'Azur", b: [43.0, 45.15, 4.2, 7.75] },
+  corse: { nom: "Corse", admin: "Corse", b: [41.3, 43.05, 8.5, 9.6] },
   belgique: { nom: "Belgique", b: [49.45, 51.55, 2.5, 6.45] },
   "pays-bas": { nom: "Pays-Bas", b: [50.7, 53.6, 3.3, 7.25] },
   luxembourg: { nom: "Luxembourg", b: [49.4, 50.2, 5.7, 6.55] },
@@ -107,8 +107,15 @@ function reseau(d, { compagnie = null, region = null, zone = null } = {}) {
   let liste = [...aretes.values()];
   const R = zone || (region && REGIONS[region]);
   if (R) {
-    liste = liste.filter((a) => dans(R.b, a.a) || dans(R.b, a.b));
-    for (const [k, g] of gares) if (!dans(R.b, g.p)) gares.delete(k);
+    /* région française : contours administratifs réels (le rectangle R.b ne sert plus qu'au cadre) ; une gare sur la limite est gardée,
+       et une gare voisine hors région reste affichée si une ligne la relie à la région (la ligne se termine sur un nom, pas dans le vide) */
+    const reel = R.admin ? (p) => fondCarte.dansRegion(R.admin, p[0], p[1]) : null;
+    const dedans = (p) => (reel ? reel(p) !== false && dans(R.b, p) : dans(R.b, p));
+    liste = liste.filter((a) => dedans(a.a) || dedans(a.b));
+    const gardees = new Set();
+    for (const a of liste) for (const p of [a.a, a.b]) if (dans(R.b, p)) gardees.add(p[0] + "," + p[1]);
+    for (const [k, g] of gardees.size ? gares : []) if (!gardees.has(g.p[0] + "," + g.p[1])) gares.delete(k);
+    if (!gardees.size) gares.clear();
   }
   return { aretes: liste, gares, sansPosition: [...sansPosition], chemins: cheminsReseau(liste), cadre: R ? R.b : null, region: R ? R.nom : null };
 }

@@ -282,4 +282,25 @@ function regionsRemplies(liste, f, bornes, th, eviter = []) {
 }
 const regions = () => donnees().regions || [];
 
-module.exports = { regionDe, regions, regionsRemplies, STYLES, style, fondSvg, empreintes };
+/* Le point (lat, lon) est-il dans la région administrative `nom` (contours de data/fond-europe.json) ? `tol` (degrés) garde aussi les gares
+   situées juste sur la limite (les contours sont simplifiés) : on teste le point et 8 voisins à cette distance. */
+const anneauxRegion = new Map();
+function dansRegion(nom, la, lo, tol = 0.04) {
+  if (!anneauxRegion.has(nom)) anneauxRegion.set(nom, ((donnees().regions || []).filter((g) => g.nom === nom && g.pays === "FR")).flatMap((g) => g.anneaux));
+  const anneaux = anneauxRegion.get(nom);
+  if (!anneaux.length) return null; /* contours inconnus : l'appelant garde le rectangle */
+  const test = (y, x) => {
+    let dedans = false;
+    for (const a of anneaux) for (let i = 0, j = a.length - 2; i < a.length; j = i, i += 2) {
+      if ((a[i] > y) !== (a[j] > y) && x < ((a[j + 1] - a[i + 1]) * (y - a[i])) / (a[j] - a[i]) + a[i + 1]) dedans = !dedans;
+    }
+    return dedans;
+  };
+  if (test(la, lo)) return true;
+  if (!tol) return false;
+  const k = tol / Math.cos((la * Math.PI) / 180);
+  for (const [dy, dx] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) if (test(la + dy * tol, lo + dx * k)) return true;
+  return false;
+}
+
+module.exports = { dansRegion, regionDe, regions, regionsRemplies, STYLES, style, fondSvg, empreintes };

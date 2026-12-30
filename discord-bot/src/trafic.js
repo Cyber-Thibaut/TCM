@@ -118,4 +118,28 @@ function correspondances(d, gare, t, { max = 45, toutes = false, mini = () => 6 
   return out;
 }
 
-module.exports = { cleTrain, position, enLigne, spot, retards, ponctualite, correspondances };
+/* Un train quotidien qui passe minuit apparaît aussi sous la forme d'un « reste » : le tronçon d'après minuit de la veille, déjà compris
+   dans la circulation complète (même gares, mêmes heures absolues). On retire ces restes pour ne pas compter ni afficher le train deux fois
+   (rotation d'une rame, /gare, /pointe, comptages). Une circulation n'est retirée que si ses arrêts sont une fin exacte d'une autre du même train. */
+function sansRestesMinuit(circs) {
+  const parTrain = new Map();
+  for (const c of circs) {
+    const k = cleTrain(c);
+    if (!parTrain.has(k)) parTrain.set(k, []);
+    parTrain.get(k).push(c);
+  }
+  const t = (a) => (a.dep ?? a.arr);
+  const reste = (y, x) => {
+    if (y === x || y.arrets.length < 2 || y.arrets.length >= x.arrets.length) return false;
+    const i = x.arrets.length - y.arrets.length;
+    return y.arrets.every((a, k) => x.arrets[i + k].cle === a.cle && (k === y.arrets.length - 1 || Math.abs(t(x.arrets[i + k]) - t(a)) <= 1));
+  };
+  const retirer = new Set();
+  for (const liste of parTrain.values()) {
+    if (liste.length < 2) continue;
+    for (const y of liste) if (liste.some((x) => reste(y, x))) retirer.add(y);
+  }
+  return retirer.size ? circs.filter((c) => !retirer.has(c)) : circs;
+}
+
+module.exports = { sansRestesMinuit, cleTrain, position, enLigne, spot, retards, ponctualite, correspondances };

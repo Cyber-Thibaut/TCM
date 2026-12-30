@@ -81,11 +81,20 @@ function frequence(d, cleA, cleB, t0, heures = 24, compagnie = null) {
 }
 
 /* Journée d'une rame (nom du matériel) : ses trains dans l'ordre, avec les ruptures de continuité (un train repart d'une autre gare que celle où le précédent est arrivé) */
+/* Une rame = une compagnie + un nom (deux compagnies peuvent avoir une « TGV 002 »). `rame` : « idCompagnie::nom » (saisie assistée) ou le nom seul ;
+   un nom seul porté par plusieurs compagnies renvoie { ambigu: [compagnies] } au lieu de mélanger leurs trains. */
 function rotation(d, rame, t0 = 0) {
-  const k = cleGare(rame);
+  let cie = null, nomRame = String(rame);
+  const m = /^([^:]+)::(.+)$/.exec(nomRame);
+  if (m) { cie = m[1]; nomRame = m[2]; }
+  const k = cleGare(nomRame);
+  const cies = new Map();
+  for (const c of d.circulations) if (c.materiel && cleGare(c.materiel) === k) cies.set(c.compagnie.id, c.compagnie.nom);
+  if (!cie && cies.size > 1) return { nom: nomRame, lignes: [], km: null, ambigu: [...cies].map(([id, nom]) => ({ id, nom })) };
   const vus = new Set(), liste = [];
   for (const c of d.circulations) {
     if (!c.materiel || cleGare(c.materiel) !== k) continue;
+    if (cie && c.compagnie.id !== cie) continue;
     const id = cleTrain(c) + "|" + debut(c);
     if (vus.has(id)) continue;
     vus.add(id);
@@ -98,7 +107,7 @@ function rotation(d, rame, t0 = 0) {
     const gareDep = c.arrets[0].gare, arrPrec = prec ? prec.arrets[prec.arrets.length - 1].gare : null;
     return { c, depuis: gareDep, vers: c.arrets[c.arrets.length - 1].gare, t: debut(c), tFin: fin(c), repos: prec ? debut(c) - fin(prec) : null, rupture: prec && cleGare(arrPrec) !== cleGare(gareDep) ? arrPrec : null };
   });
-  return { nom: liste[0] ? liste[0].materiel : rame, lignes, km: null };
+  return { nom: liste[0] ? liste[0].materiel : nomRame, compagnie: liste[0] ? liste[0].compagnie.nom : null, plusieursCompagnies: cies.size > 1, lignes, km: null };
 }
 
 /* Trains en ligne (selon l'horaire) à chaque heure pleine sur 24 h, par compagnie */

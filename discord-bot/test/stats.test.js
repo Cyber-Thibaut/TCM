@@ -56,3 +56,19 @@ test("prochains : un départ par destination", () => {
   assert.strictEqual(p.length, 1);
   assert.strictEqual(p[0].vers, "Vichy");
 });
+
+test("rotation : deux compagnies avec une rame du même nom ne sont pas mélangées", () => {
+  const dd = {
+    circulations: [
+      train("a", "1", [["Paris", null, H(8)], ["Lyon", H(10), null]], { materiel: "TGV 002" }),
+      train("b", "9", [["Lille", null, H(9)], ["Paris", H(10), null]], { materiel: "TGV 002" }),
+    ],
+    compagnies: [co("a"), co("b")],
+  };
+  const amb = s.rotation(dd, "TGV 002");
+  assert.ok(amb.ambigu && amb.ambigu.length === 2 && !amb.lignes.length);
+  const a = s.rotation(dd, "a::TGV 002");
+  assert.strictEqual(a.lignes.length, 1);
+  assert.strictEqual(a.lignes[0].c.numero, "1");
+  assert.strictEqual(a.lignes.filter((x) => x.rupture).length, 0);
+});

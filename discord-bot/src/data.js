@@ -308,7 +308,7 @@ async function recharger() {
     liste.map(async (co) => {
       try {
         const brut = config.compagnies.length ? await te.lire(co) : demo.circulations;
-        const circ = brut.map((c) => normaliser(c, co));
+        const circ = require("./trafic").sansRestesMinuit(brut.map((c) => normaliser(c, co)));
         return { co: { ...co, ok: true, n: circ.length }, circ };
       } catch (e) {
         const ancien = cache && cache.val.circulations.filter((c) => c.compagnie.id === co.id);

@@ -1,0 +1,58 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert");
+const s = require("../src/stats");
+const { cleGare } = require("../src/temps");
+
+const H = (h, m = 0) => h * 60 + m;
+const co = (id) => ({ id, nom: id, couleur: "#000" });
+const train = (cie, numero, arrets, extra = {}) => ({
+  numero, compagnie: co(cie), jour: 0, gamme: "regio", retard: null, materiel: null,
+  arrets: arrets.map(([gare, arr, dep]) => ({ gare, cle: cleGare(gare), arr, dep })), ...extra,
+});
+const d = {
+  circulations: [
+    train("a", "1", [["Clermont", null, H(8)], ["Riom", H(8, 20), H(8, 22)], ["Gannat", H(8, 50), null]], { materiel: "RGL 01" }),
+    train("b", "2", [["Gannat", null, H(9, 5)], ["Vichy", H(9, 25), null]]),
+    train("b", "3", [["Vichy", null, H(9, 0)], ["Gannat", H(9, 20), null]]),
+    train("a", "4", [["Riom", null, H(12)], ["Clermont", H(12, 20), null]], { materiel: "RGL 01" }),
+  ],
+  compagnies: [co("a"), co("b")],
+};
+
+test("hubs : correspondance Gannat entre deux compagnies", () => {
+  const h = s.hubs(d, H(8));
+  assert.strictEqual(h[0].nom, "Gannat");
+  assert.ok(h[0].n >= 1);
+});
+
+test("frequence : trains de A vers B dans l'ordre seulement", () => {
+  const f = s.frequence(d, cleGare("Clermont"), cleGare("Gannat"), H(7));
+  assert.strictEqual(f.deps.length, 1);
+  assert.strictEqual(s.frequence(d, cleGare("Gannat"), cleGare("Clermont"), H(7)).deps.length, 0);
+});
+
+test("trous : un grand creux entre 8h22 et 23h pour Riom ressort", () => {
+  const t = s.trous(d, H(7), { mini: 180 });
+  const riom = t.find((x) => x.nom === "Riom");
+  assert.ok(riom && riom.duree >= 180);
+});
+
+test("rotation : rupture si la rame repart d'une autre gare", () => {
+  const r = s.rotation(d, "rgl 01");
+  assert.strictEqual(r.lignes.length, 2);
+  assert.strictEqual(r.lignes[1].rupture, "Gannat");
+  assert.strictEqual(r.lignes[1].repos, H(12) - H(8, 50));
+});
+
+test("pointe : 24 points, trains comptés une fois", () => {
+  const p = s.pointe(d, H(8));
+  assert.strictEqual(p.length, 24);
+  assert.strictEqual(p[0].total, 1);
+});
+
+test("prochains : un départ par destination", () => {
+  const p = s.prochains(d, cleGare("Gannat"), H(9));
+  assert.strictEqual(p.length, 1);
+  assert.strictEqual(p[0].vers, "Vichy");
+});

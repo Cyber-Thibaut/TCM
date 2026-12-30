@@ -15,4 +15,11 @@ module.exports = [
   require("./spot"),
   require("./iata"),
   require("./gares-controle"),
+  require("./duel"),
+  require("./pointe"),
+  require("./rotation"),
+  require("./trou-de-service"),
+  require("./hubs"),
+  require("./frequence"),
+  require("./prochains-departs"),
 ];

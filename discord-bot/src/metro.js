@@ -50,8 +50,22 @@ async function rendre(d, { compagnie = null, region = null, now, style = "classi
   const pris = new Map(), pos = new Map();
   const colMax = Math.floor((Wn - 80) / G), ligMax = Math.floor((H - 90 - bas) / G);
   const gs = [...r.gares.values()].sort((a, b) => b.n - a.n);
+  /* étirement des zones denses : chaque coordonnée est rapprochée de son rang (même nombre de gares par bande), en gardant l'ordre
+     géographique. Lyon–Clermont ou le Benelux, très chargés, gagnent de la place ; les grands vides (Manche, Alpes) se resserrent. */
+  const brut = new Map(gs.map((g) => [cleP(g.p), f(g.p)]));
+  const egalise = (k, mix = 0.6) => {
+    const v = [...brut.values()].map((p) => p[k]).sort((a, b) => a - b);
+    const lo = v[0], hi = v[v.length - 1], n = v.length;
+    return (x) => {
+      const a = v.findIndex((q) => q >= x), b = v.length - 1 - [...v].reverse().findIndex((q) => q <= x);
+      const rang = n > 1 ? ((a + b) / 2) / (n - 1) : 0.5;
+      return (1 - mix) * x + mix * (lo + rang * (hi - lo));
+    };
+  };
+  const ex = egalise(0), ey = egalise(1);
+  const proj = (g) => { const [x, y] = brut.get(cleP(g.p)); return [ex(x), ey(y)]; };
   for (const g of gs) {
-    const [x, y] = f(g.p);
+    const [x, y] = proj(g);
     const c0 = Math.max(1, Math.min(colMax, Math.round(x / G))), l0 = Math.max(1, Math.min(ligMax, Math.round((y - 70) / G)));
     let choix = null;
     for (let rayon = 0; rayon < 10 && !choix; rayon++) {

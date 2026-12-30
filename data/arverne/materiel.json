@@ -119,7 +119,7 @@
     "navette"
    ],
    "image": "img/arverne/livrees/bgc.png",
-   "livree": "Aubergine alpine (BGC B 81500) : crêtes enneigées, filet vert, portes vertes, jupe grise."
+   "livree": "AGC bimode 4 caisses. Caisse calcaire, bandeau lave, bas de caisse pierre."
   },
   "x73500": {
    "nom": "X 73500",
@@ -300,6 +300,21 @@
    ],
    "image": "img/arverne/livrees/z850.png",
    "livree": "Aubergine alpine : crêtes et neige, filet vert, portes vertes (Mont-Blanc Express, Chamonix)."
+  },
+  "bgc81500": {
+   "nom": "BGC B 81500 Alpes",
+   "engin_te": "SNCF B 81500 TER Rhône-Alpes Aubergine",
+   "id_te": 664,
+   "vmax": 160,
+   "places": {
+    "premiere": 24,
+    "seconde": 134
+   },
+   "gammes": [
+    "navette"
+   ],
+   "image": "img/arverne/livrees/bgc81500.png",
+   "livree": "Aubergine alpine (B 81500) : crêtes enneigées, filet vert, portes vertes, jupe grise."
   }
  },
  "rames": {

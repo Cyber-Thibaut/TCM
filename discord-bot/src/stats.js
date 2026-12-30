@@ -31,8 +31,12 @@ function hubs(d, t0, { fenetre = 180, attenteMax = 30, mini = 6, compagnie = nul
   return out.sort((a, b) => b.n - a.n || a.nom.localeCompare(b.nom));
 }
 
-/* Plus longue période sans aucun train en gare, entre 6 h et 23 h, dans les 24 h qui viennent */
+/* Plus longue période sans train en gare pendant une journée de service complète (6 h → 23 h) : celle d'aujourd'hui, ou de demain une fois
+   23 h passées, pour que le résultat ne dépende pas de l'heure de la commande. Un trou qui touche le début ou la fin de la plage
+   (debutOuvert / finOuverte) est un minimum : on ne sait pas ce qui se passe avant 6 h ou après 23 h. */
 function trous(d, t0, { compagnie = null, mini = 180 } = {}) {
+  const k = Math.floor(t0 / 1440) + (t0 % 1440 >= 1380 ? 1 : 0);
+  const ws = k * 1440 + 360, we = k * 1440 + 1380;
   const gares = new Map();
   for (const c of d.circulations) {
     if (compagnie && c.compagnie.id !== compagnie) continue;
@@ -43,19 +47,16 @@ function trous(d, t0, { compagnie = null, mini = 180 } = {}) {
       gares.set(a.cle, g);
     }
   }
-  const fenetres = [0, 1, 2].map((k) => [k * 1440 + 360, k * 1440 + 1380]).map(([a, b]) => [Math.max(a, t0), Math.min(b, t0 + 1440)]).filter(([a, b]) => b - a >= 60);
   const out = [];
   for (const g of gares.values()) {
-    const ts = [...g.t].sort((x, y) => x - y);
+    const ts = [...g.t].filter((x) => x >= ws && x <= we).sort((x, y) => x - y);
+    const pts = [ws, ...ts.filter((x) => x > ws && x < we), we];
     let meilleur = null;
-    for (const [ws, we] of fenetres) {
-      const pts = [ws, ...ts.filter((x) => x > ws && x < we), we];
-      for (let i = 1; i < pts.length; i++) {
-        const dur = pts[i] - pts[i - 1];
-        if (dur >= mini && (!meilleur || dur > meilleur.duree)) meilleur = { de: pts[i - 1], a: pts[i], duree: dur };
-      }
+    for (let i = 1; i < pts.length; i++) {
+      const dur = pts[i] - pts[i - 1];
+      if (dur >= mini && (!meilleur || dur > meilleur.duree)) meilleur = { de: pts[i - 1], a: pts[i], duree: dur, debutOuvert: i === 1 && !g.t.has(ws), finOuverte: i === pts.length - 1 && !g.t.has(we) };
     }
-    if (meilleur) out.push({ nom: g.nom, ...meilleur, passages: ts.filter((x) => x >= t0 && x <= t0 + 1440).length });
+    if (meilleur) out.push({ nom: g.nom, ...meilleur, passages: ts.length, ws, we });
   }
   return out.sort((a, b) => b.duree - a.duree || a.nom.localeCompare(b.nom));
 }

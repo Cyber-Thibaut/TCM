@@ -72,3 +72,26 @@ test("rotation : deux compagnies avec une rame du même nom ne sont pas mélang�
   assert.strictEqual(a.lignes[0].c.numero, "1");
   assert.strictEqual(a.lignes.filter((x) => x.rupture).length, 0);
 });
+
+test("trous : une journée de service complète, indépendante de l'heure de la commande ; un trou ouvert est un minimum", () => {
+  const dd = {
+    circulations: [
+      train("a", "1", [["Riom", null, H(10)], ["Gannat", H(10, 30), null]]),
+      train("a", "2", [["Riom", null, H(11)], ["Gannat", H(11, 30), null]]),
+      train("a", "3", [["Riom", null, H(11, 30)], ["Gannat", H(18), null]]),
+    ],
+    compagnies: [co("a")],
+  };
+  const matin = s.trous(dd, H(7), { mini: 180 }), soir = s.trous(dd, H(22, 33), { mini: 180 });
+  assert.deepStrictEqual(matin.map((x) => [x.nom, x.duree]), soir.map((x) => [x.nom, x.duree]));
+  const riom = soir.find((x) => x.nom === "Riom");
+  assert.strictEqual(riom.finOuverte, true);
+  assert.strictEqual(riom.debutOuvert, false);
+  assert.strictEqual(riom.de, H(11, 30));
+  assert.strictEqual(riom.a, H(23));
+  const gannat = soir.find((x) => x.nom === "Gannat");
+  assert.strictEqual(gannat.finOuverte, false);
+  assert.deepStrictEqual([gannat.de, gannat.a], [H(11, 30), H(18)]);
+  /* après 23 h : la journée de demain (les trains de demain n'existent pas dans ce jeu d'essai, donc plus aucun passage) */
+  assert.strictEqual(s.trous(dd, H(23, 30), { mini: 180 })[0].ws, 1440 + 360);
+});

@@ -12,6 +12,22 @@ const kmEntre = (a, b) => {
   return 2 * R * Math.asin(Math.sqrt(x));
 };
 
+/* Échelle « arc-en-ciel » (bleu → cyan → vert → jaune → orange → rouge) : t entre 0 et 1.
+   Les écarts de teinte sont bien plus faciles à distinguer qu'un dégradé d'une seule couleur (daltonisme compris : on varie aussi la clarté). */
+const RAMPE = [[0, [43, 43, 217]], [0.2, [0, 168, 255]], [0.4, [25, 214, 107]], [0.6, [255, 230, 0]], [0.8, [255, 138, 0]], [1, [224, 0, 27]]];
+function arcEnCiel(t) {
+  t = Math.max(0, Math.min(1, t));
+  for (let i = 1; i < RAMPE.length; i++) {
+    if (t <= RAMPE[i][0]) {
+      const [t0, c0] = RAMPE[i - 1], [t1, c1] = RAMPE[i], u = (t - t0) / (t1 - t0);
+      return "#" + c0.map((v, k) => Math.round(v + (c1[k] - v) * u).toString(16).padStart(2, "0")).join("");
+    }
+  }
+  return "#e0001b";
+}
+/* Légende de l'échelle : n pastilles du plus faible au plus fort */
+const legendeRampe = (min, max, fmt, n = 6) => Array.from({ length: n }, (_, i) => { const t = i / (n - 1); return { couleur: arcEnCiel(t), texte: i === 0 ? `${fmt(min)} (le plus faible)` : i === n - 1 ? `${fmt(max)} (le plus fort)` : fmt(min + (max - min) * t) }; }).reverse();
+
 /* Passages de trains en gare par région et par compagnie (arrivées et départs sur les liaisons affichées) */
 function scores(r) {
   const parGare = new Map();
@@ -140,18 +156,18 @@ function risk(r, f, bornes, th) {
 /* Carte de chaleur : chaque gare rayonne selon son nombre de passages */
 function chaleur(r, f, bornes, th, W) {
   const k = W / 1100;
-  const tous = [...r.gares.values()];
+  const tous = [...r.gares.values()].sort((a, b) => a.n - b.n);
   const max = Math.max(1, ...tous.map((g) => g.n));
   let halo = "", coeur = "";
   for (const g of tous) {
     const [x, y] = f(g.p);
-    const ray = (16 + Math.sqrt(g.n / max) * 70) * k;
-    halo += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${ray.toFixed(1)}"/>`;
-    coeur += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(ray * 0.45).toFixed(1)}"/>`;
+    const v = g.n / max, ray = (16 + Math.sqrt(v) * 70) * k, c = arcEnCiel(Math.sqrt(v));
+    halo += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${ray.toFixed(1)}" fill="${c}"/>`;
+    coeur += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(ray * 0.45).toFixed(1)}" fill="${c}"/>`;
   }
-  const extra = `<defs><filter id="flou" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="${(16 * k).toFixed(1)}"/></filter></defs><g filter="url(#flou)"><g fill="#ff3d00" opacity="0.28">${halo}</g><g fill="#ff9a00" opacity="0.3">${coeur}</g><g fill="#fff2a8" opacity="0.18">${coeur}</g></g>`;
-  return { extra, tamise: true, titre: "Carte de chaleur", sous: "plus c'est chaud, plus il passe de trains",
-    bilan: [{ couleur: "#fff2a8", texte: "très chaud : gares où passent le plus de trains" }, { couleur: "#ff9a00", texte: "tiède" }, { couleur: "#ff3d00", texte: "froid : peu de passages" }] };
+  const extra = `<defs><filter id="flou" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="${(14 * k).toFixed(1)}"/></filter></defs><g filter="url(#flou)"><g opacity="0.42">${halo}</g><g opacity="0.7">${coeur}</g></g>`;
+  return { extra, tamise: true, titre: "Carte de chaleur", sous: "bleu = peu de trains · rouge = beaucoup de trains",
+    bilan: legendeRampe(0, max, (n) => Math.round(n) + " trains") };
 }
 
 /* Jusqu'où en N heures : arrivée au plus tôt depuis une gare (balayage des liaisons dans l'ordre de départ) */
@@ -184,8 +200,8 @@ function atteignable(d, { gare, t0, heures, minCorr }) {
   return (r, f, bornes, th, W) => {
     const tFin = t0 + heures * 60;
     const tot = atteignables(d, cleGare(gare), t0, tFin, minCorr);
-    const bandes = [0.25, 0.5, 0.75, 1].map((p, i) => ({ max: Math.round(heures * 60 * p), couleur: ["#4cd964", "#c6e03a", "#ffb22e", "#ff5a3c"][i] }));
-    const couleurDe = (m) => (bandes.find((b) => m <= b.max) || bandes[3]).couleur;
+    const bandes = [0.2, 0.4, 0.6, 0.8, 1].map((p) => ({ max: Math.round(heures * 60 * p), couleur: arcEnCiel(p) }));
+    const couleurDe = (m) => arcEnCiel(m / (heures * 60));
     let n = 0, cercles = "";
     const k = W / 1100;
     const g0 = [...r.gares.values()].find((g) => g.cle === cleGare(gare));
@@ -260,61 +276,6 @@ function meteo(r, f, bornes, th) {
     bilan: [{ couleur: "#f2b52e", texte: `☀ ensoleillé : ${compte.s} région${compte.s > 1 ? "s" : ""}` }, { couleur: "#9fb0c3", texte: `⛅ nuageux : ${compte.n}` }, { couleur: "#5b4d8c", texte: `⛈ orageux : ${compte.o}` }] };
 }
 
-/* Tournoi des 6 Nations : France, Italie, Angleterre, Écosse, Pays de Galles, Irlande (maillots), classés au nombre de passages de trains */
-const NATIONS = [
-  { id: "fr", nom: "France", couleur: "#2d6cdf" }, { id: "it", nom: "Italie", couleur: "#2aa7e0" }, { id: "en", nom: "Angleterre", couleur: "#f1f1f1" },
-  { id: "sc", nom: "Écosse", couleur: "#1a2f6e" }, { id: "wa", nom: "Pays de Galles", couleur: "#d62b2b" }, { id: "ie", nom: "Irlande", couleur: "#1fa24a" },
-];
-const ECOSSE = new Set(["Highlands and Islands", "North Eastern", "South Western", "Eastern"]);
-const GALLES = new Set(["West Wales and the Valleys", "East Wales"]);
-function nationDe(g) {
-  if (g.pays === "FR") return "fr";
-  if (g.pays === "IT") return "it";
-  if (g.pays !== "GB") return null;
-  if (g.nom === "Northern Ireland") return "ie";
-  if (ECOSSE.has(g.nom)) return "sc";
-  if (GALLES.has(g.nom)) return "wa";
-  return "en";
-}
-function tournoi(r, f, bornes, th) {
-  const R = fond.regions();
-  const tot = new Map(NATIONS.map((n) => [n.id, 0]));
-  for (const [k, t] of scores(r)) {
-    const id = nationDe(R[k]);
-    if (id) tot.set(id, tot.get(id) + [...t.values()].reduce((s, v) => s + v.n, 0));
-  }
-  const classement = NATIONS.map((n, i) => ({ ...n, i, n: tot.get(n.id) })).sort((a, b) => b.n - a.n || a.i - b.i);
-  const somme = classement.reduce((s, x) => s + x.n, 0);
-  const rang = new Map(classement.map((x, i) => [x.id, i + 1]));
-  const britanniques = classement.filter((x) => ["en", "sc", "wa", "ie"].includes(x.id) && x.n > 0);
-  const liste = [], principal = new Map();
-  /* la pastille de chaque nation va dans la région qui compte le plus de gares (à défaut, la plus grande) */
-  const gareParRegion = new Map();
-  for (const g of r.gares.values()) { const k = fond.regionDe(g.p[0], g.p[1]); if (k != null) gareParRegion.set(k, (gareParRegion.get(k) || 0) + 1); }
-  R.forEach((g, k) => {
-    const id = nationDe(g);
-    if (!id) return;
-    const taille = (gareParRegion.get(k) || 0) * 1e6 + g.anneaux.reduce((s, a) => s + a.length, 0);
-    if (!principal.has(id) || taille > principal.get(id).taille) principal.set(id, { k, taille });
-  });
-  R.forEach((g, k) => {
-    const id = nationDe(g);
-    if (!id) return;
-    const n = NATIONS.find((x) => x.id === id);
-    const chef = principal.get(id).k === k;
-    liste.push({ k, couleur: n.couleur, opacite: 0.5, nom: chef ? `${n.nom.toUpperCase()} · ${tot.get(id)}` : "", pastille: chef ? rang.get(id) : undefined });
-  });
-  const bilan = classement.map((x, i) => {
-    const marques = [];
-    if (i === 0 && somme && x.n >= somme / 2) marques.push("Grand Chelem");
-    else if (i === 0) marques.push("vainqueur");
-    if (britanniques[0] && britanniques[0].id === x.id) marques.push("Triple Couronne");
-    if (i === classement.length - 1) marques.push("cuillère de bois");
-    return { couleur: x.couleur, texte: `${i + 1}. ${x.nom} · ${x.n} passages${marques.length ? " · " + marques.join(" · ") : ""}` };
-  });
-  return { extra: fond.regionsRemplies(liste, f, bornes, th, [...r.gares.values()].map((g) => f(g.p))), bilan, titre: "Tournoi des 6 Nations", sous: "classement : passages de trains en gare dans chaque nation" };
-}
-
 /* Voyageurs transportés (estimation) : places × taux de remplissage sur chaque liaison, chaque train compté une fois */
 const milliers = (n) => Math.round(n).toLocaleString("fr-FR").replace(/\u202f|\u00a0/g, " ");
 function voyageurs(r, f, bornes, th, W) {
@@ -327,21 +288,23 @@ function voyageurs(r, f, bornes, th, W) {
   const gares = [...parGare.values()].filter((g) => g.pax > 0).sort((a, b) => b.pax - a.pax);
   const max = Math.max(1, ...gares.map((g) => g.pax));
   let halo = "", coeur = "";
-  for (const g of gares) {
+  for (const g of [...gares].reverse()) {
     const [x, y] = f(g.p);
-    const ray = (12 + Math.sqrt(g.pax / max) * 64) * k;
-    halo += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${ray.toFixed(1)}"/>`;
-    coeur += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(ray * 0.42).toFixed(1)}"/>`;
+    const v = g.pax / max, ray = (12 + Math.sqrt(v) * 64) * k, c = arcEnCiel(Math.sqrt(v));
+    halo += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${ray.toFixed(1)}" fill="${c}"/>`;
+    coeur += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(ray * 0.42).toFixed(1)}" fill="${c}"/>`;
   }
-  const extra = `<defs><filter id="flou" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="${(12 * k).toFixed(1)}"/></filter></defs><g filter="url(#flou)"><g fill="#22c3a6" opacity="0.30">${halo}</g><g fill="#b6ff5a" opacity="0.55">${coeur}</g></g>`;
+  const extra = `<defs><filter id="flou" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="${(12 * k).toFixed(1)}"/></filter></defs><g filter="url(#flou)"><g opacity="0.4">${halo}</g><g opacity="0.7">${coeur}</g></g>`;
   const total = r.aretes.reduce((s, a) => s + a.pax, 0);
   const parCie = new Map();
   for (const a of r.aretes) { const v = parCie.get(a.cie.nom) || { n: 0, couleur: a.cie.couleur }; v.n += a.pax; parCie.set(a.cie.nom, v); }
   const top = [...r.aretes].filter((a) => a.pax > 0).sort((a, b) => b.pax - a.pax).slice(0, 3);
+  const echelle = legendeRampe(0, max, (n) => milliers(Math.round(n)) + " voyageurs/gare");
   const bilan = [{ couleur: "#b6ff5a", texte: `${milliers(total)} voyageurs estimés (par jour de circulation) (remplissage estimé par compagnie)` }]
     .concat([...parCie.entries()].sort((a, b) => b[1].n - a[1].n).map(([nom, v]) => ({ couleur: v.couleur, texte: `${nom} · ${milliers(v.n)} voyageurs` })))
-    .concat(top.map((a, i) => ({ couleur: "#22c3a6", texte: `Top ${i + 1} : ${a.na} – ${a.nb} · ${milliers(a.pax)}` })));
+    .concat(top.map((a, i) => ({ couleur: "#22c3a6", texte: `Top ${i + 1} : ${a.na} – ${a.nb} · ${milliers(a.pax)}` })))
+    .concat(echelle);
   return { extra, tamise: true, bilan, titre: "Voyageurs transportés (estimation)", sous: "places des rames × remplissage, chaque train compté une fois, par liaison" };
 }
 
-module.exports = { dominante, risk, chaleur, atteignable, deserts, meteo, tournoi, voyageurs, NATIONS, atteignables, scores };
+module.exports = { arcEnCiel, dominante, risk, chaleur, atteignable, deserts, meteo, voyageurs, atteignables, scores };

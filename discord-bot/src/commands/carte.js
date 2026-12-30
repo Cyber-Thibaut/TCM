@@ -31,7 +31,7 @@ module.exports = {
         { name: "Réseau des compagnies", value: "reseau" }, { name: "Compagnie dominante par région", value: "dominante" },
         { name: "Conquête des régions (Risk)", value: "risk" }, { name: "Carte de chaleur", value: "chaleur" },
         { name: "Jusqu'où en N heures ? (gare de départ)", value: "atteignable" }, { name: "Déserts ferroviaires", value: "deserts" },
-        { name: "Météo des rails", value: "meteo" }, { name: "Trains en direct (positions estimées)", value: "direct" }, { name: "Plan de métro", value: "metro" }, { name: "Tournoi des 6 Nations", value: "tournoi" }, { name: "Voyageurs transportés (estimation)", value: "voyageurs" }
+        { name: "Météo des rails", value: "meteo" }, { name: "Trains en direct (positions estimées)", value: "direct" }, { name: "Plan de métro", value: "metro" }, { name: "Voyageurs transportés (estimation)", value: "voyageurs" }
       )
     )
     .addStringOption((o) => o.setName("gare").setDescription("Gare de départ (vue « Jusqu'où en N heures ? »)").setAutocomplete(true))
@@ -77,7 +77,7 @@ module.exports = {
     }
     const r = await carte.rendreReseau(d, { compagnie: cie, region, now, style, noms, vue, gare, t0, heures: i.options.getInteger("heures") || 3, details: i.options.getBoolean("details") === true });
     if (!r.gares) return i.editReply(region ? `Aucune gare des compagnies dans cette région (${carte.REGIONS[region].nom}).` : "Aucune gare à placer : les compagnies n'ont encore renvoyé aucun train.");
-    const e = new EmbedBuilder().setColor(0xc8461c).setTitle({ reseau: "Réseau des compagnies", dominante: "Compagnie dominante par région", risk: "Conquête des régions", chaleur: "Carte de chaleur", atteignable: `Jusqu'où en ${i.options.getInteger("heures") || 3} h depuis ${gare} ?`, deserts: "Déserts ferroviaires", meteo: "Météo des rails", tournoi: "Tournoi des 6 Nations", voyageurs: "Voyageurs transportés (estimation)" }[vue] || "Carte").setImage("attachment://carte.png");
+    const e = new EmbedBuilder().setColor(0xc8461c).setTitle({ reseau: "Réseau des compagnies", dominante: "Compagnie dominante par région", risk: "Conquête des régions", chaleur: "Carte de chaleur", atteignable: `Jusqu'où en ${i.options.getInteger("heures") || 3} h depuis ${gare} ?`, deserts: "Déserts ferroviaires", meteo: "Météo des rails", voyageurs: "Voyageurs transportés (estimation)" }[vue] || "Carte").setImage("attachment://carte.png");
     const det = r.details || [];
     e.setDescription(
       "Clique sur l'image pour l'ouvrir en grand." +

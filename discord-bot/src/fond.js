@@ -148,6 +148,22 @@ function regionDe(la, lo) {
   }
   return null;
 }
+/* Un point (lat, lon) est-il sur la terre ferme ? (polygones de côtes, règle pair/impair) */
+let idxTerre = null;
+function surTerre(la, lo) {
+  const T = donnees().terre || [];
+  if (!idxTerre) idxTerre = T.map((a) => { let b = [90, -90, 180, -180]; for (let i = 0; i < a.length; i += 2) b = [Math.min(b[0], a[i]), Math.max(b[1], a[i]), Math.min(b[2], a[i + 1]), Math.max(b[3], a[i + 1])]; return b; });
+  let dedans = false;
+  for (let k = 0; k < T.length; k++) {
+    const b = idxTerre[k];
+    if (la < b[0] || la > b[1] || lo < b[2] || lo > b[3]) continue;
+    const a = T[k];
+    for (let i = 0, j = a.length - 2; i < a.length; j = i, i += 2) {
+      if ((a[i] > la) !== (a[j] > la) && lo < ((a[j + 1] - a[i + 1]) * (la - a[i])) / (a[j] - a[i]) + a[i + 1]) dedans = !dedans;
+    }
+  }
+  return dedans;
+}
 /* Chaînes de montagnes (lat, lon), approximatives : décor du style fantasy */
 const MONTAGNES = [
   [[43.8, 7.0], [44.5, 6.8], [45.2, 6.8], [45.9, 7.0], [46.4, 8.0], [46.5, 9.5], [46.7, 11.0], [47.0, 12.5], [47.3, 13.8], [47.5, 15.0]], /* Alpes */
@@ -167,6 +183,7 @@ function decorFantasy(th, f, bornes, echelleLon, gares, W, H) {
   const dedans = (la, lo) => la >= la0 && la <= la1 && lo >= lo0 && lo <= lo1;
   const taille = Math.max(10, Math.min(26, echelleLon * 0.22));
   let g = 7, m = "", a = "";
+  const px = (gares || []).map((p) => f(p));
   for (const ch of MONTAGNES) {
     for (let i = 1; i < ch.length; i++) {
       const [a0, b0] = ch[i - 1], [a1, b1] = ch[i];
@@ -175,9 +192,11 @@ function decorFantasy(th, f, bornes, echelleLon, gares, W, H) {
         g = lcg(g); const j1 = ((g % 1000) / 1000 - 0.5) * 0.4;
         g = lcg(g); const j2 = ((g % 1000) / 1000 - 0.5) * 0.4;
         const la = a0 + ((a1 - a0) * k) / n + j1, lo = b0 + ((b1 - b0) * k) / n + j2;
-        if (!dedans(la, lo)) continue;
+        if (!dedans(la, lo) || !surTerre(la, lo)) continue;
         const [x, y] = f([la, lo]);
         const t = taille * (0.75 + ((g % 100) / 100) * 0.6);
+        /* pas de montagne sur une gare : elle cacherait le point et son nom */
+        if (px.some(([qx, qy]) => Math.hypot(qx - x, qy - y) < t * 1.6 + 6)) continue;
         m += `<g transform="translate(${f1(x)},${f1(y)})"><path d="M0 ${-t}L${-t * 0.8} ${t * 0.5}H${t * 0.8}Z" fill="#a9855a" stroke="${th.cote}" stroke-width="1.2"/><path d="M0 ${-t}L${t * 0.8} ${t * 0.5}H${t * 0.05}Z" fill="#7a5a36"/><path d="M0 ${-t}L${-t * 0.22} ${-t * 0.55}L${t * 0.05} ${-t * 0.6}L${t * 0.22} ${-t * 0.55}Z" fill="#fff"/></g>`;
       }
     }
@@ -186,9 +205,10 @@ function decorFantasy(th, f, bornes, echelleLon, gares, W, H) {
     for (let i = 0; i < 18; i++) {
       g = lcg(g); const la = x0 + ((g % 1000) / 1000) * (x1 - x0);
       g = lcg(g); const lo = y0 + ((g % 1000) / 1000) * (y1 - y0);
-      if (!dedans(la, lo)) continue;
+      if (!dedans(la, lo) || !surTerre(la, lo)) continue;
       const [x, y] = f([la, lo]);
       const t = taille * 0.4;
+      if (px.some(([qx, qy]) => Math.hypot(qx - x, qy - y) < t * 2 + 6)) continue;
       a += `<path d="M${f1(x)} ${f1(y - t)}L${f1(x - t * 0.6)} ${f1(y + t * 0.6)}H${f1(x + t * 0.6)}Z" fill="#4c7a3a" stroke="${th.cote}" stroke-width="0.8"/>`;
     }
   }

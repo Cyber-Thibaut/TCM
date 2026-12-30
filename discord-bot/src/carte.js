@@ -505,6 +505,8 @@ function svg({ titre, sous, r, trains = [], legende, tamise = false, sortie = nu
     .join("");
   const damier = th.damier ? `<defs><pattern id="dam" width="16" height="12" patternUnits="userSpaceOnUse"><rect width="16" height="12" fill="#fff"/><rect width="8" height="6" fill="#111"/><rect x="8" y="6" width="8" height="6" fill="#111"/></pattern></defs><rect y="52" width="${W}" height="12" fill="url(#dam)"/>` : "";
   if (th.lueur) lignes = lignes.replace(/stroke-width="[\d.]+"/g, 'stroke-width="9"').replace(/ opacity="[\d.]+"/g, ' opacity="0.14"') + lignes;
+  /* sur parchemin les traits clairs (jaune, vert) se perdent : un contour sombre les détache du fond */
+  if (th.fantasy || th.pas) lignes = lignes.replace(/stroke="[^"]*"/g, `stroke="${th.cote}"`).replace(/stroke-width="([\d.]+)"/g, (m, w) => `stroke-width="${(+w + 2.2).toFixed(1)}"`).replace(/ opacity="[\d.]+"/g, ' opacity="0.3"') + lignes;
   const empr = th.pas ? traces.map((t) => fondCarte.empreintes(t.pp, th.cadre)).join("") : "";
   const tc = th.enteteTexte || th.texte;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="${th.police}">
@@ -580,7 +582,7 @@ function zonesDetail(r, titre, nommees, rendu, max = 9) {
   return { vues, impossibles: [...impossibles] };
 }
 
-const TITRES_VUE = { dominante: "Compagnie dominante par région", risk: "Conquête des régions", chaleur: "Carte de chaleur", atteignable: "Jusqu'où en N h", deserts: "Déserts ferroviaires", meteo: "Météo des rails", tournoi: "Tournoi des 6 Nations", voyageurs: "Voyageurs transportés (estimation)" };
+const TITRES_VUE = { dominante: "Compagnie dominante par région", risk: "Conquête des régions", chaleur: "Carte de chaleur", atteignable: "Jusqu'où en N h", deserts: "Déserts ferroviaires", meteo: "Météo des rails", voyageurs: "Voyageurs transportés (estimation)" };
 
 /* vue : reseau | dominante | risk | chaleur | atteignable | deserts | meteo (options : gare, t0, heures pour « atteignable ») */
 async function rendreReseau(d, { compagnie = null, region = null, now, details = true, style = "classique", noms = false, vue = "reseau", gare = null, t0 = null, heures = 3 } = {}) {

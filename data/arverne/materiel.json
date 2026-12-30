@@ -82,8 +82,8 @@
    "id_te": 671,
    "vmax": 160,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 0,
+    "seconde": 354
    },
    "gammes": [
     "regio"
@@ -119,7 +119,7 @@
     "navette"
    ],
    "image": "img/arverne/livrees/bgc.png",
-   "livree": "AGC bimode 4 caisses. Caisse calcaire, bandeau lave, bas de caisse pierre."
+   "livree": "Aubergine alpine (BGC B 81500) : crêtes enneigées, filet vert, portes vertes, jupe grise."
   },
   "x73500": {
    "nom": "X 73500",
@@ -134,7 +134,7 @@
     "navette"
    ],
    "image": "img/arverne/livrees/x73500.png",
-   "livree": "Autorail. Caisse calcaire, bandeau lave, bas de caisse pierre."
+   "livree": "Aubergine alpine : même famille que le BGC, portes vertes."
   },
   "euroduplex": {
    "nom": "TGV Euroduplex Dôme",
@@ -172,8 +172,8 @@
    "id_te": null,
    "vmax": 160,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 0,
+    "seconde": 770
    },
    "gammes": [
     "regio"
@@ -202,8 +202,8 @@
    "id_te": 468,
    "vmax": 160,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 90,
+    "seconde": 270
    },
    "gammes": [
     "express"
@@ -217,8 +217,8 @@
    "id_te": 3512,
    "vmax": 160,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 16,
+    "seconde": 248
    },
    "gammes": [
     "regio"
@@ -232,8 +232,8 @@
    "id_te": 1829,
    "vmax": 160,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 8,
+    "seconde": 242
    },
    "gammes": [
     "regio"
@@ -247,8 +247,8 @@
    "id_te": 1848,
    "vmax": 160,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 16,
+    "seconde": 130
    },
    "gammes": [
     "regio"
@@ -262,8 +262,8 @@
    "id_te": 3358,
    "vmax": 250,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 108,
+    "seconde": 323
    },
    "gammes": [
     "express"
@@ -277,14 +277,29 @@
    "id_te": 3333,
    "vmax": 250,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 108,
+    "seconde": 323
    },
    "gammes": [
     "express"
    ],
    "image": "img/arverne/livrees/etr610frecciargento.png",
    "livree": "Volcans et Etna, liseré tricolore."
+  },
+  "z850": {
+   "nom": "Z 850 Chamonix",
+   "engin_te": "SNCF Z 850",
+   "id_te": 1594,
+   "vmax": 70,
+   "places": {
+    "premiere": 16,
+    "seconde": 84
+   },
+   "gammes": [
+    "regio"
+   ],
+   "image": "img/arverne/livrees/z850.png",
+   "livree": "Aubergine alpine : crêtes et neige, filet vert, portes vertes (Mont-Blanc Express, Chamonix)."
   }
  },
  "rames": {

@@ -192,7 +192,7 @@
   ARV.flux = () =>
     (cache.flux =
       cache.flux ||
-      json("/api/arverne")
+      json("/api/arverne", typeof AbortSignal !== "undefined" && AbortSignal.timeout ? { signal: AbortSignal.timeout(25000) } : {}) /* relais trop lent : on bascule sur la grille publiée */
         .then((f) => {
           if (!f || !Array.isArray(f.circulations)) throw new Error("flux vide");
           return nettoyerFlux(f);

@@ -7,6 +7,9 @@
 
 const BASE = "https://train-empire.com/api/";
 const CACHE_S = 120;
+/* l'API du jeu est lente avec un gros réseau : on attend jusqu'à 50 s (maxDuration 60 s dans vercel.json) puis on répond proprement */
+const DELAI_MS = 50000;
+const LIMITE = 3000; /* nombre maximal de tronçons demandés (getTrajects) ; 1000 coupait un réseau de plus de 1 000 tronçons */
 
 const sansAccent = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "");
 /* L'API Train Empire sur-échappe les apostrophes (« St-Georges-d\\\'Aurac ») : on retire les antislashs */
@@ -131,7 +134,12 @@ function regrouper(troncons, infra = false) {
 async function appeler(script, params) {
   const u = new URL(script + ".php", BASE);
   for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
-  const r = await fetch(u, { headers: { accept: "application/json" } });
+  let r;
+  try {
+    r = await fetch(u, { headers: { accept: "application/json" }, signal: AbortSignal.timeout(DELAI_MS) });
+  } catch (e) {
+    throw new Error("Train Empire " + script + " : " + (e && e.name === "TimeoutError" ? "pas de réponse en " + DELAI_MS / 1000 + " s" : String(e.message || e)));
+  }
   if (!r.ok) throw new Error("Train Empire " + script + " : HTTP " + r.status);
   const txt = await r.text();
   try {
@@ -157,7 +165,8 @@ module.exports = async function handler(req, res) {
       res.setHeader("cache-control", `s-maxage=3600, stale-while-revalidate=86400`);
       return res.end(JSON.stringify(g));
     }
-    const brut = await appeler("getTrajects", { auth: cle, limit: 1000 });
+    const limite = Math.min(5000, Math.max(1, +q.limit || LIMITE));
+    const brut = await appeler("getTrajects", { auth: cle, limit: limite });
     const out = {
       genere: isoParis(),
       source: "train-empire",

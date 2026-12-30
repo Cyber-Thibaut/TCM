@@ -1,5 +1,8 @@
 {
   "functions": {
+    "api/arverne.js": {
+      "maxDuration": 60
+    },
     "api/reseau.js": {
       "maxDuration": 60,
       "includeFiles": "{discord-bot/src/**,discord-bot/data/**,data/arverne/gares.json}"

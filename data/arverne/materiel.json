@@ -726,50 +726,50 @@
   "cfl01": {
    "nom": "CFL 2300",
    "engin_te": "CFL 2300",
-   "id_te": null,
+   "id_te": 2809,
    "vmax": 160,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 38,
+    "seconde": 254
    },
    "gammes": [
     "express",
     "regio"
    ],
-   "image": null,
-   "livree": "À définir (série ajoutée depuis MyTCM)."
+   "image": "img/arverne/livrees/cfl01.png",
+   "livree": "Crème et basalte : bandeau basalte, portes orange, chaîne des Puys ton sur ton, filet de lave."
   },
   "cfl02": {
    "nom": "CFL 2100",
    "engin_te": "CFL 2100",
-   "id_te": null,
-   "vmax": 160,
+   "id_te": 2966,
+   "vmax": 140,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 16,
+    "seconde": 45
    },
    "gammes": [
     "express",
     "regio"
    ],
-   "image": null,
-   "livree": "À définir (série ajoutée depuis MyTCM)."
+   "image": "img/arverne/livrees/cfl02.png",
+   "livree": "Crème et basalte : bandeau basalte, portes orange, chaîne des Puys ton sur ton, filet de lave."
   },
   "tee01": {
    "nom": "CFF RABe 1050 (TEE)",
    "engin_te": "CFF RABe 1050",
-   "id_te": null,
+   "id_te": 853,
    "vmax": 160,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 84,
+    "seconde": 108
    },
    "gammes": [
     "express",
     "regio"
    ],
-   "image": null,
-   "livree": "À définir (série ajoutée depuis MyTCM)."
+   "image": "img/arverne/livrees/tee01.png",
+   "livree": "Crème et basalte : bandeau vitres basalte, portes orange, chaîne des Puys ton sur ton, filet de lave."
   },
   "etr01": {
    "nom": "ETR 610",
@@ -1162,6 +1162,21 @@
    ],
    "image": "img/arverne/livrees/vigi2n.png",
    "livree": "Forge : acier basalte, langues de feu et braises en bas de caisse, étincelles, enclume."
+  },
+  "am75": {
+   "nom": "SNCB AM75 rénovée",
+   "engin_te": "SNCB AM75 rénovée",
+   "id_te": 2774,
+   "vmax": 140,
+   "places": {
+    "premiere": 56,
+    "seconde": 302
+   },
+   "gammes": [
+    "regio"
+   ],
+   "image": "img/arverne/livrees/am75.png",
+   "livree": "Crème et basalte : portes orange, chaîne des Puys ton sur ton, filet de lave. Pas de rame rattachée (futur chantier belge, Bruxelles)."
   }
  },
  "rames": {

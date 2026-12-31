@@ -74,7 +74,9 @@
     for (let n = k - 1; n <= k + 1; n++) {
       if (parJour[n]) trains.push(...parJour[n]);
       else {
-        trains.push(...modele.map((c) => decaler(c, n - (c.jour || 0))));
+        /* jour théorique : seuls les trains qui roulent ce jour de la semaine (champ « jours » L M M J V S D, quand il existe) */
+        const dow = (new Date(base.getTime() + n * 86400000).getDay() + 6) % 7;
+        trains.push(...modele.filter((c) => !c.jours || String(c.jours)[dow] !== "-").map((c) => decaler(c, n - (c.jour || 0))));
         if (n === k) theorique = true;
       }
     }

@@ -411,6 +411,33 @@
     return d;
   };
   const hhmm = (m) => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+  /* Le jeu ne donne parfois que le départ et l'arrivée d'un train : les gares intermédiaires n'ont alors aucune heure et
+     convertir() les répartit à égale distance en nombre de gares, ce qui donne des heures fausses (Chambéry 09:41 au lieu
+     de 09:16). Quand la grille publiée connaît le même train, ses heures de passage priment sur cette estimation, recalées
+     sur le premier départ commun. Ignorée si la grille a une durée très différente (grille périmée). */
+  function combler(c, ref) {
+    if (!ref || !c.arrets || c.arrets.length < 3 || !ref.arrets) return c;
+    const vide = (a) => minutes(a.arrivee) == null && minutes(a.depart) == null;
+    if (!c.arrets.some((a, i) => i > 0 && i < c.arrets.length - 1 && vide(a))) return c;
+    const refPar = Object.fromEntries(ref.arrets.map((a) => [cle(a.gare), a]));
+    const ancre = c.arrets.find((a) => minutes(a.depart) != null && refPar[cle(a.gare)] && minutes(refPar[cle(a.gare)].depart) != null);
+    if (!ancre) return c;
+    const delta = ecart(minutes(ancre.depart), minutes(refPar[cle(ancre.gare)].depart));
+    const fin = c.arrets[c.arrets.length - 1],
+      rf = refPar[cle(fin.gare)];
+    if (rf && minutes(fin.arrivee) != null && minutes(rf.arrivee) != null && Math.abs(ecart(minutes(fin.arrivee), minutes(rf.arrivee) + delta)) > 10) return c;
+    const mm = (v) => hhmm((((v % 1440) + 1440) % 1440));
+    const arrets = c.arrets.map((a, i) => {
+      const r = refPar[cle(a.gare)];
+      if (i === 0 || i === c.arrets.length - 1 || !vide(a) || !r) return a;
+      const ar = minutes(r.arrivee) ?? minutes(r.depart),
+        de = minutes(r.depart) ?? minutes(r.arrivee);
+      if (ar == null || de == null) return a;
+      return Object.assign({}, a, { arrivee: mm(ar + delta), depart: mm(de + delta), reconstitue: true });
+    });
+    return Object.assign({}, c, { arrets });
+  }
+  ARV.combler = combler;
   function completer(c, G, parNumero, lendemain) {
     if (!c.arrets || c.arrets.length < 2 || (c.jour || 0) !== 0) return c;
     /* parcours complet : celui de la grille, à défaut le même train le lendemain dans le flux (jamais entamé) */
@@ -445,7 +472,7 @@
         if (G) for (const r of G) if ((r.jour || 0) === 0 && !parNumero.has(r.numero)) parNumero.set(r.numero, r);
         const lendemain = new Map();
         if (!ARV.horsLigne(f)) for (const r of f.circulations) if (r.jour === 1 && !lendemain.has(r.numero)) lendemain.set(r.numero, r);
-        let C = f.circulations.map((c) => convertir(completer(c, G, parNumero, lendemain), base));
+        let C = f.circulations.map((c) => convertir(combler(completer(c, G, parNumero, lendemain), G && parNumero.get(c.numero)), base));
         /* axe fixé dans MyTCM pour les numéros hors convention (ex. IT 0001 → axe 10) : la grille publiée le donne */
         if (G) {
           const axeGrille = {};

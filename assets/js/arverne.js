@@ -17,7 +17,10 @@
   };
   /* axes qui ne passent pas par Clermont */
   ARV.HORS_CLERMONT = { 9: true };
-  ARV.nomAxe = (k) => (ARV.HORS_CLERMONT[k] ? `${k} · ${ARV.AXES[k]}` : `${k} · Clermont ⇄ ${ARV.AXES[k] || ""}`);
+  /* un axe de numéro 9 ou plus (TGV, nouvelles régions) ne part pas de Clermont, même si son nom n'est pas encore chargé */
+  ARV.horsClermont = (k) => !!ARV.HORS_CLERMONT[k] || +k >= 9;
+  ARV.libelleAxe = (k) => (ARV.horsClermont(k) ? ARV.AXES[k] || "Axe " + k : "Clermont ⇄ " + (ARV.AXES[k] || ""));
+  ARV.nomAxe = (k) => `${k} · ${ARV.libelleAxe(k)}`;
   ARV.AXES = { 1: "Paris", 2: "Lyon – St-Étienne", 3: "Brioude – Cévennes", 4: "Cantal – Aubrac", 5: "Riom – St-Germain des Fossés", 6: "Ussel – Limousin", 7: "Volvic – Laqueuille – Brive", 8: "Issoire", 9: "Paris – Lyon" };
   ARV.SIEGE = "Clermont-Ferrand";
   /* gammes qui transportent des voyageurs (travaux exclus : ni billets, ni panneaux, ni calculateur) */
@@ -78,6 +81,22 @@
             .catch(() => a)
         )
         .catch(() => ({ axes: {} })));
+  /* Nom d'un axe sans nom publié (axes.json, noms_axes de regions.json) : « origine – terminus » du premier train de l'axe
+     (numéro le plus bas = sens « aller »). Vaut pour tout nouvel axe, sans liste à compléter à la main. */
+  ARV.nommerAxes = (circulations) => {
+    const premier = {};
+    for (const c of circulations || []) {
+      if (c.axe == null || !c.arrets || c.arrets.length < 2) continue;
+      const p = premier[c.axe];
+      if (!p || String(c.numero) < String(p.numero)) premier[c.axe] = c;
+    }
+    for (const [k, c] of Object.entries(premier)) {
+      if (ARV.AXES[k] && ARV.AXES[k] !== "Axe " + k) continue;
+      const nom = (g) => ARV.gare(g).nom || g;
+      ARV.AXES[k] = nom(c.arrets[0].gare) + " – " + nom(c.arrets[c.arrets.length - 1].gare);
+      if (+k >= 9) ARV.HORS_CLERMONT[k] = true;
+    }
+  };
   ARV.chargerGares = () =>
     (cache.gares =
       cache.gares ||
@@ -189,21 +208,55 @@
     }
     return f;
   };
-  ARV.flux = () =>
+  /* Dernier flux reçu, gardé dans le navigateur : à l'ouverture d'une page on affiche tout de suite le flux d'il y a
+     moins de 5 minutes pendant que le relais (parfois lent) en renvoie un frais pour la page suivante. */
+  const CLE_STOCK = "arv-flux-v1",
+    FRAIS_MS = 2 * 60000;
+  const aujourdhuiParis = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  const lireStock = () => {
+    try {
+      const o = JSON.parse(localStorage.getItem(CLE_STOCK) || "null");
+      /* jamais un flux d'un autre jour : « aujourd'hui » y désignerait la veille */
+      return o && o.flux && Array.isArray(o.flux.circulations) && o.flux.date === aujourdhuiParis() ? o : null;
+    } catch (e) {
+      return null;
+    }
+  };
+  const ecrireStock = (flux) => {
+    try {
+      localStorage.setItem(CLE_STOCK, JSON.stringify({ t: Date.now(), flux }));
+    } catch (e) {
+      /* stockage plein ou interdit : sans conséquence */
+    }
+  };
+  const depuisRelais = () =>
+    json("/api/arverne", typeof AbortSignal !== "undefined" && AbortSignal.timeout ? { signal: AbortSignal.timeout(12000) } : {}).then((f) => {
+      if (!f || !Array.isArray(f.circulations)) throw new Error("flux vide");
+      ecrireStock(f);
+      return f;
+    });
+  ARV.flux = (forcer) =>
     (cache.flux =
       cache.flux ||
-      json("/api/arverne", typeof AbortSignal !== "undefined" && AbortSignal.timeout ? { signal: AbortSignal.timeout(25000) } : {}) /* relais trop lent : on bascule sur la grille publiée */
-        .then((f) => {
-          if (!f || !Array.isArray(f.circulations)) throw new Error("flux vide");
-          return nettoyerFlux(f);
-        })
-        .catch(() =>
-          /* flux du jeu indisponible : on affiche la grille publiée par MyTCM (tout le réseau, horaires théoriques),
-             et seulement à défaut les trains de démonstration */
-          json("/data/arverne/grille.json")
-            .then(depuisGrille)
-            .catch(() => json("/data/arverne/demo.json").then((f) => Object.assign(f, { source: "demo" })))
-        ));
+      (() => {
+        const stock = lireStock();
+        const frais = !forcer && stock && Date.now() - stock.t < FRAIS_MS;
+        if (frais) {
+          depuisRelais().catch(() => {}); /* rafraîchit le stockage pour la prochaine page */
+          return Promise.resolve(nettoyerFlux(stock.flux));
+        }
+        return depuisRelais()
+          .then(nettoyerFlux)
+          .catch(() =>
+            /* relais lent ou en panne : flux d'il y a moins de 2 h s'il existe, sinon grille publiée par MyTCM
+               (tout le réseau, horaires théoriques), et seulement à défaut les trains de démonstration */
+            stock && Date.now() - stock.t < 2 * 3600000
+              ? nettoyerFlux(stock.flux)
+              : json("/data/arverne/grille.json")
+                  .then(depuisGrille)
+                  .catch(() => json("/data/arverne/demo.json").then((f) => Object.assign(f, { source: "demo" })))
+          );
+      })());
   /* grille publiée → même format que le flux : jour 0 = aujourd'hui, seuls les trains qui roulent ce jour de la semaine (L M M J V S D) */
   function depuisGrille(g) {
     if (!g || !Array.isArray(g.circulations) || !g.circulations.length) throw new Error("grille vide");
@@ -216,7 +269,14 @@
   }
   /* flux dégradé : horaires théoriques (grille) ou démonstration, au lieu du direct */
   ARV.horsLigne = (D) => !!D && (D.source === "demo" || D.source === "grille");
-  ARV.libelleSource = (D) => (D && D.source === "demo" ? "Données de démonstration" : D && D.source === "grille" ? "Horaires publiés (le flux du jeu est indisponible)" : "En direct de Train Empire");
+  ARV.libelleSource = (D) => {
+    if (D && D.source === "demo") return "Données de démonstration";
+    if (D && D.source === "grille") return "Horaires publiés (le flux du jeu est indisponible)";
+    /* heure réelle des données quand elles ont plus de 3 minutes (copie du relais ou du navigateur) */
+    const t = D && D.genere ? Date.parse(D.genere) : NaN;
+    if (Number.isFinite(t) && Date.now() - t > 3 * 60000) return "Train Empire, données de " + new Date(t).toLocaleTimeString("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" });
+    return "En direct de Train Empire";
+  };
   /* ---------- filiales (data/arverne/filiales.json) ---------- */
   let F = { filiales: {} };
   const sa = (x) => cle(x);
@@ -351,10 +411,10 @@
     return d;
   };
   const hhmm = (m) => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
-  function completer(c, G) {
-    if (!G || !c.arrets || c.arrets.length < 2 || (c.jour || 0) !== 0) return c;
-    const refs = G.filter((r) => r.numero === c.numero && (r.jour || 0) === 0);
-    const ref = refs[0];
+  function completer(c, G, parNumero, lendemain) {
+    if (!c.arrets || c.arrets.length < 2 || (c.jour || 0) !== 0) return c;
+    /* parcours complet : celui de la grille, à défaut le même train le lendemain dans le flux (jamais entamé) */
+    const ref = (G && parNumero.get(c.numero)) || lendemain.get(c.numero);
     if (!ref) return c;
     const k0 = cle(c.arrets[0].gare);
     const i = ref.arrets.findIndex((a) => cle(a.gare) === k0);
@@ -378,10 +438,14 @@
     if (opts.recharger) delete cache.flux, delete cache.donnees, delete cache.inc;
     return (cache.donnees =
       cache.donnees ||
-      Promise.all([ARV.flux(), ARV.chargerGares(), ARV.incidentsBruts(), ARV.chargerMateriel(), ARV.chargerFiliales(), ARV.chargerVoies(), ARV.chargerGrille(), ARV.chargerAxes()]).then(async ([f, , inc, , , , grille]) => {
+      Promise.all([ARV.flux(!!opts.recharger), ARV.chargerGares(), ARV.incidentsBruts(), ARV.chargerMateriel(), ARV.chargerFiliales(), ARV.chargerVoies(), ARV.chargerGrille(), ARV.chargerAxes()]).then(async ([f, , inc, , , , grille]) => {
         const base = jourZero(f);
         const G = ARV.horsLigne(f) ? null : grille.circulations;
-        let C = f.circulations.map((c) => convertir(completer(c, G), base));
+        const parNumero = new Map();
+        if (G) for (const r of G) if ((r.jour || 0) === 0 && !parNumero.has(r.numero)) parNumero.set(r.numero, r);
+        const lendemain = new Map();
+        if (!ARV.horsLigne(f)) for (const r of f.circulations) if (r.jour === 1 && !lendemain.has(r.numero)) lendemain.set(r.numero, r);
+        let C = f.circulations.map((c) => convertir(completer(c, G, parNumero, lendemain), base));
         /* axe fixé dans MyTCM pour les numéros hors convention (ex. IT 0001 → axe 10) : la grille publiée le donne */
         if (G) {
           const axeGrille = {};
@@ -389,6 +453,7 @@
           for (const c of C) if (c.axe == null && axeGrille[c.numero] != null) c.axe = axeGrille[c.numero];
         }
         if (typeof ARV.appliquerIncidents === "function") C = (await ARV.appliquerIncidents(C, inc.incidents || [])) || C;
+        ARV.nommerAxes(C);
         C.forEach(ARV.reelles);
         /* trains de travaux (type « i » de Train Empire) : à part, jamais mêlés aux voyageurs */
         const T = (f.travaux || []).map((c) => Object.assign(convertir(c, base), { gamme: "travaux" }));

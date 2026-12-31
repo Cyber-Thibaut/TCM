@@ -146,7 +146,7 @@
   "arvernepariou": {
    "nom": "Arverne Pariou",
    "court": "Pariou",
-   "standing": "",
+   "standing": "Trains de dépannage",
    "rang": 5,
    "type": "voyageurs",
    "noms": [
@@ -158,8 +158,11 @@
    "couleur": "#fd9572",
    "texte": "#FFFFFF",
    "icone": "fa-train",
-   "accroche": "",
-   "services": [],
+   "accroche": "Des trains hors numérotation, mis en ligne pour dépanner une ligne ou tester une rame.",
+   "services": [
+    "Sans réservation",
+    "Sans horaire fixe"
+   ],
    "tarif": {
     "premiere_km": 0.14,
     "seconde_km": 0.1,
@@ -169,7 +172,7 @@
   "arverne": {
    "nom": "Arverne",
    "court": "Arverne",
-   "standing": "",
+   "standing": "International",
    "rang": 6,
    "type": "voyageurs",
    "noms": [
@@ -181,8 +184,12 @@
    "couleur": "#7a2b97",
    "texte": "#FFFFFF",
    "icone": "fa-train",
-   "accroche": "",
-   "services": [],
+   "accroche": "Les liaisons internationales : Suisse, Allemagne, Italie, Londres, avec les rames en livrée Arverne.",
+   "services": [
+    "Réservation conseillée",
+    "Deux classes",
+    "Correspondances avec le réseau régional"
+   ],
    "tarif": {
     "premiere_km": 0.14,
     "seconde_km": 0.1,
@@ -192,7 +199,7 @@
   "lhelvete": {
    "nom": "L'Helvète",
    "court": "L'Helvète",
-   "standing": "",
+   "standing": "Suisse",
    "rang": 7,
    "type": "voyageurs",
    "noms": [
@@ -204,8 +211,11 @@
    "couleur": "#c37155",
    "texte": "#FFFFFF",
    "icone": "fa-train",
-   "accroche": "",
-   "services": [],
+   "accroche": "Les trains suisses, autour de Genève et de Zürich.",
+   "services": [
+    "Deux classes",
+    "Correspondances à Genève et Zürich"
+   ],
    "tarif": {
     "premiere_km": 0.14,
     "seconde_km": 0.1,

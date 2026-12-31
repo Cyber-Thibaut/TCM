@@ -24,9 +24,11 @@
    "pole": "Paris Gare de Lyon",
    "sigle": "PL",
    "axes": [
-    9
+    9,
+    21,
+    22
    ],
-   "accroche": "La grande vitesse Euroduplex entre Paris Gare de Lyon et Lyon, hors Clermont."
+   "accroche": "Paris Gare de Lyon – Lyon : la grande vitesse Euroduplex par la LGV et le TER par Dijon, hors Clermont."
   },
   {
    "cle": "lyon-perrache",
@@ -51,9 +53,11 @@
    "sigle": "AL",
    "axes": [
     18,
-    19
+    19,
+    41,
+    42
    ],
-   "accroche": "Les liaisons de montagne vers la Maurienne et Modane."
+   "accroche": "Les liaisons de montagne : Maurienne et Modane, Grenoble – Gap, Briançon."
   },
   {
    "cle": "suisse-allemagne",
@@ -79,6 +83,7 @@
    "sigle": "IT",
    "axes": [
     10,
+    87,
     88,
     99
    ],
@@ -102,7 +107,7 @@
    "axes": [
     96
    ],
-   "accroche": "Le train de nuit Obsidienne entre Clermont-Ferrand et Londres St Pancras par le tunnel sous la Manche."
+   "accroche": "Le train Clermont-Ferrand – Londres St Pancras par le tunnel sous la Manche."
   }
  ],
  "noms_axes": {
@@ -110,6 +115,11 @@
   "98": "Bâle – Zürich",
   "80": "Bastia – Ajaccio – Calvi",
   "88": "Turin – Milan – Vintimille",
-  "99": "Turin – Milan – Vérone"
+  "99": "Turin – Milan – Vérone",
+  "21": "Lyon Perrache – Paris Gare de Lyon (par Dijon)",
+  "22": "Lyon Perrache – Paris Gare de Lyon (par Dijon)",
+  "41": "Grenoble – Gap",
+  "42": "Briançon – Gap",
+  "87": "Turin – Vérone (ligne classique)"
  }
 }

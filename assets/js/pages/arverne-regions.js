@@ -27,7 +27,7 @@
     return null;
   };
   const nomAxe = (k) => (R.noms_axes && R.noms_axes[k]) || ARV.AXES[k] || "Axe " + k;
-  const libelleAxe = (k) => (ARV.HORS_CLERMONT[k] || k >= 10 ? nomAxe(k) : k === 9 ? nomAxe(k) : "Clermont ⇄ " + nomAxe(k));
+  const libelleAxe = (k) => (ARV.horsClermont(k) ? nomAxe(k) : "Clermont ⇄ " + nomAxe(k));
   const hm = (s) => (typeof s === "string" ? s : "");
 
   /* trains en service : ceux du flux du jeu ; trains prévus : grille, absents du flux */

@@ -100,7 +100,7 @@
         const texte = !trains.length ? "Pas de train aujourd'hui" : g ? g.nom : touches.length ? `${touches.length} train${touches.length > 1 ? "s" : ""} touché${touches.length > 1 ? "s" : ""}` : "Trafic normal";
         return `<li><button type="button" data-axe="${k}" class="${classe} group flex w-full items-center gap-3 py-3 text-left ${axeFiltre === k ? "font-black" : ""}">
           <span class="arv-chiffres grid h-8 w-8 shrink-0 place-items-center bg-basalte text-xs font-black text-calcaire tuile-s">${k}</span>
-          <span class="min-w-0 flex-1"><span class="block truncate text-sm font-bold group-hover:underline">Clermont ⇄ ${esc(nom)}</span><span class="block text-xs text-doux">${esc(texte)}${trains.length ? ` · ${trains.length} trains` : ""}</span></span>
+          <span class="min-w-0 flex-1"><span class="block truncate text-sm font-bold group-hover:underline">${esc(ARV.libelleAxe(k))}</span><span class="block text-xs text-doux">${esc(texte)}${trains.length ? ` · ${trains.length} trains` : ""}</span></span>
           <span class="point-statut shrink-0 !h-2.5 !w-2.5"></span></button></li>`;
       })
       .join("");

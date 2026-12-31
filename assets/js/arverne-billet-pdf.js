@@ -336,19 +336,29 @@
     doc.setLineDashPattern([], 0);
     sur("Votre trajet", 14, y);
     y += 5;
+    /* mise en page adaptée au nombre de trains : plein (avec rames), puis sans rames, puis serré.
+       Les trajets avec 3 correspondances ou plus débordaient sous le pied de page. */
+    const NB = tr.legs.length;
+    const rimg = (l) => {
+      const ri = ramesPrets[l.image] || null;
+      const rw = ri ? Math.min(112, (12 * ri.w) / ri.h) : 0;
+      return { ri, rw, rh: ri ? (rw * ri.h) / ri.w : 0 };
+    };
+    const haut = (mode) => tr.legs.reduce((a, l) => a + (mode === 0 ? 30 + (rimg(l).ri ? rimg(l).rh + 7 : 0) + 3 : mode === 1 ? 33 : 24), 0) + (NB - 1) * (mode === 2 ? 6 : 8);
+    const LIM = 258 - y;
+    const mode = haut(0) <= LIM ? 0 : haut(1) <= LIM ? 1 : 2;
+    const serre = mode === 2;
     tr.legs.forEach((l, k) => {
       if (k > 0) {
         const attente = Math.round((new Date(l.depart) - new Date(tr.legs[k - 1].arrivee)) / 60000);
         font(8, true);
         color(C.lave);
-        t("Correspondance à " + l.de + " · " + duree(attente), 22, y + 4.5);
-        y += 8;
+        t("Correspondance à " + l.de + " · " + duree(attente), 22, y + (serre ? 3.5 : 4.5));
+        y += serre ? 6 : 8;
       }
-      const ri = ramesPrets[l.image] || null;
-      /* image de la rame : largeur max 112 mm, hauteur max 12 mm, sous les horaires */
-      const rw = ri ? Math.min(112, (12 * ri.w) / ri.h) : 0;
-      const rh = ri ? (rw * ri.h) / ri.w : 0;
-      const h = 30 + (ri ? rh + 7 : 0);
+      const { ri: ri0, rw, rh } = rimg(l);
+      const ri = mode === 0 ? ri0 : null;
+      const h = serre ? 22 : 30 + (ri ? rh + 7 : 0);
       fill(C.calcaire);
       O.tuile(14, y, 182, h, 4, "F");
       const g = GAMME[l.gamme] || GAMME.autre;
@@ -368,15 +378,18 @@
       /* horaires */
       font(13, true);
       color(C.basalte);
-      t(hm(l.depart), 21, y + 19);
-      t(hm(l.arrivee), 21, y + 26);
-      font(9.5, true);
-      t(doc.splitTextToSize(l.de, 70)[0], 37, y + 19);
-      t(doc.splitTextToSize(l.a, 70)[0], 37, y + 26);
+      const y1 = serre ? 15.5 : 19,
+        y2 = serre ? 20 : 26;
+      if (serre) font(11, true);
+      t(hm(l.depart), 21, y + y1);
+      t(hm(l.arrivee), 21, y + y2);
+      font(serre ? 9 : 9.5, true);
+      t(doc.splitTextToSize(l.de, 70)[0], 37, y + y1);
+      t(doc.splitTextToSize(l.a, 70)[0], 37, y + y2);
       font(8);
       color(C.doux);
-      t(l.voieDe ? "voie " + l.voieDe : "", 108, y + 19);
-      t(l.voieA ? "voie " + l.voieA : "", 108, y + 26);
+      t(l.voieDe ? "voie " + l.voieDe : "", 108, y + y1);
+      t(l.voieA ? "voie " + l.voieA : "", 108, y + y2);
       if (ri) {
         doc.addImage(ri.data, "PNG", 21, y + 29.5, rw, rh);
         font(6.5);
@@ -386,17 +399,17 @@
       /* place */
       const pl = ((s.places || [])[k] || [])[ip];
       draw(C.calcaire2);
-      doc.line(128, y + 5, 128, y + 26);
+      doc.line(128, y + 4, 128, y + (serre ? 18 : 26));
       if (pl) {
-        sur("Voiture", 134, y + 10, C.doux);
-        sur("Place", 156, y + 10, C.doux);
-        font(17, true);
+        sur("Voiture", 134, y + (serre ? 7.5 : 10), C.doux);
+        sur("Place", 156, y + (serre ? 7.5 : 10), C.doux);
+        font(serre ? 14 : 17, true);
         color(C.basalte);
-        t(String(pl.voiture), 134, y + 19);
-        t(String(pl.place), 156, y + 19);
+        t(String(pl.voiture), 134, y + (serre ? 14.5 : 19));
+        t(String(pl.place), 156, y + (serre ? 14.5 : 19));
         font(8);
         color(C.doux);
-        t((POS[pl.pos] || "") + " · " + R().CLASSES[s.classe].court + " classe", 134, y + 25.5);
+        t((POS[pl.pos] || "") + " · " + R().CLASSES[s.classe].court + " classe", 134, y + (serre ? 19.5 : 25.5));
       } else {
         font(9, true);
         color(C.basalte);
@@ -405,7 +418,7 @@
         color(C.doux);
         t(T.place ? "en " + R().CLASSES[s.classe].nom : "sur les genoux d'un adulte", 134, y + 23);
       }
-      y += h + 3;
+      y += h + (serre ? 2 : 3);
     });
 
     /* prix et conditions */

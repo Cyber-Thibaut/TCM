@@ -40,4 +40,40 @@ async function rendre(compagnie, engins) {
   return capture({ html: html(compagnie, top), width: 1100, height: 300, fullPage: true });
 }
 
-module.exports = { rendre, html, trier };
+/* Découpe des lignes en pages de `max` caractères au plus (aucune ligne perdue). */
+function pages(lignes, max = 3800) {
+  const out = [];
+  let cur = "";
+  for (const l of lignes) {
+    const ligne = l.length > max ? l.slice(0, max - 1) + "…" : l;
+    if (cur && cur.length + 1 + ligne.length > max) { out.push(cur); cur = ""; }
+    cur += (cur ? "\n" : "") + ligne;
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+
+/* Taille comptée par Discord pour un embed (titre, description, pied, champs, auteur). */
+const tailleEmbed = (e) => {
+  const d = e.data || e;
+  return (d.title || "").length + (d.description || "").length + (d.footer?.text || "").length + (d.author?.name || "").length +
+    (d.fields || []).reduce((s, f) => s + f.name.length + f.value.length, 0);
+};
+
+/* Répartit des éléments { embed, fichier? } en messages respectant les limites Discord :
+   10 embeds et 6000 caractères au total par message (marge : 5800). */
+function messages(elements, maxEmbeds = 10, maxCar = 5800) {
+  const out = [];
+  let cur = { embeds: [], files: [] }, car = 0;
+  for (const el of elements) {
+    const t = tailleEmbed(el.embed);
+    if (cur.embeds.length && (cur.embeds.length >= maxEmbeds || car + t > maxCar)) { out.push(cur); cur = { embeds: [], files: [] }; car = 0; }
+    cur.embeds.push(el.embed);
+    if (el.fichier) cur.files.push(el.fichier);
+    car += t;
+  }
+  if (cur.embeds.length) out.push(cur);
+  return out;
+}
+
+module.exports = { rendre, html, trier, pages, tailleEmbed, messages };

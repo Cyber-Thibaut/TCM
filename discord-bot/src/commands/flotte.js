@@ -20,31 +20,38 @@ module.exports = {
     const liste = d.compagnies.filter((c) => !cie || c.id === cie);
     if (!liste.length) return i.editReply("Aucune compagnie configurée.");
     const flottes = await data.flottes(liste);
-    const embeds = [], fichiers = [];
+    const elements = [];
     for (const co of liste) {
       const f = flottes[co.id];
-      const e = new EmbedBuilder().setColor(parseInt(String(co.couleur).replace("#", ""), 16) || 0xc8461c);
-      if (f.erreur) { embeds.push(e.setTitle(`🔴 ${co.nom}`).setDescription(f.erreur)); continue; }
+      const couleur = parseInt(String(co.couleur).replace("#", ""), 16) || 0xc8461c;
+      const e = new EmbedBuilder().setColor(couleur);
+      if (f.erreur) { elements.push({ embed: e.setTitle(`🔴 ${co.nom}`).setDescription(f.erreur.slice(0, 3800)) }); continue; }
       const total = f.engins.reduce((s, x) => s + x.quantite, 0);
       const perso = f.engins.filter((x) => x.perso).length;
-      e.setTitle(f.source === "api" ? `${co.nom} · ${total} engins, ${f.engins.length} modèles${perso ? `, ${perso} en livrée perso` : ""}` : `${co.nom} · ${f.engins.length} rames en service`);
+      const titre = f.source === "api" ? `${co.nom} · ${total} engins, ${f.engins.length} modèles${perso ? `, ${perso} en livrée perso` : ""}` : `${co.nom} · ${f.engins.length} rames en service`;
       const lignes = galerie.trier(f.engins).map((x) => `${x.quantite ? "**" + x.quantite + "×** " : ""}${x.nom}${x.perso ? " 🎨" : ""}`);
-      let txt = lignes.join("\n");
-      if (txt.length > 3800) txt = txt.slice(0, 3790).replace(/\n[^\n]*$/, "") + "\n…";
-      e.setDescription(txt || "Aucun engin.");
-      if (f.engins.some((x) => x.img) && embeds.length < 10) {
+      const pages = galerie.pages(lignes);
+      if (!pages.length) pages.push("Aucun engin.");
+      let fichier = null;
+      if (f.engins.some((x) => x.img)) {
         try {
-          const png = await galerie.rendre(co, f.engins);
           const nom = `flotte-${co.id}.png`;
-          fichiers.push(new AttachmentBuilder(png, { name: nom }));
+          fichier = new AttachmentBuilder(await galerie.rendre(co, f.engins), { name: nom });
           e.setImage("attachment://" + nom);
         } catch (err) {
           console.error("[flotte] galerie :", err.message);
         }
       }
-      embeds.push(e);
+      // Une flotte longue tient sur plusieurs embeds (et plusieurs messages) : rien n'est tronqué.
+      pages.forEach((p, n) => {
+        const em = n === 0 ? e : new EmbedBuilder().setColor(couleur);
+        em.setTitle(n === 0 ? titre : `${co.nom} · suite (${n + 1}/${pages.length})`).setDescription(p);
+        elements.push({ embed: em, fichier: n === 0 ? fichier : null });
+      });
     }
-    if (liste.some((c) => flottes[c.id].source === "horaires")) embeds[embeds.length - 1].setFooter({ text: "Sans accès direct à l'API de la compagnie : rames déduites des horaires (pas de quantité ni d'image)" });
-    await i.editReply({ embeds: embeds.slice(0, 10), files: fichiers });
+    if (liste.some((c) => flottes[c.id].source === "horaires")) elements[elements.length - 1].embed.setFooter({ text: "Sans accès direct à l'API de la compagnie : rames déduites des horaires (pas de quantité ni d'image)" });
+    const msgs = galerie.messages(elements);
+    await i.editReply(msgs[0]);
+    for (const m of msgs.slice(1)) await i.followUp(m);
   },
 };

@@ -211,11 +211,13 @@
   /* Dernier flux reçu, gardé dans le navigateur : à l'ouverture d'une page on affiche tout de suite le flux d'il y a
      moins de 5 minutes pendant que le relais (parfois lent) en renvoie un frais pour la page suivante. */
   const CLE_STOCK = "arv-flux-v1",
-    FRAIS_MS = 5 * 60000;
+    FRAIS_MS = 2 * 60000;
+  const aujourdhuiParis = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
   const lireStock = () => {
     try {
       const o = JSON.parse(localStorage.getItem(CLE_STOCK) || "null");
-      return o && o.flux && Array.isArray(o.flux.circulations) ? o : null;
+      /* jamais un flux d'un autre jour : « aujourd'hui » y désignerait la veille */
+      return o && o.flux && Array.isArray(o.flux.circulations) && o.flux.date === aujourdhuiParis() ? o : null;
     } catch (e) {
       return null;
     }
@@ -233,12 +235,12 @@
       ecrireStock(f);
       return f;
     });
-  ARV.flux = () =>
+  ARV.flux = (forcer) =>
     (cache.flux =
       cache.flux ||
       (() => {
         const stock = lireStock();
-        const frais = stock && Date.now() - stock.t < FRAIS_MS;
+        const frais = !forcer && stock && Date.now() - stock.t < FRAIS_MS;
         if (frais) {
           depuisRelais().catch(() => {}); /* rafraîchit le stockage pour la prochaine page */
           return Promise.resolve(nettoyerFlux(stock.flux));
@@ -267,7 +269,14 @@
   }
   /* flux dégradé : horaires théoriques (grille) ou démonstration, au lieu du direct */
   ARV.horsLigne = (D) => !!D && (D.source === "demo" || D.source === "grille");
-  ARV.libelleSource = (D) => (D && D.source === "demo" ? "Données de démonstration" : D && D.source === "grille" ? "Horaires publiés (le flux du jeu est indisponible)" : "En direct de Train Empire");
+  ARV.libelleSource = (D) => {
+    if (D && D.source === "demo") return "Données de démonstration";
+    if (D && D.source === "grille") return "Horaires publiés (le flux du jeu est indisponible)";
+    /* heure réelle des données quand elles ont plus de 3 minutes (copie du relais ou du navigateur) */
+    const t = D && D.genere ? Date.parse(D.genere) : NaN;
+    if (Number.isFinite(t) && Date.now() - t > 3 * 60000) return "Train Empire, données de " + new Date(t).toLocaleTimeString("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" });
+    return "En direct de Train Empire";
+  };
   /* ---------- filiales (data/arverne/filiales.json) ---------- */
   let F = { filiales: {} };
   const sa = (x) => cle(x);
@@ -429,7 +438,7 @@
     if (opts.recharger) delete cache.flux, delete cache.donnees, delete cache.inc;
     return (cache.donnees =
       cache.donnees ||
-      Promise.all([ARV.flux(), ARV.chargerGares(), ARV.incidentsBruts(), ARV.chargerMateriel(), ARV.chargerFiliales(), ARV.chargerVoies(), ARV.chargerGrille(), ARV.chargerAxes()]).then(async ([f, , inc, , , , grille]) => {
+      Promise.all([ARV.flux(!!opts.recharger), ARV.chargerGares(), ARV.incidentsBruts(), ARV.chargerMateriel(), ARV.chargerFiliales(), ARV.chargerVoies(), ARV.chargerGrille(), ARV.chargerAxes()]).then(async ([f, , inc, , , , grille]) => {
         const base = jourZero(f);
         const G = ARV.horsLigne(f) ? null : grille.circulations;
         const parNumero = new Map();

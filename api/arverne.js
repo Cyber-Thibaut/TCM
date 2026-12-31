@@ -6,7 +6,7 @@
 "use strict";
 
 const BASE = "https://train-empire.com/api/";
-const CACHE_S = 300;
+const CACHE_S = 120;
 /* l'API du jeu est lente avec un gros réseau : on attend jusqu'à 50 s (maxDuration 60 s dans vercel.json) puis on répond proprement */
 const DELAI_MS = 50000;
 const LIMITE = 3000; /* nombre maximal de tronçons demandés (getTrajects) ; 1000 coupait un réseau de plus de 1 000 tronçons */
@@ -174,7 +174,7 @@ module.exports = async function handler(req, res) {
       circulations: regrouper(Array.isArray(brut) ? brut : []),
       travaux: regrouper(Array.isArray(brut) ? brut : [], true),
     };
-    res.setHeader("cache-control", `s-maxage=${CACHE_S}, stale-while-revalidate=86400`);
+    res.setHeader("cache-control", `s-maxage=${CACHE_S}, stale-while-revalidate=1800`);
     return res.end(JSON.stringify(out));
   } catch (e) {
     res.statusCode = 502;

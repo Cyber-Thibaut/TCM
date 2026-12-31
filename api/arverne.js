@@ -174,7 +174,7 @@ module.exports = async function handler(req, res) {
       circulations: regrouper(Array.isArray(brut) ? brut : []),
       travaux: regrouper(Array.isArray(brut) ? brut : [], true),
     };
-    res.setHeader("cache-control", `s-maxage=${CACHE_S}, stale-while-revalidate=600`);
+    res.setHeader("cache-control", `s-maxage=${CACHE_S}, stale-while-revalidate=1800`);
     return res.end(JSON.stringify(out));
   } catch (e) {
     res.statusCode = 502;

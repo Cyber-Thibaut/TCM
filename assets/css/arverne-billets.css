@@ -46,3 +46,5 @@
   #entete-arverne, #pied-arverne, .no-print, #b-etapes { display: none !important; }
   .bil-billet { break-inside: avoid; }
 }
+
+.bil-niveau { margin: .5rem 0 .25rem; font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--doux, #666); }

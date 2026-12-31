@@ -1,5 +1,5 @@
 {
- "_doc": "Matériel Arverne. series = une série de matériel (engin Train Empire, livrée Arverne). rames = nom de rame saisi dans Train Empire (champ trainset de l'API) → clé de série. Images : img/arverne/livrees/<cle>.png, peintes sur les gabarits Citadis (outils/livrees_arverne.py). Places : totaux par classe relevés dans le jeu (fiche aboutEngine), null = modèle non relevé (plan type de la gamme). Facultatif, par série : cabine {premiere|seconde: {voitures, disposition \"2+2\"}}, sinon voitures et disposition estimées. Rames de réserve : la dernière de chaque série (hors roulement).",
+ "_doc": "Matériel Arverne. series = une série de matériel (engin Train Empire, livrée Arverne). rames = nom de rame saisi dans Train Empire (champ trainset de l'API) → clé de série. Images : img/arverne/livrees/<cle>.png, peintes sur les gabarits Citadis (outils/livrees_arverne.py). Places : totaux par classe relevés dans le jeu (fiche aboutEngine), null = modèle non relevé (plan type de la gamme). Facultatif, par série : cabine {caisses (d'après l'image du jeu), sans_places (motrices), niveaux: 2, disposition: {seconde: \"2+3\"}} ; la répartition des classes entre caisses et la disposition (2+1 en 1re, 2+2 en 2de par défaut) sont estimées. um2 : noms de rames circulant en UM2 (places doublées). Rames de réserve : la dernière de chaque série (hors roulement).",
  "series": {
   "intercites": {
    "nom": "Intercités Basalte",
@@ -89,7 +89,10 @@
     "regio"
    ],
    "image": "img/arverne/livrees/regiolis.png",
-   "livree": "Régiolis 6 caisses (B 84500 TER Basse-Normandie). Basalte et chaîne des Puys ton sur ton, bas de caisse sombre, portes lave."
+   "livree": "Régiolis 6 caisses (B 84500 TER Basse-Normandie). Basalte et chaîne des Puys ton sur ton, bas de caisse sombre, portes lave.",
+   "cabine": {
+    "caisses": 6
+   }
   },
   "cevenol": {
    "nom": "Régiolis Cévenol",
@@ -104,7 +107,10 @@
     "express"
    ],
    "image": "img/arverne/livrees/cevenol.png",
-   "livree": "Régiolis bimode 6 caisses pour le Cévenol et l'Aubrac. Caisse calcaire, bandeau lave, bas de caisse pierre."
+   "livree": "Régiolis bimode 6 caisses pour le Cévenol et l'Aubrac. Caisse calcaire, bandeau lave, bas de caisse pierre.",
+   "cabine": {
+    "caisses": 4
+   }
   },
   "bgc": {
    "nom": "BGC",
@@ -119,7 +125,10 @@
     "navette"
    ],
    "image": "img/arverne/livrees/bgc.png",
-   "livree": "AGC bimode 4 caisses. Caisse calcaire, bandeau lave, bas de caisse pierre."
+   "livree": "AGC bimode 4 caisses. Caisse calcaire, bandeau lave, bas de caisse pierre.",
+   "cabine": {
+    "caisses": 4
+   }
   },
   "x73500": {
    "nom": "X 73500",
@@ -134,7 +143,10 @@
     "navette"
    ],
    "image": "img/arverne/livrees/x73500.png",
-   "livree": "Aubergine alpine : même famille que le BGC, portes vertes."
+   "livree": "Aubergine alpine : même famille que le BGC, portes vertes.",
+   "cabine": {
+    "caisses": 1
+   }
   },
   "euroduplex": {
    "nom": "TGV Euroduplex Dôme",
@@ -149,7 +161,15 @@
     "express"
    ],
    "image": "img/arverne/livrees/euroduplex.png",
-   "livree": "Rame TGV Euroduplex à deux niveaux, livrée d'origine du jeu (caisse blanche, bandeau bleu, rubans de couleur). Rame unique, Paris Gare de Lyon – Lyon Part-Dieu."
+   "livree": "Rame TGV Euroduplex à deux niveaux, livrée d'origine du jeu (caisse blanche, bandeau bleu, rubans de couleur). Rame unique, Paris Gare de Lyon – Lyon Part-Dieu.",
+   "cabine": {
+    "caisses": 10,
+    "sans_places": [
+     1,
+     10
+    ],
+    "niveaux": 2
+   }
   },
   "infra": {
    "nom": "Rame d'infrastructure",
@@ -179,7 +199,11 @@
     "regio"
    ],
    "image": "img/arverne/livrees/regio2n.png",
-   "livree": "Regio 2N Saône & Alpes : basalte, filets lave, motifs alpins."
+   "livree": "Regio 2N Saône & Alpes : basalte, filets lave, motifs alpins.",
+   "cabine": {
+    "caisses": 10,
+    "niveaux": 2
+   }
   },
   "lhelvete": {
    "nom": "L'Helvète",
@@ -209,7 +233,10 @@
     "express"
    ],
    "image": "img/arverne/livrees/coradialiner.png",
-   "livree": "Coradia Liner basalte."
+   "livree": "Coradia Liner basalte.",
+   "cabine": {
+    "caisses": 6
+   }
   },
   "bw1440": {
    "nom": "BR 1440.1",
@@ -224,7 +251,10 @@
     "regio"
    ],
    "image": "img/arverne/livrees/bw1440.png",
-   "livree": "Basalte et Alpes, d'après la BR 1440.1 bwegt."
+   "livree": "Basalte et Alpes, d'après la BR 1440.1 bwegt.",
+   "cabine": {
+    "caisses": 4
+   }
   },
   "bw442": {
    "nom": "BR 442.2",
@@ -239,7 +269,10 @@
     "regio"
    ],
    "image": "img/arverne/livrees/bw442.png",
-   "livree": "Rhin et Alpes."
+   "livree": "Rhin et Alpes.",
+   "cabine": {
+    "caisses": 4
+   }
   },
   "bw612": {
    "nom": "BR 612",
@@ -254,7 +287,10 @@
     "regio"
    ],
    "image": "img/arverne/livrees/bw612.png",
-   "livree": "Forêt-Noire."
+   "livree": "Forêt-Noire.",
+   "cabine": {
+    "caisses": 2
+   }
   },
   "etr610cisalpino": {
    "nom": "ETR 610 Cisalpino",
@@ -269,7 +305,10 @@
     "express"
    ],
    "image": "img/arverne/livrees/etr610cisalpino.png",
-   "livree": "Alpes franco-suisses, liseré rouge et blanc, « PARIS - ZURICH »."
+   "livree": "Alpes franco-suisses, liseré rouge et blanc, « PARIS - ZURICH ».",
+   "cabine": {
+    "caisses": 7
+   }
   },
   "etr610frecciargento": {
    "nom": "ETR 610 Frecciargento",
@@ -284,7 +323,10 @@
     "express"
    ],
    "image": "img/arverne/livrees/etr610frecciargento.png",
-   "livree": "Volcans et Etna, liseré tricolore."
+   "livree": "Volcans et Etna, liseré tricolore.",
+   "cabine": {
+    "caisses": 7
+   }
   },
   "z850": {
    "nom": "Z 850 Chamonix",
@@ -299,7 +341,10 @@
     "regio"
    ],
    "image": "img/arverne/livrees/z850.png",
-   "livree": "Aubergine alpine : crêtes et neige, filet vert, portes vertes (Mont-Blanc Express, Chamonix)."
+   "livree": "Aubergine alpine : crêtes et neige, filet vert, portes vertes (Mont-Blanc Express, Chamonix).",
+   "cabine": {
+    "caisses": 3
+   }
   },
   "bgc81500": {
    "nom": "BGC B 81500 Alpes",
@@ -314,7 +359,10 @@
     "navette"
    ],
    "image": "img/arverne/livrees/bgc81500.png",
-   "livree": "Aubergine alpine (B 81500) : crêtes enneigées, filet vert, portes vertes, jupe grise."
+   "livree": "Aubergine alpine (B 81500) : crêtes enneigées, filet vert, portes vertes, jupe grise.",
+   "cabine": {
+    "caisses": 3
+   }
   },
   "cor": {
    "nom": "Corse AMG 800",
@@ -329,7 +377,10 @@
     "regio"
    ],
    "image": "img/arverne/livrees/cor.png",
-   "livree": "Maquis et mer turquoise : crêtes corses sur deux plans, maquis vert foncé, mer turquoise au ras du châssis, portes corail."
+   "livree": "Maquis et mer turquoise : crêtes corses sur deux plans, maquis vert foncé, mer turquoise au ras du châssis, portes corail.",
+   "cabine": {
+    "caisses": 2
+   }
   },
   "z55500": {
    "nom": "Z 55500",
@@ -345,7 +396,11 @@
     "navette"
    ],
    "image": "img/arverne/livrees/regio2n.png",
-   "livree": "À définir (série ajoutée depuis MyTCM)."
+   "livree": "À définir (série ajoutée depuis MyTCM).",
+   "cabine": {
+    "caisses": 10,
+    "niveaux": 2
+   }
   },
   "regiolis6": {
    "nom": "Régiolis 6c",
@@ -361,7 +416,10 @@
     "navette"
    ],
    "image": "img/arverne/livrees/regiolis6.png",
-   "livree": "Régiolis basalte & Puys, 6 caisses (B 84500 Basse-Normandie)."
+   "livree": "Régiolis basalte & Puys, 6 caisses (B 84500 Basse-Normandie).",
+   "cabine": {
+    "caisses": 6
+   }
   },
   "bw01": {
    "nom": "DB BR 1440 (BW)",
@@ -377,7 +435,10 @@
     "regio"
    ],
    "image": "img/arverne/livrees/bw1440.png",
-   "livree": "À définir (série ajoutée depuis MyTCM)."
+   "livree": "À définir (série ajoutée depuis MyTCM).",
+   "cabine": {
+    "caisses": 4
+   }
   },
   "bw02": {
    "nom": "DB BR 612 (BW)",
@@ -393,7 +454,10 @@
     "regio"
    ],
    "image": "img/arverne/livrees/bw612.png",
-   "livree": "À définir (série ajoutée depuis MyTCM)."
+   "livree": "À définir (série ajoutée depuis MyTCM).",
+   "cabine": {
+    "caisses": 2
+   }
   },
   "bw03": {
    "nom": "DB BR 442.3 (BW)",
@@ -409,7 +473,10 @@
     "regio"
    ],
    "image": "img/arverne/livrees/bw442.png",
-   "livree": "À définir (série ajoutée depuis MyTCM)."
+   "livree": "À définir (série ajoutée depuis MyTCM).",
+   "cabine": {
+    "caisses": 4
+   }
   },
   "cfl01": {
    "nom": "CFL 2300",
@@ -473,7 +540,10 @@
     "regio"
    ],
    "image": "img/arverne/livrees/etr610cisalpino.png",
-   "livree": "À définir (série ajoutée depuis MyTCM)."
+   "livree": "À définir (série ajoutée depuis MyTCM).",
+   "cabine": {
+    "caisses": 7
+   }
   },
   "noel01": {
    "nom": "Blue Pullman Midland",
@@ -520,7 +590,10 @@
     "regio"
    ],
    "image": "img/arverne/livrees/cor.png",
-   "livree": "À définir (série ajoutée depuis MyTCM)."
+   "livree": "À définir (série ajoutée depuis MyTCM).",
+   "cabine": {
+    "caisses": 2
+   }
   },
   "etr610fs": {
    "nom": "ETR 610 Frecciargento",
@@ -535,7 +608,10 @@
     "express"
    ],
    "image": "img/arverne/livrees/etr610frecciargento.png",
-   "livree": "À définir (série ajoutée depuis MyTCM)."
+   "livree": "À définir (série ajoutée depuis MyTCM).",
+   "cabine": {
+    "caisses": 7
+   }
   },
   "agl": {
    "nom": "AGL aubergine alpine",
@@ -550,7 +626,10 @@
     "navette"
    ],
    "image": "img/arverne/livrees/agl.png",
-   "livree": "Aubergine alpine (AGL) : portes vert pomme, crêtes vertes et neige, comme le B 81500."
+   "livree": "Aubergine alpine (AGL) : portes vert pomme, crêtes vertes et neige, comme le B 81500.",
+   "cabine": {
+    "caisses": 6
+   }
   },
   "z9800": {
    "nom": "Z 9800 RER",
@@ -565,7 +644,14 @@
     "regio"
    ],
    "image": "img/arverne/livrees/z9800.png",
-   "livree": "Crème et basalte : bandeau basalte, portes orange, chaîne des Puys ton sur ton."
+   "livree": "Crème et basalte : bandeau basalte, portes orange, chaîne des Puys ton sur ton.",
+   "cabine": {
+    "caisses": 7,
+    "niveaux": 2,
+    "disposition": {
+     "seconde": "2+3"
+    }
+   }
   },
   "mi2n": {
    "nom": "MI 2N",
@@ -580,7 +666,14 @@
     "regio"
    ],
    "image": "img/arverne/livrees/mi2n.png",
-   "livree": "Crème et basalte : bandeau basalte, portes orange, frise de volcans."
+   "livree": "Crème et basalte : bandeau basalte, portes orange, frise de volcans.",
+   "cabine": {
+    "caisses": 5,
+    "niveaux": 2,
+    "disposition": {
+     "seconde": "2+3"
+    }
+   }
   },
   "mi79": {
    "nom": "MI 79",
@@ -595,7 +688,10 @@
     "regio"
    ],
    "image": "img/arverne/livrees/mi79.png",
-   "livree": "Crème et basalte : bandeau basalte, portes orange, frise de volcans."
+   "livree": "Crème et basalte : bandeau basalte, portes orange, frise de volcans.",
+   "cabine": {
+    "caisses": 4
+   }
   },
   "etr470frecciabianca": {
    "nom": "ETR 470 Frecciabianca",
@@ -610,7 +706,10 @@
     "express"
    ],
    "image": "img/arverne/livrees/etr470frecciabianca.png",
-   "livree": "Frecciargento Etna tricolore : volcans, liseré vert-blanc-rouge."
+   "livree": "Frecciargento Etna tricolore : volcans, liseré vert-blanc-rouge.",
+   "cabine": {
+    "caisses": 9
+   }
   },
   "etr470origine": {
    "nom": "ETR 470 Origine",
@@ -625,7 +724,10 @@
     "express"
    ],
    "image": "img/arverne/livrees/etr470origine.png",
-   "livree": "Frecciargento Etna tricolore : volcans, liseré vert-blanc-rouge."
+   "livree": "Frecciargento Etna tricolore : volcans, liseré vert-blanc-rouge.",
+   "cabine": {
+    "caisses": 9
+   }
   },
   "vtvigirail": {
    "nom": "VT Vigirail (Forge)",
@@ -865,5 +967,6 @@
   "ETR 03": "etr610fs",
   "BGC 16": "agl",
   "BGC 17": "agl"
- }
+ },
+ "um2": []
 }

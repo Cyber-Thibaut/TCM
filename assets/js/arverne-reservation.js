@@ -193,6 +193,7 @@
         image: M.image ? "/" + String(M.image).replace(/^\//, "") : null,
         places: M.places || null,
         cabine: M.cabine || null,
+        um: M.um || 1,
         theorique: !!c.theorique,
         arrets: A.slice(e.de, e.a + 1).map((x) => ({ gare: nom(x.gare), heure: (x.heureDepart || x.heureArrivee || hd).toISOString(), estime: !!x.estime, supprime: !!x.supprime })),
       };
@@ -282,24 +283,56 @@
     sieges.splice(a, 0, null);
     return { cases: sieges, largeur: n };
   };
+  /* Une rame = des caisses numérotées dans l'ordre (voitures). Cabine facultative par série :
+     { caisses: 7, sans_places: [1, 10] (motrices), niveaux: 2, disposition: { seconde: "2+3" } }.
+     Les places de chaque classe (jeu) sont réparties : 1re groupée en tête de rame (une seule caisse, partagée
+     avec la 2de, si elle compte 30 places ou moins), 2de sur les autres caisses. Sans cabine : une caisse
+     par tranche de places. um = 2 : la rame est doublée (UM2). */
   R.composition = (leg) => {
     const P = leg.places;
     if (!P || (P.premiere == null && P.seconde == null)) return null;
     const cab = leg.cabine || {};
-    const out = [];
-    for (const classe of ["premiere", "seconde"]) {
-      const total = P[classe] == null ? 0 : P[classe];
-      if (total <= 0) continue;
-      const c = cab[classe] || {};
-      const dispo = c.disposition || DISPO[classe];
-      const { cases, largeur } = schemaDispo(dispo);
-      const nv = c.voitures || Math.max(1, Math.ceil(total / CAP_VOITURE[classe]));
-      const base = Math.floor(total / nv);
-      for (let k = 0; k < nv; k++) {
-        const sieges = base + (k < total - base * nv ? 1 : 0);
-        out.push({ classe, sieges, largeur, cases, rangs: Math.ceil(sieges / largeur) });
+    const tot = { premiere: Math.max(0, P.premiere || 0), seconde: Math.max(0, P.seconde || 0) };
+    const um = leg.um === 2 ? 2 : 1;
+    const dispo = (cl) => (cab.disposition || {})[cl] || DISPO[cl];
+    let caisses = [];
+    if (cab.caisses) {
+      const sans = new Set(cab.sans_places || []);
+      const avec = [];
+      for (let i = 1; i <= cab.caisses; i++) if (!sans.has(i)) avec.push(i);
+      const kP = tot.premiere ? (tot.premiere <= 30 ? 1 : Math.min(avec.length, Math.ceil(tot.premiere / 80))) : 0;
+      const mixte = tot.premiere > 0 && tot.premiere <= 30;
+      const rep = (n, k) => Array.from({ length: k }, (_, i) => Math.floor(n / k) + (i < n % k ? 1 : 0));
+      const p = rep(tot.premiere, kP || 1);
+      const idxS = mixte ? avec : avec.slice(kP);
+      const sv = rep(tot.seconde, Math.max(1, idxS.length));
+      for (let i = 0; i < avec.length; i++) {
+        const c = { num: avec[i], premiere: 0, seconde: 0 };
+        if (i < kP) c.premiere = p[i];
+        const j = idxS.indexOf(avec[i]);
+        if (j >= 0) c.seconde = tot.seconde ? sv[j] : 0;
+        caisses.push(c);
+      }
+    } else {
+      let n = 1;
+      for (const cl of ["premiere", "seconde"]) {
+        if (!tot[cl]) continue;
+        const nv = Math.max(1, Math.ceil(tot[cl] / CAP_VOITURE[cl]));
+        const base = Math.floor(tot[cl] / nv);
+        for (let k = 0; k < nv; k++) caisses.push({ num: n++, premiere: 0, seconde: 0, [cl]: base + (k < tot[cl] - base * nv ? 1 : 0) });
       }
     }
+    if (um === 2) {
+      const n0 = Math.max(...caisses.map((c) => c.num));
+      caisses = caisses.concat(caisses.map((c) => Object.assign({}, c, { num: c.num + n0 })));
+    }
+    const out = [];
+    for (const c of caisses)
+      for (const classe of ["premiere", "seconde"]) {
+        if (!c[classe]) continue;
+        const { cases, largeur } = schemaDispo(dispo(classe));
+        out.push({ voiture: c.num, classe, sieges: c[classe], largeur, cases, rangs: Math.ceil(c[classe] / largeur), niveaux: cab.niveaux === 2 });
+      }
     return out;
   };
   /* la classe existe-t-elle dans le matériel prévu ? (vrai si le modèle est inconnu) */
@@ -328,9 +361,9 @@
     /* rame réelle : une entrée par voiture ; composition type : n voitures par bloc */
     const voitures = reel ? reel : compo.flatMap((b) => Array.from({ length: b.n }, () => b));
     for (const bloc of voitures) {
-      const num = v++;
+      const num = reel ? bloc.voiture : v++;
       if (bloc.classe !== classe) continue;
-      const rnd = alea(hash(leg.numero + "|" + jour + "|" + num));
+      const rnd = alea(hash(leg.numero + "|" + jour + "|" + num + "|" + classe));
       const taux = Math.max(0.08, Math.min(0.88, 0.42 + pointe - loin + (classe === "premiere" ? -0.12 : 0) + (rnd() - 0.5) * 0.2));
       const cases = reel ? bloc.cases : SCHEMA[classe];
       let restant = reel ? bloc.sieges : Infinity;
@@ -344,7 +377,9 @@
             return { place, pos: x.pos, occupe: rnd() < taux || prises.has(num + "-" + place) };
           })
         );
-      out.push({ voiture: num, classe, rangs });
+      /* rame à deux niveaux : salle basse (un peu plus courte, entre les bogies) puis salle haute */
+      const niveaux = bloc.niveaux && rangs.length > 3 ? [{ nom: "Salle basse", debut: 0 }, { nom: "Salle haute", debut: Math.floor(rangs.length * 0.45) }] : null;
+      out.push({ voiture: num, classe, rangs, niveaux });
     }
     return out;
   };

@@ -590,7 +590,7 @@
             ${v.rangs
               .map(
                 (rang, r) =>
-                  `<div class="bil-rang"><span class="bil-rang-n">${r + 1}</span>${rang
+                  `${v.niveaux && v.niveaux.some((n) => n.debut === r) ? `<p class="bil-niveau">${esc(v.niveaux.find((n) => n.debut === r).nom)}</p>` : ""}<div class="bil-rang"><span class="bil-rang-n">${r + 1}</span>${rang
                     .map((p) => (p ? `<button type="button" class="bil-place" data-place="${p.place}" data-voiture="${v.voiture}" ${p.occupe ? "disabled" : ""} aria-pressed="${sel.has(v.voiture + "-" + p.place)}" aria-label="Place ${p.place}, ${p.pos === "fenetre" ? "fenêtre" : "couloir"}${p.occupe ? ", occupée" : ""}">${p.place}</button>` : '<span class="bil-allee"></span>'))
                     .join("")}</div>`
               )

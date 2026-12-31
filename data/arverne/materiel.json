@@ -143,11 +143,25 @@
    "livree": "AGC bimode 4 caisses. Caisse calcaire, bandeau lave, bas de caisse pierre.",
    "cabine": {
     "caisses": 4,
-    "source": "Indiqué par l'utilisateur (31/12/2026) : 1re 2+1 (sièges plus larges, accoudoirs), 2de 2+2 en carrés de 4 avec tablettes et rangées en file. Position de la 1re estimée.",
+    "source": "Indiqué par l'utilisateur (31/12/2026) : 1re 2+1 (sièges plus larges, accoudoirs), 2de 2+2 en carrés de 4 avec tablettes et rangées en file. Position de la 1re estimée. 1re à une extrémité, juste derrière une cabine (indiqué par l'utilisateur).",
     "carres": true,
     "disposition": {
      "premiere": "2+1",
      "seconde": "2+2"
+    },
+    "poids": {
+     "premiere": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "seconde": [
+      1,
+      1,
+      1,
+      1
+     ]
     }
    }
   },
@@ -292,7 +306,25 @@
    "livree": "Coradia Liner basalte.",
    "cabine": {
     "caisses": 6,
-    "source": "Indiqué par l'utilisateur (31/12/2026) : 1re 2+1, 2de 2+2. Position de la 1re dans la rame estimée ; places du jeu (360 dont 90), le réel étant 269 dont 35."
+    "source": "Indiqué par l'utilisateur (31/12/2026) : 1re 2+1, 2de 2+2 ; 1re en deux compartiments, voitures 4 (12 places) et 5 (23 places) sur 35 au réel. Le jeu en compte 90 : conservées, réparties dans les mêmes proportions.",
+    "poids": {
+     "premiere": [
+      0,
+      0,
+      0,
+      12,
+      23,
+      0
+     ],
+     "seconde": [
+      1,
+      1,
+      1,
+      0.6,
+      0.6,
+      1
+     ]
+    }
    }
   },
   "bw1440": {
@@ -311,9 +343,23 @@
    "livree": "Basalte et Alpes, d'après la BR 1440.1 bwegt.",
    "cabine": {
     "caisses": 4,
-    "source": "Indiqué par l'utilisateur (31/12/2026) : 2+2 en carrés de 4 et rangées en file, grands espaces multifonctions près des portes. Position de la 1re estimée.",
+    "source": "Indiqué par l'utilisateur (31/12/2026) : 2+2 en carrés de 4 et rangées en file, grands espaces multifonctions près des portes. Position de la 1re estimée. 1re à une extrémité, juste derrière une cabine (indiqué par l'utilisateur).",
     "carres": true,
-    "plateformes": 1
+    "plateformes": 1,
+    "poids": {
+     "premiere": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "seconde": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
    }
   },
   "bw442": {
@@ -493,11 +539,23 @@
    "livree": "Aubergine alpine (B 81500) : crêtes enneigées, filet vert, portes vertes, jupe grise.",
    "cabine": {
     "caisses": 3,
-    "source": "Indiqué par l'utilisateur (31/12/2026) : 1re 2+1 (sièges plus larges, accoudoirs), 2de 2+2 en carrés de 4 avec tablettes et rangées en file. Position de la 1re estimée.",
+    "source": "Indiqué par l'utilisateur (31/12/2026) : 1re 2+1 (sièges plus larges, accoudoirs), 2de 2+2 en carrés de 4 avec tablettes et rangées en file. Position de la 1re estimée. 1re à une extrémité, juste derrière une cabine (indiqué par l'utilisateur).",
     "carres": true,
     "disposition": {
      "premiere": "2+1",
      "seconde": "2+2"
+    },
+    "poids": {
+     "premiere": [
+      1,
+      0,
+      0
+     ],
+     "seconde": [
+      1,
+      1,
+      1
+     ]
     }
    }
   },
@@ -582,9 +640,23 @@
    "livree": "À définir (série ajoutée depuis MyTCM).",
    "cabine": {
     "caisses": 4,
-    "source": "Indiqué par l'utilisateur (31/12/2026) : 2+2 en carrés de 4 et rangées en file, grands espaces multifonctions près des portes. Position de la 1re estimée.",
+    "source": "Indiqué par l'utilisateur (31/12/2026) : 2+2 en carrés de 4 et rangées en file, grands espaces multifonctions près des portes. Position de la 1re estimée. 1re à une extrémité, juste derrière une cabine (indiqué par l'utilisateur).",
     "carres": true,
-    "plateformes": 1
+    "plateformes": 1,
+    "poids": {
+     "premiere": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "seconde": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
    }
   },
   "bw02": {
@@ -847,9 +919,27 @@
    "livree": "Aubergine alpine (AGL) : portes vert pomme, crêtes vertes et neige, comme le B 81500.",
    "cabine": {
     "caisses": 6,
-    "source": "Indiqué par l'utilisateur (31/12/2026) : chaque voiture est un bout d'AGC, donc même règle que les BGC : 1re 2+1, 2de 2+2 en carrés de 4 et rangées en file. Totaux du jeu conservés.",
+    "source": "Indiqué par l'utilisateur (31/12/2026) : chaque voiture est un bout d'AGC, donc même règle que les BGC : 1re 2+1, 2de 2+2 en carrés de 4 et rangées en file. Totaux du jeu conservés. 1re à une extrémité, juste derrière une cabine (indiqué par l'utilisateur ; AGL déduit de la règle des AGC).",
     "carres": true,
-    "plateformes": 1
+    "plateformes": 1,
+    "poids": {
+     "premiere": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seconde": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
    }
   },
   "z9800": {

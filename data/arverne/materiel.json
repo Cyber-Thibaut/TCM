@@ -195,6 +195,21 @@
    ],
    "image": null,
    "livree": "À définir (série ajoutée depuis MyTCM)."
+  },
+  "cor": {
+   "nom": "Corse AMG 800",
+   "engin_te": "CFC AMG 800",
+   "id_te": 3031,
+   "vmax": 100,
+   "places": {
+    "premiere": 0,
+    "seconde": 104
+   },
+   "gammes": [
+    "regio"
+   ],
+   "image": "img/arverne/livrees/cor.png",
+   "livree": "Maquis et mer turquoise : crêtes corses sur deux plans, maquis vert foncé, mer turquoise au ras du châssis, portes corail."
   }
  },
  "rames": {
@@ -347,6 +362,9 @@
   "BGC 13": "bgc",
   "BGC 14": "bgc",
   "BGC 09": "bgc",
-  "BGC 15": "bgc"
+  "BGC 15": "bgc",
+  "COR 01": "cor",
+  "COR 02": "cor",
+  "COR 03": "cor"
  }
 }

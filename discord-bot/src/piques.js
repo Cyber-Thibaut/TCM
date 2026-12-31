@@ -56,9 +56,9 @@ function pique(i, proba = process.env.PIQUES_PROBA === undefined || process.env.
 /* Commandes jamais remplacées par une pique seule (administration) */
 const PROTEGEES = new Set(["direct"]);
 
-/* Parfois (PIQUES_SEUL, 0,08 par défaut) le bot ne fait pas la commande et répond seulement par une pique.
-   → texte ou null. */
-function seule(i, proba = process.env.PIQUES_SEUL === undefined || process.env.PIQUES_SEUL === "" ? 0.08 : +process.env.PIQUES_SEUL) {
+/* Désactivé par défaut : une commande donne toujours son résultat (la pique s'ajoute au-dessus). Mettre PIQUES_SEUL=0.08 dans .env
+   pour que le bot, parfois, réponde seulement par une pique à la place de la commande. → texte ou null. */
+function seule(i, proba = +process.env.PIQUES_SEUL || 0) {
   if (!(proba > 0) || PROTEGEES.has(i.commandName) || Math.random() >= proba) return null;
   return pique(i, 1);
 }

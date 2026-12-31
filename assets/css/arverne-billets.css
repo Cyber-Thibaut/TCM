@@ -21,6 +21,7 @@
 .bil-prix:hover { border-color: var(--color-lave); transform: translateY(-1px); }
 .bil-prix[data-premiere] { background: var(--color-basalte); border-color: var(--color-basalte); color: var(--color-calcaire); }
 .bil-prix[data-premiere]:hover { background: var(--color-basalte-2); border-color: var(--color-lave); }
+.bil-prix:disabled { opacity: .4; cursor: not-allowed; transform: none; }
 .bil-prix:focus-visible, .bil-place:focus-visible { outline: 3px solid var(--color-lave); outline-offset: 2px; }
 
 /* plan des places */

@@ -328,12 +328,12 @@
             </details>
           </div>
           <div class="flex flex-wrap gap-2 md:flex-col md:items-stretch" role="group" aria-label="Choisir une classe">
-            <button class="bil-prix" data-choisir="${esc(t.cle)}" data-classe="seconde" data-sens="${sens}">
+            <button class="bil-prix" data-choisir="${esc(t.cle)}" data-classe="seconde" data-sens="${sens}" ${t.legs.every((l) => R.classeDispo(l, "seconde")) ? "" : 'disabled title="Pas de 2de classe dans la rame prévue"'}>
               <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-doux">2de classe</span>
               <span class="arv-num text-xl font-black">${n > 1 ? total("seconde") : prix("seconde")}</span>
               ${n > 1 ? `<span class="text-[11px] text-doux">pour ${n} voyageurs</span>` : ""}
             </button>
-            <button class="bil-prix" data-premiere data-choisir="${esc(t.cle)}" data-classe="premiere" data-sens="${sens}">
+            <button class="bil-prix" data-premiere data-choisir="${esc(t.cle)}" data-classe="premiere" data-sens="${sens}" ${t.legs.every((l) => R.classeDispo(l, "premiere")) ? "" : 'disabled title="Pas de 1re classe dans la rame prévue"'}>
               <span class="text-[10px] font-bold uppercase tracking-[0.14em] opacity-70">1re classe</span>
               <span class="arv-num text-xl font-black">${n > 1 ? total("premiere") : prix("premiere")}</span>
               ${n > 1 ? `<span class="text-[11px] opacity-70">pour ${n} voyageurs</span>` : ""}
@@ -546,6 +546,10 @@
                       : '<span class="font-bold text-lave">Plus assez de places libres dans cette classe.</span>'
                 }</p>
                 <p class="mt-1 text-xs text-doux">${libres} place${libres > 1 ? "s" : ""} encore libre${libres > 1 ? "s" : ""} en ${esc(R.CLASSES[S.choix[sens].classe].court)}.</p>
+                ${(() => {
+                  const tot = R.placesClasse(l, S.choix[sens].classe);
+                  return tot == null ? "" : `<p class="mt-1 text-xs text-doux">Rame ${esc(l.materiel || "")} : ${tot} places en ${esc(R.CLASSES[S.choix[sens].classe].court)}.</p>`;
+                })()}
                 <div class="bil-sc mt-4" data-plan="${cle}" hidden></div>
               </div>`;
             })

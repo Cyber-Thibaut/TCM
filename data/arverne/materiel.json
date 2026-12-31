@@ -1,5 +1,5 @@
 {
- "_doc": "Matériel Arverne. series = une série de matériel (engin Train Empire, livrée Arverne). rames = nom de rame saisi dans Train Empire (champ trainset de l'API) → clé de série. Images : img/arverne/livrees/<cle>.png, peintes sur les gabarits Citadis (outils/livrees_arverne.py). Places : à relever dans le jeu. Rames de réserve : la dernière de chaque série (hors roulement).",
+ "_doc": "Matériel Arverne. series = une série de matériel (engin Train Empire, livrée Arverne). rames = nom de rame saisi dans Train Empire (champ trainset de l'API) → clé de série. Images : img/arverne/livrees/<cle>.png, peintes sur les gabarits Citadis (outils/livrees_arverne.py). Places : totaux par classe relevés dans le jeu (fiche aboutEngine), null = modèle non relevé (plan type de la gamme). Facultatif, par série : cabine {premiere|seconde: {voitures, disposition \"2+2\"}}, sinon voitures et disposition estimées. Rames de réserve : la dernière de chaque série (hors roulement).",
  "series": {
   "intercites": {
    "nom": "Intercités Basalte",
@@ -97,8 +97,8 @@
    "id_te": 2393,
    "vmax": 160,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 24,
+    "seconde": 210
    },
    "gammes": [
     "express"
@@ -112,8 +112,8 @@
    "id_te": 116,
    "vmax": 160,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 24,
+    "seconde": 183
    },
    "gammes": [
     "navette"
@@ -127,8 +127,8 @@
    "id_te": 2761,
    "vmax": 140,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 16,
+    "seconde": 45
    },
    "gammes": [
     "navette"
@@ -142,8 +142,8 @@
    "id_te": 505,
    "vmax": 320,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 158,
+    "seconde": 398
    },
    "gammes": [
     "express"
@@ -337,8 +337,8 @@
    "id_te": 705,
    "vmax": 160,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 0,
+    "seconde": 770
    },
    "gammes": [
     "regio",
@@ -353,8 +353,8 @@
    "id_te": 629,
    "vmax": 160,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 0,
+    "seconde": 354
    },
    "gammes": [
     "regio",
@@ -369,8 +369,8 @@
    "id_te": 3512,
    "vmax": 160,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 16,
+    "seconde": 248
    },
    "gammes": [
     "express",
@@ -385,8 +385,8 @@
    "id_te": 1848,
    "vmax": 160,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 16,
+    "seconde": 130
    },
    "gammes": [
     "express",
@@ -401,8 +401,8 @@
    "id_te": 1829,
    "vmax": 160,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 8,
+    "seconde": 242
    },
    "gammes": [
     "express",
@@ -465,8 +465,8 @@
    "id_te": 3358,
    "vmax": 250,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 108,
+    "seconde": 323
    },
    "gammes": [
     "express",
@@ -513,8 +513,8 @@
    "id_te": 3031,
    "vmax": 100,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 0,
+    "seconde": 104
    },
    "gammes": [
     "regio"
@@ -528,8 +528,8 @@
    "id_te": 3333,
    "vmax": 250,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 108,
+    "seconde": 323
    },
    "gammes": [
     "express"
@@ -543,8 +543,8 @@
    "id_te": 961,
    "vmax": 160,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 48,
+    "seconde": 288
    },
    "gammes": [
     "navette"
@@ -558,8 +558,8 @@
    "id_te": 3533,
    "vmax": 140,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 140,
+    "seconde": 816
    },
    "gammes": [
     "regio"
@@ -573,8 +573,8 @@
    "id_te": 196,
    "vmax": 140,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 0,
+    "seconde": 552
    },
    "gammes": [
     "regio"
@@ -588,8 +588,8 @@
    "id_te": 189,
    "vmax": 140,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 0,
+    "seconde": 312
    },
    "gammes": [
     "regio"
@@ -603,8 +603,8 @@
    "id_te": 3626,
    "vmax": 250,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 153,
+    "seconde": 322
    },
    "gammes": [
     "express"
@@ -618,8 +618,8 @@
    "id_te": 3642,
    "vmax": 250,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 153,
+    "seconde": 322
    },
    "gammes": [
     "express"

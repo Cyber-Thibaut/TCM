@@ -334,7 +334,7 @@
   "z55500": {
    "nom": "Z 55500",
    "engin_te": "SNCF Z 55500 TER Hauts de France",
-   "id_te": null,
+   "id_te": 705,
    "vmax": 160,
    "places": {
     "premiere": null,
@@ -344,13 +344,13 @@
     "regio",
     "navette"
    ],
-   "image": null,
+   "image": "img/arverne/livrees/regio2n.png",
    "livree": "À définir (série ajoutée depuis MyTCM)."
   },
   "regiolis6": {
    "nom": "Régiolis 6c",
    "engin_te": "SNCF B 84500 TER Basse Normandie",
-   "id_te": null,
+   "id_te": 629,
    "vmax": 160,
    "places": {
     "premiere": null,
@@ -360,13 +360,13 @@
     "regio",
     "navette"
    ],
-   "image": null,
-   "livree": "À définir (série ajoutée depuis MyTCM)."
+   "image": "img/arverne/livrees/regiolis6.png",
+   "livree": "Régiolis basalte & Puys, 6 caisses (B 84500 Basse-Normandie)."
   },
   "bw01": {
    "nom": "DB BR 1440 (BW)",
    "engin_te": "DB BR 1440",
-   "id_te": null,
+   "id_te": 3512,
    "vmax": 160,
    "places": {
     "premiere": null,
@@ -376,13 +376,13 @@
     "express",
     "regio"
    ],
-   "image": null,
+   "image": "img/arverne/livrees/bw1440.png",
    "livree": "À définir (série ajoutée depuis MyTCM)."
   },
   "bw02": {
    "nom": "DB BR 612 (BW)",
    "engin_te": "DB BR 612 Baden-Württemberg",
-   "id_te": null,
+   "id_te": 1848,
    "vmax": 160,
    "places": {
     "premiere": null,
@@ -392,13 +392,13 @@
     "express",
     "regio"
    ],
-   "image": null,
+   "image": "img/arverne/livrees/bw612.png",
    "livree": "À définir (série ajoutée depuis MyTCM)."
   },
   "bw03": {
    "nom": "DB BR 442.3 (BW)",
    "engin_te": "DB BR 442.3",
-   "id_te": null,
+   "id_te": 1829,
    "vmax": 160,
    "places": {
     "premiere": null,
@@ -408,7 +408,7 @@
     "express",
     "regio"
    ],
-   "image": null,
+   "image": "img/arverne/livrees/bw442.png",
    "livree": "À définir (série ajoutée depuis MyTCM)."
   },
   "cfl01": {
@@ -462,7 +462,7 @@
   "etr01": {
    "nom": "ETR 610",
    "engin_te": "Cisalpino ETR 610",
-   "id_te": null,
+   "id_te": 3358,
    "vmax": 250,
    "places": {
     "premiere": null,
@@ -472,7 +472,7 @@
     "express",
     "regio"
    ],
-   "image": null,
+   "image": "img/arverne/livrees/etr610cisalpino.png",
    "livree": "À définir (série ajoutée depuis MyTCM)."
   },
   "noel01": {
@@ -492,9 +492,9 @@
    "livree": "À définir (série ajoutée depuis MyTCM)."
   },
   "transalpine": {
-   "nom": "Transalpine",
-   "engin_te": "(engin à compléter : Transalpine)",
-   "id_te": null,
+   "nom": "Transalpine (TEE)",
+   "engin_te": "DB BR 601 VT 11.5 TEE",
+   "id_te": 416,
    "vmax": 160,
    "places": {
     "premiere": null,
@@ -504,13 +504,13 @@
     "express",
     "regio"
    ],
-   "image": null,
-   "livree": "À définir (série ajoutée depuis MyTCM)."
+   "image": "img/arverne/livrees/transalpine.png",
+   "livree": "Crème et bandeau basalte, Puys lave aux extrémités, Alpes enneigées au centre, filet lave."
   },
   "corse": {
    "nom": "Corse (CFC AMG 800)",
    "engin_te": "CFC AMG 800",
-   "id_te": null,
+   "id_te": 3031,
    "vmax": 100,
    "places": {
     "premiere": null,
@@ -519,13 +519,13 @@
    "gammes": [
     "regio"
    ],
-   "image": null,
+   "image": "img/arverne/livrees/cor.png",
    "livree": "À définir (série ajoutée depuis MyTCM)."
   },
   "etr610fs": {
    "nom": "ETR 610 Frecciargento",
    "engin_te": "FS ETR 610 Frecciargento",
-   "id_te": null,
+   "id_te": 3333,
    "vmax": 250,
    "places": {
     "premiere": null,
@@ -534,8 +534,158 @@
    "gammes": [
     "express"
    ],
-   "image": null,
+   "image": "img/arverne/livrees/etr610frecciargento.png",
    "livree": "À définir (série ajoutée depuis MyTCM)."
+  },
+  "agl": {
+   "nom": "AGL aubergine alpine",
+   "engin_te": "SNCF AGL",
+   "id_te": 961,
+   "vmax": 160,
+   "places": {
+    "premiere": null,
+    "seconde": null
+   },
+   "gammes": [
+    "navette"
+   ],
+   "image": "img/arverne/livrees/agl.png",
+   "livree": "Aubergine alpine (AGL) : portes vert pomme, crêtes vertes et neige, comme le B 81500."
+  },
+  "z9800": {
+   "nom": "Z 9800 RER",
+   "engin_te": "SNCF Z 9800",
+   "id_te": 3533,
+   "vmax": 140,
+   "places": {
+    "premiere": null,
+    "seconde": null
+   },
+   "gammes": [
+    "regio"
+   ],
+   "image": "img/arverne/livrees/z9800.png",
+   "livree": "Crème et basalte : bandeau basalte, portes orange, chaîne des Puys ton sur ton."
+  },
+  "mi2n": {
+   "nom": "MI 2N",
+   "engin_te": "SNCF Z 22500 MI 2N",
+   "id_te": 196,
+   "vmax": 140,
+   "places": {
+    "premiere": null,
+    "seconde": null
+   },
+   "gammes": [
+    "regio"
+   ],
+   "image": "img/arverne/livrees/mi2n.png",
+   "livree": "Crème et basalte : bandeau basalte, portes orange, frise de volcans."
+  },
+  "mi79": {
+   "nom": "MI 79",
+   "engin_te": "SNCF Z 8100 MI 79",
+   "id_te": 189,
+   "vmax": 140,
+   "places": {
+    "premiere": null,
+    "seconde": null
+   },
+   "gammes": [
+    "regio"
+   ],
+   "image": "img/arverne/livrees/mi79.png",
+   "livree": "Crème et basalte : bandeau basalte, portes orange, frise de volcans."
+  },
+  "etr470frecciabianca": {
+   "nom": "ETR 470 Frecciabianca",
+   "engin_te": "FS ETR 470 Frecciabianca",
+   "id_te": 3626,
+   "vmax": 250,
+   "places": {
+    "premiere": null,
+    "seconde": null
+   },
+   "gammes": [
+    "express"
+   ],
+   "image": "img/arverne/livrees/etr470frecciabianca.png",
+   "livree": "Frecciargento Etna tricolore : volcans, liseré vert-blanc-rouge."
+  },
+  "etr470origine": {
+   "nom": "ETR 470 Origine",
+   "engin_te": "Cisalpino ETR 470 Origine",
+   "id_te": 3642,
+   "vmax": 250,
+   "places": {
+    "premiere": null,
+    "seconde": null
+   },
+   "gammes": [
+    "express"
+   ],
+   "image": "img/arverne/livrees/etr470origine.png",
+   "livree": "Frecciargento Etna tricolore : volcans, liseré vert-blanc-rouge."
+  },
+  "vtvigirail": {
+   "nom": "VT Vigirail (Forge)",
+   "engin_te": "SNCF VT Vigirail",
+   "id_te": 2624,
+   "vmax": 100,
+   "places": {
+    "premiere": null,
+    "seconde": null
+   },
+   "gammes": [
+    "travaux"
+   ],
+   "image": "img/arverne/livrees/vtvigirail.png",
+   "livree": "Forge : acier basalte, langues de feu et braises en bas de caisse, étincelles, enclume."
+  },
+  "x72500": {
+   "nom": "X 72500 ETCS (Forge)",
+   "engin_te": "SNCF X 72500 ETCS",
+   "id_te": null,
+   "vmax": 100,
+   "places": {
+    "premiere": null,
+    "seconde": null
+   },
+   "gammes": [
+    "travaux"
+   ],
+   "image": "img/arverne/livrees/x72500.png",
+   "livree": "Forge : acier basalte, langues de feu et braises en bas de caisse, étincelles, enclume."
+  },
+  "tgvvigirail": {
+   "nom": "TGV Vigirail Iris 320 (Forge)",
+   "engin_te": "SNCF Vigirail Iris320",
+   "id_te": 368,
+   "vmax": 320,
+   "places": {
+    "premiere": null,
+    "seconde": null
+   },
+   "gammes": [
+    "travaux"
+   ],
+   "image": "img/arverne/livrees/tgvvigirail.png",
+   "livree": "Forge : acier basalte, langues de feu et braises en bas de caisse, étincelles, enclume."
+  },
+  "vigi2n": {
+   "nom": "VIGI 2N (Forge)",
+   "engin_te": "SNCF Regio 2N infra",
+   "id_te": null,
+   "vmax": 100,
+   "places": {
+    "premiere": null,
+    "seconde": null
+   },
+   "gammes": [
+    "travaux"
+   ],
+   "image": "img/arverne/livrees/vigi2n.png",
+   "livree": "Forge : acier basalte, langues de feu et braises en bas de caisse, étincelles, enclume."
   }
  },
  "rames": {
@@ -583,7 +733,7 @@
   "Z 55500 Régio 2N": "regiolis",
   "X 73500": "x73500",
   "TGV 01": "euroduplex",
-  "Transalpine": "regiolis",
+  "Transalpine": "transalpine",
   "Ma première rame": "regiolis",
   "INFRA 01": "infra",
   "RGL 14": "regiolis",
@@ -712,6 +862,8 @@
   "BW 02": "bw02",
   "BW 03": "bw03",
   "ETR 02": "etr610fs",
-  "ETR 03": "etr610fs"
+  "ETR 03": "etr610fs",
+  "BGC 16": "agl",
+  "BGC 17": "agl"
  }
 }

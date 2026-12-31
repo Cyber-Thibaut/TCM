@@ -22,4 +22,5 @@ module.exports = [
   require("./hubs"),
   require("./frequence"),
   require("./prochains-departs"),
+  require("./repartition"),
 ];

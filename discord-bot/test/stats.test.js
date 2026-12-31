@@ -95,3 +95,26 @@ test("trous : une journée de service complète, indépendante de l'heure de la 
   /* après 23 h : la journée de demain (les trains de demain n'existent pas dans ce jeu d'essai, donc plus aucun passage) */
   assert.strictEqual(s.trous(dd, H(23, 30), { mini: 180 })[0].ws, 1440 + 360);
 });
+
+test("repartition : relations distinctes par compagnie (deux sens = une relation), trains comptés une fois", () => {
+  const dedans = (cle) => ["clermont", "riom", "gannat"].includes(cle);
+  const dd = {
+    circulations: [
+      train("a", "1", [["Clermont", null, H(8)], ["Gannat", H(9), null]]),
+      train("a", "2", [["Gannat", null, H(10)], ["Clermont", H(11), null]]),
+      { ...train("a", "2", [["Gannat", null, H(10)], ["Clermont", H(11), null]]), jour: 1 },
+      train("a", "3", [["Clermont", null, H(12)], ["Riom", H(12, 20), null]]),
+      train("b", "9", [["Riom", null, H(8)], ["Lyon", H(11), null]]),
+      train("b", "10", [["Lille", null, H(8)], ["Paris", H(11), null]]),
+    ],
+    compagnies: [co("a"), co("b")],
+  };
+  const r = s.repartition(dd, dedans);
+  const a = r.find((x) => x.id === "a"), b = r.find((x) => x.id === "b");
+  assert.strictEqual(a.relations, 2);
+  assert.strictEqual(a.trains, 3);
+  assert.strictEqual(a.internes, 2);
+  assert.strictEqual(b.relations, 1);
+  assert.strictEqual(b.traversent, 1);
+  assert.strictEqual(r.length, 2);
+});

@@ -590,7 +590,7 @@
             ${v.rangs
               .map(
                 (rang, r) =>
-                  `${v.niveaux && v.niveaux.some((n) => n.debut === r) ? `<p class="bil-niveau">${esc(v.niveaux.find((n) => n.debut === r).nom)}</p>` : ""}<div class="bil-rang"><span class="bil-rang-n">${r + 1}</span>${rang
+                  `${v.niveaux && v.niveaux.some((n) => n.debut === r) ? `<p class="bil-niveau">${esc(v.niveaux.find((n) => n.debut === r).nom)}</p>` : ""}${v.plateformes && r === Math.floor(v.rangs.length / 2) ? '<p class="bil-plateforme">Plateforme d\'accès · sans sièges</p>' : ""}<div class="bil-rang${v.carres && r % 2 === 1 ? " bil-carre-fin" : ""}${v.carres && r % 2 === 0 ? " bil-carre-deb" : ""}"><span class="bil-rang-n">${r + 1}</span>${rang
                     .map((p) => (p ? `<button type="button" class="bil-place" data-place="${p.place}" data-voiture="${v.voiture}" ${p.occupe ? "disabled" : ""} aria-pressed="${sel.has(v.voiture + "-" + p.place)}" aria-label="Place ${p.place}, ${p.pos === "fenetre" ? "fenêtre" : "couloir"}${p.occupe ? ", occupée" : ""}">${p.place}</button>` : '<span class="bil-allee"></span>'))
                     .join("")}</div>`
               )

@@ -48,3 +48,6 @@
 }
 
 .bil-niveau { margin: .5rem 0 .25rem; font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--doux, #666); }
+.bil-plateforme { margin: .4rem 0; padding: .3rem .5rem; font-size: .65rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-align: center; color: var(--doux); border: 1px dashed var(--trait); border-radius: .25rem; }
+.bil-carre-deb { margin-top: .5rem; }
+.bil-carre-deb .bil-place, .bil-carre-fin .bil-place { }

@@ -143,7 +143,12 @@
    "livree": "AGC bimode 4 caisses. Caisse calcaire, bandeau lave, bas de caisse pierre.",
    "cabine": {
     "caisses": 4,
-    "source": "fr.wikipedia.org/wiki/B_81500 et B_82500 : sièges face à face, 1re classe sans détail de position. Répartition et sièges de front estimés."
+    "source": "Indiqué par l'utilisateur (31/12/2026) : 1re 2+1 (sièges plus larges, accoudoirs), 2de 2+2 en carrés de 4 avec tablettes et rangées en file. Position de la 1re estimée.",
+    "carres": true,
+    "disposition": {
+     "premiere": "2+1",
+     "seconde": "2+2"
+    }
    }
   },
   "x73500": {
@@ -162,7 +167,9 @@
    "livree": "Aubergine alpine : même famille que le BGC, portes vertes.",
    "cabine": {
     "caisses": 1,
-    "source": "fr.wikipedia.org/wiki/X_73500 : 1 caisse, 61 places assises + 17 strapontins ; pas de 1re classe au réel (le jeu en compte 16). Sièges de front estimés."
+    "source": "Indiqué par l'utilisateur (31/12/2026) : 2+2 en carrés de 4 et quelques places en file, strapontins aux plateformes centrales. 1re : places du jeu conservées.",
+    "carres": true,
+    "plateformes": 1
    }
   },
   "euroduplex": {
@@ -285,7 +292,7 @@
    "livree": "Coradia Liner basalte.",
    "cabine": {
     "caisses": 6,
-    "source": "fr.wikipedia.org/wiki/Coradia_Liner : 6 caisses, 269 places dont 35 en 1re au réel (le jeu : 360 dont 90) ; position de la 1re et sièges de front non trouvés, estimés."
+    "source": "Indiqué par l'utilisateur (31/12/2026) : 1re 2+1, 2de 2+2. Position de la 1re dans la rame estimée ; places du jeu (360 dont 90), le réel étant 269 dont 35."
    }
   },
   "bw1440": {
@@ -304,7 +311,9 @@
    "livree": "Basalte et Alpes, d'après la BR 1440.1 bwegt.",
    "cabine": {
     "caisses": 4,
-    "source": "de.wikipedia.org/wiki/Alstom_Coradia_Continental : 4 caisses (249 places en Breisgau-S-Bahn) ; position de la 1re et sièges de front non trouvés, estimés."
+    "source": "Indiqué par l'utilisateur (31/12/2026) : 2+2 en carrés de 4 et rangées en file, grands espaces multifonctions près des portes. Position de la 1re estimée.",
+    "carres": true,
+    "plateformes": 1
    }
   },
   "bw442": {
@@ -463,7 +472,9 @@
    "livree": "Aubergine alpine : crêtes et neige, filet vert, portes vertes (Mont-Blanc Express, Chamonix).",
    "cabine": {
     "caisses": 3,
-    "source": "fr.wikipedia.org/wiki/Z_850 et train-mont-blanc.fr/materiel/z850/ : 3 caisses, 94 places assises + 9 strapontins ; 1re non décrite, sièges de front estimés (voie métrique)."
+    "source": "Indiqué par l'utilisateur (31/12/2026) : 2+2 en carrés de 4 face à face (voiture centrale panoramique), strapontins aux zones vélos/skis. Voie métrique, largeur non vérifiée.",
+    "carres": true,
+    "plateformes": 1
    }
   },
   "bgc81500": {
@@ -482,7 +493,12 @@
    "livree": "Aubergine alpine (B 81500) : crêtes enneigées, filet vert, portes vertes, jupe grise.",
    "cabine": {
     "caisses": 3,
-    "source": "fr.wikipedia.org/wiki/B_81500 et B_82500 : sièges face à face, 1re classe sans détail de position. Répartition et sièges de front estimés."
+    "source": "Indiqué par l'utilisateur (31/12/2026) : 1re 2+1 (sièges plus larges, accoudoirs), 2de 2+2 en carrés de 4 avec tablettes et rangées en file. Position de la 1re estimée.",
+    "carres": true,
+    "disposition": {
+     "premiere": "2+1",
+     "seconde": "2+2"
+    }
    }
   },
   "cor": {
@@ -564,7 +580,9 @@
    "livree": "À définir (série ajoutée depuis MyTCM).",
    "cabine": {
     "caisses": 4,
-    "source": "de.wikipedia.org/wiki/Alstom_Coradia_Continental : 4 caisses (249 places en Breisgau-S-Bahn) ; position de la 1re et sièges de front non trouvés, estimés."
+    "source": "Indiqué par l'utilisateur (31/12/2026) : 2+2 en carrés de 4 et rangées en file, grands espaces multifonctions près des portes. Position de la 1re estimée.",
+    "carres": true,
+    "plateformes": 1
    }
   },
   "bw02": {
@@ -892,7 +910,9 @@
    "livree": "Crème et basalte : bandeau basalte, portes orange, frise de volcans.",
    "cabine": {
     "caisses": 4,
-    "source": "Aucune source trouvée : disposition et répartition estimées."
+    "source": "Indiqué par l'utilisateur (31/12/2026) : 2+2 presque exclusivement en carrés de 4 le long des fenêtres, plateformes d'accès sans sièges.",
+    "carres": true,
+    "plateformes": 1
    }
   },
   "etr470frecciabianca": {

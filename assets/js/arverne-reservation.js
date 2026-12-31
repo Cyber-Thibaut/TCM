@@ -348,7 +348,7 @@
       for (const classe of ["premiere", "seconde"]) {
         if (!c[classe]) continue;
         const { cases, largeur } = schemaDispo(dispo(classe));
-        out.push({ voiture: c.num, classe, sieges: c[classe], largeur, cases, rangs: Math.ceil(c[classe] / largeur), niveaux: cab.niveaux === 2 });
+        out.push({ voiture: c.num, classe, sieges: c[classe], largeur, cases, rangs: Math.ceil(c[classe] / largeur), niveaux: cab.niveaux === 2, carres: classe === "seconde" && !!cab.carres, plateformes: cab.plateformes || 0 });
       }
     return out;
   };
@@ -396,7 +396,7 @@
         );
       /* rame à deux niveaux : salle basse (un peu plus courte, entre les bogies) puis salle haute */
       const niveaux = bloc.niveaux && rangs.length > 3 ? [{ nom: "Salle basse", debut: 0 }, { nom: "Salle haute", debut: Math.floor(rangs.length * 0.45) }] : null;
-      out.push({ voiture: num, classe, rangs, niveaux });
+      out.push({ voiture: num, classe, rangs, niveaux, carres: !!bloc.carres, plateformes: bloc.plateformes || 0 });
     }
     return out;
   };

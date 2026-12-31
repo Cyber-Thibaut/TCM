@@ -12,16 +12,18 @@
   const SITE = IMPRESSION ? "https://tcm-mobilite.vercel.app" : location.origin;
   if (IMPRESSION) document.documentElement.classList.add("fa-impr");
 
-  const [G, , , index] = await Promise.all([
+  const [G, , , , index] = await Promise.all([
     fetch("/data/arverne/grille.json", { cache: "no-cache" }).then((r) => r.json()),
     ARV.chargerGares(),
     ARV.chargerMateriel(),
+    ARV.chargerAxes(),
     fetch("/data/fiches_pdf.json", { cache: "no-cache" })
       .then((r) => (r.ok ? r.json() : {}))
       .catch(() => ({})),
   ]);
   const circ = G.circulations.filter((c) => (c.jour || 0) === 0 && c.axe != null);
   const axes = [...new Set(circ.map((c) => c.axe))].sort((a, b) => a - b);
+  ARV.nommerAxes(circ);
   let axe = +P.param("axe");
   if (!axes.includes(axe)) axe = axes[0];
   const edition = /^\d{4}-\d{2}-\d{2}$/.test(P.param("edition") || "") ? P.param("edition") : new Date().toISOString().slice(0, 10);

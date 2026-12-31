@@ -973,7 +973,9 @@
   "Z56 08": "z9800",
   "Z56 10": "mi2n",
   "Z56 12": "mi79",
-  "ETR 04": "etr470frecciabianca"
+  "ETR 04": "etr470frecciabianca",
+  "Z56 05": "z9800",
+  "Z56 11": "z9800"
  },
  "um2": []
 }

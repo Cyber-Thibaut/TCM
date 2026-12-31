@@ -76,6 +76,13 @@ Les trains Arverne viennent du jeu Train Empire. Tout est décrit dans `docs/arv
 - **Gares** : `data/arverne/gares.json` (nom, voies, arrêt TCM de correspondance). Vérifier les noms exacts avec `/api/arverne?gares=1` une fois la clé en place.
 - **Matériel et livrées** : `data/arverne/materiel.json` (nom de rame → série), images dans `img/arverne/livrees/`.
 
+## La Cour des Miracles (espace de l'alliance)
+
+`/cour-des-miracles/` : espace autonome (ni menu ni style du site TCM, non indexé) avec recherche de trajets entre compagnies,
+gares, trains en direct et membres. Données : `api/cour.js`, qui réutilise le moteur du bot Discord (`discord-bot/src/cour.js`).
+Compagnies : variables Vercel `COMPANY_n_NAME` / `COMPANY_n_KEY` / `COMPANY_n_COLOR`, comme pour `reseau-direct.html`.
+Tests : `cd discord-bot && npm test`.
+
 ## Fiches horaires PDF (TCM et Arverne)
 
 Les fiches sont de vrais PDF A4 vectoriels (texte, filets, QR codes, polices embarquées), générés par `outils/fiches_pdf.js` : il ouvre les pages du site en mode `?impression=1` dans Chromium, sans serveur ni réseau, et enregistre le PDF. Les PDF ne dépendent donc que des fichiers du dépôt.

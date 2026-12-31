@@ -10,6 +10,7 @@ const MAX_CORRESP = 4;
 /* opts: { correspondanceMin(cle) → min, aPied: [[cleA, cleB, min]] } */
 function creerPlanificateur(circulations, opts = {}) {
   const corr = opts.correspondanceMin || (() => 6);
+  const maxCorresp = opts.maxCorresp ?? MAX_CORRESP; /* 0 = trains directs seulement */
   const pieds = new Map();
   for (const [a, b, m] of opts.aPied || []) {
     const A = cleGare(a), B = cleGare(b);
@@ -66,7 +67,7 @@ function creerPlanificateur(circulations, opts = {}) {
     };
     let marques = new Set([de]);
     etendrePieds(rondes[0], marques);
-    for (let k = 1; k <= MAX_CORRESP + 1 && marques.size; k++) {
+    for (let k = 1; k <= maxCorresp + 1 && marques.size; k++) {
       const prev = rondes[k - 1];
       const cur = new Map();
       const nouveaux = new Set();

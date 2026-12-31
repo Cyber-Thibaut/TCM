@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>La Cour des Miracles</title>
+    <meta name="description" content="L'alliance La Cour des Miracles : recherche de trajets, gares et trains de toutes ses compagnies." />
+    <meta name="theme-color" content="#15121c" />
+    <link rel="icon" href="/cour-des-miracles/blason.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Source+Sans+3:wght@400;600;700;800&display=swap" />
+    <link rel="stylesheet" href="/cour-des-miracles/cour.css" />
+    <script src="/cour-des-miracles/cour.js" defer></script>
+  </head>
+  <body>
+    <header class="tete">
+      <a class="marque" href="#trajets"><img src="/cour-des-miracles/blason.svg" alt="" width="40" height="40" /><span>La Cour des Miracles<small>Alliance ferroviaire</small></span></a>
+      <nav aria-label="Rubriques">
+        <a href="#trajets">Trajets</a>
+        <a href="#gares">Gares</a>
+        <a href="#direct">En direct</a>
+        <a href="#compagnies">L'alliance</a>
+      </nav>
+    </header>
+
+    <main>
+      <p id="alerte" class="alerte" role="alert" hidden></p>
+
+      <section id="v-trajets" data-vue="trajets">
+        <h1>Où va-t-on ?</h1>
+        <p class="intro">Un seul moteur pour tous les trains de l'alliance, avec les correspondances d'une compagnie à l'autre.</p>
+        <form id="recherche" class="carte" autocomplete="off">
+          <div class="od">
+            <label>Départ<input name="de" list="liste-gares" required placeholder="Gare de départ" /></label>
+            <button type="button" id="inverser" title="Inverser départ et arrivée" aria-label="Inverser départ et arrivée">⇄</button>
+            <label>Arrivée<input name="vers" list="liste-gares" required placeholder="Gare d'arrivée" /></label>
+          </div>
+          <div class="quand">
+            <label>Jour<select name="jour"><option value="0">Aujourd'hui</option><option value="1">Demain</option></select></label>
+            <label>Sens<select name="sens"><option value="depart">Partir à partir de</option><option value="arrivee">Arriver avant</option></select></label>
+            <label>Heure<input name="heure" type="time" /></label>
+            <button type="submit" class="principal">Chercher</button>
+          </div>
+          <details>
+            <summary>Plus de réglages</summary>
+            <div class="reglages">
+              <label>Passer par<input name="via" list="liste-gares" placeholder="Facultatif" /></label>
+              <label>Correspondances<select name="corr"><option value="4">Peu importe</option><option value="0">Directs seulement</option><option value="1">1 au maximum</option><option value="2">2 au maximum</option></select></label>
+              <label>Marge en plus<select name="marge"><option value="0">Aucune</option><option value="5">+ 5 min</option><option value="10">+ 10 min</option><option value="20">+ 20 min</option></select></label>
+            </div>
+            <fieldset id="choix-cies"><legend>Compagnies</legend></fieldset>
+          </details>
+        </form>
+        <div id="habitudes" class="habitudes"></div>
+        <div class="barre-resultats" id="barre" hidden>
+          <span id="compte" aria-live="polite"></span>
+          <label>Classer par <select id="tri"><option value="depart">heure de départ</option><option value="duree">durée</option><option value="prix">prix</option><option value="correspondances">correspondances</option></select></label>
+        </div>
+        <div id="resultats" aria-live="polite"></div>
+        <datalist id="liste-gares"></datalist>
+      </section>
+
+      <section id="v-gares" data-vue="gares" hidden>
+        <h1>Gares</h1>
+        <form id="form-gare" class="carte ligne-gare" autocomplete="off">
+          <label>Gare<input name="gare" list="liste-gares" required placeholder="Nom de la gare" /></label>
+          <button type="submit" class="principal">Afficher</button>
+        </form>
+        <div id="gare"></div>
+      </section>
+
+      <section id="v-direct" data-vue="direct" hidden>
+        <h1>En direct</h1>
+        <p class="intro">Les trains de l'alliance qui roulent en ce moment, d'après les horaires et les retards.</p>
+        <input id="filtre-direct" type="search" placeholder="Filtrer : gare, numéro, compagnie, matériel" aria-label="Filtrer les trains" />
+        <div id="direct"></div>
+      </section>
+
+      <section id="v-compagnies" data-vue="compagnies" hidden>
+        <h1>L'alliance</h1>
+        <div id="chiffres" class="chiffres"></div>
+        <div id="compagnies" class="grille"></div>
+        <h2>Les gares de rencontre</h2>
+        <p class="intro">Desservies par plusieurs compagnies : c'est là que l'on change.</p>
+        <div id="poles" class="grille"></div>
+      </section>
+    </main>
+
+    <footer>La Cour des Miracles · horaires des jeux Train Empire des compagnies membres, rafraîchis automatiquement.</footer>
+    <noscript><p class="alerte">Cet espace a besoin de JavaScript.</p></noscript>
+  </body>
+</html>

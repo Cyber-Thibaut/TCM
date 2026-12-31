@@ -6,6 +6,10 @@
     "api/reseau.js": {
       "maxDuration": 60,
       "includeFiles": "{discord-bot/src/**,discord-bot/data/**,data/arverne/gares.json}"
+    },
+    "api/cour.js": {
+      "maxDuration": 60,
+      "includeFiles": "{discord-bot/src/**,discord-bot/data/**,data/arverne/gares.json}"
     }
   },
   "redirects": [

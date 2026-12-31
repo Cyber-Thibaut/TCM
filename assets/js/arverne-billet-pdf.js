@@ -253,8 +253,31 @@
     t("depuis « Mes billets » sur le site Arverne.", 190, y + 28, { align: "right" });
   }
 
+  /* répartition des trains d'un trajet sur les pages du billet : [[0,1,2],[3]] ; une carte n'est jamais coupée */
+  function groupesLegs(tr) {
+    const cout = (l, k) => {
+      const r = ramesPrets[l.image];
+      return (k > 0 ? 8 : 0) + 30 + (r ? (Math.min(112, (12 * r.w) / r.h) * r.h) / r.w + 7 : 0) + 3;
+    };
+    const groupes = [];
+    let cur = [],
+      y = 142;
+    tr.legs.forEach((l, k) => {
+      const c = cout(l, k);
+      if (cur.length && y + c > 276) groupes.push(cur), (cur = []), (y = 72);
+      cur.push(k);
+      y += c;
+    });
+    groupes.push(cur);
+    /* la dernière page porte aussi le prix et les conditions : il faut y laisser la place */
+    const d = groupes.length - 1;
+    const fin = groupes[d].reduce((a, k) => a + cout(tr.legs[k], k), d === 0 ? 142 : 72);
+    if (groupes[d].length > 1 && fin > 258) groupes.push([groupes[d].pop()]);
+    return groupes;
+  }
+
   /* ---------- page billet (un voyageur, un sens) ---------- */
-  function billet(doc, O, cmd, iv, sens, ip, img, qrs) {
+  function billet(doc, O, cmd, iv, sens, ip, img, qrs, partie = 0) {
     const { fill, draw, color, font, t, sur } = O;
     const v = cmd.voyages[iv];
     const s = v[sens];
@@ -262,7 +285,7 @@
     const p = v.voyageurs[ip];
     const T = R().TYPES[p.type] || R().TYPES.adulte;
     const num = R().numeroBillet(cmd.reference, iv, sens, ip);
-    bandeau(doc, O, img, "E-billet · " + R().CLASSES[s.classe].nom, ["Référence dossier", cmd.reference, (sens === "aller" ? "Aller" : "Retour") + " · billet " + num]);
+    bandeau(doc, O, img, (partie ? "E-billet · suite · " : "E-billet · ") + R().CLASSES[s.classe].nom, ["Référence dossier", cmd.reference, (sens === "aller" ? "Aller" : "Retour") + " · billet " + num]);
     if (cmd.etat === "annulee") {
       doc.saveGraphicsState && doc.saveGraphicsState();
       font(60, true);
@@ -270,8 +293,20 @@
       t("ANNULÉ", 105, 170, { align: "center", angle: 28 });
       doc.restoreGraphicsState && doc.restoreGraphicsState();
     }
-    /* voyageur */
     let y = 58;
+    if (partie > 0) {
+      /* page de suite : rappel du billet, puis les trains restants */
+      sur("Voyageur", 14, y);
+      font(11, true);
+      color(C.basalte);
+      t(((p.prenom || "") + " " + (p.nom || "").toUpperCase()).trim() || "Voyageur " + (ip + 1), 40, y);
+      font(9);
+      color(C.doux);
+      t((sens === "aller" ? "Aller" : "Retour") + " · " + jourLong(tr.depart) + "  ·  " + tr.de + " > " + tr.a + "  ·  " + hm(tr.depart) + " - " + hm(tr.arrivee), 14, y + 7);
+      t("Suite de votre trajet", 14, y + 13);
+    }
+    if (partie === 0) {
+    /* voyageur */
     sur("Voyageur", 14, y);
     font(17, true);
     color(C.basalte);
@@ -327,38 +362,36 @@
     color(C.basalte);
     t(num, x0 + taille / 2, y0 + taille + 11.5, { align: "center", charSpace: 0.3 });
 
-    /* détail des trains */
-    y = 132;
-    draw(C.calcaire2);
-    doc.setLineWidth(0.3);
-    doc.setLineDashPattern([1.2, 1.2], 0);
-    doc.line(14, y - 6, 196, y - 6);
-    doc.setLineDashPattern([], 0);
-    sur("Votre trajet", 14, y);
-    y += 5;
-    /* mise en page adaptée au nombre de trains : plein (avec rames), puis sans rames, puis serré.
-       Les trajets avec 3 correspondances ou plus débordaient sous le pied de page. */
-    const NB = tr.legs.length;
-    const rimg = (l) => {
-      const ri = ramesPrets[l.image] || null;
-      const rw = ri ? Math.min(112, (12 * ri.w) / ri.h) : 0;
-      return { ri, rw, rh: ri ? (rw * ri.h) / ri.w : 0 };
-    };
-    const haut = (mode) => tr.legs.reduce((a, l) => a + (mode === 0 ? 30 + (rimg(l).ri ? rimg(l).rh + 7 : 0) + 3 : mode === 1 ? 33 : 24), 0) + (NB - 1) * (mode === 2 ? 6 : 8);
-    const LIM = 258 - y;
-    const mode = haut(0) <= LIM ? 0 : haut(1) <= LIM ? 1 : 2;
-    const serre = mode === 2;
-    tr.legs.forEach((l, k) => {
+    }
+    /* détail des trains : sur plusieurs pages si besoin, une carte n'est jamais coupée */
+    const GR = groupesLegs(tr);
+    const idx = GR[partie];
+    const derniere = partie === GR.length - 1;
+    if (partie === 0) {
+      y = 132;
+      draw(C.calcaire2);
+      doc.setLineWidth(0.3);
+      doc.setLineDashPattern([1.2, 1.2], 0);
+      doc.line(14, y - 6, 196, y - 6);
+      doc.setLineDashPattern([], 0);
+      sur("Votre trajet", 14, y);
+      y += 5;
+    } else {
+      y = 72;
+    }
+    idx.forEach((k) => {
+      const l = tr.legs[k];
       if (k > 0) {
         const attente = Math.round((new Date(l.depart) - new Date(tr.legs[k - 1].arrivee)) / 60000);
         font(8, true);
         color(C.lave);
-        t("Correspondance à " + l.de + " · " + duree(attente), 22, y + (serre ? 3.5 : 4.5));
-        y += serre ? 6 : 8;
+        t("Correspondance à " + l.de + " · " + duree(attente), 22, y + 4.5);
+        y += 8;
       }
-      const { ri: ri0, rw, rh } = rimg(l);
-      const ri = mode === 0 ? ri0 : null;
-      const h = serre ? 22 : 30 + (ri ? rh + 7 : 0);
+      const ri = ramesPrets[l.image] || null;
+      const rw = ri ? Math.min(112, (12 * ri.w) / ri.h) : 0;
+      const rh = ri ? (rw * ri.h) / ri.w : 0;
+      const h = 30 + (ri ? rh + 7 : 0);
       fill(C.calcaire);
       O.tuile(14, y, 182, h, 4, "F");
       const g = GAMME[l.gamme] || GAMME.autre;
@@ -378,18 +411,15 @@
       /* horaires */
       font(13, true);
       color(C.basalte);
-      const y1 = serre ? 15.5 : 19,
-        y2 = serre ? 20 : 26;
-      if (serre) font(11, true);
-      t(hm(l.depart), 21, y + y1);
-      t(hm(l.arrivee), 21, y + y2);
-      font(serre ? 9 : 9.5, true);
-      t(doc.splitTextToSize(l.de, 70)[0], 37, y + y1);
-      t(doc.splitTextToSize(l.a, 70)[0], 37, y + y2);
+      t(hm(l.depart), 21, y + 19);
+      t(hm(l.arrivee), 21, y + 26);
+      font(9.5, true);
+      t(doc.splitTextToSize(l.de, 70)[0], 37, y + 19);
+      t(doc.splitTextToSize(l.a, 70)[0], 37, y + 26);
       font(8);
       color(C.doux);
-      t(l.voieDe ? "voie " + l.voieDe : "", 108, y + y1);
-      t(l.voieA ? "voie " + l.voieA : "", 108, y + y2);
+      t(l.voieDe ? "voie " + l.voieDe : "", 108, y + 19);
+      t(l.voieA ? "voie " + l.voieA : "", 108, y + 26);
       if (ri) {
         doc.addImage(ri.data, "PNG", 21, y + 29.5, rw, rh);
         font(6.5);
@@ -399,17 +429,17 @@
       /* place */
       const pl = ((s.places || [])[k] || [])[ip];
       draw(C.calcaire2);
-      doc.line(128, y + 4, 128, y + (serre ? 18 : 26));
+      doc.line(128, y + 5, 128, y + 26);
       if (pl) {
-        sur("Voiture", 134, y + (serre ? 7.5 : 10), C.doux);
-        sur("Place", 156, y + (serre ? 7.5 : 10), C.doux);
-        font(serre ? 14 : 17, true);
+        sur("Voiture", 134, y + 10, C.doux);
+        sur("Place", 156, y + 10, C.doux);
+        font(17, true);
         color(C.basalte);
-        t(String(pl.voiture), 134, y + (serre ? 14.5 : 19));
-        t(String(pl.place), 156, y + (serre ? 14.5 : 19));
+        t(String(pl.voiture), 134, y + 19);
+        t(String(pl.place), 156, y + 19);
         font(8);
         color(C.doux);
-        t((POS[pl.pos] || "") + " · " + R().CLASSES[s.classe].court + " classe", 134, y + (serre ? 19.5 : 25.5));
+        t((POS[pl.pos] || "") + " · " + R().CLASSES[s.classe].court + " classe", 134, y + 25.5);
       } else {
         font(9, true);
         color(C.basalte);
@@ -418,10 +448,11 @@
         color(C.doux);
         t(T.place ? "en " + R().CLASSES[s.classe].nom : "sur les genoux d'un adulte", 134, y + 23);
       }
-      y += h + (serre ? 2 : 3);
+      y += h + 3;
     });
 
-    /* prix et conditions */
+    /* prix et conditions : sur la dernière page du billet */
+    if (!derniere) return;
     const ligne = R()
       .detailPrix(v)
       .lignes.find((x) => x.sens === sens && x.voyageur === ip);
@@ -460,7 +491,7 @@
         if (!v[sens]) return;
         v.voyageurs.forEach((_, ip) => {
           const q = matrice(R().contenuQR(cmd, iv, sens, ip));
-          pages.push(() => billet(doc, O, cmd, iv, sens, ip, img, q));
+          groupesLegs(v[sens].trajet).forEach((_, partie) => pages.push(() => billet(doc, O, cmd, iv, sens, ip, img, q, partie)));
         });
       })
     );

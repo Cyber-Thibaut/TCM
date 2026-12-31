@@ -357,7 +357,7 @@
     const n = nomRame(nom).toLowerCase();
     const trouve = (o) => Object.keys(o || {}).find((k) => k === nom || k.toLowerCase() === n);
     const cle = (M.rames || {})[trouve(M.rames)] || (trouve(M.series) ? trouve(M.series) : null);
-    return cle ? Object.assign({ cle }, M.series[cle]) : { cle: null, nom: nom || "Matériel non communiqué", image: null };
+    return cle ? Object.assign({ cle, um: (M.um2 || []).some((x) => String(x).toLowerCase() === n) ? 2 : 1 }, M.series[cle]) : { cle: null, nom: nom || "Matériel non communiqué", image: null };
   };
   ARV.incidentsBruts = () => (cache.inc = cache.inc || json("/data/arverne/incidents.json").catch(() => ({ incidents: [] })));
 

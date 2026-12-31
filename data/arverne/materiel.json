@@ -1,5 +1,5 @@
 {
- "_doc": "Matériel Arverne. series = une série de matériel (engin Train Empire, livrée Arverne). rames = nom de rame saisi dans Train Empire (champ trainset de l'API) → clé de série. Images : img/arverne/livrees/<cle>.png, peintes sur les gabarits Citadis (outils/livrees_arverne.py). Places : à relever dans le jeu. Rames de réserve : la dernière de chaque série (hors roulement).",
+ "_doc": "Matériel Arverne. series = une série de matériel (engin Train Empire, livrée Arverne). rames = nom de rame saisi dans Train Empire (champ trainset de l'API) → clé de série. Images : img/arverne/livrees/<cle>.png, peintes sur les gabarits Citadis (outils/livrees_arverne.py). Places : totaux par classe relevés dans le jeu (fiche aboutEngine), null = modèle non relevé (plan type de la gamme). Facultatif, par série : cabine {caisses (d'après l'image du jeu), sans_places (motrices), niveaux: 2, poids: {premiere|seconde: [poids par caisse d'après le plan réel]}, source, disposition: {seconde: \"2+3\"}} ; la répartition des classes entre caisses et la disposition (2+1 en 1re, 2+2 en 2de par défaut) sont estimées. um2 : noms de rames circulant en UM2 (places doublées). Rames de réserve : la dernière de chaque série (hors roulement).",
  "series": {
   "intercites": {
    "nom": "Intercités Basalte",
@@ -89,7 +89,10 @@
     "regio"
    ],
    "image": "img/arverne/livrees/regiolis.png",
-   "livree": "Régiolis 6 caisses (B 84500 TER Basse-Normandie). Basalte et chaîne des Puys ton sur ton, bas de caisse sombre, portes lave."
+   "livree": "Régiolis 6 caisses (B 84500 TER Basse-Normandie). Basalte et chaîne des Puys ton sur ton, bas de caisse sombre, portes lave.",
+   "cabine": {
+    "caisses": 6
+   }
   },
   "cevenol": {
    "nom": "Régiolis Cévenol",
@@ -97,14 +100,32 @@
    "id_te": 2393,
    "vmax": 160,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 24,
+    "seconde": 210
    },
    "gammes": [
     "express"
    ],
    "image": "img/arverne/livrees/cevenol.png",
-   "livree": "Régiolis bimode 6 caisses pour le Cévenol et l'Aubrac. Caisse calcaire, bandeau lave, bas de caisse pierre."
+   "livree": "Régiolis bimode 6 caisses pour le Cévenol et l'Aubrac. Caisse calcaire, bandeau lave, bas de caisse pierre.",
+   "cabine": {
+    "caisses": 4,
+    "poids": {
+     "premiere": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "seconde": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "source": "1re au milieu de la rame, comme sur les B 84500 AURA (fr.wikipedia.org/wiki/B_84500). Disposition 2+2 non confirmée."
+   }
   },
   "bgc": {
    "nom": "BGC",
@@ -112,14 +133,37 @@
    "id_te": 116,
    "vmax": 160,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 24,
+    "seconde": 183
    },
    "gammes": [
     "navette"
    ],
    "image": "img/arverne/livrees/bgc.png",
-   "livree": "AGC bimode 4 caisses. Caisse calcaire, bandeau lave, bas de caisse pierre."
+   "livree": "AGC bimode 4 caisses. Caisse calcaire, bandeau lave, bas de caisse pierre.",
+   "cabine": {
+    "caisses": 4,
+    "source": "Indiqué par l'utilisateur (31/12/2026) : 1re 2+1 (sièges plus larges, accoudoirs), 2de 2+2 en carrés de 4 avec tablettes et rangées en file. Position de la 1re estimée. 1re à une extrémité, juste derrière une cabine (indiqué par l'utilisateur).",
+    "carres": true,
+    "disposition": {
+     "premiere": "2+1",
+     "seconde": "2+2"
+    },
+    "poids": {
+     "premiere": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "seconde": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
   },
   "x73500": {
    "nom": "X 73500",
@@ -127,14 +171,20 @@
    "id_te": 2761,
    "vmax": 140,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 16,
+    "seconde": 45
    },
    "gammes": [
     "navette"
    ],
    "image": "img/arverne/livrees/x73500.png",
-   "livree": "Aubergine alpine : même famille que le BGC, portes vertes."
+   "livree": "Aubergine alpine : même famille que le BGC, portes vertes.",
+   "cabine": {
+    "caisses": 1,
+    "source": "Indiqué par l'utilisateur (31/12/2026) : 2+2 en carrés de 4 et quelques places en file, strapontins aux plateformes centrales. 1re : places du jeu conservées.",
+    "carres": true,
+    "plateformes": 1
+   }
   },
   "euroduplex": {
    "nom": "TGV Euroduplex Dôme",
@@ -142,14 +192,50 @@
    "id_te": 505,
    "vmax": 320,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 158,
+    "seconde": 398
    },
    "gammes": [
     "express"
    ],
    "image": "img/arverne/livrees/euroduplex.png",
-   "livree": "Rame TGV Euroduplex à deux niveaux, livrée d'origine du jeu (caisse blanche, bandeau bleu, rubans de couleur). Rame unique, Paris Gare de Lyon – Lyon Part-Dieu."
+   "livree": "Rame TGV Euroduplex à deux niveaux, livrée d'origine du jeu (caisse blanche, bandeau bleu, rubans de couleur). Rame unique, Paris Gare de Lyon – Lyon Part-Dieu.",
+   "cabine": {
+    "caisses": 10,
+    "sans_places": [
+     1,
+     5,
+     10
+    ],
+    "niveaux": 2,
+    "poids": {
+     "premiere": [
+      0,
+      61,
+      60,
+      60,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seconde": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      76,
+      80,
+      80,
+      92,
+      0
+     ]
+    },
+    "source": "Plan TGV Duplex (seat61.com/reference/trainseatplans/TGV-duplex-seat-plan.pdf) : 1re voitures 1-3, bar 4, 2de 5-8, salles haute et basse. 1re 2+1 / 2de 2+2 : usage courant, non précisé par le plan."
+   }
   },
   "infra": {
    "nom": "Rame d'infrastructure",
@@ -179,7 +265,15 @@
     "regio"
    ],
    "image": "img/arverne/livrees/regio2n.png",
-   "livree": "Regio 2N Saône & Alpes : basalte, filets lave, motifs alpins."
+   "livree": "Regio 2N Saône & Alpes : basalte, filets lave, motifs alpins.",
+   "cabine": {
+    "caisses": 10,
+    "niveaux": 2,
+    "disposition": {
+     "seconde": "2+2"
+    },
+    "source": "fr/en.wikipedia.org/wiki/Regio_2N : version régionale en 2+2, intercités 2+1 / 2+2, banlieue 3+2."
+   }
   },
   "lhelvete": {
    "nom": "L'Helvète",
@@ -209,7 +303,29 @@
     "express"
    ],
    "image": "img/arverne/livrees/coradialiner.png",
-   "livree": "Coradia Liner basalte."
+   "livree": "Coradia Liner basalte.",
+   "cabine": {
+    "caisses": 6,
+    "source": "Indiqué par l'utilisateur (31/12/2026) : 1re 2+1, 2de 2+2 ; 1re en deux compartiments, voitures 4 (12 places) et 5 (23 places) sur 35 au réel. Le jeu en compte 90 : conservées, réparties dans les mêmes proportions.",
+    "poids": {
+     "premiere": [
+      0,
+      0,
+      0,
+      12,
+      23,
+      0
+     ],
+     "seconde": [
+      1,
+      1,
+      1,
+      0.6,
+      0.6,
+      1
+     ]
+    }
+   }
   },
   "bw1440": {
    "nom": "BR 1440.1",
@@ -224,7 +340,27 @@
     "regio"
    ],
    "image": "img/arverne/livrees/bw1440.png",
-   "livree": "Basalte et Alpes, d'après la BR 1440.1 bwegt."
+   "livree": "Basalte et Alpes, d'après la BR 1440.1 bwegt.",
+   "cabine": {
+    "caisses": 4,
+    "source": "Indiqué par l'utilisateur (31/12/2026) : 2+2 en carrés de 4 et rangées en file, grands espaces multifonctions près des portes. Position de la 1re estimée. 1re à une extrémité, juste derrière une cabine (indiqué par l'utilisateur).",
+    "carres": true,
+    "plateformes": 1,
+    "poids": {
+     "premiere": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "seconde": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
   },
   "bw442": {
    "nom": "BR 442.2",
@@ -239,7 +375,25 @@
     "regio"
    ],
    "image": "img/arverne/livrees/bw442.png",
-   "livree": "Rhin et Alpes."
+   "livree": "Rhin et Alpes.",
+   "cabine": {
+    "caisses": 4,
+    "poids": {
+     "premiere": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "seconde": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "source": "Talent 2 (de.wikipedia.org/wiki/DB-Baureihe_442) : 1re dans le plancher bas d'un wagon du milieu ; 2+3 partiel en plancher haut, non repris ici."
+   }
   },
   "bw612": {
    "nom": "BR 612",
@@ -254,7 +408,21 @@
     "regio"
    ],
    "image": "img/arverne/livrees/bw612.png",
-   "livree": "Forêt-Noire."
+   "livree": "Forêt-Noire.",
+   "cabine": {
+    "caisses": 2,
+    "poids": {
+     "premiere": [
+      1,
+      0
+     ],
+     "seconde": [
+      1,
+      1
+     ]
+    },
+    "source": "de.wikipedia.org/wiki/DB-Baureihe_612_(1998) : 2 caisses, 1re dans la caisse 612.0 (entre la cabine et la 2de), 612.5 en 2de seulement. Sièges de front non précisés (2+2 estimé)."
+   }
   },
   "etr610cisalpino": {
    "nom": "ETR 610 Cisalpino",
@@ -269,7 +437,31 @@
     "express"
    ],
    "image": "img/arverne/livrees/etr610cisalpino.png",
-   "livree": "Alpes franco-suisses, liseré rouge et blanc, « PARIS - ZURICH »."
+   "livree": "Alpes franco-suisses, liseré rouge et blanc, « PARIS - ZURICH ».",
+   "cabine": {
+    "caisses": 7,
+    "poids": {
+     "premiere": [
+      44,
+      54,
+      10,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seconde": [
+      0,
+      0,
+      0,
+      80,
+      80,
+      80,
+      64
+     ]
+    },
+    "source": "Plan ETR 610 (seat61.com/reference/trainseatplans/ETR610-from-June-2012.pdf et de.wikipedia.org/wiki/SBB_RABe_503) : 1re voitures 1-3 (44, 54, 8 + 2 place PMR), 2de voitures 4-7 (80, 80, 80, 64)."
+   }
   },
   "etr610frecciargento": {
    "nom": "ETR 610 Frecciargento",
@@ -284,7 +476,31 @@
     "express"
    ],
    "image": "img/arverne/livrees/etr610frecciargento.png",
-   "livree": "Volcans et Etna, liseré tricolore."
+   "livree": "Volcans et Etna, liseré tricolore.",
+   "cabine": {
+    "caisses": 7,
+    "poids": {
+     "premiere": [
+      44,
+      54,
+      10,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seconde": [
+      0,
+      0,
+      0,
+      80,
+      80,
+      80,
+      64
+     ]
+    },
+    "source": "Plan ETR 610 (seat61.com/reference/trainseatplans/ETR610-from-June-2012.pdf et de.wikipedia.org/wiki/SBB_RABe_503) : 1re voitures 1-3 (44, 54, 8 + 2 place PMR), 2de voitures 4-7 (80, 80, 80, 64)."
+   }
   },
   "z850": {
    "nom": "Z 850 Chamonix",
@@ -299,7 +515,13 @@
     "regio"
    ],
    "image": "img/arverne/livrees/z850.png",
-   "livree": "Aubergine alpine : crêtes et neige, filet vert, portes vertes (Mont-Blanc Express, Chamonix)."
+   "livree": "Aubergine alpine : crêtes et neige, filet vert, portes vertes (Mont-Blanc Express, Chamonix).",
+   "cabine": {
+    "caisses": 3,
+    "source": "Indiqué par l'utilisateur (31/12/2026) : 2+2 en carrés de 4 face à face (voiture centrale panoramique), strapontins aux zones vélos/skis. Voie métrique, largeur non vérifiée.",
+    "carres": true,
+    "plateformes": 1
+   }
   },
   "bgc81500": {
    "nom": "BGC B 81500 Alpes",
@@ -314,7 +536,28 @@
     "navette"
    ],
    "image": "img/arverne/livrees/bgc81500.png",
-   "livree": "Aubergine alpine (B 81500) : crêtes enneigées, filet vert, portes vertes, jupe grise."
+   "livree": "Aubergine alpine (B 81500) : crêtes enneigées, filet vert, portes vertes, jupe grise.",
+   "cabine": {
+    "caisses": 3,
+    "source": "Indiqué par l'utilisateur (31/12/2026) : 1re 2+1 (sièges plus larges, accoudoirs), 2de 2+2 en carrés de 4 avec tablettes et rangées en file. Position de la 1re estimée. 1re à une extrémité, juste derrière une cabine (indiqué par l'utilisateur).",
+    "carres": true,
+    "disposition": {
+     "premiere": "2+1",
+     "seconde": "2+2"
+    },
+    "poids": {
+     "premiere": [
+      1,
+      0,
+      0
+     ],
+     "seconde": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
   },
   "cor": {
    "nom": "Corse AMG 800",
@@ -329,7 +572,13 @@
     "regio"
    ],
    "image": "img/arverne/livrees/cor.png",
-   "livree": "Maquis et mer turquoise : crêtes corses sur deux plans, maquis vert foncé, mer turquoise au ras du châssis, portes corail."
+   "livree": "Maquis et mer turquoise : crêtes corses sur deux plans, maquis vert foncé, mer turquoise au ras du châssis, portes corail.",
+   "cabine": {
+    "caisses": 2,
+    "source": "Indiqué par l'utilisateur (31/12/2026) (description lue comme celle de l'AMG 800, modèle non nommé) : 2+2 en carrés de 4 et rangées en file, sièges en gradins avec grandes baies, strapontins sur la plateforme centrale. Total du jeu 104 places, 88 sièges + 16 strapontins au réel.",
+    "carres": true,
+    "plateformes": 1
+   }
   },
   "z55500": {
    "nom": "Z 55500",
@@ -337,15 +586,23 @@
    "id_te": 705,
    "vmax": 160,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 0,
+    "seconde": 770
    },
    "gammes": [
     "regio",
     "navette"
    ],
    "image": "img/arverne/livrees/regio2n.png",
-   "livree": "À définir (série ajoutée depuis MyTCM)."
+   "livree": "À définir (série ajoutée depuis MyTCM).",
+   "cabine": {
+    "caisses": 10,
+    "niveaux": 2,
+    "disposition": {
+     "seconde": "2+2"
+    },
+    "source": "en.wikipedia.org/wiki/Regio_2N : version régionale en 2+2. Version Hauts-de-France : disposition non vérifiée."
+   }
   },
   "regiolis6": {
    "nom": "Régiolis 6c",
@@ -353,15 +610,18 @@
    "id_te": 629,
    "vmax": 160,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 0,
+    "seconde": 354
    },
    "gammes": [
     "regio",
     "navette"
    ],
    "image": "img/arverne/livrees/regiolis6.png",
-   "livree": "Régiolis basalte & Puys, 6 caisses (B 84500 Basse-Normandie)."
+   "livree": "Régiolis basalte & Puys, 6 caisses (B 84500 Basse-Normandie).",
+   "cabine": {
+    "caisses": 6
+   }
   },
   "bw01": {
    "nom": "DB BR 1440 (BW)",
@@ -369,15 +629,35 @@
    "id_te": 3512,
    "vmax": 160,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 16,
+    "seconde": 248
    },
    "gammes": [
     "express",
     "regio"
    ],
    "image": "img/arverne/livrees/bw1440.png",
-   "livree": "À définir (série ajoutée depuis MyTCM)."
+   "livree": "À définir (série ajoutée depuis MyTCM).",
+   "cabine": {
+    "caisses": 4,
+    "source": "Indiqué par l'utilisateur (31/12/2026) : 2+2 en carrés de 4 et rangées en file, grands espaces multifonctions près des portes. Position de la 1re estimée. 1re à une extrémité, juste derrière une cabine (indiqué par l'utilisateur).",
+    "carres": true,
+    "plateformes": 1,
+    "poids": {
+     "premiere": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "seconde": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
   },
   "bw02": {
    "nom": "DB BR 612 (BW)",
@@ -385,15 +665,29 @@
    "id_te": 1848,
    "vmax": 160,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 16,
+    "seconde": 130
    },
    "gammes": [
     "express",
     "regio"
    ],
    "image": "img/arverne/livrees/bw612.png",
-   "livree": "À définir (série ajoutée depuis MyTCM)."
+   "livree": "À définir (série ajoutée depuis MyTCM).",
+   "cabine": {
+    "caisses": 2,
+    "poids": {
+     "premiere": [
+      1,
+      0
+     ],
+     "seconde": [
+      1,
+      1
+     ]
+    },
+    "source": "de.wikipedia.org/wiki/DB-Baureihe_612_(1998) : 2 caisses, 1re dans la caisse 612.0 (entre la cabine et la 2de), 612.5 en 2de seulement. Sièges de front non précisés (2+2 estimé)."
+   }
   },
   "bw03": {
    "nom": "DB BR 442.3 (BW)",
@@ -401,15 +695,33 @@
    "id_te": 1829,
    "vmax": 160,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 8,
+    "seconde": 242
    },
    "gammes": [
     "express",
     "regio"
    ],
    "image": "img/arverne/livrees/bw442.png",
-   "livree": "À définir (série ajoutée depuis MyTCM)."
+   "livree": "À définir (série ajoutée depuis MyTCM).",
+   "cabine": {
+    "caisses": 4,
+    "poids": {
+     "premiere": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "seconde": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "source": "Talent 2 (de.wikipedia.org/wiki/DB-Baureihe_442) : 1re dans un wagon du milieu."
+   }
   },
   "cfl01": {
    "nom": "CFL 2300",
@@ -465,15 +777,39 @@
    "id_te": 3358,
    "vmax": 250,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 108,
+    "seconde": 323
    },
    "gammes": [
     "express",
     "regio"
    ],
    "image": "img/arverne/livrees/etr610cisalpino.png",
-   "livree": "À définir (série ajoutée depuis MyTCM)."
+   "livree": "À définir (série ajoutée depuis MyTCM).",
+   "cabine": {
+    "caisses": 7,
+    "poids": {
+     "premiere": [
+      44,
+      54,
+      10,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seconde": [
+      0,
+      0,
+      0,
+      80,
+      80,
+      80,
+      64
+     ]
+    },
+    "source": "Plan ETR 610 (seat61.com/reference/trainseatplans/ETR610-from-June-2012.pdf et de.wikipedia.org/wiki/SBB_RABe_503) : 1re voitures 1-3 (44, 54, 8 + 2 place PMR), 2de voitures 4-7 (80, 80, 80, 64)."
+   }
   },
   "noel01": {
    "nom": "Blue Pullman Midland",
@@ -513,14 +849,20 @@
    "id_te": 3031,
    "vmax": 100,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 0,
+    "seconde": 104
    },
    "gammes": [
     "regio"
    ],
    "image": "img/arverne/livrees/cor.png",
-   "livree": "À définir (série ajoutée depuis MyTCM)."
+   "livree": "À définir (série ajoutée depuis MyTCM).",
+   "cabine": {
+    "caisses": 2,
+    "source": "Indiqué par l'utilisateur (31/12/2026) (description lue comme celle de l'AMG 800, modèle non nommé) : 2+2 en carrés de 4 et rangées en file, sièges en gradins avec grandes baies, strapontins sur la plateforme centrale. Total du jeu 104 places, 88 sièges + 16 strapontins au réel.",
+    "carres": true,
+    "plateformes": 1
+   }
   },
   "etr610fs": {
    "nom": "ETR 610 Frecciargento",
@@ -528,14 +870,38 @@
    "id_te": 3333,
    "vmax": 250,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 108,
+    "seconde": 323
    },
    "gammes": [
     "express"
    ],
    "image": "img/arverne/livrees/etr610frecciargento.png",
-   "livree": "À définir (série ajoutée depuis MyTCM)."
+   "livree": "À définir (série ajoutée depuis MyTCM).",
+   "cabine": {
+    "caisses": 7,
+    "poids": {
+     "premiere": [
+      44,
+      54,
+      10,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seconde": [
+      0,
+      0,
+      0,
+      80,
+      80,
+      80,
+      64
+     ]
+    },
+    "source": "Plan ETR 610 (seat61.com/reference/trainseatplans/ETR610-from-June-2012.pdf et de.wikipedia.org/wiki/SBB_RABe_503) : 1re voitures 1-3 (44, 54, 8 + 2 place PMR), 2de voitures 4-7 (80, 80, 80, 64)."
+   }
   },
   "agl": {
    "nom": "AGL aubergine alpine",
@@ -543,14 +909,38 @@
    "id_te": 961,
    "vmax": 160,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 48,
+    "seconde": 288
    },
    "gammes": [
     "navette"
    ],
    "image": "img/arverne/livrees/agl.png",
-   "livree": "Aubergine alpine (AGL) : portes vert pomme, crêtes vertes et neige, comme le B 81500."
+   "livree": "Aubergine alpine (AGL) : portes vert pomme, crêtes vertes et neige, comme le B 81500.",
+   "cabine": {
+    "caisses": 6,
+    "source": "Indiqué par l'utilisateur (31/12/2026) : chaque voiture est un bout d'AGC, donc même règle que les BGC : 1re 2+1, 2de 2+2 en carrés de 4 et rangées en file. Totaux du jeu conservés. 1re à une extrémité, juste derrière une cabine (indiqué par l'utilisateur ; AGL déduit de la règle des AGC).",
+    "carres": true,
+    "plateformes": 1,
+    "poids": {
+     "premiere": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seconde": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
   },
   "z9800": {
    "nom": "Z 9800 RER",
@@ -558,14 +948,23 @@
    "id_te": 3533,
    "vmax": 140,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 140,
+    "seconde": 816
    },
    "gammes": [
     "regio"
    ],
    "image": "img/arverne/livrees/z9800.png",
-   "livree": "Crème et basalte : bandeau basalte, portes orange, chaîne des Puys ton sur ton."
+   "livree": "Crème et basalte : bandeau basalte, portes orange, chaîne des Puys ton sur ton.",
+   "cabine": {
+    "caisses": 7,
+    "niveaux": 2,
+    "disposition": {
+     "premiere": "3+1",
+     "seconde": "3+2"
+    },
+    "source": "Matériel réel le plus proche (Z 5600 / Z 22500, fr.wikipedia.org/wiki/Z_5600 et Z_22500) : 2de en 3+2, ancienne 1re en 3+1, deux niveaux. Z 9800 étant fictive, disposition estimée d'après eux."
+   }
   },
   "mi2n": {
    "nom": "MI 2N",
@@ -573,14 +972,23 @@
    "id_te": 196,
    "vmax": 140,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 0,
+    "seconde": 552
    },
    "gammes": [
     "regio"
    ],
    "image": "img/arverne/livrees/mi2n.png",
-   "livree": "Crème et basalte : bandeau basalte, portes orange, frise de volcans."
+   "livree": "Crème et basalte : bandeau basalte, portes orange, frise de volcans.",
+   "cabine": {
+    "caisses": 5,
+    "niveaux": 2,
+    "disposition": {
+     "premiere": "3+1",
+     "seconde": "3+2"
+    },
+    "source": "fr.wikipedia.org/wiki/Z_22500 : 2de en 3+2, ancienne 1re en 3+1, deux niveaux ; l'ordre des classes entre caisses est estimé."
+   }
   },
   "mi79": {
    "nom": "MI 79",
@@ -588,14 +996,20 @@
    "id_te": 189,
    "vmax": 140,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 0,
+    "seconde": 312
    },
    "gammes": [
     "regio"
    ],
    "image": "img/arverne/livrees/mi79.png",
-   "livree": "Crème et basalte : bandeau basalte, portes orange, frise de volcans."
+   "livree": "Crème et basalte : bandeau basalte, portes orange, frise de volcans.",
+   "cabine": {
+    "caisses": 4,
+    "source": "Indiqué par l'utilisateur (31/12/2026) : 2+2 presque exclusivement en carrés de 4 le long des fenêtres, plateformes d'accès sans sièges.",
+    "carres": true,
+    "plateformes": 1
+   }
   },
   "etr470frecciabianca": {
    "nom": "ETR 470 Frecciabianca",
@@ -603,14 +1017,45 @@
    "id_te": 3626,
    "vmax": 250,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 153,
+    "seconde": 322
    },
    "gammes": [
     "express"
    ],
    "image": "img/arverne/livrees/etr470frecciabianca.png",
-   "livree": "Frecciargento Etna tricolore : volcans, liseré vert-blanc-rouge."
+   "livree": "Frecciargento Etna tricolore : volcans, liseré vert-blanc-rouge.",
+   "cabine": {
+    "caisses": 9,
+    "sans_places": [
+     4
+    ],
+    "poids": {
+     "premiere": [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seconde": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "source": "en.wikipedia.org/wiki/FS_Class_ETR_470 : 9 caisses = 3 de 1re, 1 voiture-restaurant, 5 de 2de (151 et 322 places réelles). L'ordre des caisses et les sièges de front (2+1 / 2+2) sont estimés."
+   }
   },
   "etr470origine": {
    "nom": "ETR 470 Origine",
@@ -618,14 +1063,45 @@
    "id_te": 3642,
    "vmax": 250,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 153,
+    "seconde": 322
    },
    "gammes": [
     "express"
    ],
    "image": "img/arverne/livrees/etr470origine.png",
-   "livree": "Frecciargento Etna tricolore : volcans, liseré vert-blanc-rouge."
+   "livree": "Frecciargento Etna tricolore : volcans, liseré vert-blanc-rouge.",
+   "cabine": {
+    "caisses": 9,
+    "sans_places": [
+     4
+    ],
+    "poids": {
+     "premiere": [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seconde": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "source": "en.wikipedia.org/wiki/FS_Class_ETR_470 : 9 caisses = 3 de 1re, 1 voiture-restaurant, 5 de 2de (151 et 322 places réelles). L'ordre des caisses et les sièges de front (2+1 / 2+2) sont estimés."
+   }
   },
   "vtvigirail": {
    "nom": "VT Vigirail (Forge)",
@@ -871,6 +1347,9 @@
   "Z56 08": "z9800",
   "Z56 10": "mi2n",
   "Z56 12": "mi79",
-  "ETR 04": "etr470frecciabianca"
- }
+  "ETR 04": "etr470frecciabianca",
+  "Z56 05": "z9800",
+  "Z56 11": "z9800"
+ },
+ "um2": []
 }

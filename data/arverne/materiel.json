@@ -142,7 +142,8 @@
    "image": "img/arverne/livrees/bgc.png",
    "livree": "AGC bimode 4 caisses. Caisse calcaire, bandeau lave, bas de caisse pierre.",
    "cabine": {
-    "caisses": 4
+    "caisses": 4,
+    "source": "fr.wikipedia.org/wiki/B_81500 et B_82500 : sièges face à face, 1re classe sans détail de position. Répartition et sièges de front estimés."
    }
   },
   "x73500": {
@@ -160,7 +161,8 @@
    "image": "img/arverne/livrees/x73500.png",
    "livree": "Aubergine alpine : même famille que le BGC, portes vertes.",
    "cabine": {
-    "caisses": 1
+    "caisses": 1,
+    "source": "fr.wikipedia.org/wiki/X_73500 : 1 caisse, 61 places assises + 17 strapontins ; pas de 1re classe au réel (le jeu en compte 16). Sièges de front estimés."
    }
   },
   "euroduplex": {
@@ -282,7 +284,8 @@
    "image": "img/arverne/livrees/coradialiner.png",
    "livree": "Coradia Liner basalte.",
    "cabine": {
-    "caisses": 6
+    "caisses": 6,
+    "source": "fr.wikipedia.org/wiki/Coradia_Liner : 6 caisses, 269 places dont 35 en 1re au réel (le jeu : 360 dont 90) ; position de la 1re et sièges de front non trouvés, estimés."
    }
   },
   "bw1440": {
@@ -300,7 +303,8 @@
    "image": "img/arverne/livrees/bw1440.png",
    "livree": "Basalte et Alpes, d'après la BR 1440.1 bwegt.",
    "cabine": {
-    "caisses": 4
+    "caisses": 4,
+    "source": "de.wikipedia.org/wiki/Alstom_Coradia_Continental : 4 caisses (249 places en Breisgau-S-Bahn) ; position de la 1re et sièges de front non trouvés, estimés."
    }
   },
   "bw442": {
@@ -351,7 +355,18 @@
    "image": "img/arverne/livrees/bw612.png",
    "livree": "Forêt-Noire.",
    "cabine": {
-    "caisses": 2
+    "caisses": 2,
+    "poids": {
+     "premiere": [
+      1,
+      0
+     ],
+     "seconde": [
+      1,
+      1
+     ]
+    },
+    "source": "de.wikipedia.org/wiki/DB-Baureihe_612_(1998) : 2 caisses, 1re dans la caisse 612.0 (entre la cabine et la 2de), 612.5 en 2de seulement. Sièges de front non précisés (2+2 estimé)."
    }
   },
   "etr610cisalpino": {
@@ -447,7 +462,8 @@
    "image": "img/arverne/livrees/z850.png",
    "livree": "Aubergine alpine : crêtes et neige, filet vert, portes vertes (Mont-Blanc Express, Chamonix).",
    "cabine": {
-    "caisses": 3
+    "caisses": 3,
+    "source": "fr.wikipedia.org/wiki/Z_850 et train-mont-blanc.fr/materiel/z850/ : 3 caisses, 94 places assises + 9 strapontins ; 1re non décrite, sièges de front estimés (voie métrique)."
    }
   },
   "bgc81500": {
@@ -465,7 +481,8 @@
    "image": "img/arverne/livrees/bgc81500.png",
    "livree": "Aubergine alpine (B 81500) : crêtes enneigées, filet vert, portes vertes, jupe grise.",
    "cabine": {
-    "caisses": 3
+    "caisses": 3,
+    "source": "fr.wikipedia.org/wiki/B_81500 et B_82500 : sièges face à face, 1re classe sans détail de position. Répartition et sièges de front estimés."
    }
   },
   "cor": {
@@ -483,7 +500,8 @@
    "image": "img/arverne/livrees/cor.png",
    "livree": "Maquis et mer turquoise : crêtes corses sur deux plans, maquis vert foncé, mer turquoise au ras du châssis, portes corail.",
    "cabine": {
-    "caisses": 2
+    "caisses": 2,
+    "source": "fr.wikipedia.org/wiki/AMG_800 : 2 caisses, 105 sièges, pas de 1re classe, salles surélevées au-dessus des bogies. Sièges de front non précisés (2+2 estimé)."
    }
   },
   "z55500": {
@@ -545,7 +563,8 @@
    "image": "img/arverne/livrees/bw1440.png",
    "livree": "À définir (série ajoutée depuis MyTCM).",
    "cabine": {
-    "caisses": 4
+    "caisses": 4,
+    "source": "de.wikipedia.org/wiki/Alstom_Coradia_Continental : 4 caisses (249 places en Breisgau-S-Bahn) ; position de la 1re et sièges de front non trouvés, estimés."
    }
   },
   "bw02": {
@@ -564,7 +583,18 @@
    "image": "img/arverne/livrees/bw612.png",
    "livree": "À définir (série ajoutée depuis MyTCM).",
    "cabine": {
-    "caisses": 2
+    "caisses": 2,
+    "poids": {
+     "premiere": [
+      1,
+      0
+     ],
+     "seconde": [
+      1,
+      1
+     ]
+    },
+    "source": "de.wikipedia.org/wiki/DB-Baureihe_612_(1998) : 2 caisses, 1re dans la caisse 612.0 (entre la cabine et la 2de), 612.5 en 2de seulement. Sièges de front non précisés (2+2 estimé)."
    }
   },
   "bw03": {
@@ -736,7 +766,8 @@
    "image": "img/arverne/livrees/cor.png",
    "livree": "À définir (série ajoutée depuis MyTCM).",
    "cabine": {
-    "caisses": 2
+    "caisses": 2,
+    "source": "fr.wikipedia.org/wiki/AMG_800 : 2 caisses, 105 sièges, pas de 1re classe, salles surélevées au-dessus des bogies. Sièges de front non précisés (2+2 estimé)."
    }
   },
   "etr610fs": {
@@ -793,7 +824,8 @@
    "image": "img/arverne/livrees/agl.png",
    "livree": "Aubergine alpine (AGL) : portes vert pomme, crêtes vertes et neige, comme le B 81500.",
    "cabine": {
-    "caisses": 6
+    "caisses": 6,
+    "source": "Aucune source trouvée : disposition et répartition estimées."
    }
   },
   "z9800": {
@@ -859,7 +891,8 @@
    "image": "img/arverne/livrees/mi79.png",
    "livree": "Crème et basalte : bandeau basalte, portes orange, frise de volcans.",
    "cabine": {
-    "caisses": 4
+    "caisses": 4,
+    "source": "Aucune source trouvée : disposition et répartition estimées."
    }
   },
   "etr470frecciabianca": {
@@ -877,7 +910,35 @@
    "image": "img/arverne/livrees/etr470frecciabianca.png",
    "livree": "Frecciargento Etna tricolore : volcans, liseré vert-blanc-rouge.",
    "cabine": {
-    "caisses": 9
+    "caisses": 9,
+    "sans_places": [
+     4
+    ],
+    "poids": {
+     "premiere": [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seconde": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "source": "en.wikipedia.org/wiki/FS_Class_ETR_470 : 9 caisses = 3 de 1re, 1 voiture-restaurant, 5 de 2de (151 et 322 places réelles). L'ordre des caisses et les sièges de front (2+1 / 2+2) sont estimés."
    }
   },
   "etr470origine": {
@@ -895,7 +956,35 @@
    "image": "img/arverne/livrees/etr470origine.png",
    "livree": "Frecciargento Etna tricolore : volcans, liseré vert-blanc-rouge.",
    "cabine": {
-    "caisses": 9
+    "caisses": 9,
+    "sans_places": [
+     4
+    ],
+    "poids": {
+     "premiere": [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seconde": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "source": "en.wikipedia.org/wiki/FS_Class_ETR_470 : 9 caisses = 3 de 1re, 1 voiture-restaurant, 5 de 2de (151 et 322 places réelles). L'ordre des caisses et les sièges de front (2+1 / 2+2) sont estimés."
    }
   },
   "vtvigirail": {

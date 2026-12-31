@@ -168,4 +168,31 @@ function resume(d, id, t0) {
   return { trains: trains.size, circulations: cs.length, gares: gares.size, enLigne, retards, materiels: new Set(cs.map((c) => c.materiel).filter(Boolean)).size };
 }
 
-module.exports = { hubs, trous, frequence, rotation, pointe, prochains, resume };
+/* Répartition des services d'une région entre les compagnies. `dedans(cle, nom)` dit si une gare est dans la région.
+   Un train (numéro de train d'une compagnie, compté une fois) compte s'il dessert au moins une gare de la région ; une « relation » est une
+   liaison origine ↔ terminus (les deux sens comptent pour une seule). Un train à cheval sur deux régions compte dans chacune
+   (« traversent » : l'origine ou le terminus est hors de la région). */
+function repartition(d, dedans) {
+  const cies = new Map();
+  const vus = new Set();
+  for (const c of d.circulations) {
+    const k = cleTrain(c);
+    if (vus.has(k)) continue;
+    const dans = c.arrets.filter((a) => dedans(a.cle, a.gare));
+    if (!dans.length) continue;
+    vus.add(k);
+    const o = c.arrets[0], t = c.arrets[c.arrets.length - 1];
+    const x = cies.get(c.compagnie.id) || { id: c.compagnie.id, nom: c.compagnie.nom, trains: 0, relations: new Set(), internes: new Set(), traversent: new Set(), gares: new Set() };
+    x.trains++;
+    const rel = [o.cle, t.cle].sort().join("|");
+    x.relations.add(rel);
+    (dedans(o.cle, o.gare) && dedans(t.cle, t.gare) ? x.internes : x.traversent).add(rel);
+    for (const a of dans) x.gares.add(a.cle);
+    cies.set(c.compagnie.id, x);
+  }
+  return [...cies.values()]
+    .map((x) => ({ id: x.id, nom: x.nom, trains: x.trains, relations: x.relations.size, internes: x.internes.size, traversent: x.traversent.size, gares: x.gares.size }))
+    .sort((a, b) => b.relations - a.relations || b.trains - a.trains);
+}
+
+module.exports = { repartition, hubs, trous, frequence, rotation, pointe, prochains, resume };

@@ -692,4 +692,13 @@ function parcours(c) {
   return km ? { km: Math.round(km), kmClassique: Math.round(kmClassique), lgv } : null;
 }
 
-module.exports = { nbTrains, REGIONS, trainsDeRegion, reseau, rendreReseau, rendreEnLigne, projection, tracerChemins, parcours, modeTroncon };
+/* Le point [lat, lon] est-il dans la région `id` (contours administratifs réels pour les régions françaises, sinon rectangle) ? */
+function dansLaRegion(id, p) {
+  const R = REGIONS[id];
+  if (!R || !p) return false;
+  if (!dans(R.b, p)) return false;
+  const reel = R.admin ? fondCarte.dansRegion(R.admin, p[0], p[1], 0) : null;
+  return reel === null ? true : reel;
+}
+
+module.exports = { dansLaRegion, nbTrains, REGIONS, trainsDeRegion, reseau, rendreReseau, rendreEnLigne, projection, tracerChemins, parcours, modeTroncon };

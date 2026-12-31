@@ -1,5 +1,5 @@
 {
- "_doc": "Matériel Arverne. series = une série de matériel (engin Train Empire, livrée Arverne). rames = nom de rame saisi dans Train Empire (champ trainset de l'API) → clé de série. Images : img/arverne/livrees/<cle>.png, peintes sur les gabarits Citadis (outils/livrees_arverne.py). Places : totaux par classe relevés dans le jeu (fiche aboutEngine), null = modèle non relevé (plan type de la gamme). Facultatif, par série : cabine {caisses (d'après l'image du jeu), sans_places (motrices), niveaux: 2, disposition: {seconde: \"2+3\"}} ; la répartition des classes entre caisses et la disposition (2+1 en 1re, 2+2 en 2de par défaut) sont estimées. um2 : noms de rames circulant en UM2 (places doublées). Rames de réserve : la dernière de chaque série (hors roulement).",
+ "_doc": "Matériel Arverne. series = une série de matériel (engin Train Empire, livrée Arverne). rames = nom de rame saisi dans Train Empire (champ trainset de l'API) → clé de série. Images : img/arverne/livrees/<cle>.png, peintes sur les gabarits Citadis (outils/livrees_arverne.py). Places : totaux par classe relevés dans le jeu (fiche aboutEngine), null = modèle non relevé (plan type de la gamme). Facultatif, par série : cabine {caisses (d'après l'image du jeu), sans_places (motrices), niveaux: 2, poids: {premiere|seconde: [poids par caisse d'après le plan réel]}, source, disposition: {seconde: \"2+3\"}} ; la répartition des classes entre caisses et la disposition (2+1 en 1re, 2+2 en 2de par défaut) sont estimées. um2 : noms de rames circulant en UM2 (places doublées). Rames de réserve : la dernière de chaque série (hors roulement).",
  "series": {
   "intercites": {
    "nom": "Intercités Basalte",
@@ -109,7 +109,22 @@
    "image": "img/arverne/livrees/cevenol.png",
    "livree": "Régiolis bimode 6 caisses pour le Cévenol et l'Aubrac. Caisse calcaire, bandeau lave, bas de caisse pierre.",
    "cabine": {
-    "caisses": 4
+    "caisses": 4,
+    "poids": {
+     "premiere": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "seconde": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "source": "1re au milieu de la rame, comme sur les B 84500 AURA (fr.wikipedia.org/wiki/B_84500). Disposition 2+2 non confirmée."
    }
   },
   "bgc": {
@@ -166,9 +181,37 @@
     "caisses": 10,
     "sans_places": [
      1,
+     5,
      10
     ],
-    "niveaux": 2
+    "niveaux": 2,
+    "poids": {
+     "premiere": [
+      0,
+      61,
+      60,
+      60,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seconde": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      76,
+      80,
+      80,
+      92,
+      0
+     ]
+    },
+    "source": "Plan TGV Duplex (seat61.com/reference/trainseatplans/TGV-duplex-seat-plan.pdf) : 1re voitures 1-3, bar 4, 2de 5-8, salles haute et basse. 1re 2+1 / 2de 2+2 : usage courant, non précisé par le plan."
    }
   },
   "infra": {
@@ -202,7 +245,11 @@
    "livree": "Regio 2N Saône & Alpes : basalte, filets lave, motifs alpins.",
    "cabine": {
     "caisses": 10,
-    "niveaux": 2
+    "niveaux": 2,
+    "disposition": {
+     "seconde": "2+2"
+    },
+    "source": "fr/en.wikipedia.org/wiki/Regio_2N : version régionale en 2+2, intercités 2+1 / 2+2, banlieue 3+2."
    }
   },
   "lhelvete": {
@@ -271,7 +318,22 @@
    "image": "img/arverne/livrees/bw442.png",
    "livree": "Rhin et Alpes.",
    "cabine": {
-    "caisses": 4
+    "caisses": 4,
+    "poids": {
+     "premiere": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "seconde": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "source": "Talent 2 (de.wikipedia.org/wiki/DB-Baureihe_442) : 1re dans le plancher bas d'un wagon du milieu ; 2+3 partiel en plancher haut, non repris ici."
    }
   },
   "bw612": {
@@ -307,7 +369,28 @@
    "image": "img/arverne/livrees/etr610cisalpino.png",
    "livree": "Alpes franco-suisses, liseré rouge et blanc, « PARIS - ZURICH ».",
    "cabine": {
-    "caisses": 7
+    "caisses": 7,
+    "poids": {
+     "premiere": [
+      44,
+      54,
+      10,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seconde": [
+      0,
+      0,
+      0,
+      80,
+      80,
+      80,
+      64
+     ]
+    },
+    "source": "Plan ETR 610 (seat61.com/reference/trainseatplans/ETR610-from-June-2012.pdf et de.wikipedia.org/wiki/SBB_RABe_503) : 1re voitures 1-3 (44, 54, 8 + 2 place PMR), 2de voitures 4-7 (80, 80, 80, 64)."
    }
   },
   "etr610frecciargento": {
@@ -325,7 +408,28 @@
    "image": "img/arverne/livrees/etr610frecciargento.png",
    "livree": "Volcans et Etna, liseré tricolore.",
    "cabine": {
-    "caisses": 7
+    "caisses": 7,
+    "poids": {
+     "premiere": [
+      44,
+      54,
+      10,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seconde": [
+      0,
+      0,
+      0,
+      80,
+      80,
+      80,
+      64
+     ]
+    },
+    "source": "Plan ETR 610 (seat61.com/reference/trainseatplans/ETR610-from-June-2012.pdf et de.wikipedia.org/wiki/SBB_RABe_503) : 1re voitures 1-3 (44, 54, 8 + 2 place PMR), 2de voitures 4-7 (80, 80, 80, 64)."
    }
   },
   "z850": {
@@ -399,7 +503,11 @@
    "livree": "À définir (série ajoutée depuis MyTCM).",
    "cabine": {
     "caisses": 10,
-    "niveaux": 2
+    "niveaux": 2,
+    "disposition": {
+     "seconde": "2+2"
+    },
+    "source": "en.wikipedia.org/wiki/Regio_2N : version régionale en 2+2. Version Hauts-de-France : disposition non vérifiée."
    }
   },
   "regiolis6": {
@@ -475,7 +583,22 @@
    "image": "img/arverne/livrees/bw442.png",
    "livree": "À définir (série ajoutée depuis MyTCM).",
    "cabine": {
-    "caisses": 4
+    "caisses": 4,
+    "poids": {
+     "premiere": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "seconde": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "source": "Talent 2 (de.wikipedia.org/wiki/DB-Baureihe_442) : 1re dans un wagon du milieu."
    }
   },
   "cfl01": {
@@ -542,7 +665,28 @@
    "image": "img/arverne/livrees/etr610cisalpino.png",
    "livree": "À définir (série ajoutée depuis MyTCM).",
    "cabine": {
-    "caisses": 7
+    "caisses": 7,
+    "poids": {
+     "premiere": [
+      44,
+      54,
+      10,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seconde": [
+      0,
+      0,
+      0,
+      80,
+      80,
+      80,
+      64
+     ]
+    },
+    "source": "Plan ETR 610 (seat61.com/reference/trainseatplans/ETR610-from-June-2012.pdf et de.wikipedia.org/wiki/SBB_RABe_503) : 1re voitures 1-3 (44, 54, 8 + 2 place PMR), 2de voitures 4-7 (80, 80, 80, 64)."
    }
   },
   "noel01": {
@@ -610,7 +754,28 @@
    "image": "img/arverne/livrees/etr610frecciargento.png",
    "livree": "À définir (série ajoutée depuis MyTCM).",
    "cabine": {
-    "caisses": 7
+    "caisses": 7,
+    "poids": {
+     "premiere": [
+      44,
+      54,
+      10,
+      0,
+      0,
+      0,
+      0
+     ],
+     "seconde": [
+      0,
+      0,
+      0,
+      80,
+      80,
+      80,
+      64
+     ]
+    },
+    "source": "Plan ETR 610 (seat61.com/reference/trainseatplans/ETR610-from-June-2012.pdf et de.wikipedia.org/wiki/SBB_RABe_503) : 1re voitures 1-3 (44, 54, 8 + 2 place PMR), 2de voitures 4-7 (80, 80, 80, 64)."
    }
   },
   "agl": {
@@ -649,8 +814,10 @@
     "caisses": 7,
     "niveaux": 2,
     "disposition": {
-     "seconde": "2+3"
-    }
+     "premiere": "3+1",
+     "seconde": "3+2"
+    },
+    "source": "Matériel réel le plus proche (Z 5600 / Z 22500, fr.wikipedia.org/wiki/Z_5600 et Z_22500) : 2de en 3+2, ancienne 1re en 3+1, deux niveaux. Z 9800 étant fictive, disposition estimée d'après eux."
    }
   },
   "mi2n": {
@@ -671,8 +838,10 @@
     "caisses": 5,
     "niveaux": 2,
     "disposition": {
-     "seconde": "2+3"
-    }
+     "premiere": "3+1",
+     "seconde": "3+2"
+    },
+    "source": "fr.wikipedia.org/wiki/Z_22500 : 2de en 3+2, ancienne 1re en 3+1, deux niveaux ; l'ordre des classes entre caisses est estimé."
    }
   },
   "mi79": {

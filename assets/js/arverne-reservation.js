@@ -300,18 +300,35 @@
       const sans = new Set(cab.sans_places || []);
       const avec = [];
       for (let i = 1; i <= cab.caisses; i++) if (!sans.has(i)) avec.push(i);
-      const kP = tot.premiere ? (tot.premiere <= 30 ? 1 : Math.min(avec.length, Math.ceil(tot.premiere / 80))) : 0;
-      const mixte = tot.premiere > 0 && tot.premiere <= 30;
       const rep = (n, k) => Array.from({ length: k }, (_, i) => Math.floor(n / k) + (i < n % k ? 1 : 0));
-      const p = rep(tot.premiere, kP || 1);
-      const idxS = mixte ? avec : avec.slice(kP);
-      const sv = rep(tot.seconde, Math.max(1, idxS.length));
-      for (let i = 0; i < avec.length; i++) {
-        const c = { num: avec[i], premiere: 0, seconde: 0 };
-        if (i < kP) c.premiere = p[i];
-        const j = idxS.indexOf(avec[i]);
-        if (j >= 0) c.seconde = tot.seconde ? sv[j] : 0;
-        caisses.push(c);
+      /* poids réels par caisse (plan de la rame) : on répartit le total du jeu au prorata */
+      const prorata = (n, w) => {
+        const S = w.reduce((a, b) => a + b, 0);
+        if (!S || !n) return w.map(() => 0);
+        const q = w.map((x) => (n * x) / S);
+        const r = q.map(Math.floor);
+        let reste = n - r.reduce((a, b) => a + b, 0);
+        q.map((x, i) => [x - r[i], i]).sort((a, b) => b[0] - a[0]).slice(0, reste).forEach(([, i]) => r[i]++);
+        return r;
+      };
+      if (cab.poids) {
+        const W = cab.poids;
+        const p = prorata(tot.premiere, avec.map((i) => (W.premiere || [])[i - 1] || 0));
+        const sv = prorata(tot.seconde, avec.map((i) => (W.seconde || [])[i - 1] || 0));
+        avec.forEach((num, i) => (p[i] || sv[i]) && caisses.push({ num, premiere: p[i], seconde: sv[i] }));
+      } else {
+        const kP = tot.premiere ? (tot.premiere <= 30 ? 1 : Math.min(avec.length, Math.ceil(tot.premiere / 80))) : 0;
+        const mixte = tot.premiere > 0 && tot.premiere <= 30;
+        const p = rep(tot.premiere, kP || 1);
+        const idxS = mixte ? avec : avec.slice(kP);
+        const sv = rep(tot.seconde, Math.max(1, idxS.length));
+        for (let i = 0; i < avec.length; i++) {
+          const c = { num: avec[i], premiere: 0, seconde: 0 };
+          if (i < kP) c.premiere = p[i];
+          const j = idxS.indexOf(avec[i]);
+          if (j >= 0) c.seconde = tot.seconde ? sv[j] : 0;
+          caisses.push(c);
+        }
       }
     } else {
       let n = 1;

@@ -82,14 +82,14 @@
    "id_te": 671,
    "vmax": 160,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 0,
+    "seconde": 354
    },
    "gammes": [
     "regio"
    ],
    "image": "img/arverne/livrees/regiolis.png",
-   "livree": "Régiolis bimode 4 caisses. Caisse calcaire, bandeau lave, bas de caisse basalte (base : « B 84500 » de France Avenir)."
+   "livree": "Régiolis 6 caisses (B 84500 TER Basse-Normandie). Basalte et chaîne des Puys ton sur ton, bas de caisse sombre, portes lave."
   },
   "cevenol": {
    "nom": "Régiolis Cévenol",
@@ -134,7 +134,7 @@
     "navette"
    ],
    "image": "img/arverne/livrees/x73500.png",
-   "livree": "Autorail. Caisse calcaire, bandeau lave, bas de caisse pierre."
+   "livree": "Aubergine alpine : même famille que le BGC, portes vertes."
   },
   "euroduplex": {
    "nom": "TGV Euroduplex Dôme",
@@ -172,14 +172,14 @@
    "id_te": null,
    "vmax": 160,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 0,
+    "seconde": 770
    },
    "gammes": [
     "regio"
    ],
-   "image": null,
-   "livree": "À définir (série ajoutée depuis MyTCM)."
+   "image": "img/arverne/livrees/regio2n.png",
+   "livree": "Regio 2N Saône & Alpes : basalte, filets lave, motifs alpins."
   },
   "lhelvete": {
    "nom": "L'Helvète",
@@ -195,6 +195,126 @@
    ],
    "image": null,
    "livree": "À définir (série ajoutée depuis MyTCM)."
+  },
+  "coradialiner": {
+   "nom": "Coradia Liner",
+   "engin_te": "SNCF B 85000 Coradia Liner",
+   "id_te": 468,
+   "vmax": 160,
+   "places": {
+    "premiere": 90,
+    "seconde": 270
+   },
+   "gammes": [
+    "express"
+   ],
+   "image": "img/arverne/livrees/coradialiner.png",
+   "livree": "Coradia Liner basalte."
+  },
+  "bw1440": {
+   "nom": "BR 1440.1",
+   "engin_te": "DB BR 1440.1 bwegt",
+   "id_te": 3512,
+   "vmax": 160,
+   "places": {
+    "premiere": 16,
+    "seconde": 248
+   },
+   "gammes": [
+    "regio"
+   ],
+   "image": "img/arverne/livrees/bw1440.png",
+   "livree": "Basalte et Alpes, d'après la BR 1440.1 bwegt."
+  },
+  "bw442": {
+   "nom": "BR 442.2",
+   "engin_te": "DB BR 442.2",
+   "id_te": 1829,
+   "vmax": 160,
+   "places": {
+    "premiere": 8,
+    "seconde": 242
+   },
+   "gammes": [
+    "regio"
+   ],
+   "image": "img/arverne/livrees/bw442.png",
+   "livree": "Rhin et Alpes."
+  },
+  "bw612": {
+   "nom": "BR 612",
+   "engin_te": "DB BR 612 Baden-Württemberg",
+   "id_te": 1848,
+   "vmax": 160,
+   "places": {
+    "premiere": 16,
+    "seconde": 130
+   },
+   "gammes": [
+    "regio"
+   ],
+   "image": "img/arverne/livrees/bw612.png",
+   "livree": "Forêt-Noire."
+  },
+  "etr610cisalpino": {
+   "nom": "ETR 610 Cisalpino",
+   "engin_te": "CFF Cisalpino ETR 610",
+   "id_te": 3358,
+   "vmax": 250,
+   "places": {
+    "premiere": 108,
+    "seconde": 323
+   },
+   "gammes": [
+    "express"
+   ],
+   "image": "img/arverne/livrees/etr610cisalpino.png",
+   "livree": "Alpes franco-suisses, liseré rouge et blanc, « PARIS - ZURICH »."
+  },
+  "etr610frecciargento": {
+   "nom": "ETR 610 Frecciargento",
+   "engin_te": "FS ETR 610 Frecciargento",
+   "id_te": 3333,
+   "vmax": 250,
+   "places": {
+    "premiere": 108,
+    "seconde": 323
+   },
+   "gammes": [
+    "express"
+   ],
+   "image": "img/arverne/livrees/etr610frecciargento.png",
+   "livree": "Volcans et Etna, liseré tricolore."
+  },
+  "z850": {
+   "nom": "Z 850 Chamonix",
+   "engin_te": "SNCF Z 850",
+   "id_te": 1594,
+   "vmax": 70,
+   "places": {
+    "premiere": 16,
+    "seconde": 84
+   },
+   "gammes": [
+    "regio"
+   ],
+   "image": "img/arverne/livrees/z850.png",
+   "livree": "Aubergine alpine : crêtes et neige, filet vert, portes vertes (Mont-Blanc Express, Chamonix)."
+  },
+  "bgc81500": {
+   "nom": "BGC B 81500 Alpes",
+   "engin_te": "SNCF B 81500 TER Rhône-Alpes Aubergine",
+   "id_te": 664,
+   "vmax": 160,
+   "places": {
+    "premiere": 24,
+    "seconde": 134
+   },
+   "gammes": [
+    "navette"
+   ],
+   "image": "img/arverne/livrees/bgc81500.png",
+   "livree": "Aubergine alpine (B 81500) : crêtes enneigées, filet vert, portes vertes, jupe grise."
   }
  },
  "rames": {

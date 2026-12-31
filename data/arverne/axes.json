@@ -125,6 +125,21 @@
    "nom": "Clermont – Londres",
    "region": null,
    "gares": []
+  },
+  "80": {
+   "nom": "Corse",
+   "region": "Corse",
+   "gares": []
+  },
+  "88": {
+   "nom": "Turin – Vintimille",
+   "region": null,
+   "gares": []
+  },
+  "99": {
+   "nom": "Turin – Vérone",
+   "region": null,
+   "gares": []
   }
  }
 }

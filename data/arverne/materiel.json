@@ -330,6 +330,212 @@
    ],
    "image": "img/arverne/livrees/cor.png",
    "livree": "Maquis et mer turquoise : crêtes corses sur deux plans, maquis vert foncé, mer turquoise au ras du châssis, portes corail."
+  },
+  "z55500": {
+   "nom": "Z 55500",
+   "engin_te": "SNCF Z 55500 TER Hauts de France",
+   "id_te": null,
+   "vmax": 160,
+   "places": {
+    "premiere": null,
+    "seconde": null
+   },
+   "gammes": [
+    "regio",
+    "navette"
+   ],
+   "image": null,
+   "livree": "À définir (série ajoutée depuis MyTCM)."
+  },
+  "regiolis6": {
+   "nom": "Régiolis 6c",
+   "engin_te": "SNCF B 84500 TER Basse Normandie",
+   "id_te": null,
+   "vmax": 160,
+   "places": {
+    "premiere": null,
+    "seconde": null
+   },
+   "gammes": [
+    "regio",
+    "navette"
+   ],
+   "image": null,
+   "livree": "À définir (série ajoutée depuis MyTCM)."
+  },
+  "bw01": {
+   "nom": "DB BR 1440 (BW)",
+   "engin_te": "DB BR 1440",
+   "id_te": null,
+   "vmax": 160,
+   "places": {
+    "premiere": null,
+    "seconde": null
+   },
+   "gammes": [
+    "express",
+    "regio"
+   ],
+   "image": null,
+   "livree": "À définir (série ajoutée depuis MyTCM)."
+  },
+  "bw02": {
+   "nom": "DB BR 612 (BW)",
+   "engin_te": "DB BR 612 Baden-Württemberg",
+   "id_te": null,
+   "vmax": 160,
+   "places": {
+    "premiere": null,
+    "seconde": null
+   },
+   "gammes": [
+    "express",
+    "regio"
+   ],
+   "image": null,
+   "livree": "À définir (série ajoutée depuis MyTCM)."
+  },
+  "bw03": {
+   "nom": "DB BR 442.3 (BW)",
+   "engin_te": "DB BR 442.3",
+   "id_te": null,
+   "vmax": 160,
+   "places": {
+    "premiere": null,
+    "seconde": null
+   },
+   "gammes": [
+    "express",
+    "regio"
+   ],
+   "image": null,
+   "livree": "À définir (série ajoutée depuis MyTCM)."
+  },
+  "cfl01": {
+   "nom": "CFL 2300",
+   "engin_te": "CFL 2300",
+   "id_te": null,
+   "vmax": 160,
+   "places": {
+    "premiere": null,
+    "seconde": null
+   },
+   "gammes": [
+    "express",
+    "regio"
+   ],
+   "image": null,
+   "livree": "À définir (série ajoutée depuis MyTCM)."
+  },
+  "cfl02": {
+   "nom": "CFL 2100",
+   "engin_te": "CFL 2100",
+   "id_te": null,
+   "vmax": 160,
+   "places": {
+    "premiere": null,
+    "seconde": null
+   },
+   "gammes": [
+    "express",
+    "regio"
+   ],
+   "image": null,
+   "livree": "À définir (série ajoutée depuis MyTCM)."
+  },
+  "tee01": {
+   "nom": "CFF RABe 1050 (TEE)",
+   "engin_te": "CFF RABe 1050",
+   "id_te": null,
+   "vmax": 160,
+   "places": {
+    "premiere": null,
+    "seconde": null
+   },
+   "gammes": [
+    "express",
+    "regio"
+   ],
+   "image": null,
+   "livree": "À définir (série ajoutée depuis MyTCM)."
+  },
+  "etr01": {
+   "nom": "ETR 610",
+   "engin_te": "Cisalpino ETR 610",
+   "id_te": null,
+   "vmax": 250,
+   "places": {
+    "premiere": null,
+    "seconde": null
+   },
+   "gammes": [
+    "express",
+    "regio"
+   ],
+   "image": null,
+   "livree": "À définir (série ajoutée depuis MyTCM)."
+  },
+  "noel01": {
+   "nom": "Blue Pullman Midland",
+   "engin_te": "Train Empire Blue Pullman Midland",
+   "id_te": null,
+   "vmax": 160,
+   "places": {
+    "premiere": null,
+    "seconde": null
+   },
+   "gammes": [
+    "express",
+    "regio"
+   ],
+   "image": null,
+   "livree": "À définir (série ajoutée depuis MyTCM)."
+  },
+  "transalpine": {
+   "nom": "Transalpine",
+   "engin_te": "(engin à compléter : Transalpine)",
+   "id_te": null,
+   "vmax": 160,
+   "places": {
+    "premiere": null,
+    "seconde": null
+   },
+   "gammes": [
+    "express",
+    "regio"
+   ],
+   "image": null,
+   "livree": "À définir (série ajoutée depuis MyTCM)."
+  },
+  "corse": {
+   "nom": "Corse (CFC AMG 800)",
+   "engin_te": "CFC AMG 800",
+   "id_te": null,
+   "vmax": 100,
+   "places": {
+    "premiere": null,
+    "seconde": null
+   },
+   "gammes": [
+    "regio"
+   ],
+   "image": null,
+   "livree": "À définir (série ajoutée depuis MyTCM)."
+  },
+  "etr610fs": {
+   "nom": "ETR 610 Frecciargento",
+   "engin_te": "FS ETR 610 Frecciargento",
+   "id_te": null,
+   "vmax": 250,
+   "places": {
+    "premiere": null,
+    "seconde": null
+   },
+   "gammes": [
+    "express"
+   ],
+   "image": null,
+   "livree": "À définir (série ajoutée depuis MyTCM)."
   }
  },
  "rames": {
@@ -485,6 +691,27 @@
   "BGC 15": "bgc",
   "COR 01": "cor",
   "COR 02": "cor",
-  "COR 03": "cor"
+  "COR 03": "cor",
+  "R2N 01": "z55500",
+  "R2N 02": "z55500",
+  "R2N 03": "z55500",
+  "R2N 04": "z55500",
+  "R2N 05": "z55500",
+  "R2N 07": "z55500",
+  "R2N 06": "z55500",
+  "R2N 08": "z55500",
+  "R2N 09": "z55500",
+  "RABDE 01": "lhelvete",
+  "CFL 01": "cfl01",
+  "TEE 01": "tee01",
+  "CFL 02": "cfl02",
+  "BW 01": "bw01",
+  "TGV 02": "euroduplex",
+  "NOEL 01": "noel01",
+  "ETR 01": "etr01",
+  "BW 02": "bw02",
+  "BW 03": "bw03",
+  "ETR 02": "etr610fs",
+  "ETR 03": "etr610fs"
  }
 }

@@ -517,7 +517,9 @@
    "livree": "Maquis et mer turquoise : crêtes corses sur deux plans, maquis vert foncé, mer turquoise au ras du châssis, portes corail.",
    "cabine": {
     "caisses": 2,
-    "source": "fr.wikipedia.org/wiki/AMG_800 : 2 caisses, 105 sièges, pas de 1re classe, salles surélevées au-dessus des bogies. Sièges de front non précisés (2+2 estimé)."
+    "source": "Indiqué par l'utilisateur (31/12/2026) (description lue comme celle de l'AMG 800, modèle non nommé) : 2+2 en carrés de 4 et rangées en file, sièges en gradins avec grandes baies, strapontins sur la plateforme centrale. Total du jeu 104 places, 88 sièges + 16 strapontins au réel.",
+    "carres": true,
+    "plateformes": 1
    }
   },
   "z55500": {
@@ -785,7 +787,9 @@
    "livree": "À définir (série ajoutée depuis MyTCM).",
    "cabine": {
     "caisses": 2,
-    "source": "fr.wikipedia.org/wiki/AMG_800 : 2 caisses, 105 sièges, pas de 1re classe, salles surélevées au-dessus des bogies. Sièges de front non précisés (2+2 estimé)."
+    "source": "Indiqué par l'utilisateur (31/12/2026) (description lue comme celle de l'AMG 800, modèle non nommé) : 2+2 en carrés de 4 et rangées en file, sièges en gradins avec grandes baies, strapontins sur la plateforme centrale. Total du jeu 104 places, 88 sièges + 16 strapontins au réel.",
+    "carres": true,
+    "plateformes": 1
    }
   },
   "etr610fs": {
@@ -843,7 +847,9 @@
    "livree": "Aubergine alpine (AGL) : portes vert pomme, crêtes vertes et neige, comme le B 81500.",
    "cabine": {
     "caisses": 6,
-    "source": "Aucune source trouvée : disposition et répartition estimées."
+    "source": "Indiqué par l'utilisateur (31/12/2026) : chaque voiture est un bout d'AGC, donc même règle que les BGC : 1re 2+1, 2de 2+2 en carrés de 4 et rangées en file. Totaux du jeu conservés.",
+    "carres": true,
+    "plateformes": 1
    }
   },
   "z9800": {

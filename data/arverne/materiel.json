@@ -817,8 +817,8 @@
    "id_te": null,
    "vmax": 160,
    "places": {
-    "premiere": null,
-    "seconde": null
+    "premiere": 132,
+    "seconde": 0
    },
    "gammes": [
     "express",
@@ -1177,6 +1177,21 @@
    ],
    "image": "img/arverne/livrees/am75.png",
    "livree": "Crème et basalte : portes orange, chaîne des Puys ton sur ton, filet de lave. Pas de rame rattachée (futur chantier belge, Bruxelles)."
+  },
+  "tgvatlantique": {
+   "nom": "TGV Atlantique SEA",
+   "engin_te": "TGV Atlantique SEA (f)",
+   "id_te": 3540,
+   "vmax": 320,
+   "places": {
+    "premiere": 116,
+    "seconde": 369
+   },
+   "gammes": [
+    "express"
+   ],
+   "image": "img/arverne/livrees/tgvatlantique.png",
+   "livree": "Livrée de la flotte TGV Arverne, reprise des rubans du Duplex dessinés par l'utilisateur : caisse blanche, bande bleue striée qui descend jusqu'au nez, rubans de couleur à chaque articulation, volcan et « ARVERNE » sur une voiture centrale."
   }
  },
  "rames": {
@@ -1364,7 +1379,10 @@
   "Z56 12": "mi79",
   "ETR 04": "etr470frecciabianca",
   "Z56 05": "z9800",
-  "Z56 11": "z9800"
+  "Z56 11": "z9800",
+  "TGV 03": "tgvatlantique",
+  "NOEL 02": "noel01",
+  "ETR 06": "etr470frecciabianca"
  },
  "um2": []
 }

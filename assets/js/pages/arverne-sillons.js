@@ -22,8 +22,9 @@
     avecTravaux = TCM.param("travaux") !== "0",
     ppH = 120, // pixels par heure
     prop = false,
-    ordres = {}, // axe -> [gares]
-    ecarts = {}, // axe -> {"A|B": minutes}
+    iti = TCM.param("iti") === null || TCM.param("iti") === "" ? 0 : +TCM.param("iti"), // itinéraire choisi dans l'axe
+    zoomAuto = true, // largeur d'une heure calculée pour remplir l'écran, tant que l'utilisateur ne touche pas à l'échelle
+    groupes = {}, // axe -> [itinéraires] : { nom, ordre: [gares], ecarts: [minutes], cles: Set }
     actif = null,
     dernierTouche = null;
 
@@ -52,72 +53,190 @@
     return String(Math.floor(m / 60) % 24).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
   };
 
-  /* ---------- ordre des gares d'un axe ----------
-     On part du train le plus long, puis on insère les gares des autres trains (retournés au besoin)
-     à côté de leurs voisines déjà placées. */
-  function calculerOrdre() {
-    const parAxe = {};
-    for (const c of D.circulations) (parAxe[axeDe(c)] = parAxe[axeDe(c)] || []).push(c);
-    for (const [k, trains] of Object.entries(parAxe)) {
-      const seqs = trains.map((c) => c.arrets.map((a) => cle(a.gare))).sort((a, b) => b.length - a.length);
-      let ordre = seqs[0].slice();
-      for (const s0 of seqs.slice(1)) {
-        let s = s0.slice();
-        const commun = s.filter((g) => ordre.includes(g));
-        if (commun.length >= 2 && ordre.indexOf(commun[0]) > ordre.indexOf(commun[commun.length - 1])) s.reverse();
-        let dernier = -1;
-        for (let i = 0; i < s.length; i++) {
-          const g = s[i];
-          if (ordre.includes(g)) {
-            dernier = ordre.indexOf(g);
-            continue;
-          }
-          // insérer juste après la dernière gare connue, ou avant la première si aucune
-          if (dernier >= 0) {
-            ordre.splice(dernier + 1, 0, g);
-            dernier++;
-          } else {
-            const suivant = s.slice(i + 1).find((x) => ordre.includes(x));
-            ordre.splice(suivant ? ordre.indexOf(suivant) : 0, 0, g);
-            dernier = ordre.indexOf(g);
+  /* ---------- itinéraires d'un axe ----------
+     Un axe peut regrouper des lignes sans rapport (Clermont – Roanne, Dijon – Lyon, Lyon – L'Ardoise) ou des branches
+     (Corse : Ponte-Leccia vers Corte et Ajaccio, ou vers L'Île-Rousse et Calvi). Empilées sur une seule échelle,
+     les branches feraient passer des trains par des gares qu'ils ne desservent pas. On sépare donc l'axe en
+     itinéraires : deux dessertes vont ensemble si elles partagent au moins deux gares et si, dans l'ordre fusionné,
+     aucun train ne « traverse » une gare qui ne peut pas se trouver sur son trajet. */
+  const seqDe = (c) => c.arrets.map((a) => cle(a.gare));
+  const cleSeq = (c) => {
+    const s = seqDe(c);
+    const f = s.join(">"),
+      r = [...s].reverse().join(">");
+    return f < r ? f : r;
+  };
+  const minArret = (a) => {
+    const d = a.heureArrivee || a.heureDepart;
+    return d ? d / 6e4 : null;
+  };
+  /* durée entre deux gares d'un train (minutes), null si l'une manque */
+  const duree = (c, g1, g2) => {
+    const A = c.arrets.filter((a) => !a.estime);
+    const a = A.find((x) => cle(x.gare) === g1),
+      b = A.find((x) => cle(x.gare) === g2);
+    if (!a || !b) return null;
+    const ta = minArret(a),
+      tb = minArret(b);
+    return ta == null || tb == null ? null : Math.abs(tb - ta);
+  };
+  /* fusion de plusieurs séquences de gares en un ordre unique : on part de la plus longue, puis on insère les autres
+     (retournées au besoin) à côté de leurs voisines déjà placées */
+  function fusion(seqs) {
+    const tri = seqs.slice().sort((a, b) => b.length - a.length);
+    const ordre = tri[0].slice();
+    for (const s0 of tri.slice(1)) {
+      const s = s0.slice();
+      const commun = s.filter((g) => ordre.includes(g));
+      if (commun.length >= 2 && ordre.indexOf(commun[0]) > ordre.indexOf(commun[commun.length - 1])) s.reverse();
+      let dernier = -1;
+      for (let i = 0; i < s.length; i++) {
+        const g = s[i];
+        if (ordre.includes(g)) {
+          dernier = ordre.indexOf(g);
+          continue;
+        }
+        if (dernier >= 0) {
+          ordre.splice(dernier + 1, 0, g);
+          dernier++;
+        } else {
+          const suivant = s.slice(i + 1).find((x) => ordre.includes(x));
+          ordre.splice(suivant ? ordre.indexOf(suivant) : 0, 0, g);
+          dernier = ordre.indexOf(g);
+        }
+      }
+    }
+    return ordre;
+  }
+  /* l'ordre fusionné est-il possible ? aucune desserte ne doit traverser une gare qui n'est pas sur son trajet */
+  function coherent(ordre, membres) {
+    const trains = membres.flatMap((m) => m.trains.slice(0, 4));
+    for (const m of membres) {
+      const s = m.seq;
+      for (let j = 0; j < s.length - 1; j++) {
+        const ip = ordre.indexOf(s[j]),
+          iq = ordre.indexOf(s[j + 1]);
+        const lo = Math.min(ip, iq),
+          hi = Math.max(ip, iq);
+        for (let k = lo + 1; k < hi; k++) {
+          const x = ordre[k];
+          /* preuve directe : un train dessert p, x et q dans cet ordre (avec ou sans arrêts entre eux) */
+          const triple = membres.some((n) => {
+            const i = n.seq.indexOf(x),
+              a = n.seq.indexOf(s[j]),
+              b = n.seq.indexOf(s[j + 1]);
+            return i >= 0 && a >= 0 && b >= 0 && ((a < i && i < b) || (b < i && i < a));
+          });
+          if (triple) continue;
+          /* sinon, les durées doivent être cohérentes : x est plus proche de p, et de q, que p ne l'est de q */
+          const dpq = duree(m.trains[0], s[j], s[j + 1]);
+          if (dpq == null) continue;
+          for (const t of trains) {
+            const dpx = duree(t, s[j], x),
+              dxq = duree(t, x, s[j + 1]);
+            if ((dpx != null && dpx >= dpq) || (dxq != null && dxq >= dpq)) return false;
           }
         }
       }
-      // siège en tête quand il est dans la première moitié
-      const i = ordre.indexOf(ARV.SIEGE);
-      if (i > ordre.length / 2) ordre.reverse();
-      ordres[k] = ordre;
-      // durée médiane entre gares voisines (pour l'espacement proportionnel)
-      const mesures = {};
-      for (const c of trains)
-        for (let j = 0; j < c.arrets.length - 1; j++) {
-          const a = c.arrets[j],
-            b = c.arrets[j + 1];
-          const t0 = a.heureDepart || a.heureArrivee,
-            t1 = b.heureArrivee || b.heureDepart;
-          if (!t0 || !t1 || a.estime || b.estime) continue;
-          const ia = ordre.indexOf(cle(a.gare)),
-            ib = ordre.indexOf(cle(b.gare));
-          if (Math.abs(ia - ib) !== 1) continue;
-          const kk = Math.min(ia, ib);
-          (mesures[kk] = mesures[kk] || []).push((t1 - t0) / 6e4);
+    }
+    return true;
+  }
+  function calculerGroupes() {
+    const parAxe = {};
+    for (const c of D.circulations) (parAxe[axeDe(c)] = parAxe[axeDe(c)] || []).push(c);
+    for (const [k, trains] of Object.entries(parAxe)) {
+      const parSeq = new Map();
+      for (const c of trains) {
+        const kk = cleSeq(c);
+        if (!parSeq.has(kk)) parSeq.set(kk, { cle: kk, seq: seqDe(c), trains: [] });
+        parSeq.get(kk).trains.push(c);
+      }
+      const seqs = [...parSeq.values()].sort((a, b) => b.seq.length - a.seq.length || b.trains.length - a.trains.length);
+      const gr = [];
+      for (const m of seqs) {
+        const candidats = gr
+          .map((g) => ({ g, communes: m.seq.filter((x) => g.ordre.includes(x)).length }))
+          .filter((x) => x.communes >= 2)
+          .sort((a, b) => b.communes - a.communes);
+        let place = false;
+        for (const { g } of candidats) {
+          const membres = [...g.membres, m];
+          const ordre = fusion(membres.map((x) => x.seq));
+          if (coherent(ordre, membres)) {
+            g.membres = membres;
+            g.ordre = ordre;
+            place = true;
+            break;
+          }
         }
-      const med = (l) => (l.sort((x, y) => x - y), l[Math.floor(l.length / 2)]);
-      ecarts[k] = ordre.slice(0, -1).map((_, j) => (mesures[j] ? Math.max(3, med(mesures[j])) : 12));
+        if (!place) gr.push({ membres: [m], ordre: m.seq.slice() });
+      }
+      for (const g of gr) {
+        const i = g.ordre.indexOf(ARV.SIEGE);
+        if (i > g.ordre.length / 2) g.ordre.reverse(); // siège en tête quand il est dans la seconde moitié
+        g.cles = new Set(g.membres.map((m) => m.cle));
+        g.nb = g.membres.reduce((n, m) => n + m.trains.length, 0);
+        g.nom = g.ordre[0] + " – " + g.ordre[g.ordre.length - 1];
+        // durée médiane entre gares voisines (espacement proportionnel)
+        const mesures = {};
+        for (const m of g.membres)
+          for (const c of m.trains)
+            for (let j = 0; j < c.arrets.length - 1; j++) {
+              const a = c.arrets[j],
+                b = c.arrets[j + 1];
+              const t0 = a.heureDepart || a.heureArrivee,
+                t1 = b.heureArrivee || b.heureDepart;
+              if (!t0 || !t1 || a.estime || b.estime) continue;
+              const ia = g.ordre.indexOf(cle(a.gare)),
+                ib = g.ordre.indexOf(cle(b.gare));
+              if (Math.abs(ia - ib) !== 1) continue;
+              (mesures[Math.min(ia, ib)] = mesures[Math.min(ia, ib)] || []).push((t1 - t0) / 6e4);
+            }
+        const med = (l) => (l.sort((x, y) => x - y), l[Math.floor(l.length / 2)]);
+        g.ecarts = g.ordre.slice(0, -1).map((_, j) => (mesures[j] ? Math.max(3, med(mesures[j])) : 12));
+      }
+      /* le plus gros itinéraire d'abord ; deux itinéraires de même nom se distinguent par leur nombre de gares */
+      gr.sort((a, b) => b.nb - a.nb);
+      /* même nom pour deux itinéraires : on nomme le second d'après les terminus de sa desserte la plus fréquente */
+      const pris = new Set();
+      for (const g of gr) {
+        if (pris.has(g.nom)) {
+          const m = g.membres.slice().sort((a, b) => b.trains.length - a.trains.length)[0];
+          const n2 = m.seq[0] + " – " + m.seq[m.seq.length - 1];
+          const n3 = m.seq[m.seq.length - 1] + " – " + m.seq[0];
+          g.nom = [n2, n3].find((x) => !pris.has(x)) || g.nom + " (variante)";
+        }
+        pris.add(g.nom);
+      }
+      groupes[k] = gr;
     }
   }
+  const courant = () => {
+    const G = groupes[axe] || [];
+    return G[Math.min(Math.max(iti, 0), G.length - 1)] || null;
+  };
 
   /* ---------- données affichées ---------- */
+  /* un train voyageurs appartient à l'itinéraire de sa desserte ; un train de travaux, à celui qui contient toutes ses gares */
+  const dansItineraire = (c) => {
+    const g = courant();
+    if (!g) return false;
+    if (c.gamme === "travaux") {
+      const s = seqDe(c);
+      return s.length >= 2 && s.every((x) => g.ordre.includes(x));
+    }
+    return g.cles.has(cleSeq(c));
+  };
   const visibles = () =>
     tousTrains()
-      .filter((c) => axeDe(c) === axe)
+      .filter((c) => axeDe(c) === axe && dansItineraire(c))
       .filter((c) => jour === "tous" || c.jour === +jour)
       .filter((c) => !gammesOff.has(c.gamme))
       .sort((a, b) => a.heureDepart - b.heureDepart);
 
   /* points (heure, indice de gare) d'un train ; reel = heures réelles */
   function points(c, reel) {
-    const ordre = ordres[axe];
+    const ordre = courant().ordre;
     const P = [];
     for (const a of c.arrets) {
       const i = ordre.indexOf(cle(a.gare));
@@ -132,7 +251,8 @@
 
   /* ---------- tracé ---------- */
   function dessiner() {
-    const ordre = ordres[axe] || [];
+    const C = courant();
+    const ordre = C ? C.ordre : [];
     const T = visibles();
     $("#sg-vide").classList.toggle("hidden", T.length > 0);
     $("#sg-cadre").classList.toggle("hidden", !T.length);
@@ -151,12 +271,17 @@
     t0 = Math.floor(t0 - 0.25);
     t1 = Math.ceil(t1 + 0.25);
     if (jour === "0") (t0 = Math.min(t0, 0)), (t1 = Math.max(t1, 24));
+    if (zoomAuto) {
+      const dispo = $("#sg-defil").clientWidth || 900;
+      ppH = Math.min(400, Math.max(40, Math.floor((dispo - MARGE_G - MARGE_D) / Math.max(1, t1 - t0))));
+      $("#sg-zoom").value = ppH;
+    }
     const W = MARGE_G + (t1 - t0) * ppH + MARGE_D;
 
     // ordonnées
     const ys = [HAUT_ENTETE + 20];
     const k = prop ? 2.2 : 0;
-    ordre.slice(0, -1).forEach((_, j) => ys.push(ys[j] + (prop ? Math.max(30, ecarts[axe][j] * k) : PAS_EGAL)));
+    ordre.slice(0, -1).forEach((_, j) => ys.push(ys[j] + (prop ? Math.max(30, C.ecarts[j] * k) : PAS_EGAL)));
     const H = ys[ys.length - 1] + MARGE_BAS + 20;
     const X = (h) => MARGE_G + (h - t0) * ppH;
 
@@ -170,7 +295,7 @@
     });
 
     // graphique
-    const svg = el("svg", { width: W, height: H, role: "img", "aria-label": `Graphique horaire, ${nomAxe(axe)}, ${T.length} trains` });
+    const svg = el("svg", { width: W, height: H, role: "img", "aria-label": `Graphique horaire, ${nomAxe(axe)}${C ? ", " + C.nom : ""}, ${T.length} trains` });
     // nuit
     for (let h = Math.floor(t0 / 24) * 24; h < t1; h += 24) {
       const a = Math.max(h, t0),
@@ -192,6 +317,7 @@
 
     // trains
     const gT = el("g", {}, svg);
+    const posees = [];
     for (const c of T) {
       const P = points(c, false);
       if (P.length < 2) continue;
@@ -203,7 +329,7 @@
         el("path", { d: "M" + R.map(([h, i]) => `${X(h).toFixed(1)} ${ys[i].toFixed(1)}`).join(" L"), class: "sg-reel" }, g);
       }
       el("path", { d, class: "sg-touche" }, g);
-      // numéro, posé sur le plus long segment incliné
+      // numéro, posé sur le plus long segment incliné, décalé s'il en recouvre un autre
       let best = null;
       for (let j = 0; j < P.length - 1; j++) {
         const dx = X(P[j + 1][0]) - X(P[j][0]),
@@ -214,8 +340,15 @@
         const [xa, ya] = [X(P[best.j][0]), ys[P[best.j][1]]];
         const [xb, yb] = [X(P[best.j + 1][0]), ys[P[best.j + 1][1]]];
         const ang = (Math.atan2(yb - ya, xb - xa) * 180) / Math.PI;
-        const t = el("text", { x: 0, y: 0, "text-anchor": "middle", class: "sg-num", transform: `translate(${(xa + xb) / 2} ${(ya + yb) / 2 - 5}) rotate(${ang})`, fill: couleur(c) }, g);
-        t.textContent = c.numero;
+        for (const f of [0.5, 0.36, 0.64, 0.24, 0.76]) {
+          const cx = xa + (xb - xa) * f,
+            cy = ya + (yb - ya) * f;
+          if (posees.some(([px, py]) => Math.abs(px - cx) < 30 && Math.abs(py - cy) < 15)) continue;
+          posees.push([cx, cy]);
+          const t = el("text", { x: 0, y: 0, "text-anchor": "middle", class: "sg-num", transform: `translate(${cx} ${cy - 5}) rotate(${ang})`, fill: couleur(c) }, g);
+          t.textContent = c.numero;
+          break;
+        }
       }
     }
     // maintenant
@@ -334,6 +467,7 @@
   function majUrl() {
     const u = new URL(location.href);
     u.searchParams.set("axe", axe);
+    iti ? u.searchParams.set("iti", iti) : u.searchParams.delete("iti");
     jour === "0" ? u.searchParams.delete("jour") : u.searchParams.set("jour", jour);
     parFiliale ? u.searchParams.set("couleur", "filiale") : u.searchParams.delete("couleur");
     avecTravaux ? u.searchParams.delete("travaux") : u.searchParams.set("travaux", "0");
@@ -347,14 +481,23 @@
   }
   function remplirAxes() {
     const nb = {};
-    D.circulations.forEach((c) => (nb[axeDe(c)] = (nb[axeDe(c)] || 0) + 1));
-    const ids = Object.keys(nb).filter((k) => ordres[k]).map(Number).sort((a, b) => (a || 99) - (b || 99));
+    D.circulations.filter((c) => jour === "tous" || c.jour === +jour).forEach((c) => (nb[axeDe(c)] = (nb[axeDe(c)] || 0) + 1));
+    const ids = Object.keys(groupes).map(Number).sort((a, b) => (a || 99) - (b || 99));
     if (!ids.includes(axe)) axe = ids.find((k) => k > 0) ?? ids[0] ?? 0;
-    $("#sg-axe").innerHTML = ids.map((k) => `<option value="${k}" ${k === axe ? "selected" : ""}>${esc(nomAxe(k))} (${nb[k]})</option>`).join("");
+    $("#sg-axe").innerHTML = ids.map((k) => `<option value="${k}" ${k === axe ? "selected" : ""}>${esc(nomAxe(k))} (${nb[k] || 0})</option>`).join("");
     const gs = [...new Set(D.circulations.map((c) => c.gamme))];
     $("#sg-gammes").innerHTML =
       '<legend class="sr-only">Gammes</legend>' +
       gs.map((k) => `<label class="flex items-center gap-1.5"><input type="checkbox" data-gamme="${k}" ${gammesOff.has(k) ? "" : "checked"} />${esc((ARV.GAMMES[k] || ARV.GAMMES.autre).nom)}</label>`).join("");
+    remplirIti();
+  }
+  /* choix de l'itinéraire, seulement quand l'axe en compte plusieurs */
+  function remplirIti() {
+    const G = groupes[axe] || [];
+    if (iti >= G.length || iti < 0) iti = 0;
+    const compte = (g) => g.membres.reduce((n, m) => n + m.trains.filter((c) => jour === "tous" || c.jour === +jour).length, 0);
+    $("#sg-iti").innerHTML = G.map((g, i) => `<option value="${i}" ${i === iti ? "selected" : ""}>${esc(g.nom)} (${compte(g)})</option>`).join("");
+    $("#sg-iti-lib").classList.toggle("hidden", G.length < 2);
   }
   function entete() {
     $("#sg-source").textContent = ARV.libelleSource(D);
@@ -365,22 +508,23 @@
   async function charger(recharger) {
     D = await ARV.donnees({ recharger });
     base = new Date((D.date || new Date().toISOString().slice(0, 10)) + "T00:00:00");
-    ordres = {};
-    ecarts = {};
-    calculerOrdre();
+    groupes = {};
+    calculerGroupes();
     entete();
   }
   await charger(false);
-  remplirAxes();
   $("#sg-jour").value = jour;
+  remplirAxes();
   $("#sg-zoom").value = ppH;
   brancher();
   dessiner();
   aMaintenant(false);
 
-  $("#sg-axe").addEventListener("change", (e) => ((axe = +e.target.value), majUrl(), dessiner(), aMaintenant(false)));
-  $("#sg-jour").addEventListener("change", (e) => ((jour = e.target.value), majUrl(), dessiner(), aMaintenant(false)));
-  $("#sg-zoom").addEventListener("input", (e) => ((ppH = +e.target.value), dessiner()));
+  $("#sg-axe").addEventListener("change", (e) => ((axe = +e.target.value), (iti = 0), remplirIti(), majUrl(), dessiner(), aMaintenant(false)));
+  $("#sg-iti").addEventListener("change", (e) => ((iti = +e.target.value), majUrl(), dessiner(), aMaintenant(false)));
+  $("#sg-jour").addEventListener("change", (e) => ((jour = e.target.value), remplirAxes(), majUrl(), dessiner(), aMaintenant(false)));
+  $("#sg-zoom").addEventListener("input", (e) => ((zoomAuto = false), (ppH = +e.target.value), dessiner()));
+  addEventListener("resize", () => zoomAuto && dessiner());
   $("#sg-prop").addEventListener("change", (e) => ((prop = e.target.checked), dessiner()));
   $("#sg-gammes").addEventListener("change", (e) => {
     const k = e.target.dataset.gamme;

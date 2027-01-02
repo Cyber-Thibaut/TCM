@@ -86,7 +86,12 @@
     "TUTILLUS – Goncourt": "Ceyrat - Goncourt",
     "VANTIGUE – Bureau de Poste": "Les Vergnes - Bureau de poste",
     "Pont des Amis": "Pont des Amis",
-    "LUSIGNOL – Gare": "Vertaizon - Gare"
+    "LUSIGNOL – Gare": "Vertaizon - Gare",
+    "Zone d'Activité Portuaire": "Zone d'activités de Lempdes",
+    "MINIA - Gare routière": "Issoire - Gare routière",
+    "LUDORGUE - Mont Ludorgue": "Orcines - Puy-de-Dôme",
+    "ASQUILLAY - Blvd. de l'Humanité": "Gerzat - Boulevard de l'Humanité",
+    "MOURLIN - Beffroi": "Billom - Beffroi"
   },
   "alias": {
     "CRT Est": "Centre Régional de Transport Est",
@@ -98,42 +103,66 @@
     {
       "id": "A-3",
       "nom": "Arrêt sans nom (A / 3)",
-      "arrets": ["9bbab093-a652-4756-8cec-dd267de2a78c", "82839b74-0525-4be6-9079-9ba6a89c21e2"]
+      "arrets": [
+        "9bbab093-a652-4756-8cec-dd267de2a78c",
+        "82839b74-0525-4be6-9079-9ba6a89c21e2"
+      ]
     },
     {
       "id": "A-6a",
       "nom": "Arrêt sans nom (A / 6)",
-      "arrets": ["aca18aaa-5e2e-454c-a092-303f29fa8762", "44d3a51f-519a-4a1c-8a4c-d8e124b608bb"]
+      "arrets": [
+        "aca18aaa-5e2e-454c-a092-303f29fa8762",
+        "44d3a51f-519a-4a1c-8a4c-d8e124b608bb"
+      ]
     },
     {
       "id": "A-6b",
       "nom": "Arrêt sans nom (A / 6) bis",
-      "arrets": ["9fbb8bb8-104f-4086-8503-99e080fd43d3", "9bc027c1-0dd8-4ffa-ae11-d34893c3eeab"]
+      "arrets": [
+        "9fbb8bb8-104f-4086-8503-99e080fd43d3",
+        "9bc027c1-0dd8-4ffa-ae11-d34893c3eeab"
+      ]
     },
     {
       "id": "A-65",
       "nom": "Arrêt sans nom (A / 65)",
-      "arrets": ["48936799-4edb-446d-b3de-131d23afc59c", "3407989c-d502-4e11-94de-fc2d9f966eb3"]
+      "arrets": [
+        "48936799-4edb-446d-b3de-131d23afc59c",
+        "3407989c-d502-4e11-94de-fc2d9f966eb3"
+      ]
     },
     {
       "id": "B-11",
       "nom": "Arrêt sans nom (B / 11)",
-      "arrets": ["8fa01d3a-c25d-4978-982e-7be724dcd43e", "df6a5f6f-cb3c-4cb3-adc9-91e04da4f934"]
+      "arrets": [
+        "8fa01d3a-c25d-4978-982e-7be724dcd43e",
+        "df6a5f6f-cb3c-4cb3-adc9-91e04da4f934"
+      ]
     },
     {
       "id": "B-14a",
       "nom": "Arrêt sans nom (B / 14)",
-      "arrets": ["9bc822f2-4de0-4c89-8e1f-fcfb697447ba", "c1abce58-36d6-4613-a942-2cd5cc96182d"]
+      "arrets": [
+        "9bc822f2-4de0-4c89-8e1f-fcfb697447ba",
+        "c1abce58-36d6-4613-a942-2cd5cc96182d"
+      ]
     },
     {
       "id": "B-14b",
       "nom": "Arrêt sans nom (B / 14) bis",
-      "arrets": ["a4e03328-0eef-46cb-8890-4d487e08b1f2", "39614504-c95c-40c8-9c64-65b8cb9df088"]
+      "arrets": [
+        "a4e03328-0eef-46cb-8890-4d487e08b1f2",
+        "39614504-c95c-40c8-9c64-65b8cb9df088"
+      ]
     },
     {
       "id": "B-15",
       "nom": "Arrêt sans nom (B / 15)",
-      "arrets": ["c5444f09-558d-4576-9f17-46d86d0dee96", "25936e15-f6a4-4712-9ca1-ff33d80337b1"]
+      "arrets": [
+        "c5444f09-558d-4576-9f17-46d86d0dee96",
+        "25936e15-f6a4-4712-9ca1-ff33d80337b1"
+      ]
     }
   ],
   "memes_traces": {
@@ -176,10 +205,22 @@
       ]
     },
     "BEN4": {
-      "arrets": ["Gare centrale", "Palais des Beaux-Arts", "Campus Maryse Esterle", "C.C. Lilas", "BRINTE – Avenue de la Liberté", "SAVIENS – Église"]
+      "arrets": [
+        "Gare centrale",
+        "Palais des Beaux-Arts",
+        "Campus Maryse Esterle",
+        "C.C. Lilas",
+        "BRINTE – Avenue de la Liberté",
+        "SAVIENS – Église"
+      ]
     },
     "E1": {
-      "arrets": ["Gare centrale", "Pont des Amis", "LUNEBOURG-SUR-MER – Zone d’Activité Portuaire", "LUSIGNOL – Gare"]
+      "arrets": [
+        "Gare centrale",
+        "Pont des Amis",
+        "LUNEBOURG-SUR-MER – Zone d’Activité Portuaire",
+        "LUSIGNOL – Gare"
+      ]
     }
   }
 }
